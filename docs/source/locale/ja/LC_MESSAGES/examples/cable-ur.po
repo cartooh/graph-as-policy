@@ -1,0 +1,271 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/cable-ur.md:1
+msgid "Cable UR (Perception-Only)"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:3
+msgid ""
+"Locate a small adhesive marker on a cable with a UR arm and a wrist-"
+"mounted ZED camera, fuse the segmentation with depth into a world-frame "
+"point cloud, fit an oriented bounding box and a local plane, and report "
+"the marker's 3D position in the robot base frame — then inspect the whole"
+" result in 3D with a bundled viser viewer."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:10
+msgid ""
+"Requirements A UR arm reachable over the network, a wrist-mounted ZED "
+"camera, the ZED SDK (manual install — `pyzed` is not on PyPI), a GPU with"
+" weights for the `grounding-dino` and `sam3` tool bundles, and a VLM "
+"provider credential (`OPENROUTER_API_KEY` or a Vertex setup). The graph "
+"itself validates with no hardware at all."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:17
+msgid ""
+"This is the **standalone-connector** story: the `ur_zed` connector wires "
+"real sensors into a GaP graph **without any motion stack**. Source: "
+"[examples/cable_ur](gh-engine:examples/cable_ur)."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:21
+msgid "Why motion is structurally impossible"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:23
+msgid ""
+"The `ur_zed` connector is perception-only by construction, not by "
+"convention:"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:25
+msgid ""
+"The env reads UR joint state over the **read-only RTDE receive "
+"interface** (`rtde_receive`) — there is no command channel wired at all."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:27
+msgid ""
+"The connector is built with `motion_enabled=False`, so its tool registry "
+"contains **only** the five observation getters (`robot.get_observation`, "
+"`robot.get_camera_pose`, `robot.get_ee_pose`, `robot.get_gripper`, "
+"`robot.get_gripper_pose`). There is no `robot.go_to_pose`, no gripper "
+"tool, no trajectory tool — a graph cannot move the arm even by accident."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:33
+msgid ""
+"See [Real-Robot Connectors](../real-robots/connectors.md) for how this "
+"capability model works, and read [Safety](../real-robots/safety.md) "
+"before any hardware session regardless."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:37
+msgid "What is in the example"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:46
+msgid "Hardware prerequisites"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:48
+msgid ""
+"**ZED SDK (manual install).** `pyzed` is not pip-installable here — "
+"install the ZED SDK and its Python API from "
+"<https://www.stereolabs.com/docs/app-development/python/install>. "
+"Everything else comes from `uv sync --extra real` (which provides `ur-"
+"rtde` / `rtde_receive`)."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:53
+msgid ""
+"A UR arm reachable over the network (default IP `172.22.22.2`; pass "
+"`robot_ip=` to the connector). Only the RTDE *receive* interface is used "
+"— the example never commands the arm."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:56
+msgid ""
+"A wrist-mounted ZED with a 4x4 camera-to-wrist calibration matrix saved "
+"as `.npy`. Point `GAP_UR_ZED_CALIB` at it (or pass `calibration_path=`). "
+"To produce one, see "
+"[TobiasRecker/zed_hand_eye_calibration](https://github.com/TobiasRecker/zed_hand_eye_calibration)"
+" (ChArUco + `cv2.calibrateHandEye` for exactly this UR5e + ZED-Mini "
+"setup); the example README covers the frame-convention gotchas when "
+"saving its printed result as `.npy`."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:63
+msgid ""
+"A UR URDF for forward kinematics: set `GAP_UR_URDF=<path to ur5e.urdf>`, "
+"or leave it unset to use `robot_descriptions`' `ur5e_description`."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:67
+msgid ""
+"Without a hand-eye calibration the env logs a warning and **falls back to"
+" an identity transform** — the camera pose then equals the wrist pose, "
+"and every reported 3D position is silently offset by the physical camera "
+"mount. Do not trust positions from an uncalibrated run."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:73
+msgid "Run"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:84
+msgid "Programmatic, with more knobs:"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:98
+msgid ""
+"The report node prints the marker position in base and camera frames and "
+"writes `/tmp/white_tape_location.json`."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:101
+msgid "How the graph works"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:103
+msgid ""
+"The top-level graph routes one subgraph, `locate_white_tape` (skill "
+"`perceiving-objects`), to a `done` or `abort` end node on its `found` / "
+"`not_found` exit. Inside the subgraph:"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:107
+msgid ""
+"`observe` — `robot.get_observation` captures the ZED RGB-D frame plus the"
+" UR joint state."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:109
+msgid ""
+"`perceive` — `scripts/locate_white_tape/perceive_dino_vlm.py` runs "
+"Grounding-DINO with `dino_prompt: \"white tape.\"`, asks a VLM to pick "
+"the right detection, falls back to `sam3.segment_text` over the "
+"`text_prompts` when DINO finds nothing, and lifts the mask into a world-"
+"frame point cloud using the ZED depth and the calibrated camera pose."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:114
+msgid ""
+"`filter_obb` — `geometry.filter_and_compute_obb` strips depth speckle "
+"(DBSCAN, `eps: 0.003`, `min_samples: 10`) and fits the oriented bounding "
+"box in one call."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:117
+msgid ""
+"`report` — `scripts/report_location.py` fits a local plane with RANSAC, "
+"prints the base-frame and camera-frame positions, and writes the JSON "
+"result file."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:121
+msgid ""
+"Any perception failure raises and routes through the subgraph's "
+"`on_error: \"not_found\"` exit — the graph aborts cleanly instead of "
+"reporting a garbage pose."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:125
+msgid "Visualize the result"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:134
+msgid ""
+"The viewer (viser, default `--port 8080`) reads the run's trace directory"
+" — node outputs from `node_data/`, large point clouds from the report "
+"node's `assets/*_cloud.npz` — and renders the UR at the recorded joint "
+"configuration, the camera frustum with the captured image, the perception"
+" cloud, the OBB wireframe, and the fitted plane. See "
+"[Traces](../running/traces.md) for the trace layout."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:141
+msgid "About task.yaml"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:143
+msgid ""
+"The `task.yaml` next to the graph is **documentation metadata only**: the"
+" `task:`, `suite:`, and `run:` keys record what the example is and how to"
+" run it, but `gap run` never reads this file — you point it directly at "
+"the graph directory. The open-robot-skills checkout is auto-discovered "
+"(`$GAP_SKILLS_PATH` or a checkout next to the graph-as-policy repo); pass"
+" `--skills` to override."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:150
+msgid "Adapting to your marker"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:152
+msgid ""
+"The prompts in `graph/workflow.json` (`object_name: \"white tape\"`, "
+"`dino_prompt: \"white tape.\"`, the `text_prompts` list, `min_points: 5`)"
+" target a strip of white tape on a black cable. Edit them for your own "
+"marker — they are plain input values on the `perceive` node, so no script"
+" changes are needed for a different object description."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:158
+msgid "The full cable project"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:160
+msgid ""
+"This example is the perception stage of a larger cable-manipulation "
+"project; the motion side lives in standalone ROS 1 stacks by the same "
+"collaborators. "
+"[TobiasRecker/usb_c_insertion](https://github.com/TobiasRecker/usb_c_insertion)"
+" consumes the report JSON for force-guided USB-C insertion on the same "
+"UR5e + ZED rig, and "
+"[TobiasRecker/vertical_cable_routing](https://github.com/TobiasRecker/vertical_cable_routing)"
+" routes the cable itself on a dual-arm ABB YuMi. The example README lists"
+" all the companion repos and the bridging details."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:169
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:171
+msgid ""
+"[Real-Robot Connectors](../real-robots/connectors.md) — the `ur_zed` and "
+"`franka` connectors in detail, including the calibration env vars."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:173
+msgid ""
+"[Real Franka Pick & Place](real-franka-pick-place.md) — the full-motion "
+"real robot example."
+msgstr ""
+
+#: ../../source/examples/cable-ur.md:175
+msgid "[Safety](../real-robots/safety.md) — read before any hardware session."
+msgstr ""
+

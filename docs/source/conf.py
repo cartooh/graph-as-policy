@@ -36,6 +36,15 @@ extensions = [
 ]
 
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+templates_path = ["_templates"]
+
+# i18n (sphinx-intl) ----------------------------------------------------------
+# Translations live in source/locale/<lang>/LC_MESSAGES/*.po. Build a language
+# with `-D language=ja` (docs/build.sh does this into build/html/ja). Sphinx
+# compiles the .po files to .mo automatically at build time.
+locale_dirs = ["locale/"]
+gettext_compact = False   # one .po per source page, easier to translate/review
+gettext_uuid = False
 
 # MyST -----------------------------------------------------------------------
 
@@ -86,7 +95,7 @@ html_theme_options = {
     "navigation_depth": 4,
     "navbar_align": "left",
     "navbar_center": ["navbar-nav"],
-    "navbar_end": ["theme-switcher", "navbar-icon-links"],
+    "navbar_end": ["lang-switcher", "theme-switcher", "navbar-icon-links"],
     "navbar_persistent": ["search-button-field"],
     "secondary_sidebar_items": ["page-toc", "edit-this-page"],
     "use_edit_page_button": True,

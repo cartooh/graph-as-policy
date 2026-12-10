@@ -1,0 +1,528 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/real-robots/connectors.md:1
+msgid "Real-Robot Connectors"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:4
+msgid ""
+"Real-robot runs can move hardware based on LLM-generated graphs and "
+"perception-derived poses. Read [Safety](safety.md) before connecting a "
+"robot, and keep the E-stop in hand for the entire session."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:9
+msgid ""
+"`gap.connector.real()` builds a connector over real hardware the same way"
+" `gap.connector.sim()` builds one over a simulator: it owns one env "
+"instance, exposes a tool registry of `robot.*` tools, and plugs straight "
+"into `gap.execute(graph, conn)`. Two robots are supported:"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:14
+msgid ""
+"**`franka`** — a Franka Panda driven through the vendored "
+"[robots_realtime](gh-engine:third_party/robots_realtime) bridge. Full "
+"motion: the standard `robot.*` motion, gripper, and trajectory tools."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:17
+msgid ""
+"**`ur_zed`** — a UR arm + wrist ZED camera. **Perception-only**: the "
+"connector registers observation tools exclusively, so a graph cannot move"
+" the arm."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:21
+msgid "The factory"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "Argument"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "Applies to"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`robot`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "—"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`\"franka\"` or `\"ur_zed\"`; anything else raises `ValueError`."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`cameras`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "both"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid ""
+"Camera-name override (default: the env's `default_cameras` — "
+"`robot0_robotview` for franka, `zed_left` for ur_zed)."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`rr_config`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "franka"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid ""
+"rr-session YAML, resolved relative to the `third_party/robots_realtime` "
+"checkout. Default `configs/franka/franka_robotiq_client.yaml`."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`rr_autostart`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid ""
+"Spawn the rr-session client automatically (default). `False` restores the"
+" two-terminal debug flow; the connector still blocks in `wait_ready` "
+"until your client connects."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`rr_log_path`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "rr-session log tee destination (default `/tmp/gap_rr_session_<pid>.log`)."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`port`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "msgpack server port (default 9000)."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`wait_timeout_s`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "Seconds `wait_ready` blocks for the first RGB observation before raising."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`**env_kwargs`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid ""
+"Extra env-factory kwargs: `host=` for franka (default `127.0.0.1`); "
+"`robot_ip=` (default `172.22.22.2`), `calibration_path=`, `resolution=` "
+"(default `\"720p\"`), `fps=` (default 15) for ur_zed."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:48
+msgid ""
+"Passing `rr_config` or `port` with `robot=\"ur_zed\"` raises `ValueError`"
+" — there is no rr-session on that path. Both branches block in "
+"`wait_ready(timeout_s=wait_timeout_s)` and close the connector before re-"
+"raising if the first observation never arrives."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:61
+msgid ""
+"Or from the CLI: `gap run <graph> --real franka` / `--real ur_zed` (plus "
+"`--rr-config` and `--no-rr-autostart` for franka)."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:64
+msgid "The capabilities model"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:66
+msgid "Harness code asks a connector what it can do instead of checking types:"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:73
+msgid ""
+"On real connectors **all four flags are False**, even though the env "
+"classes expose `reset`-shaped shims for interface parity: on hardware "
+"\"reset\" only means \"wait for an observation\", there is no scripted "
+"success check, no managed video capture, and no privileged ground-truth "
+"world state. Code that branches on `capabilities` degrades gracefully on "
+"hardware; code that assumes sim behavior does not."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:80
+msgid "What differs from sim"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:82
+msgid ""
+"**`robot.go_home` is a no-op.** With `config.is_real` set (both real envs"
+" set it), `go_home` logs `\"go_home skipped on real robot suite "
+"(safety)\"` and returns without moving. A blind home move from an unknown"
+" pose is a collision generator; command explicit `robot.move_to_joints` "
+"if you genuinely need to re-home, with eyes on the arm."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:87
+msgid ""
+"**No `sim.*` tools, ever.** `sim.reset`, `sim.step`, `sim.check_success`,"
+" `sim.apply_policy_action`, and the video tools are registered only by "
+"`SimConnector`. Graphs that call them fail validation or execution on a "
+"real connector."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:91
+msgid ""
+"**Checkpoints are skipped.** `gap.execute(..., checkpoints=...)` enforces"
+" `validate=True` checkpoints against the connector's `world_snapshot()` "
+"ground truth. Real connectors expose none, so enforcement degrades to a "
+"**one-shot logged warning** and the run proceeds unchanged — your graph's"
+" postconditions are simply not checked on hardware. See "
+"[Checkpoints](../running/checkpoints.md)."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:97
+msgid ""
+"**No seeded resets or success rates.** Benchmark-style flows "
+"(`conn.reset(seed=...)`, `conn.check_success()`) are sim-only."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:100
+msgid "The Franka connector"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:102
+msgid "Startup ordering (load-bearing)"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:104
+msgid ""
+"The env constructor binds the msgpack server and **pre-seeds the action "
+"slot with a hold-home command before the rr-session client is spawned**. "
+"The client retries until the server is up, and its very first action "
+"request must see a valid hold command — an empty reply makes it fall back"
+" to its own Viser IK gizmo and jolt the arm before any workflow has "
+"commanded anything. The factory encodes this ordering; if the arm moves "
+"at session start, stop and check the rr-session config."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:112
+msgid "rr-session lifecycle"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:114
+msgid ""
+"With `rr_autostart=True` (default), the connector spawns `uv run "
+"--directory third_party/robots_realtime rr-session <config> --no-tui` in "
+"its own process group. A missing checkout raises `FileNotFoundError` "
+"telling you to run `git submodule update --init`. On `conn.close()` the "
+"whole process group is SIGTERMed and then **always SIGKILLed** — rr-"
+"session forks node subprocesses, and killing only the direct child would "
+"leave the realtime robot loop running headless."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:122
+msgid ""
+"`rr_autostart=False` (or `gap run --no-rr-autostart`) restores the two-"
+"terminal flow: run rr-session yourself and watch its logs directly."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:125
+msgid "The msgpack bridge"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:127
+msgid ""
+"GaP runs a TCP server (default `127.0.0.1:9000`); the robots_realtime "
+"client connects to it. Each exchange is one framed observation in, the "
+"latest action out. Frames are a 4-byte big-endian length plus a msgpack "
+"payload with numpy support:"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:138
+msgid ""
+"Control is **absolute joint targets**: a background republisher re-stamps"
+" the current target at **50 Hz** and is the sole writer of the action "
+"slot. Camera frames are rate-limited by the client, so the env retains "
+"the last frame between updates. The end-effector pose is computed by URDF"
+" forward kinematics (`panda_description`) with the Robotiq TCP offset "
+"(−0.157 m along panda_hand Z, π/4 Z rotation)."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:145
+msgid "Heartbeat diagnostics"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:147
+msgid ""
+"A heartbeat thread logs one line per second and tells you exactly which "
+"side of the link stopped:"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "Field"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "Healthy"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "Diagnosis when off"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`republish_hz`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "~50"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid ""
+"Drops toward 0 → the GaP-side republisher died. Anything below ~30 Hz is "
+"a problem."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`obs_age`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "small (ms)"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "Keeps growing → the realtime side hung or the client disconnected."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`joint_max_diff`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "nonzero while moving"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid ""
+"≈0 with fresh observations while commanding → the robot is physically "
+"stuck."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`target_age`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "small while commanding"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid ""
+"Grows large → GaP stopped issuing new targets (`move_to_joints` not being"
+" called)."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "`cmd_vs_obs`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid "small"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:3
+msgid ""
+"Persistent gap between commanded and observed joints → the arm is not "
+"tracking."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:158
+msgid ""
+"`env.obs_stale` flips to `True` (and the heartbeat logs at warning level)"
+" when no fresh wire observation has arrived for 2 s."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:161
+msgid "wait_ready"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:163
+msgid ""
+"`conn.wait_ready(timeout_s=60.0)` blocks until the first RGB observation "
+"arrives. On timeout, the error names the silent wire stage — no client "
+"connected, camera node not publishing, or RGB key missing — and includes "
+"the rr-session exit code and log path. Do not work around a missing RGB "
+"stream by skipping `wait_ready`."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:169
+msgid "The UR + ZED connector"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:171
+msgid ""
+"`ur_zed` captures RGB-D directly from the ZED via the **pyzed SDK** "
+"(manual install from the ZED SDK distribution — it is not on PyPI; the "
+"import error tells you where to get it) and reads UR joint state over the"
+" **read-only RTDE receive interface** (`rtde_receive`, from `uv sync "
+"--extra real` / `pip install 'graph-as-policy[real]'`)."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:177
+msgid ""
+"Because there is no command channel, the connector is built with "
+"`motion_enabled=False` and registers **only** the five observation "
+"getters: `robot.get_observation`, `robot.get_camera_pose`, "
+"`robot.get_ee_pose`, `robot.get_gripper` (always reports 1.0 — there is "
+"no gripper), and `robot.get_gripper_pose`. Accidental motion is "
+"structurally impossible."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:183
+msgid ""
+"Defaults: `robot_ip=\"172.22.22.2\"`, 720p at 15 fps, NEURAL depth mode, "
+"image and depth rotated 180° for the upside-down wrist mount, depth "
+"NaN/inf mapped to 0 (\"no depth\")."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:187
+msgid "Hand-eye calibration"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:189
+msgid ""
+"The camera pose is computed as URDF forward kinematics to `wrist_3_link` "
+"composed with the inverse hand-eye calibration — not from the UR "
+"controller's TCP pose. Provide the calibration as a 4x4 camera-to-wrist "
+"`.npy` via the `calibration_path=` kwarg or the `GAP_UR_ZED_CALIB` env "
+"var."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:195
+msgid ""
+"If no calibration is found, the env logs a warning and **silently falls "
+"back to an identity transform**: camera poses then equal the wrist pose, "
+"and every world-frame point your graph computes is offset by the physical"
+" camera mount. The run does not fail — check the log."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:201
+msgid ""
+"The URDF used for FK resolves from `GAP_UR_URDF` (a path to a `.urdf` "
+"file), falling back to `robot_descriptions`' `ur5e_description`."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:204
+msgid "Environment variables"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:194
+msgid "Variable"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:194
+msgid "Effect"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:194
+msgid "`GAP_UR_ZED_CALIB`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:194
+msgid ""
+"Path to the 4x4 camera-to-wrist calibration `.npy` (ur_zed). Missing → "
+"identity fallback with a warning."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:194
+msgid "`GAP_UR_URDF`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:194
+msgid "UR URDF path for forward kinematics (ur_zed). Unset → `ur5e_description`."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:194
+msgid ""
+"`GAP_MAX_PERCEPTION_CALLS` / `GAP_MAX_PLANNING_CALLS` / "
+"`GAP_MAX_SIM_STEPS`"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:194
+msgid ""
+"Call-count guard limits on tagged tools — see [Safety](safety.md#call-"
+"count-guards)."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:212
+msgid ""
+"The full list lives in [Environment variables](../reference/environment-"
+"variables.md)."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:215
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:217
+msgid ""
+"[Safety](safety.md) — pre-session checklist, what GaP enforces, what it "
+"does not."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:219
+msgid ""
+"[Real Franka Pick & Place](../examples/real-franka-pick-place.md) — the "
+"full-motion example on this connector."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:221
+msgid "[Cable UR](../examples/cable-ur.md) — the perception-only example."
+msgstr ""
+
+#: ../../source/real-robots/connectors.md:222
+msgid ""
+"[Connector tools](../reference/connector-tools.md) — the complete "
+"`robot.*` tool reference."
+msgstr ""
+

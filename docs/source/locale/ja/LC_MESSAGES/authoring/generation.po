@@ -1,0 +1,538 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/authoring/generation.md:1
+msgid "Generating Graphs from Language"
+msgstr ""
+
+#: ../../source/authoring/generation.md:3
+msgid ""
+"`gap generate` compiles a one-sentence instruction into a typed, verified"
+" workflow directory — the same `workflow.json` + `scripts/` + "
+"`checkpoints/` artifact that [gap.builder](builder.md) authors by hand "
+"and [`gap run`](../running/execution.md) executes. Generation runs a "
+"multi-agent LLM pipeline against your skill registries, validates the "
+"result with the same validator the runtime uses, and writes every prompt "
+"and response to disk for debugging."
+msgstr ""
+
+#: ../../source/authoring/generation.md:12
+msgid ""
+"End-to-end The full loop **`gap generate \"<task>\"` → `gap run --sim`** "
+"works end-to-end on the public quickstart task today: the codegen picks "
+"`perceiving-objects` + `grasping-with-planner` + `transporting-objects` "
+"from the registry, vendors their canonical scripts into a fresh graph "
+"directory, and the runtime evaluates LLM-authored postcondition "
+"checkpoints (`target_obb_is_plausible`, `target_held`, "
+"`target_in_container`, …) against sim ground truth. With `gemini-3.1"
+"-flash-lite-preview` on Vertex, codegen is on the order of ~20 s and the "
+"sim trial on the order of ~2 min."
+msgstr ""
+
+#: ../../source/authoring/generation.md:24
+msgid ""
+"Requirements An LLM API key (`OPENROUTER_API_KEY` for the default "
+"provider — see [LLM providers](llm-providers.md)) and at least one skill "
+"registry (an open-robot-skills checkout). Generation is pure LLM calls "
+"plus static validation — no simulator is needed."
+msgstr ""
+
+#: ../../source/authoring/generation.md:30
+msgid "CLI"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "Flag"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "`--skills PATH`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid ""
+"Skill registry root(s); repeatable, precedence-ordered. Default: the "
+"resolved registry set (see [Registries](../skills/registries.md))."
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+#, python-brace-format
+msgid "`--provider {openrouter,vertex}`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "LLM provider override (default: `openrouter`)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "`--model M`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid ""
+"LLM model override (default: the provider default — `gemini-3.1-flash-"
+"lite-preview` on `openrouter`, OpenRouter accepts Gemini slugs with or "
+"without the `google/` prefix; `vertex` requires an explicit gemini "
+"model)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "`--out DIR`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "Output directory (default: `outputs/generated_<timestamp>`)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "`--config YAML`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid ""
+"Pipeline config YAML — `llm:` / `composition:` / `skills:` knobs (see "
+"[LLM providers](llm-providers.md))."
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "`-v, --verbose`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "Debug logging."
+msgstr ""
+
+#: ../../source/authoring/generation.md:47
+msgid ""
+"On success the command prints `OK: wrote <path> (N subgraph(s), M "
+"generated file(s))`, renders the graph as box-drawing terminal text "
+"(color is suppressed when stdout is not a TTY or `NO_COLOR` is set), and "
+"ends with `run it with: gap run <path>`."
+msgstr ""
+
+#: ../../source/authoring/generation.md:52
+msgid "Exit codes:"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "Code"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "`0`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "Graph written and loaded."
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "`1`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid ""
+"Generation failed (`FAIL: ...` — LLM retries exhausted, missing "
+"capabilities reported, or the assembled workflow did not load)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "`2`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:23
+msgid "No skill registries could be resolved (`error: ...`)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:61
+msgid ""
+"The output lands in a `task_00` subdirectory `--out my_graph` does "
+"**not** make `my_graph` the workflow folder — the workflow is written to "
+"`my_graph/task_00/` (the generation entry point is shared with the multi-"
+"task benchmark launcher, which numbers tasks). Run it with `gap run "
+"my_graph/task_00`, not `gap run my_graph`."
+msgstr ""
+
+#: ../../source/authoring/generation.md:67
+msgid "Python API"
+msgstr ""
+
+#: ../../source/authoring/generation.md:80
+msgid ""
+"Both entry points share one signature; `generate` is async, "
+"`generate_sync` wraps it in `asyncio.run`:"
+msgstr ""
+
+#: ../../source/authoring/generation.md:95
+msgid ""
+"`skills` — registry root(s); a path or a precedence-ordered sequence. "
+"Omitted means the active registries are resolved (`$GAP_SKILLS_PATH` > "
+"project `[tool.gap]` > user config > an open-robot-skills checkout next "
+"to the GaP checkout). Generation needs at least one; resolution failure "
+"raises `FileNotFoundError` listing what was tried."
+msgstr ""
+
+#: ../../source/authoring/generation.md:100
+msgid ""
+"`model` / `provider` — per-call LLM overrides; they take precedence over "
+"the corresponding `config` fields."
+msgstr ""
+
+#: ../../source/authoring/generation.md:102
+msgid ""
+"`out_dir` — defaults to `outputs/generated_<YYYYmmdd_HHMMSS>`; the "
+"workflow folder is always `<out_dir>/task_00`."
+msgstr ""
+
+#: ../../source/authoring/generation.md:104
+msgid ""
+"`config` — a `PipelineConfig` instance or a YAML path for full control "
+"(per-role models, temperatures, retry budgets — see [LLM providers](llm-"
+"providers.md))."
+msgstr ""
+
+#: ../../source/authoring/generation.md:107
+msgid ""
+"Raises `RuntimeError` when generation fails and `FileNotFoundError` when "
+"no skill registry is resolvable."
+msgstr ""
+
+#: ../../source/authoring/generation.md:110
+msgid "The result is a `GeneratedGraph` dataclass:"
+msgstr ""
+
+#: ../../source/authoring/generation.md:60
+msgid "Field"
+msgstr ""
+
+#: ../../source/authoring/generation.md:60
+msgid "Contents"
+msgstr ""
+
+#: ../../source/authoring/generation.md:60
+msgid "`path`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:60
+msgid "The written workflow folder (`<out_dir>/task_00`)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:60
+msgid "`workflow`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:60
+msgid "The parsed `workflow.json` dict."
+msgstr ""
+
+#: ../../source/authoring/generation.md:60
+msgid "`code`"
+msgstr ""
+
+#: ../../source/authoring/generation.md:60
+msgid ""
+"LLM-generated sources keyed by workflow-relative path — inline scripts "
+"plus `checkpoints/<sg>.py` sidecars. Canonical skill-owned scripts are "
+"materialized on disk but not included here."
+msgstr ""
+
+#: ../../source/authoring/generation.md:118
+msgid ""
+"`str(graph)` renders the same box-drawing text the CLI prints "
+"(`gap.viz.text.to_text`)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:121
+msgid "What gets written"
+msgstr ""
+
+#: ../../source/authoring/generation.md:132
+msgid ""
+"See the [workflow schema reference](../reference/workflow-schema.md) for "
+"the file format and "
+"[examples/generate-a-graph](../examples/generate-a-graph.md) for a "
+"complete walkthrough with real output."
+msgstr ""
+
+#: ../../source/authoring/generation.md:136
+msgid "Pipeline anatomy"
+msgstr ""
+
+#: ../../source/authoring/generation.md:157
+msgid ""
+"**Coordinator** — turns the task into a workflow topology: which skills "
+"to use, the subgraph input/output schemas, and the conditional edges "
+"between subgraphs. It emits a Python block binding `spec = "
+"WorkflowSpec(...)`, which is executed in a sandbox and checked at parse "
+"time (non-empty nodes/edges/subgraphs; every subgraph's `skill` must "
+"exist in the registry)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:163
+msgid ""
+"**Subgraph agents** — one call per subgraph, **sequential by design**: "
+"each agent sees the bound outputs of every upstream subgraph, so later "
+"prompts can reference earlier results. Each emits a builder block binding"
+" `sg = Subgraph(...)` plus optional inline scripts as fenced code blocks "
+"whose info string carries the path (`python:scripts/<sg>/<file>.py`), "
+"validated against the structural rules described in [Graph "
+"patterns](patterns.md) (declared nodes, exit values matching the skill's "
+"exit conditions, all outputs bound, ...)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:172
+msgid ""
+"**Checkpoint agent** — one whole-workflow call (enabled by "
+"`composition.checkpoint_agent`, default on) that authors postcondition "
+"checkpoints for every subgraph at once. Its output is AST-validated (only"
+" `add_checkpoint(...)` calls; predicate reads must match declared "
+"outputs) and semantically checked: every subgraph needs at least one "
+"`validate=True` checkpoint with a non-empty rationale, at most 6 per "
+"subgraph, and grasp/transport subgraphs that bind pose outputs must "
+"include a z-axis predicate. The sidecars land in `checkpoints/<sg>.py`."
+msgstr ""
+
+#: ../../source/authoring/generation.md:180
+#, python-brace-format
+msgid ""
+"**Assemble** — the per-subgraph dicts are stitched into a `{\"version\": "
+"3, ...}` `workflow.json` and the folder is written."
+msgstr ""
+
+#: ../../source/authoring/generation.md:182
+msgid ""
+"**Validate + fix** — the workflow is loaded and checked with the runtime "
+"validator. Script errors trigger up to "
+"`composition.max_validation_retries` (default 2) LLM fix rounds, each a "
+"focused per-script \"fix ONLY these errors\" prompt."
+msgstr ""
+
+#: ../../source/authoring/generation.md:187
+msgid "Retries and corrective feedback"
+msgstr ""
+
+#: ../../source/authoring/generation.md:189
+msgid ""
+"Each agent role (coordinator, subgraph agent, checkpoint agent) gets **3 "
+"attempts**. When an attempt fails parse-time validation, the error text "
+"is appended to the conversation as a corrective user turn (\"Your "
+"previous response had errors: ... Fix every error and re-emit the full "
+"block\") and the model tries again; exhausting the budget fails the whole"
+" generation."
+msgstr ""
+
+#: ../../source/authoring/generation.md:195
+msgid ""
+"Below the agent loop, each LLM call has its own transport retries: 3 "
+"retries with exponential backoff (2 s initial, plus jitter). On the "
+"OpenAI-compatible path, 429 backs off, 5xx and transport errors retry, "
+"and any other 4xx raises immediately. Agents may also call codegen meta-"
+"tools (reading skill references and examples, requesting helper scripts "
+"from a coder subagent); the tool-use loop is capped at 6 rounds per call."
+msgstr ""
+
+#: ../../source/authoring/generation.md:202
+msgid ""
+"If an agent calls the `report_missing_capability` meta-tool — the task "
+"needs a skill or tool the registries do not provide — the build "
+"**aborts** after the subgraph stage with a structured list of the gaps, "
+"rather than emitting a graph that cannot work."
+msgstr ""
+
+#: ../../source/authoring/generation.md:207
+msgid "Generated (invented) skills"
+msgstr ""
+
+#: ../../source/authoring/generation.md:209
+msgid ""
+"When **no** skill in the resolved registries fits a step the task "
+"requires — but the step can still be built from existing tools plus some "
+"custom Python — the coordinator can **invent a skill inline** instead of "
+"aborting via `report_missing_capability`. It does this by passing "
+"`generated=True` to `spec.declare_subgraph(...)` in the workflow spec "
+"(the same flag is also available on `gap.builder.Subgraph` for hand-"
+"authored graphs). The subgraph_agent then implements the invented skill "
+"from scratch by composing `type: tool` nodes and authoring `type: script`"
+" nodes:"
+msgstr ""
+
+#: ../../source/authoring/generation.md:230
+msgid ""
+"There is **no canonical bundle on disk** and **no canonical script** for "
+"these skills — the LLM emits both the skill declaration and its scripts "
+"as part of codegen, all in the workflow folder. The runtime synthesises a"
+" transient `SkillInfo` (a minimal `SkillMeta` carrying the agent-declared"
+" contract) so the rest of the pipeline can treat the invented skill "
+"uniformly: structural validation still runs in full (the input/output "
+"contract, `exit_success_values` / `on_error` consistency, the subgraph "
+"S1-S12 rules, and `allowed_tools` against the flat tool catalog), and "
+"validation errors flow back to the authoring agent in the same self-"
+"repair feedback loop used for registered-skill subgraphs."
+msgstr ""
+
+#: ../../source/authoring/generation.md:239
+msgid ""
+"Use this for a **one-off, task-specific micro-skill** that isn't worth "
+"promoting to the canonical skill library — e.g. a "
+"`compute_target_drop_zone` step that's specific to one layout, or a "
+"`insert-peg-in-hole` segment with bespoke fixture geometry. For anything "
+"you expect to reuse, ship it as a proper bundle ([Authoring "
+"bundles](../skills/authoring-bundles.md)): an invented skill is "
+"implemented from scratch every run, where a registry skill is tested and "
+"canonical. The coordinator prompt enforces this preference: invent only "
+"when nothing in the Available Skills table fits."
+msgstr ""
+
+#: ../../source/authoring/generation.md:246
+msgid ""
+"The agent-side mirror of this rule lives in [agent/skills/gap/references"
+"/authoring-graphs.md](gh-engine:agent/skills/gap/references/authoring-"
+"graphs.md) (the authoring digest the in-IDE skill loads when you build "
+"graphs by hand)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:250
+msgid "Canonical scripts always win"
+msgstr ""
+
+#: ../../source/authoring/generation.md:252
+msgid ""
+"Skills can ship canonical (skill-owned) scripts, e.g. the perception "
+"bundle's `perceive_dino_vlm`. When any script node references a path "
+"whose stem matches a canonical script, the bundle's file is copied into "
+"the workflow folder — **overwriting any LLM-emitted version of it**. LLM "
+"reimplementations of canonical scripts have repeatedly introduced "
+"regressions (wrong imports, simplified pose math, dropped parameters), so"
+" the canonical source is authoritative; inline LLM scripts persist only "
+"under non-canonical stems."
+msgstr ""
+
+#: ../../source/authoring/generation.md:261
+msgid "Generation can \"succeed\" with residual validation errors"
+msgstr ""
+
+#: ../../source/authoring/generation.md:264
+msgid ""
+"If validation errors remain after the fix budget is exhausted, generation"
+" still returns successfully — the residual errors are only logged as a "
+"warning. Failures then surface at load or execution time. Always validate"
+" before running:"
+msgstr ""
+
+#: ../../source/authoring/generation.md:274
+msgid "Agent trace artifacts"
+msgstr ""
+
+#: ../../source/authoring/generation.md:276
+msgid ""
+"Every prompt and every response is written under "
+"`<workflow_dir>/agent_traces/`, one directory per agent:"
+msgstr ""
+
+#: ../../source/authoring/generation.md:299
+msgid ""
+"When a generated graph misbehaves, read the responses in attempt order: "
+"multiple `llm_response_attempt_N.md` files mean parse-time validation "
+"rejected earlier attempts, and the corrective turns show exactly which "
+"rule fired. These are generation-time traces; execution traces are "
+"separate (see [Traces](../running/traces.md))."
+msgstr ""
+
+#: ../../source/authoring/generation.md:305
+msgid "The LLM disk cache"
+msgstr ""
+
+#: ../../source/authoring/generation.md:307
+msgid ""
+"Set `GAP_LLM_CACHE_DIR` (or `cache_dir:` under `llm:` in a config YAML) "
+"to memoize plain completions on disk:"
+msgstr ""
+
+#: ../../source/authoring/generation.md:315
+msgid ""
+"The cache key is a SHA-256 hash over provider + model + temperature + "
+"`max_tokens` + system prompt + messages; entries are "
+"`<cache_dir>/<hash>.json`. Reruns of an identical prompt return the "
+"cached response without an API call."
+msgstr ""
+
+#: ../../source/authoring/generation.md:319
+msgid ""
+"`GAP_LLM_NO_CACHE=1` (or `true`/`yes`/`on`) bypasses the cache without "
+"deleting it."
+msgstr ""
+
+#: ../../source/authoring/generation.md:321
+msgid ""
+"**Tool-loop responses are never cached** — tool side effects make "
+"memoization unsound — so agents that call meta-tools always hit the API."
+msgstr ""
+
+#: ../../source/authoring/generation.md:325
+msgid ""
+"The cache collapses sampling The cache only correctly memoizes "
+"deterministic calls. At temperature > 0 it collapses K stochastic samples"
+" into one stored response — every \"fresh\" generation of the same prompt"
+" replays the first one. Set `GAP_LLM_NO_CACHE=1` when you want diverse "
+"regenerations."
+msgstr ""
+
+#: ../../source/authoring/generation.md:331
+msgid ""
+"This is the **codegen** cache. The perception pipeline has a separate "
+"runtime cache (`GAP_PERCEPTION_CACHE_DIR`) keyed on the VLM provider "
+"config — see [LLM providers](llm-providers.md) and the [environment "
+"variable reference](../reference/environment-variables.md)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:336
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/authoring/generation.md:338
+msgid ""
+"[LLM providers](llm-providers.md) — provider setup and the pipeline "
+"config YAML (per-role models, temperatures, retry budgets)."
+msgstr ""
+
+#: ../../source/authoring/generation.md:340
+msgid ""
+"[examples/generate-a-graph](../examples/generate-a-graph.md) — the full "
+"walkthrough, from instruction to a validated run."
+msgstr ""
+
+#: ../../source/authoring/generation.md:342
+msgid ""
+"[Authoring with the builder](builder.md) — produce the identical artifact"
+" in Python, no LLM involved."
+msgstr ""
+
+#: ../../source/authoring/generation.md:344
+msgid ""
+"[Benchmarking](../benchmarks/benchmarking.md) — drive this pipeline over "
+"task × seed grids."
+msgstr ""
+

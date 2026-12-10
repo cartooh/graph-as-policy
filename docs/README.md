@@ -78,3 +78,18 @@ directory and add it to the matching toctree in `source/docs/index.md`
   Sphinx extensions; adopt `extension/dynamic_llms_txt`-style generation later).
 - Versioned docs / version switcher (RTD versions cover this once tags exist).
 - Analytics, announcement banner content.
+
+## Japanese translation (sphinx-intl)
+
+Japanese translations live in `source/locale/ja/LC_MESSAGES/*.po` (one file
+per page). `./docs/build.sh` builds English into `build/html` and Japanese into
+`build/html/ja`; a 日本語 / English link in the navbar switches between them.
+
+```bash
+./docs/build.sh --update-po   # after sources change: refresh the .po files
+# edit msgstr entries (untranslated strings fall back to English), then:
+./docs/build.sh
+```
+
+Keep links, inline code and markup in each `msgstr` identical to the `msgid`,
+or the warnings-as-errors build fails.

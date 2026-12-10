@@ -1,0 +1,513 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/authoring/builder.md:1
+msgid "Authoring Graphs in Python"
+msgstr ""
+
+#: ../../source/authoring/builder.md:3
+msgid ""
+"`gap.builder` is the typed Python API for writing workflow graphs by "
+"hand. It produces exactly the artifact that [`gap "
+"generate`](generation.md) emits — a workflow directory (`workflow.json` +"
+" `scripts/` + `checkpoints/`) — and `save()` pushes your graph through "
+"the same strict parser and structural validator the runtime uses. There "
+"is no separate \"builder dialect\": anything you author here runs with "
+"the same `gap run` / `gap.execute` as an LLM-generated graph, and round-"
+"trips losslessly through `Workflow.load`."
+msgstr ""
+
+#: ../../source/authoring/builder.md:11
+msgid ""
+"The API is LangGraph-style and exports seven names — the six below plus "
+"`BuilderError` ([gap/builder/core.py](gh-engine:gap/builder/core.py)):"
+msgstr ""
+
+#: ../../source/authoring/builder.md
+msgid "Name"
+msgstr ""
+
+#: ../../source/authoring/builder.md
+msgid "What it is"
+msgstr ""
+
+#: ../../source/authoring/builder.md
+msgid "`Subgraph`"
+msgstr ""
+
+#: ../../source/authoring/builder.md
+msgid ""
+"One self-contained inner graph, owned by a skill. Node types: `tool`, "
+"`script`, `router`, `noop`."
+msgstr ""
+
+#: ../../source/authoring/builder.md
+msgid "`Workflow`"
+msgstr ""
+
+#: ../../source/authoring/builder.md
+msgid ""
+"The top-level coordinator. All six node types, typically `subgraph` + "
+"`end`."
+msgstr ""
+
+#: ../../source/authoring/builder.md
+msgid "`WorkflowSpec`"
+msgstr ""
+
+#: ../../source/authoring/builder.md
+msgid ""
+"A coordinator *scaffold*: topology plus subgraph metadata stubs, no inner"
+" nodes. Used by the generation pipeline."
+msgstr ""
+
+#: ../../source/authoring/builder.md
+msgid "`Ref(path)`"
+msgstr ""
+
+#: ../../source/authoring/builder.md
+#, python-brace-format
+msgid "Builds a `{\"$ref\": path}` dataflow reference."
+msgstr ""
+
+#: ../../source/authoring/builder.md
+msgid "`START`, `END`"
+msgstr ""
+
+#: ../../source/authoring/builder.md
+msgid "The virtual edge endpoints (string sentinels `\"START\"` / `\"END\"`)."
+msgstr ""
+
+#: ../../source/authoring/builder.md:26
+msgid ""
+"Authoring-time mistakes (duplicate node names, missing `tool=`, a "
+"non-`Ref` output binding) raise `BuilderError` immediately; structural "
+"problems surface at `save()` as `GraphValidationError`. See [Core "
+"concepts](../getting-started/concepts.md) for the vocabulary and the "
+"[workflow schema reference](../reference/workflow-schema.md) for the JSON"
+" this API serializes to."
+msgstr ""
+
+#: ../../source/authoring/builder.md:33
+msgid "Worked example: perceive, then grasp"
+msgstr ""
+
+#: ../../source/authoring/builder.md:35
+msgid ""
+"The arc below builds the [build_a_graph "
+"example](../examples/build-a-graph.md) ([source](gh-"
+"engine:examples/build_a_graph)): a pick-and-place workflow whose "
+"subgraphs are each owned by a real skill from open-robot-skills, wired "
+"into a coordinator with success and failure ends. Builder runs without "
+"the simulator — just `uv sync` + the open-robot-skills checkout."
+msgstr ""
+
+#: ../../source/authoring/builder.md:41
+msgid "1. A perception subgraph"
+msgstr ""
+
+#: ../../source/authoring/builder.md:69
+msgid "Everything in a graph is one of two node forms here:"
+msgstr ""
+
+#: ../../source/authoring/builder.md:71
+msgid ""
+"**`type=\"tool\"`** calls a flat-named tool — connector methods "
+"(`robot.get_observation`), bundle tools "
+"(`geometry.filter_and_compute_obb`), and learned policies all share one "
+"dispatch namespace."
+msgstr ""
+
+#: ../../source/authoring/builder.md:74
+msgid ""
+"**`type=\"script\"`** runs a Python module from the workflow directory. "
+"The path is *relative to the directory `workflow.json` lives in*, and the"
+" module must define a fully type-annotated `run(ctx: NodeContext, ...) ->"
+" Output` where `Output` is a `TypedDict` (or `None`). Here the script is "
+"the `perceiving-objects` bundle's canonical recipe, copied verbatim into "
+"`scripts/` (step 4)."
+msgstr ""
+
+#: ../../source/authoring/builder.md:81
+#, python-brace-format
+msgid ""
+"Data flows only through `Ref`: `Ref(\"observe.cameras\")` reads the "
+"`cameras` field of the `observe` node's output. Note "
+"`Ref(\"filter_obb.obb\")`, not `Ref(\"filter_obb\")` — "
+"`geometry.filter_and_compute_obb` returns a wrapping dict `{\"obb\": "
+"...}`. The `object_name` input, by contrast, is a plain literal string. "
+"Both distinctions trip people up often enough to have their own sections "
+"in [Patterns and pitfalls](patterns.md)."
+msgstr ""
+
+#: ../../source/authoring/builder.md:88
+msgid ""
+"`add_exit(\"found\")` creates a `noop` node named `found` and registers "
+"it as the subgraph's success value; `set_on_error(\"not_found\")` "
+"declares the single failure exit any in-subgraph exception routes to. "
+"`set_outputs` publishes `target_obb` (plus the mask and cloud) so a "
+"downstream subgraph can consume it *by name*. The full example reuses "
+"this builder twice — once with `prefix=\"target\"`, once with "
+"`prefix=\"container\"` — so the container subgraph publishes "
+"`container_obb` from the same structure."
+msgstr ""
+
+#: ../../source/authoring/builder.md:96
+msgid "2. A grasp subgraph with a typed input"
+msgstr ""
+
+#: ../../source/authoring/builder.md:128
+msgid ""
+"`add_input(name, type_name=...)` declares a cross-subgraph input; "
+"`type_name` must resolve in the `gap.schema` type registry (e.g. "
+"`\"OrientedBoundingBox\"`, `\"Se3Pose\"`, `\"str\"`) or validation fails."
+" Inside the subgraph you read it through the reserved `in` pseudostate: "
+"`Ref(\"in.target_obb\")`."
+msgstr ""
+
+#: ../../source/authoring/builder.md:134
+msgid ""
+"`Ref(\"compute_grasp.candidates.poses.0\")` reads node `compute_grasp` → "
+"its `candidates` output field (a `GraspCandidates`, best-first) → the "
+"`poses` list → integer index `0`. `$ref` paths support dotted dict keys, "
+"attributes, and integer indices — see [Patterns and "
+"pitfalls](patterns.md) for the full path syntax. The align-then-descend "
+"split avoids twisting the gripper against the object while closing — "
+"`compute_align_pose.py` computes a pre-rotated pose at altitude, then "
+"`descend` drops straight down to the grasp pose without further yaw "
+"motion."
+msgstr ""
+
+#: ../../source/authoring/builder.md:143
+msgid "3. The top-level workflow"
+msgstr ""
+
+#: ../../source/authoring/builder.md:173
+msgid ""
+"`add_subgraph(sg)` registers the `Subgraph` under its name; "
+"`add_node(..., type=\"subgraph\", ref=\"target_sg\")` places a node that "
+"runs it. Conditional edges dispatch on a field of the source node's "
+"output: for subgraph nodes you always write `router_field=\"exit\"` — the"
+" executor remaps it to the internal `_exit` key that carries the "
+"subgraph's exit value (`found`, `not_found`, ...). Each source node may "
+"have at most one `add_conditional_edges` entry; every exit value must "
+"appear in the mapping or the run fails with a `PipelineError` at dispatch"
+" time."
+msgstr ""
+
+#: ../../source/authoring/builder.md:182
+msgid ""
+"Note that `grasp_sg`'s declared input `target_obb` is never wired "
+"explicitly: at run time it binds to the most recent upstream subgraph "
+"that published an output of the same name — here `target_sg`'s "
+"`set_outputs(target_obb=...)`. Likewise `transport_sg`'s `container_obb` "
+"input binds to `container_sg`'s published output. This by-name binding is"
+" validation rule W8 and has [sharp edges](patterns.md) worth knowing."
+msgstr ""
+
+#: ../../source/authoring/builder.md:189
+msgid ""
+"End nodes terminate the workflow with `status=\"success\"` or "
+"`\"failure\"`. A failure end can carry **recovery** tool calls — best-"
+"effort cleanup executed on landing, never raising:"
+msgstr ""
+
+#: ../../source/authoring/builder.md:201
+msgid ""
+"(`robot.go_home` is deliberately a no-op on real robots — see [Safety"
+"](../real-robots/safety.md).)"
+msgstr ""
+
+#: ../../source/authoring/builder.md:204
+msgid "4. Materialize the directory and save"
+msgstr ""
+
+#: ../../source/authoring/builder.md:206
+msgid ""
+"`wf.save(path)` parses and structurally validates before writing — and "
+"validation *imports every script node's module* to introspect its `run()`"
+" schema, resolving script paths **against the JSON file's parent "
+"directory**. So the order matters: copy scripts first, then save."
+msgstr ""
+
+#: ../../source/authoring/builder.md:242
+msgid ""
+"Save into the real workflow directory `save(path, validate=True)` "
+"resolves `scripts/...` relative to `path.parent`. Saving to a temporary "
+"location while your scripts live elsewhere makes schema introspection "
+"fail (warnings) or validation error out. Build the directory layout "
+"first; save last."
+msgstr ""
+
+#: ../../source/authoring/builder.md:248
+msgid ""
+"If validation finds error-severity issues, `save` raises "
+"`GraphValidationError` summarizing them (first five shown). Warnings — "
+"for example `robot.*` tools that are unregistered until a connector "
+"attaches — do not block saving. To re-check the written artifact with a "
+"skill registry in the loop (the same checks as `gap run <dir> --validate-"
+"only`):"
+msgstr ""
+
+#: ../../source/authoring/builder.md:263
+msgid "The result renders like this (`gap.viz.render`):"
+msgstr ""
+
+#: ../../source/authoring/builder.md:265
+msgid ""
+"![Rendered build_a_graph workflow: target and container perception "
+"subgraphs feeding grasp and transport, routing to done/abort end "
+"nodes](../_static/build_a_graph.png)"
+msgstr ""
+
+#: ../../source/authoring/builder.md:265
+msgid ""
+"Rendered build_a_graph workflow: target and container perception "
+"subgraphs feeding grasp and transport, routing to done/abort end nodes"
+msgstr ""
+
+#: ../../source/authoring/builder.md:267
+msgid "Run it like any other graph:"
+msgstr ""
+
+#: ../../source/authoring/builder.md:273
+msgid ""
+"The [build_a_graph example](../examples/build-a-graph.md) ([source](gh-"
+"engine:examples/build_a_graph)) is the full program this walkthrough "
+"mirrors — including the `dump_checkpoints_module` sidecar, the recovery "
+"actions on `abort`, and an optional `--execute` flag that runs the built "
+"artifact on the LIBERO sim end-to-end."
+msgstr ""
+
+#: ../../source/authoring/builder.md:279
+msgid "Exits: `add_exit` vs `set_exit_router`"
+msgstr ""
+
+#: ../../source/authoring/builder.md:281
+msgid ""
+"A subgraph declares how it reports its outcome, in one of two mutually "
+"exclusive modes (validation rule S11):"
+msgstr ""
+
+#: ../../source/authoring/builder.md:284
+msgid ""
+"**`add_exit(name)`** — the common case. Creates a terminal `noop` node "
+"and registers its *name* as a success value; the exit value is whichever "
+"terminal node the run reaches. Call once per success outcome. With this "
+"mode, `exit.router_field` stays `null` and every success value **must "
+"be** a declared `noop` node name."
+msgstr ""
+
+#: ../../source/authoring/builder.md:289
+msgid ""
+"**`set_exit_router(router_field=..., success_values=[...])`** — for data-"
+"dependent exits. The exit value is read from the named field of the "
+"terminal node's output; success values must **not** collide with node "
+"names. No `noop` markers are created — you wire your own terminal node "
+"whose output contains `router_field`."
+msgstr ""
+
+#: ../../source/authoring/builder.md:305
+msgid ""
+"Calling `add_exit()` after `set_exit_router()` raises `BuilderError`; "
+"calling `set_exit_router()` replaces any previously declared exit "
+"outright."
+msgstr ""
+
+#: ../../source/authoring/builder.md:308
+#, python-brace-format
+msgid ""
+"**`set_on_error(value)`** declares the failure-path exit symbol: any "
+"exception raised inside the subgraph becomes that exit value, which top-"
+"level conditional edges can route on. `on_error` is a symbol, never a "
+"node — it must not collide with a node name (S9) and must not be a "
+"conditional-edge *target inside the subgraph* (S10). Without `on_error`, "
+"an in-subgraph exception crashes the whole workflow. The resolved exit "
+"must land in `success_values ∪ {on_error}` or the run raises "
+"`PipelineError`."
+msgstr ""
+
+#: ../../source/authoring/builder.md:316
+msgid ""
+"**Ordering of `$ref` producers (S12).** The executor is a frontier "
+"scheduler with no join barrier: a node is enqueued as soon as *any* in-"
+"edge source completes. A node that consumes `Ref(\"P.*\")` is therefore "
+"only valid when `P` is an ancestor of every other node whose completion "
+"can enqueue the consumer — wire the producer on the same path (a chain), "
+"not on a parallel branch that joins at the consumer. A parallel "
+"\"diamond\" (e.g. `observe → perceive_item` racing `observe → … → "
+"filter_obb` into a shared `decide`) fails validation with S12; at runtime"
+" it would intermittently resolve the `$ref` before the producer ran. "
+"Streaming producers are exempt (consumers read their latest published "
+"snapshot)."
+msgstr ""
+
+#: ../../source/authoring/builder.md:327
+msgid "Outputs"
+msgstr ""
+
+#: ../../source/authoring/builder.md:329
+msgid ""
+"`set_outputs(**bindings)` binds named subgraph outputs to internal node "
+"fields. Every value must be a `Ref()`; the call **replaces** any "
+"previously set outputs (it does not merge):"
+msgstr ""
+
+#: ../../source/authoring/builder.md:341
+msgid ""
+"Output names are the cross-subgraph contract: a downstream subgraph input"
+" binds to whichever upstream subgraph most recently published an output "
+"of the same name. Outputs may only bind to declared, non-end nodes (S6). "
+"An output whose `Ref` fails to resolve on a given exit path is *silently "
+"unbound* — see [Patterns and pitfalls](patterns.md)."
+msgstr ""
+
+#: ../../source/authoring/builder.md:347
+msgid "Checkpoints"
+msgstr ""
+
+#: ../../source/authoring/builder.md:349
+msgid ""
+"`add_checkpoint` declares a postcondition for the subgraph, evaluated "
+"against a privileged world snapshot every time the subgraph exits on a "
+"success path (skipped on the `on_error` path):"
+msgstr ""
+
+#: ../../source/authoring/builder.md:363
+msgid ""
+"The predicate takes a `gap.runtime.verify.World` snapshot — or `(world, "
+"outputs)` where `outputs` are the subgraph's bound outputs; arity is "
+"auto-detected. Declaring more than 6 checkpoints on one subgraph emits a "
+"`UserWarning` (keep verification focused). Enforcement modes and the "
+"`World`/`Body` predicate vocabulary are covered in "
+"[Checkpoints](../running/checkpoints.md); enforcement requires a "
+"connector with ground truth (`world_snapshot`), i.e. simulation."
+msgstr ""
+
+#: ../../source/authoring/builder.md:372
+msgid ""
+"Hand-authors write the sidecar by hand Checkpoints are **never** part of "
+"`workflow.json`. The executor loads them from a sidecar module at "
+"`<workflow_dir>/checkpoints/<subgraph_name>.py` exporting `CHECKPOINTS: "
+"list[Checkpoint]`. `Subgraph.dump_checkpoints_module(path)` can generate "
+"that sidecar, but it needs the original builder source block, which only "
+"the `gap.agent` generation pipeline injects — on a hand-built `Subgraph` "
+"it raises `BuilderError`. When authoring by hand, write the sidecar file "
+"directly, like the quickstart example does:"
+msgstr ""
+
+#: ../../source/authoring/builder.md:402
+msgid "`WorkflowSpec` and `declare_subgraph`"
+msgstr ""
+
+#: ../../source/authoring/builder.md:404
+msgid ""
+"`WorkflowSpec` is the third builder: a workflow scaffold that fixes the "
+"*topology* (which subgraphs run, in what order, with what exits) without "
+"filling in any subgraph's nodes. The generation pipeline's coordinator "
+"emits one; per-subgraph agents fill in the bodies afterwards. You will "
+"rarely need it for hand authoring, but it defines the canonical metadata "
+"stub:"
+msgstr ""
+
+#: ../../source/authoring/builder.md:428
+#, python-brace-format
+msgid ""
+"`exit_success_values=` and `on_error=` are required keyword arguments "
+"with no defaults. `inputs`/`outputs` here are `{name: type_name}` "
+"*declarations*, not data bindings — the dataflow is established later by "
+"name matching."
+msgstr ""
+
+#: ../../source/authoring/builder.md:432
+msgid "Save, load, round-trip"
+msgstr ""
+
+#: ../../source/authoring/builder.md:434
+msgid ""
+"`Workflow.save(path, validate=True)` — serialize to JSON; parse with the "
+"strict runtime parser and run the structural validator (rules W1–W8 and "
+"S1–S12) first, raising `GraphValidationError` on any error-severity "
+"issue. Pass `validate=False` to skip checks (e.g. when serializing an "
+"intentionally partial graph)."
+msgstr ""
+
+#: ../../source/authoring/builder.md:439
+msgid ""
+"`Workflow.load(path)` — strict-parse an existing `workflow.json` into a "
+"fresh *mutable* builder. Round-trip through `to_dict()` is byte-"
+"equivalent for any valid `workflow.json`, so load–edit–save is a safe way"
+" to patch generated graphs."
+msgstr ""
+
+#: ../../source/authoring/builder.md:443
+msgid ""
+"`Subgraph.save(path)` / `Subgraph.load(path_or_dict)` — standalone "
+"subgraph JSON with a wrapping `\"name\"` field. Saving runs S1–S12 by "
+"embedding the subgraph in a stub workflow. This wrapped form is *non-"
+"canonical*: the executor only consumes subgraphs inside a workflow's "
+"`subgraphs` map. Use it to hand a subgraph between processes, not as a "
+"runnable artifact."
+msgstr ""
+
+#: ../../source/authoring/builder.md:449
+msgid ""
+"`to_dict()` on any builder returns the exact JSON shape, if you want to "
+"pass the graph straight to `gap.execute` without touching disk (dicts are"
+" materialized to a temp directory — script nodes then need their files "
+"staged there, so prefer a real directory once scripts are involved)."
+msgstr ""
+
+#: ../../source/authoring/builder.md:454
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/authoring/builder.md:456
+msgid ""
+"[Graph patterns and pitfalls](patterns.md) — `$ref` path syntax, by-name "
+"binding hazards, loops, streaming, units."
+msgstr ""
+
+#: ../../source/authoring/builder.md:458
+msgid ""
+"[Workflow schema reference](../reference/workflow-schema.md) — the "
+"normative JSON contract this API serializes to."
+msgstr ""
+
+#: ../../source/authoring/builder.md:460
+msgid ""
+"[Executor semantics](../reference/executor.md) — how the scheduler runs "
+"what you authored."
+msgstr ""
+
+#: ../../source/authoring/builder.md:462
+msgid ""
+"[Running graphs](../running/execution.md) — `gap run` flags, sim targets,"
+" traces."
+msgstr ""
+
+#: ../../source/authoring/builder.md:464
+msgid ""
+"[Generating graphs from language](generation.md) — let the LLM pipeline "
+"author the same artifact."
+msgstr ""
+

@@ -1,0 +1,411 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/libero-quickstart.md:1
+msgid "LIBERO Quickstart"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:4
+msgid ""
+"**Requirements:** a GPU, the `quickstart` extra, and an API key for a "
+"hosted VLM (OpenRouter by default — [alternatives below](#vlm-provider))."
+" Each trial takes ~25–55 s on an A100 once models are warm; the first "
+"trial of a session runs minutes longer while they load cold."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:10
+msgid ""
+"This is GaP's end-to-end hero example: a static, fully-authored workflow "
+"graph that perceives a target object and a container with real vision "
+"models (Grounding DINO + SAM3 + a hosted VLM), derives a top-down grasp "
+"from the fused 3D oriented bounding box, picks the object with a direct-"
+"IK align-then-descend grasp, and places it in the basket — verified by "
+"the sim's own success predicate and a ground-truth `target_held` "
+"checkpoint."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:17
+msgid ""
+"LIBERO rollout — the arm picks the alphabet soup can and places it in the"
+" basket"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:23
+msgid ""
+"The graph lives at [examples/libero_quickstart](gh-"
+"engine:examples/libero_quickstart) in the engine repo. Nothing in it is "
+"generated at run time: every node, edge, and script is on disk, so you "
+"can read exactly what the robot will do before it does it."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:29
+msgid "Run it"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:31
+msgid ""
+"From the GaP checkout, with [open-robot-skills](gh-skills:.) cloned next "
+"to it (see [Installation](../getting-started/installation.md)):"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:44
+msgid "A few things to know:"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:46
+msgid "`MUJOCO_GL=egl` is required on every sim run command (headless rendering)."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:47
+msgid ""
+"The open-robot-skills checkout is auto-discovered: `$GAP_SKILLS_PATH` or "
+"the checkout next to the graph-as-policy checkout. `--skills PATH` "
+"overrides; see [Registries](../skills/registries.md)."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:50
+msgid ""
+"`--validate-only` checks the graph against the skill registry without "
+"executing anything."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:52
+msgid ""
+"`--checkpoints warn` (the default) evaluates the ground-truth "
+"postcondition checkpoints in `graph/checkpoints/` after each subgraph — "
+"sim only. The `grasp_sg.target_held` checkpoint verifies via privileged "
+"contacts that the gripper actually holds the can after `close`, not an "
+"empty grip."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:56
+msgid ""
+"Traces (per-node inputs and outputs, every model call, rendered frames) "
+"land in `outputs/run_<timestamp>/` — see [Browse the trace](#browse-the-"
+"trace)."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:60
+msgid ""
+"Model weights (`facebook/sam3`, `IDEA-Research/grounding-dino-base`) "
+"download from HuggingFace on the first model call; the `--download` flag "
+"runs each bundle's optional `prefetch()` hook for bundles that define "
+"one. The `quickstart` extra pulls torch, torchvision, SAM3 (pinned to a "
+"git SHA), Grounding DINO (transformers), and the CPU geometry deps — all "
+"pinned by the committed `uv.lock`."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:67
+msgid "Graph anatomy"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:74
+msgid ""
+"Rendered quickstart workflow graph — four subgraphs routed to done or "
+"abort"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:80
+msgid "Four subgraphs, each implementing a skill recipe from open-robot-skills:"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:82
+msgid ""
+"**target_sg** ([perceiving-objects](gh-skills:skills/perceiving-"
+"objects)): a single DINO detect + pairwise-VLM crop tournament + SAM3 "
+"perception path on one observation, back-projected to a world-frame "
+"cloud, producing the target's oriented bounding box and mask."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:87
+msgid ""
+"**container_sg** (same bundle): DINO+VLM perception of the basket, then "
+"`geometry.filter_and_compute_obb` fits the container OBB."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:89
+msgid ""
+"**grasp_sg** ([grasping-direct-ik](gh-skills:skills/grasping-direct-ik)):"
+" `robot.open_gripper` → `geometry.top_down_grasp_candidates(obb)` → "
+"compute the align pose 15 cm above the OBB top → `robot.go_to_pose` "
+"(rotate to the grasp yaw at altitude) → `robot.go_to_pose` straight down "
+"to `candidates.poses[0]` → `robot.close_gripper`."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:95
+msgid ""
+"**transport_sg** ([transporting-objects](gh-skills:skills/transporting-"
+"objects)): drop pose from the container OBB → lift to 0.45 m and move "
+"laterally with `robot.go_to_pose` waypoints → descend, open, "
+"`robot.go_home`."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:100
+msgid ""
+"Dataflow between subgraphs is bound **by name**: `grasp_sg` declares an "
+"input `target_obb`, and the executor binds it to the upstream output of "
+"the same name from `target_sg` — no explicit wiring. Each subgraph "
+"declares an `on_error` exit (`not_found`, `failed`, `blocked`), so any "
+"raised exception routes to the `abort` end node, which runs recovery "
+"actions (`robot.open_gripper`, then `robot.go_home`) before exiting with "
+"failure."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:107
+msgid ""
+"Scripts under `graph*/scripts/` are per-workflow copies of the canonical "
+"bundle scripts in open-robot-skills (`skills/<bundle>/scripts/`); the "
+"subgraph's `skill:` field names the owning bundle so scripts import under"
+" its package. See [Workflow schema](../reference/workflow-schema.md) for "
+"the JSON format and [Patterns](../authoring/patterns.md) for the recipes "
+"used here."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:115
+msgid ""
+"`time.sleep()` does **not** advance the LIBERO sim. The graph instead "
+"passes `settle_steps` to the gripper tools (40 on `open`, 60 on `close`) "
+"so physics settles before the next node runs."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:120
+msgid "Two variants"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:114
+msgid "Graph"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:114
+msgid "Grasp strategy"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:114
+msgid "Needs"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:114
+msgid "`graph/` (**default**)"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:114
+msgid ""
+"direct-IK align-then-descend ([grasping-direct-ik](gh-skills:skills"
+"/grasping-direct-ik)): pre-rotate to the grasp yaw at a safe height above"
+" the OBB, descend straight down, close"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:114
+msgid "`--extra quickstart`"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:114
+msgid "`graph_planner/`"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:114
+msgid ""
+"CuRobo goal-set planning over the same grasp candidates ([grasping-with-"
+"planner](gh-skills:skills/grasping-with-planner)): reconstruct a "
+"collision world from RGB-D, plan a collision-free joint trajectory to the"
+" best reachable candidate"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:114
+msgid "`--extra grocery` (CUDA build, see below)"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:127
+msgid ""
+"The two graphs differ **only** in the grasp subgraph; perception and "
+"transport are identical. In `graph_planner/` the grasp becomes: approach "
+"above the target → re-observe → `geometry.build_world_config` (collision "
+"scene from RGB-D, with the target carved out by its SAM3 mask) → "
+"`curobo.plan_to_grasp_poses` over the full candidate set → "
+"`robot.execute_trajectory`. The default `graph/` is deliberately planner-"
+"free so the quickstart needs no CuRobo install."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:135
+msgid ""
+"To run the planner variant, install CuRobo first (CUDA build), then point"
+" `gap run` at it:"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:144
+msgid "VLM provider"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:146
+msgid ""
+"The perception pipeline disambiguates DINO detections with a hosted VLM "
+"(the `vlm.query` tool). The default provider is OpenRouter:"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:154
+msgid ""
+"Alternative — Vertex AI with application-default credentials (what the "
+"measured results below used):"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:166
+msgid ""
+"The default `openrouter` provider is OpenAI-compatible, so pointing at "
+"any other such endpoint (e.g. a local vLLM server) just needs a base-URL "
+"override:"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:175
+msgid ""
+"The full variable list is in [Environment variables](../reference"
+"/environment-variables.md); provider setup for graph *generation* (a "
+"separate LLM call path) is covered in [LLM providers](../authoring/llm-"
+"providers.md)."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:180
+msgid "What can go wrong"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:182
+msgid ""
+"When a trial fails, the trace almost always points at perception, not the"
+" grasp mechanics:"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:185
+msgid ""
+"**Target mis-identification** — the DINO + VLM disambiguation picks the "
+"wrong detection, so the grasp executes cleanly at a wrong-object "
+"location. Shows up as a `target_held` checkpoint failure."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:188
+msgid ""
+"**Container perception** — a degenerate or oversized basket OBB shifts "
+"the drop pose, so a held object is placed next to (or on the rim of) the "
+"basket. The planner variant shares the same perception subgraphs, so "
+"CuRobo does not recover these."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:193
+msgid ""
+"Wall-clock is ~25–55 s per trial on one A100. Models stay resident across"
+" trials within one process, so the first trial pays the cold model loads "
+"and can take a few minutes end-to-end."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:197
+msgid "Seed semantics"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:199
+msgid ""
+"Each seed deterministically selects one of the task's baked initial "
+"object layouts (`(seed - 1) % n_inits` over the suite's 50 baked init "
+"states), so seeds 1–10 cover ten distinct scenes — same convention the "
+"[benchmark harness](../benchmarks/benchmarking.md) uses for its `n_seeds`"
+" trials. From Python you can pin a seed via the connector:"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:210
+msgid ""
+"A single green run — or ten — is not a success-rate claim. Claims need "
+"`gap benchmark <yaml> --gate`; see "
+"[Benchmarking](../benchmarks/benchmarking.md)."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:214
+msgid "Browse the trace"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:216
+msgid ""
+"Every run writes a trace directory (default `outputs/run_<timestamp>/`; "
+"override with `--trace-dir`). Inside:"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:219
+msgid ""
+"`dag_trace.json` — the full execution record: node order, routing "
+"decisions, timings, checkpoint results."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:221
+msgid ""
+"`node_data/<subgraph>.<node>/` — per-node `resolved_inputs.json`, "
+"`output.json`, tool `calls/`, and `assets/` (camera frames, perception "
+"masks rendered as PNGs)."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:224
+msgid "`workflow.json` and `scripts/` — a copy of exactly what was executed."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:226
+msgid "Launch the trace browser:"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:232
+msgid ""
+"It scans `outputs/` recursively for trials and shows the graph swimlane, "
+"per-node inputs/outputs, and image assets (camera frames, masks). Add "
+"`--record-video` to the run command to also save `<trace-"
+"dir>/run_video.mp4`, which you watch from disk with any video player. To "
+"compare two runs node-by-node, use `gap trace-diff <a> <b>`. More in "
+"[Traces](../running/traces.md)."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:239
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:241
+msgid ""
+"[Build a Graph](build-a-graph.md) — author this same graph in Python with"
+" `gap.builder`."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:243
+msgid ""
+"[Generate a Graph](generate-a-graph.md) — let the LLM pipeline author it "
+"from one instruction."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:245
+msgid ""
+"[Agent Quickstart](agent-quickstart.md) — have Claude Code drive the "
+"whole loop for you."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:247
+msgid ""
+"[Grocery Fulfillment](grocery-fulfillment.md) — the generated-graph "
+"acceptance benchmark built on the same skills."
+msgstr ""
+
+#: ../../source/examples/libero-quickstart.md:249
+msgid ""
+"[Checkpoints](../running/checkpoints.md) — how ground-truth postcondition"
+" verification works."
+msgstr ""
+

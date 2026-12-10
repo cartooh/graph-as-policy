@@ -1,0 +1,296 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/grocery-fulfillment.md:1
+msgid "Grocery Fulfillment"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:4
+msgid ""
+"Requirements A CUDA GPU (MuJoCo EGL rendering + CuRobo planning + "
+"perception weights), the `grocery` dependency extra, and an LLM "
+"credential for graph generation. The configs pin Vertex with `gemini-3.1"
+"-pro-preview`; the default `openrouter` provider works by switching the "
+"config's `llm:` block."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:10
+msgid ""
+"This is GaP's flagship acceptance family — and its release gate. The "
+"task: pick a *described* grocery item (\"the alphabet soup can with a "
+"blue and yellow label\") and place it in the basket, under the "
+"benchmark's baked pose, permutation, and basket-swap variations. Every "
+"graph is **generated per task** by `gap.agent.generate` (the "
+"`llm_generation` benchmark mode); nothing is hand-written. The full "
+"config doubles as the release gate: `--gate` makes `gap benchmark` exit "
+"non-zero when a cell falls below the config's `gate_threshold`."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "Sampled initial arrangements of the grocery fulfillment benchmark"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:23
+msgid ""
+"Each instance re-samples the object arrangement and basket placement — "
+"the generated graph must re-perceive and adapt every episode."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:27
+msgid ""
+"The example lives at [examples/grocery_fulfillment](gh-"
+"engine:examples/grocery_fulfillment); the configs it runs live in "
+"[examples/benchmark](gh-engine:examples/benchmark) (see [Benchmark "
+"Grids](benchmark.md))."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:31
+msgid "Run it"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:44
+msgid ""
+"`gap skills check --download` verifies the skill bundles and runs any "
+"per-bundle prefetch hooks; the current bundles do not define one, so "
+"model weights download lazily on the first model call instead. Expect the"
+" first trial of a fresh checkout to be slow for that reason."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:49
+msgid "Config anatomy"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:51
+msgid ""
+"[grocery_acceptance.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance.yaml) has no `benchmark:` "
+"block, so it runs in *suites mode*: each `suites:` entry is one "
+"independent cell, and all cells launch concurrently — one suite per task:"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:88
+msgid "The parts worth knowing:"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:90
+msgid ""
+"**`objects:` hints are load-bearing.** Each task's `target` / "
+"`expected_label` / `shape_hint` block is appended to the code generation "
+"prompt so the generated perception scripts get an unambiguous description"
+" of the LIBERO grocery asset. Drop them and the generated graphs "
+"misidentify look-alike items."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:95
+msgid ""
+"**`task_timeout_secs: 900`, not lower.** Flat-box grasp planning "
+"legitimately runs long when the goalset planner falls back to per-pose "
+"iteration — a tight timeout kills trials that are on track to succeed."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:98
+msgid ""
+"**`regenerate_code_per_trial: false`** generates one graph per task and "
+"reuses it across that task's trials; seeds select the suite's baked "
+"initial-state variations."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:101
+msgid ""
+"**`skills:` is optional.** Omit it to auto-discover the open-robot-skills"
+" checkout (`$GAP_SKILLS_PATH`, or a checkout next to the GaP repo); "
+"explicit relative paths resolve against the config file's directory."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:105
+msgid ""
+"[grocery_acceptance_smoke.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance_smoke.yaml) is the same "
+"recipe shrunk to tasks 0–1 × 10 trials — same prompts and `objects:` "
+"blocks, smaller worker budget. Run it before committing to the full gate."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:110
+msgid "What gets generated"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:112
+msgid ""
+"[sample_generated_graph/](gh-"
+"engine:examples/grocery_fulfillment/sample_generated_graph) is a "
+"`gap.agent.generate` output for task 0 (\"Pick the blue and yellow "
+"alphabet soup can and place it in the basket\"). The coordinator "
+"decomposed the task into four subgraphs:"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "Subgraph"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "Skill"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "What it does"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "`target_sg`"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "`perceiving-objects`"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid ""
+"observe → DINO + VLM-tournament + SAM3 perception script → "
+"`geometry.filter_and_compute_obb` for the soup can"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "`container_sg`"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "same pipeline aimed at the basket"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "`grasp_sg`"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "`grasping-with-planner`"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid ""
+"open gripper → top-down grasp candidates → axis-locked straight-Z descend"
+" (collision-aware planner fallback) → observe → close"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "`transport_sg`"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "`transporting-objects`"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:19
+msgid "compute drop pose → waypoint move above basket → descend and release"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:124
+msgid ""
+"The subgraph agents authored the inner state machines plus the helper "
+"scripts under `scripts/` (perception, grasp descend, drop-pose "
+"computation), and a checkpoint agent attached `validate=True` "
+"postconditions that [checkpoint enforcement](../running/checkpoints.md) "
+"checks against simulator ground truth at every subgraph exit."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:130
+msgid ""
+"The grasp script (`scripts/grasp_sg/grasp_descend_linear.py`) carries the"
+" same tuned recipe as [Grocery Packing](grocery-packing.md)'s "
+"`grasp_move.py`, distilled to the single-object case: rise, translate in "
+"XY over the object, then a pure-vertical, orientation-locked descend via "
+"`curobo.plan_directed_linear` (`allowed_axes=[\"Z\"]`, "
+"`orientation_mode=\"LOCK\"`) — with a hand-off to the collision-aware "
+"CuRobo planner when the straight-line solve is infeasible. Unlike the "
+"planner's goalset, the straight-Z fast path also grips a *flat* object "
+"(the cream-cheese box) by simply lowering onto it, and its grip depth is "
+"floored above the object base so the fingers never strike the table."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:141
+msgid ""
+"Run the sample graph directly — no generation needed (still needs the "
+"perception VLM credential):"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:156
+msgid "Checkpoint sidecars"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:158
+msgid ""
+"Each subgraph gets a generated sidecar under `checkpoints/` (\"Do not "
+"edit\" — the harness re-executes the original builder block to capture "
+"the predicate lambdas with their closures). The perception subgraphs "
+"verify their OBBs against the privileged object poses; from "
+"[checkpoints/grasp_sg.py](gh-"
+"engine:examples/grocery_fulfillment/sample_generated_graph/checkpoints/grasp_sg.py):"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:173
+msgid "and from `checkpoints/transport_sg.py`:"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:181
+msgid ""
+"Predicates take the privileged world snapshot `w` "
+"(`w.body(name).position` / `.is_grasped()` / `.is_in()` / "
+"`.interior_lower` / `.interior_upper`) and optionally the subgraph's "
+"bound outputs `o`. `gap.execute(..., checkpoints=\"warn\")` logs "
+"violations; `checkpoints=\"raise\"` turns them into failures. The "
+"sidecars also double as a readable record of the `gap.builder` API the "
+"generator emits — see [Builder](../authoring/builder.md)."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:189
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:191
+msgid ""
+"[Grocery Packing](grocery-packing.md) — the pack-everything loop whose "
+"grasp/transport recipes this family shares."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:193
+msgid ""
+"[Benchmark Grids](benchmark.md) — all benchmark configs, gate semantics, "
+"and resume behavior."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:195
+msgid ""
+"[Generate a Graph](generate-a-graph.md) — the generation pipeline this "
+"benchmark drives at grid scale, run once interactively."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:197
+msgid ""
+"[Benchmarking](../benchmarks/benchmarking.md) — the full benchmarking "
+"guide."
+msgstr ""
+
+#: ../../source/examples/grocery-fulfillment.md:199
+msgid ""
+"[Checkpoints](../running/checkpoints.md) — how `validate=True` "
+"postconditions are enforced at runtime."
+msgstr ""
+

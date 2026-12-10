@@ -1,0 +1,529 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/benchmarks/benchmarking.md:1
+msgid "Benchmarking"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:3
+msgid ""
+"`gap benchmark` sweeps a grid of evaluation cells — pipeline ablation "
+"*modes* × task suite *variations* × learned *policies* — and folds every "
+"cell into one `summary.tsv` you can eyeball, plus a pass/fail gate you "
+"can wire into CI. GaP itself is released against this harness: the "
+"grocery acceptance config must clear its `gate_threshold` across the full"
+" task × trial grid before any release."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:10
+msgid ""
+"The harness adds no execution path of its own. Every cell is one native "
+"[`launch()`](gh-engine:gap/agent/launcher.py) over `tasks × seeds`, the "
+"same engine that runs `gap generate` + trial execution — so the *only* "
+"difference between modes is how the workflow is produced. Seeding is "
+"deterministic and identical across modes: seed `i` maps to the same "
+"LIBERO initial state in every cell."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:17
+msgid ""
+"Requirements Linux + NVIDIA GPU with EGL headless rendering "
+"(`MUJOCO_GL=egl`), an LLM API key (OpenRouter — the default OpenAI-"
+"compatible provider — or Vertex), and the `grocery` extra for the "
+"benchmark families (`CUDA_HOME=/usr/local/cuda uv sync --extra grocery` —"
+" they plan with CuRobo). The `llm_plus_policy` / `policy_only` modes "
+"additionally need a running VLA policy server (see [Learned "
+"Policies](policies.md))."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:24
+msgid "Two config shapes"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:26
+msgid ""
+"A benchmark YAML is a standalone pipeline config (`llm:` / `skills:` / "
+"`policies:` / `trials:` …) plus, optionally, a `benchmark:` block. The "
+"block's presence selects the shape:"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:33
+msgid "Grid mode — benchmark: block present"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:34
+msgid ""
+"Sweep `modes × (family, variation) × policies`. Each cell scores one "
+"suite over `task_ids × n_seeds`. This is the ablation shape ([posvar.yaml"
+"](gh-engine:examples/benchmark/posvar.yaml))."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Suites mode — no benchmark: block"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:40
+msgid ""
+"The YAML's own `suites:` list is the cell axis: one cell per hand-curated"
+" suite entry (per-task prompts + `objects:` hints). This is the "
+"acceptance-gate shape ([grocery_acceptance.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance.yaml))."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:46
+msgid ""
+"A YAML with neither a `benchmark:` block nor a `suites:` list fails to "
+"load, and `base:` inheritance is rejected — benchmark YAMLs are "
+"standalone. Every key for both shapes is documented in the [benchmark "
+"config reference](../reference/benchmark-config.md)."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:51
+msgid "A minimal grid config:"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:71
+msgid ""
+"This is [smoke.yaml](gh-engine:examples/benchmark/smoke.yaml) minus two "
+"optional keys (`skills:`, which auto-discovers your open-robot-skills "
+"checkout when omitted, and the inert `smoke: true` marker): one cell, one"
+" task, one seed — a minutes-long sanity check that codegen plus the in-"
+"process sim eval work end to end."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:77
+msgid "The three modes"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:79
+msgid "Grid mode ablates *how the workflow is produced*; scoring is shared:"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Mode"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Workflow source"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Needs a policy server"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "`llm_generation`"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid ""
+"Zero-shot multi-agent codegen per task (one shot — no rehearsal, no "
+"refine loop)"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "No"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "`llm_plus_policy`"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid ""
+"A fixed workflow template materialized per task: LLM-authored OBB "
+"approach + a `run_policy` VLA node"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Yes"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "`policy_only`"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid ""
+"Bare-VLA baseline: home/open-gripper bring-up + `run_policy` — no "
+"perception, no OBB, no approach"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:87
+msgid ""
+"`policy_only` isolates exactly what the graph scaffolding in "
+"`llm_plus_policy` buys over the raw VLA. Both template modes **require** "
+"`mode_overrides.<mode>.workflow_dir` in the YAML (the template "
+"directory); a missing template errors the whole cell. Templates carry "
+"`{{target}}` / `{{container}}` / `{{policy_id}}` placeholders filled per "
+"task from the LIBERO prompt — see [template placeholders](../reference"
+"/benchmark-config.md#workflow-template-placeholders)."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:94
+msgid "The policy A/B axis"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:96
+msgid ""
+"Set `benchmark.policies` to a list of policy ids (entries of the top-"
+"level `policies:` registry) and every policy-dependent mode runs once per"
+" id — a single benchmark A/Bs registered VLAs end to end. Cell "
+"directories gain a `/<policy_id>/` segment so two policies never "
+"overwrite each other, and the summary pivots key rows as "
+"`mode@policy_id`. `llm_generation` ignores the axis and runs once."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:103
+msgid "Running a benchmark"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Flag"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Effect"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "`--gate`"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Apply the acceptance gate; exit nonzero on FAIL"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "`--resume`"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Reuse the latest run dir; skip already-scored cells"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "`--families FAMILY ...`"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Restrict the grid to these families (**grid mode only**)"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "`--modes MODE ...`"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Restrict the grid to these modes (**grid mode only**)"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "`--output-dir DIR`"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Override the config's output directory"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "`-v` / `--verbose`"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:39
+msgid "Debug logging"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:119
+msgid ""
+"Exit codes: `0` success (gate PASS), `1` run exception or gate FAIL, `2` "
+"config load failure — or `--families`/`--modes` used on a suites-mode "
+"config, where they have no effect."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:123
+msgid ""
+"Modes run **sequentially** (they contend on sim GPUs and the shared "
+"policy server); tasks × seeds run in parallel *inside* each cell, bounded"
+" by `num_workers`. In suites mode, all remaining suite cells launch "
+"**concurrently**, each bounded by its own per-suite `num_workers`. A "
+"crashed cell is recorded as an `error` cell and the run keeps going — the"
+" grid never aborts."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:130
+msgid "Gating (`--gate`)"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:132
+msgid "The gate passes only when **all three** hold:"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:134
+msgid "at least one trial ran,"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:135
+msgid "**no cell errored**, and"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:136
+msgid "the trial-pooled success rate ≥ `gate_threshold` (default **0.90**)."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:138
+msgid ""
+"The CLI prints `gate PASS|FAIL: success_rate=... threshold=...` and exits"
+" `1` on FAIL — wire it into a CI job or release checklist as-is."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:142
+msgid ""
+"A single errored cell fails the gate even when the pooled success rate "
+"clears the threshold. Typical error-cell causes: a template mode missing "
+"its `workflow_dir` override, an unreachable policy server, or a crashed "
+"`launch()`. Check the `error` column of `summary.tsv`."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:148
+msgid "Resuming (`--resume`)"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:150
+msgid ""
+"Resume is **cell-grained**. With `--resume`, the harness reuses the "
+"**latest** timestamped run dir (`YYYYMMDD_HHMMSS`) under `output_dir` and"
+" skips every cell whose `cell_result.json` exists; the merged summary is "
+"rebuilt over old + new cells. Error cells are deliberately never "
+"persisted, so a resumed run re-runs them; a corrupt `cell_result.json` "
+"logs a warning and re-runs the cell. A 500-trial acceptance run survives "
+"interruption."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:158
+msgid ""
+"Resume only matches the latest stamped directory and does not re-check "
+"persisted cells against a changed grid or threshold — keep the config "
+"stable across resumes, or start a fresh run dir."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:163
+msgid "Outputs"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:165
+msgid ""
+"Each run writes a timestamped directory under `output_dir` (grid mode) or"
+" under the pipeline's `trials.output_dir` (suites mode):"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:188
+msgid ""
+"Suites-mode cells live under `<run>/suites/<suite_name>/` instead "
+"(duplicate suite names get `_02`, `_03`, … suffixes). Template modes "
+"write produced workflows to the `__wf` *sibling* of the cell dir because "
+"`launch()` cleans its artifact dir at start."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:193
+msgid ""
+"**`summary.tsv`** — one row per cell (`mode`, `policy_id`, `family`, "
+"`variation`, `suite_name`, `success_rate`, `completion_rate`, "
+"`avg_reward`, `n_success`, `n_trials`, `wall_clock_s`, `error`) followed "
+"by two pivot blocks, `success_rate_pivot` and `completion_rate_pivot`, "
+"with one row per `mode@policy_id` and one column per `family/variation` "
+"(`ERR` for errored cells, `-` for cells not in the grid)."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:199
+msgid ""
+"**`summary.json`** — the same data programmatically: the `grid` echo, "
+"full per-cell records including per-task rows (`task_id`, `success_rate`,"
+" `completion_rate`, `avg_reward`, `n_trials`, `n_success`) and the "
+"produce/eval wall-clock split, plus the pivot `matrix`."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:203
+msgid ""
+"**`completion_rate`** is partial credit — the mean fraction of sub-goals "
+"completed per trial. For multi-item suites (`grocery_packing`) it is non-"
+"zero even when no trial fully succeeds; for single-goal suites it equals "
+"`success_rate`."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:207
+#, python-brace-format
+msgid ""
+"**`videos/`** — with `record_video: true`, every per-trial "
+"`.../task_NN/trial_*_{pass,fail}/video.mp4` is hard-linked (copy fallback"
+" across filesystems, so no extra disk in the common case) into a flat "
+"directory with `__`-joined descriptive names next to `summary.tsv`."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:212
+msgid "Quick looks:"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:219
+msgid "See [Traces](../running/traces.md) for what each trial records."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:221
+msgid "Operational guidance"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:223
+msgid "Spread workers across GPUs"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:230
+#, python-format
+msgid ""
+"`GAP_MUJOCO_EGL_DEVICES=<csv>` round-robins worker processes across the "
+"listed GPUs: worker *i* gets device `devices[(offset + i) % len]`. In "
+"each spawned worker, both `CUDA_VISIBLE_DEVICES` and "
+"`MUJOCO_EGL_DEVICE_ID` are exported to that physical id *before* any CUDA"
+" import, pinning the worker's whole stack — perception models, planning, "
+"EGL rendering — to one GPU. Workers share nothing: each loads its own "
+"perception models (a few GB), so budget VRAM per worker. Listing `1,2,3` "
+"keeps GPU 0 free for a co-tenant policy server."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:239
+msgid ""
+"In suites mode, concurrent cells are staggered: each cell's worker slots "
+"start at an offset equal to the cumulative `num_workers` of the suites "
+"before it, so every cell's model stack does not land on GPU 0."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:243
+msgid "Size the trial watchdog"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:245
+msgid ""
+"`trials.task_timeout_secs` hard-kills a trial that exceeds the cap and "
+"records it as failed with `exit_code=124`; `0` (the default) disables the"
+" watchdog. Size it from your *slowest passing* trials, not the average: "
+"the acceptance config uses **900 s** because passing flat-box grasp "
+"trials legitimately measured 391–537 s when planning falls back to per-"
+"pose iteration — a 600 s cap was killing trials that were on track to "
+"succeed."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:252
+msgid "Throttle workers on shared policy endpoints"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:254
+msgid ""
+"A single websocket VLA server serializes inference across every worker "
+"that calls it. Cranking `num_workers` past the server's throughput just "
+"queues requests. [posvar.yaml](gh-engine:examples/benchmark/posvar.yaml) "
+"runs `llm_generation` at 8 workers but overrides the two policy modes to "
+"`num_workers: 4` via `mode_overrides`."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:260
+msgid "Policy-server preflight"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:262
+msgid ""
+"External policies (entries with `url:`) are never started by the harness."
+" Before any cell runs, grid mode probes each `url:` policy named in "
+"`benchmark.policies` or a `mode_overrides.<mode>.policy_id` with a "
+"5-second websocket handshake and raises immediately if one is unreachable"
+" — failing fast instead of erroring cells mid-sweep. A policy reached "
+"only through the implicit `pi05-libero` template fallback (whose preset "
+"the workers auto-boot) is not probed. Start the server first:"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:274
+msgid ""
+"Managed entries (`start_cmd:` / `preset:`) skip the probe — the "
+"[PolicyManager](policies.md) boots them itself, waits for the port "
+"(default `policy_manager.startup_timeout_s: 120`), and tears them down "
+"after the run. Suites mode skips preflight entirely: each worker boots "
+"exactly what its workflow references."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:280
+msgid "Debugging a cell in-process"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:286
+msgid ""
+"When `num_workers` is 1, `GAP_PARALLEL_INPROC=1` runs trials sequentially"
+" in the current process instead of spawning workers — breakpoints and "
+"monkeypatches work. This is a test/debug escape hatch only: never score "
+"real runs with it (concurrent cells in one process share one GPU, one "
+"GIL, and one set of process-global guard counters, which corrupts "
+"results)."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:292
+msgid "Python API"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:307
+msgid ""
+"`gap.benchmark.run(config, *, gate=False, resume=False)` accepts a "
+"`BenchmarkConfig` or a YAML path and returns a `BenchmarkSummary` with "
+"`ok`, `gated`, `gate_threshold`, `success_rate`, `completion_rate`, "
+"`n_trials`, `n_success`, `run_dir`, `cells`, and `summary` (the merged "
+"dict also written to `summary.json`). It is synchronous (wraps "
+"`asyncio.run`); use the async `gap.benchmark.run_benchmark(cfg, *, "
+"gate=False, resume=False)` from inside an existing event loop. "
+"`gap.benchmark` also exports `BenchmarkConfig` (`from_yaml`), "
+"`BenchmarkModeOverride`, `DEFAULT_GATE_THRESHOLD`, `FAMILY_SUITES`, "
+"`KNOWN_FAMILIES`, `KNOWN_MODES`, and `POSVAR_SUITES`."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:317
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:319
+msgid ""
+"[Benchmark config reference](../reference/benchmark-config.md) — every "
+"YAML key for both shapes, with types and defaults."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:321
+msgid ""
+"[Learned Policies](policies.md) — registering, serving, and managing VLA "
+"policy servers."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:323
+msgid ""
+"[Benchmark example walkthrough](../examples/benchmark.md) — the checked-"
+"in configs, from the 1-cell smoke to the release gate."
+msgstr ""
+
+#: ../../source/benchmarks/benchmarking.md:325
+msgid ""
+"[Traces](../running/traces.md) — inspecting per-trial artifacts with `gap"
+" viz`."
+msgstr ""
+

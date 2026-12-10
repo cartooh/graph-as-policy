@@ -1,0 +1,454 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/getting-started/installation.md:1
+msgid "Installation"
+msgstr "インストール"
+
+#: ../../source/getting-started/installation.md:3
+msgid ""
+"GaP is two repos in one virtual environment: **graph-as-policy** (the "
+"engine) and **open-robot-skills** (the skill bundles, discovered by "
+"path). This page takes you from zero to a verified install: clone both "
+"repos side by side, sync, install the skill bundles, set your keys, and "
+"gate the result with `gap skills check` and `gap check`."
+msgstr ""
+"GaP は、1つの仮想環境に入った2つのリポジトリで構成されます。**graph-as-policy**（エンジン）と **open-robot-"
+"skills**（スキルバンドル。パスで検出されます）です。このページでは、ゼロから検証済みのインストールまでを説明します。2つのリポジトリを並べてクローンし、同期し、スキルバンドルをインストールし、キーを設定して、最後に"
+" `gap skills check` と `gap check` で結果を確認します。"
+
+#: ../../source/getting-started/installation.md
+#: ../../source/getting-started/installation.md:9
+msgid "Requirements"
+msgstr "要件"
+
+#: ../../source/getting-started/installation.md:11
+msgid "What you need to run the stack:"
+msgstr "スタックを動かすのに必要なもの："
+
+#: ../../source/getting-started/installation.md
+#: ../../source/getting-started/installation.md:82
+msgid "Setup"
+msgstr "用途"
+
+#: ../../source/getting-started/installation.md
+msgid "Run the quickstart, sim, perception, motion planning"
+msgstr "クイックスタート、シミュレーション、認識、動作計画を実行する"
+
+#: ../../source/getting-started/installation.md
+msgid ""
+"Linux + an NVIDIA GPU + EGL, an LLM API key, "
+"[uv](https://docs.astral.sh/uv/). **≥24 GB VRAM (RTX 4090-class) fits the"
+" full stack**; the LIBERO quickstart alone runs in ~10 GB."
+msgstr ""
+"Linux + NVIDIA GPU + EGL、LLM の API "
+"キー、[uv](https://docs.astral.sh/uv/)。**VRAM 24 GB 以上（RTX 4090 "
+"クラス）ならスタック全体が動きます**。LIBERO のクイックスタートだけなら約 10 GB で動きます。"
+
+#: ../../source/getting-started/installation.md
+msgid "Real robots"
+msgstr "実機ロボット"
+
+#: ../../source/getting-started/installation.md
+msgid ""
+"See [Connectors](../real-robots/connectors.md) and read [Safety](../real-"
+"robots/safety.md) first."
+msgstr ""
+"[コネクター](../real-robots/connectors.md) を参照し、先に [安全性](../real-"
+"robots/safety.md) を読んでください。"
+
+#: ../../source/getting-started/installation.md:18
+msgid ""
+"The first simulation run downloads model weights (~3.5 GB total) from "
+"HuggingFace. `HF_TOKEN` is required in practice: the gated SAM3 weights "
+"sit in the default perception path of the quickstart and grocery examples"
+" — see [Model weights](#model-weights) below."
+msgstr ""
+"最初のシミュレーション実行では、HuggingFace からモデルの重み（合計約 3.5 GB）をダウンロードします。実際には "
+"`HF_TOKEN` が必要です。クイックスタートと食料品のサンプルでは、デフォルトの認識処理にアクセス制限付きの SAM3 "
+"の重みが使われるためです。下の [モデルの重み](#model-weights) を参照してください。"
+
+#: ../../source/getting-started/installation.md:23
+msgid "Clone the two repos"
+msgstr "2つのリポジトリをクローンする"
+
+#: ../../source/getting-started/installation.md:25
+msgid ""
+"Skills are discovered **by path**, not by pip entry points: clone the two"
+" repos next to each other and every command finds the bundles with no "
+"flags."
+msgstr ""
+"スキルは pip のエントリーポイントではなく **パスによって** "
+"検出されます。2つのリポジトリを隣り合わせにクローンすれば、すべてのコマンドがフラグなしでバンドルを見つけます。"
+
+#: ../../source/getting-started/installation.md:40
+msgid ""
+"Both the side-by-side layout **and the directory names** are load-"
+"bearing. Each repo's `pyproject.toml` resolves the other by relative path"
+" — `[tool.uv.sources]` points at `../open-robot-skills` in the engine "
+"repo and at `../graph-as-policy` in the skills repo. Rename or separate "
+"the checkouts and `uv sync` fails in either repo."
+msgstr ""
+"並べて配置すること **とディレクトリ名** の両方が重要です。各リポジトリの `pyproject.toml` "
+"は、相対パスでもう一方を参照しています。`[tool.uv.sources]` は、エンジンのリポジトリでは `../open-robot-"
+"skills` を、スキルのリポジトリでは `../graph-as-policy` "
+"を指しています。チェックアウトの名前を変えたり離して置いたりすると、どちらのリポジトリでも `uv sync` が失敗します。"
+
+#: ../../source/getting-started/installation.md:46
+msgid ""
+"`--recurse-submodules` matters too: the engine vendors its sim stack (the"
+" LIBERO fork, robosuite, and friends) as git submodules, and the lockfile"
+" references them even for engine-only installs."
+msgstr ""
+"`--recurse-submodules` も重要です。エンジンはシミュレーション関連のスタック（LIBERO のフォーク、robosuite "
+"など）を git サブモジュールとして同梱しており、エンジンだけをインストールする場合でもロックファイルがそれらを参照します。"
+
+#: ../../source/getting-started/installation.md:51
+msgid "Install with uv (recommended)"
+msgstr "uv でインストールする（推奨）"
+
+#: ../../source/getting-started/installation.md:53
+msgid ""
+"One `uv sync` plus one skills install, run from inside `graph-as-"
+"policy/`. Everything is declared in `pyproject.toml` and pinned by the "
+"committed `uv.lock` — the exact environment the acceptance benchmark was "
+"measured on."
+msgstr ""
+"`graph-as-policy/` の中で、`uv sync` を1回とスキルのインストールを1回実行します。すべては "
+"`pyproject.toml` に宣言され、コミット済みの `uv.lock` "
+"で固定されています。これは受け入れベンチマークを測定したときとまったく同じ環境です。"
+
+#: ../../source/getting-started/installation.md:63
+msgid ""
+"`uv sync` installs the engine and the LIBERO sim stack (`mujoco==3.6.0`, "
+"the vendored LIBERO fork and robosuite, `torch>=2.7`, in-process IK via "
+"pyroki) plus the dev group (pytest, ruff, mypy). `gap skills install "
+"--all` then installs every bundle in the side-by-side `open-robot-skills`"
+" checkout — SAM3, Grounding DINO, geometry, CuRobo, Gemini-ER, the "
+"learned-policy bundles, and friends."
+msgstr ""
+"`uv sync` は、エンジンと LIBERO のシミュレーションスタック（`mujoco==3.6.0`、同梱の LIBERO フォークと "
+"robosuite、`torch>=2.7`、pyroki によるプロセス内 "
+"IK）に加え、開発用グループ（pytest、ruff、mypy）をインストールします。続いて `gap skills install --all`"
+" が、隣に置いた `open-robot-skills` のチェックアウトにあるすべてのバンドル（SAM3、Grounding "
+"DINO、geometry、CuRobo、Gemini-ER、学習済みポリシーのバンドルなど）をインストールします。"
+
+#: ../../source/getting-started/installation.md:70
+msgid ""
+"`--all` is the simplest path but heavier than most workflows need — the "
+"learned-policy bundles (molmoact, lerobot, openpi/JAX) alone add many "
+"gigabytes that the quickstart and grocery examples never touch. To "
+"install only what one graph actually uses, point at its directory "
+"instead:"
+msgstr ""
+"`--all` "
+"はいちばん簡単ですが、ほとんどのワークフローに必要な量より重くなります。学習済みポリシーのバンドル（molmoact、lerobot、openpi/JAX）だけで何ギガバイトも増えますが、クイックスタートや食料品のサンプルではまったく使いません。1つのグラフが実際に使うものだけをインストールするには、代わりにそのディレクトリを指定します。"
+
+#: ../../source/getting-started/installation.md:79
+msgid ""
+"This resolves the bundles the graph references (both `type: tool` nodes "
+"and `ctx.tool(...)` calls inside its scripts) and syncs just those venvs."
+msgstr ""
+"これにより、グラフが参照するバンドル（`type: tool` ノードと、スクリプト内の `ctx.tool(...)` "
+"呼び出しの両方）が解決され、それらの venv だけが同期されます。"
+
+#: ../../source/getting-started/installation.md:83
+msgid ""
+"**CuRobo builds CUDA extensions at install time** against your "
+"environment's torch. The engine repo already declares it as a no-build-"
+"isolation package for uv; you only need `CUDA_HOME` to point at a CUDA "
+"toolkit matching torch's CUDA version. A version **mismatch** shows up as"
+" a CuRobo build failure (or a version-mismatch warning at import) — "
+"compare `\"$CUDA_HOME\"/bin/nvcc --version` against torch's `python -c "
+"\"import torch; print(torch.version.cuda)\"` before syncing."
+msgstr ""
+"**CuRobo はインストール時に、環境の torch に合わせて CUDA 拡張をビルドします。** エンジンのリポジトリでは、uv "
+"向けにビルド分離なしのパッケージとしてすでに宣言されています。必要なのは、`CUDA_HOME` を torch の CUDA "
+"バージョンと一致する CUDA ツールキットに向けることだけです。バージョンが **一致しない** と、CuRobo "
+"のビルド失敗（またはインポート時のバージョン不一致の警告）として現れます。同期する前に、`\"$CUDA_HOME\"/bin/nvcc "
+"--version` と torch の `python -c \"import torch; "
+"print(torch.version.cuda)\"` を比べてください。"
+
+#: ../../source/getting-started/installation.md:92
+msgid ""
+"`uv run gap …` needs no venv activation; run `source .venv/bin/activate` "
+"once if you prefer plain `gap …`."
+msgstr ""
+"`uv run gap …` は venv を有効化しなくても使えます。単に `gap …` と打ちたい場合は、一度 `source "
+".venv/bin/activate` を実行してください。"
+
+#: ../../source/getting-started/installation.md:95
+msgid "Install with pip"
+msgstr "pip でインストールする"
+
+#: ../../source/getting-started/installation.md:97
+msgid ""
+"pip works, with the vendored submodules and the sibling repo named "
+"explicitly. From the parent directory of the two checkouts:"
+msgstr "pip でも使えますが、同梱のサブモジュールと隣のリポジトリを明示的に指定する必要があります。2つのチェックアウトの親ディレクトリで実行します。"
+
+#: ../../source/getting-started/installation.md:109
+msgid "Two pip-specific caveats:"
+msgstr "pip 特有の注意点が2つあります。"
+
+#: ../../source/getting-started/installation.md:111
+msgid ""
+"**numpy.** SAM3's published metadata over-pins `numpy==1.26`. uv applies "
+"a documented override (SAM3 runs fine on numpy 2.x); plain pip may "
+"downgrade numpy during resolution — fix it afterwards with `pip install "
+"\"numpy>=2\" --force-reinstall`."
+msgstr ""
+"**numpy。** SAM3 の公開メタデータは `numpy==1.26` に過剰に固定されています。uv "
+"では文書化された上書き設定が適用されます（SAM3 は numpy 2.x で問題なく動きます）。素の pip では依存関係の解決中に numpy"
+" がダウングレードされることがあるので、その場合は後から `pip install \"numpy>=2\" --force-reinstall`"
+" で直してください。"
+
+#: ../../source/getting-started/installation.md:115
+msgid ""
+"**CuRobo.** The CuRobo bundle builds CUDA extensions at install time; add"
+" `--no-build-isolation` to the install command and set `CUDA_HOME` to a "
+"toolkit matching torch's CUDA."
+msgstr ""
+"**CuRobo。** CuRobo のバンドルはインストール時に CUDA 拡張をビルドします。インストールコマンドに `--no-build-"
+"isolation` を付け、`CUDA_HOME` を torch の CUDA と一致するツールキットに設定してください。"
+
+#: ../../source/getting-started/installation.md:119
+msgid "Model weights"
+msgstr "モデルの重み"
+
+#: ../../source/getting-started/installation.md:121
+msgid ""
+"pip/uv own all *code* installs; model **weights** are a separate, lazy "
+"concern. The quickstart perception stack pulls `facebook/sam3` and `IDEA-"
+"Research/grounding-dino-base` from HuggingFace on the first call into "
+"each model — about 3.5 GB total, cached locally after that."
+msgstr ""
+"*コード* のインストールはすべて pip/uv が担当します。モデルの **重み** "
+"は別の問題で、必要になったときに取得されます。クイックスタートの認識スタックは、各モデルを最初に呼び出したときに HuggingFace から "
+"`facebook/sam3` と `IDEA-Research/grounding-dino-base` を取得します。合計約 3.5 GB "
+"で、以降はローカルにキャッシュされます。"
+
+#: ../../source/getting-started/installation.md:126
+msgid ""
+"**SAM3 is gated**: set `HF_TOKEN` (a free [HuggingFace "
+"token](https://huggingface.co/settings/tokens) with access to the repo) "
+"before the first run, or the download fails with a 401."
+msgstr ""
+"**SAM3 はアクセス制限付きです。** 最初の実行の前に `HF_TOKEN`（そのリポジトリへのアクセス権を持つ無料の "
+"[HuggingFace "
+"トークン](https://huggingface.co/settings/tokens)）を設定してください。設定しないと、ダウンロードが "
+"401 で失敗します。"
+
+#: ../../source/getting-started/installation.md:129
+msgid ""
+"`gap skills check --download` runs each bundle's optional `prefetch()` "
+"hook after the checks. The perception bundles (`sam3`, `grounding-dino`) "
+"define one, so the command fetches their weights eagerly — and surfaces a"
+" missing or under-privileged `HF_TOKEN` up front instead of mid-run. A "
+"bundle without a `prefetch()` reports `declares no weights (no "
+"prefetch())` and its weights download lazily on the first model call — "
+"budget that into your first run."
+msgstr ""
+"`gap skills check --download` は、チェックの後に各バンドルの任意の `prefetch()` "
+"フックを実行します。認識系のバンドル（`sam3`、`grounding-"
+"dino`）はこれを定義しているので、このコマンドで重みを先に取得でき、`HF_TOKEN` "
+"がない・権限が足りないといった問題を実行の途中ではなく最初に発見できます。`prefetch()` のないバンドルは `declares no "
+"weights (no prefetch())` "
+"と表示し、その重みは最初のモデル呼び出し時にダウンロードされます。最初の実行ではその時間を見込んでおいてください。"
+
+#: ../../source/getting-started/installation.md:137
+msgid ""
+"Nothing ever pip-installs or downloads behind your back outside these two"
+" paths."
+msgstr "この2つの経路以外で、知らないうちに pip インストールやダウンロードが行われることはありません。"
+
+#: ../../source/getting-started/installation.md:140
+msgid "LLM API keys"
+msgstr "LLM の API キー"
+
+#: ../../source/getting-started/installation.md:142
+msgid ""
+"Generation (`gap generate`) and the hosted-VLM perception step both need "
+"an LLM provider. Set one of:"
+msgstr ""
+"生成（`gap generate`）と、ホスト型 VLM を使う認識ステップには、どちらも LLM "
+"プロバイダーが必要です。次のいずれかを設定してください。"
+
+#: ../../source/getting-started/installation.md:82
+msgid "Provider"
+msgstr "プロバイダー"
+
+#: ../../source/getting-started/installation.md:82
+msgid "`openrouter` (default)"
+msgstr "`openrouter`（デフォルト）"
+
+#: ../../source/getting-started/installation.md:82
+msgid ""
+"`export OPENROUTER_API_KEY=...`; point at any other OpenAI-compatible "
+"server (e.g. a local vLLM) by overriding the endpoint/base URL in the "
+"config YAML"
+msgstr ""
+"`export OPENROUTER_API_KEY=...`。他の OpenAI 互換サーバー（ローカルの vLLM など）を使う場合は、設定 "
+"YAML でエンドポイント／ベース URL を上書きします"
+
+#: ../../source/getting-started/installation.md:82
+msgid "`vertex`"
+msgstr "`vertex`"
+
+#: ../../source/getting-started/installation.md:82
+msgid ""
+"`gcloud auth application-default login` + `GOOGLE_CLOUD_PROJECT`; needs "
+"the `vertex` extra"
+msgstr ""
+"`gcloud auth application-default login` + `GOOGLE_CLOUD_PROJECT`。`vertex`"
+" エクストラが必要です"
+
+#: ../../source/getting-started/installation.md:150
+msgid ""
+"See [LLM providers](../authoring/llm-providers.md) for per-call "
+"`--provider`/`--model` overrides, config YAML, and the `GAP_VLM_*` "
+"variables that route the perception VLM independently."
+msgstr ""
+"呼び出しごとの `--provider`/`--model` の上書き、設定 YAML、認識用 VLM を独立に切り替える `GAP_VLM_*`"
+" 変数については、[LLM プロバイダー](../authoring/llm-providers.md) を参照してください。"
+
+#: ../../source/getting-started/installation.md:154
+msgid "Verify the install"
+msgstr "インストールを確認する"
+
+#: ../../source/getting-started/installation.md:156
+msgid "Two commands gate a fresh install:"
+msgstr "新しくインストールしたら、2つのコマンドで確認します。"
+
+#: ../../source/getting-started/installation.md:163
+msgid ""
+"`gap skills check` validates every discovered bundle — SKILL.md format "
+"plus an import probe — and prints PASS/WARN/FAIL per bundle with an "
+"install hint for anything missing (non-zero exit on FAIL). `gap check` is"
+" the capability report: environment (GPU, LLM credentials), active "
+"registries, per-bundle operational status, and the per-skill runnability "
+"rollup with a fix hint per failure. It exits 0 whenever it can produce a "
+"report; add `--strict` to turn any not-ready bundle into exit 1 for CI."
+msgstr ""
+"`gap skills check` は、検出されたすべてのバンドルを検証し（SKILL.md の形式とインポートの確認）、バンドルごとに "
+"PASS/WARN/FAIL を表示します。足りないものにはインストールのヒントも示します（FAIL があれば終了コードは 0 以外）。`gap "
+"check` は機能のレポートで、環境（GPU、LLM "
+"の認証情報）、有効なレジストリ、バンドルごとの稼働状況、スキルごとの実行可否のまとめを、失敗ごとの修正ヒント付きで表示します。レポートを出力できれば終了コードは常に"
+" 0 です。CI で準備ができていないバンドルを終了コード 1 にしたい場合は `--strict` を付けてください。"
+
+#: ../../source/getting-started/installation.md:171
+msgid "Then smoke-test the full stack:"
+msgstr "次に、スタック全体のスモークテストを行います。"
+
+#: ../../source/getting-started/installation.md:177
+msgid ""
+"If that returns cleanly, the graph parses, every bundle is venv-ready, "
+"and the sim launches. Continue with the [15-minute tour](quickstart.md)."
+msgstr ""
+"これがエラーなく終われば、グラフは正しく解析でき、すべてのバンドルの venv "
+"が準備でき、シミュレーションが起動します。[15分ツアー](quickstart.md) に進んでください。"
+
+#: ../../source/getting-started/installation.md:180
+msgid "Troubleshooting"
+msgstr "トラブルシューティング"
+
+#: ../../source/getting-started/installation.md:182
+msgid ""
+"**`uv sync` fails with \"does not appear to be a Python project\".** You "
+"cloned without `--recurse-submodules`. Run `git submodule update --init` "
+"inside `graph-as-policy/` — the lockfile references the vendored "
+"submodules even for engine-only installs. The side-by-side `open-robot-"
+"skills` checkout is required for the same reason."
+msgstr ""
+"**`uv sync` が \"does not appear to be a Python project\" で失敗する。** "
+"`--recurse-submodules` なしでクローンしています。`graph-as-policy/` の中で `git submodule"
+" update --init` "
+"を実行してください。エンジンだけをインストールする場合でも、ロックファイルは同梱のサブモジュールを参照します。隣に置く `open-robot-"
+"skills` のチェックアウトが必要なのも同じ理由です。"
+
+#: ../../source/getting-started/installation.md:188
+msgid ""
+"**`uv sync` fails with `Distribution not found at: file:///…/open-robot-"
+"skills`.** The side-by-side `open-robot-skills` checkout is missing or "
+"renamed — `[tool.uv.sources]` resolves it at `../open-robot-skills` "
+"relative to the engine repo. Clone it next to `graph-as-policy/` (see "
+"[Clone the two repos](#clone-the-two-repos)) and re-run `uv sync`."
+msgstr ""
+"**`uv sync` が `Distribution not found at: file:///…/open-robot-skills` "
+"で失敗する。** 隣に置くはずの `open-robot-skills` "
+"のチェックアウトがないか、名前が変わっています。`[tool.uv.sources]` はエンジンのリポジトリから見た `../open-"
+"robot-skills` で参照します。`graph-as-policy/` の隣にクローンし（[2つのリポジトリをクローンする"
+"](#clone-the-two-repos) を参照）、`uv sync` を再実行してください。"
+
+#: ../../source/getting-started/installation.md:194
+msgid ""
+"**pip downgraded numpy to 1.26.** That is SAM3's over-strict metadata "
+"pin. Reinstall numpy 2.x (`pip install \"numpy>=2\" --force-reinstall`); "
+"the measured release environment runs SAM3 on numpy 2.x. uv users are "
+"unaffected — the override is in both repos' `[tool.uv]` tables."
+msgstr ""
+"**pip が numpy を 1.26 にダウングレードした。** SAM3 のメタデータの過剰な固定が原因です。numpy 2.x "
+"を再インストールしてください（`pip install \"numpy>=2\" --force-"
+"reinstall`）。測定に使ったリリース環境では、SAM3 を numpy 2.x で動かしています。uv "
+"を使っている場合は影響ありません。上書き設定が両方のリポジトリの `[tool.uv]` テーブルにあります。"
+
+#: ../../source/getting-started/installation.md:200
+msgid ""
+"**Why is mujoco pinned to exactly 3.6.0?** The pin is physics-load-"
+"bearing: the measured success rates were taken on MuJoCo 3.6.0, and "
+"MuJoCo minor versions change contact dynamics enough to move grasp/drop "
+"success rates materially. Don't loosen it if you want results comparable "
+"to the published numbers."
+msgstr ""
+"**なぜ mujoco はちょうど 3.6.0 に固定されているのか？** この固定は物理挙動に関わるものです。測定した成功率は MuJoCo "
+"3.6.0 で得たもので、MuJoCo "
+"のマイナーバージョンが変わると接触のダイナミクスが変わり、把持や落下の成功率が大きく動きます。公開されている数値と比較できる結果がほしい場合は、固定を緩めないでください。"
+
+#: ../../source/getting-started/installation.md:206
+msgid ""
+"**CuRobo fails to build.** Check that `CUDA_HOME` points at a CUDA "
+"toolkit whose version matches your torch build's CUDA, and (pip only) "
+"that you passed `--no-build-isolation`."
+msgstr ""
+"**CuRobo のビルドに失敗する。** `CUDA_HOME` が、torch のビルドの CUDA と同じバージョンの CUDA "
+"ツールキットを指しているか確認してください。pip の場合は `--no-build-isolation` を付けたかも確認してください。"
+
+#: ../../source/getting-started/installation.md:210
+msgid "Next steps"
+msgstr "次のステップ"
+
+#: ../../source/getting-started/installation.md:212
+msgid "[The 15-minute tour](quickstart.md) — run a real rollout on LIBERO."
+msgstr "[15分ツアー](quickstart.md) — LIBERO で実際の実行を試します。"
+
+#: ../../source/getting-started/installation.md:213
+msgid ""
+"[Concepts](concepts.md) — the vocabulary: workflows, subgraphs, skills, "
+"tools."
+msgstr "[コンセプト](concepts.md) — 用語：ワークフロー、サブグラフ、スキル、ツール。"
+
+#: ../../source/getting-started/installation.md:214
+msgid ""
+"[Skill registries](../skills/registries.md) — how bundles are discovered "
+"and layered."
+msgstr "[スキルレジストリ](../skills/registries.md) — バンドルの検出と重ね合わせの仕組み。"
+

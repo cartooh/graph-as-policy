@@ -1,0 +1,273 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/steered-policy.md:1
+msgid "Steered Policy"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:4
+msgid ""
+"Requirements A CUDA GPU, the `quickstart` and `policy` extras, an "
+"[openpi](https://github.com/Physical-Intelligence/openpi) checkout at "
+"`$GAP_OPENPI_DIR` to serve the π0.5 LIBERO checkpoint, and a VLM "
+"credential for the perception and VLM-termination steps."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:10
+msgid ""
+"[examples/steered_policy](gh-engine:examples/steered_policy) contains two"
+" hybrid graphs that *steer* a learned VLA policy with geometric "
+"perception. The division of labor: OBB perception localizes the target — "
+"robust even on perturbed, out-of-distribution layouts — and a Cartesian "
+"approach pre-positions the end-effector safely **above** the object. Only"
+" then is control handed to the closed-loop VLA, which now starts from a "
+"pose close to its training distribution instead of from wherever a "
+"perturbed reset left it."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:18
+msgid ""
+"**`graph_loop/`** — the clean-all-items loop. `capture` records the "
+"episode-start arm pose; each iteration resets to it, perceives the next "
+"item (`perceiving-objects-oneshot` — a VLM answer of \"none\" cleanly "
+"ends the loop), approaches above its OBB, then the policy skill's `.run` "
+"tool (e.g. `pi05-libero.run`) picks *and places* the item, terminating "
+"when the commanded gripper completes a full open → close → open cycle."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:24
+msgid ""
+"**`graph_grasp/`** — VLA-grasp + geometric-place split. The policy does "
+"only the dexterous grasp (terminated by a VLM held-and-lifted check), "
+"then `place_above_basket.py` lifts straight up, transports high, descends"
+" over the basket OBB, and releases. The VLA does the grasp it generalizes"
+" well; a geometric skill does the precise placement it does not."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:30
+msgid ""
+"These graphs are also what the benchmark's `llm_plus_policy` mode runs at"
+" grid scale — see [Benchmark Grids](benchmark.md#policy-modes)."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:33
+msgid "Run it"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:39
+msgid ""
+"Serve a policy first. `gap policy serve` spawns the preset's server "
+"command and blocks until Ctrl-C; the first run downloads the checkpoint "
+"(which is why the default startup timeout is 900 s):"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:47
+msgid ""
+"Then run a graph. The workflows carry a `{{policy_id}}` placeholder that "
+"the benchmark harness materializes per cell; for a standalone run, "
+"template it first (for example, sed the placeholder in `workflow.json` to"
+" a policy-skill name such as `pi05-libero`, which forms the "
+"`pi05-libero.run` tool) and pass any remaining inputs with `--inputs`. "
+"The launcher auto-boots the named skill's preset server, so the explicit "
+"`gap policy serve` above is only needed when you want to share one server"
+" across runs:"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:60
+msgid ""
+"See [Policies](../benchmarks/policies.md) for the full policy-serving "
+"guide, including the per-checkpoint policy skills, custom checkpoints, "
+"and the `policies:` overrides that point a skill at an external websocket"
+" server."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:64
+msgid "Graph anatomy"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:66
+msgid "`graph_loop`'s top level is a five-node loop with two end nodes:"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:75
+msgid ""
+"`capture` records the episode-start joint configuration "
+"(`observe.arm_states.0.joint_state`) so every iteration's `reset` returns"
+" the arm to the same in-distribution starting pose "
+"(`robot.move_to_joints` with `tolerance: 0.005`, `max_steps: 800`, after "
+"`robot.open_gripper` with `settle_steps: 20`)."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:80
+msgid ""
+"`target` runs the `perceiving-objects-oneshot` skill: one DINO detection "
+"pass, a letter-labeled set-of-marks overlay, one `vlm.query`, then SAM "
+"segmentation and `geometry.filter_and_compute_obb`. Any failure — or the "
+"VLM answering \"none\" — routes to the subgraph's `on_error: "
+"\"not_found\"` exit, which the top level maps to `done`. **The error exit"
+" encodes loop success**: no items left means the table is clean."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:86
+msgid ""
+"`abort` is an end node with a `recovery` tool list (`robot.open_gripper` "
+"with `settle_steps: 40`) so a failed run never ends holding an object."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:90
+msgid "The policy node"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:92
+msgid ""
+"The `run` subgraph declares a graph-scoped `ObservationStream` input and "
+"calls the policy skill's `.run` tool. The template carries a "
+"`{{policy_id}}` placeholder that the harness substitutes with a "
+"policy-**skill** name (e.g. `pi05-libero`) to form the concrete tool — "
+"the skill owns its model, so there is **no `policy_id` input**:"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:117
+msgid ""
+"Three termination mechanisms are available, checked while the loop "
+"replans every `replan_every` steps up to `max_windows` windows:"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:3
+msgid "Mechanism"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:3
+msgid "Trigger"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:3
+msgid "`gripper_cycle_termination: true`"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:3
+msgid ""
+"the commanded gripper completes one open → close → open grasp/release "
+"cycle"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:3
+msgid "`termination_prompt: \"...\"`"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:3
+msgid ""
+"a VLM, queried every `term_period` windows on camera `vlm_camera`, "
+"answers yes"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:3
+msgid "`max_windows`"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:3
+msgid "hard budget exhausted"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:126
+msgid ""
+"`graph_grasp` uses the VLM mechanism for its grasp stage — "
+"`termination_prompt: \"Is the object held in the gripper and lifted off "
+"the surface?\"` — because a dedicated gripper-*grasp* detector "
+"(`gripper_grasp_termination`) existed only on a dev branch; the ported "
+"engine exposes cycle detection, VLM termination, and `max_windows`."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:132
+msgid "Hand-off tuning"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:134
+msgid ""
+"The scripts encode hard-won rules for keeping the VLA in-distribution at "
+"hand-off; their docstrings carry the full rationale."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:137
+msgid "`approach_above_target.py` (identical in both graphs):"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:139
+msgid ""
+"**Preserve the current end-effector rotation.** Forcing a top-down "
+"quaternion pushes the π0.5 proprio state out of distribution; the policy "
+"was trained from the env's natural reset rotation."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:142
+msgid ""
+"**Approach height** is `max(obb_top + 0.12, 0.30)` — above the perturbed "
+"object, within the reachable envelope."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:144
+msgid ""
+"**Let the move settle**: `move_tolerance: 0.003` with `move_max_steps: "
+"400`. The `go_to_pose` defaults (0.01 rad tolerance, 120 steps) stop "
+"early at ~0.009 rad, leaving the rotation a few degrees off the commanded"
+" one and drifting the hand-off proprio."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:149
+msgid "`place_above_basket.py` (`graph_grasp` only):"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:151
+msgid ""
+"**Lift straight up first** — keep the grasp XY, raise Z. A combined "
+"lift+translate drags the held item low across the floor and through other"
+" items."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:154
+msgid ""
+"Transport at `max(lift_z=0.40, basket_top + 0.25)`, descend to "
+"`basket_top + 0.10`, then `robot.open_gripper` with `settle_steps: 40`."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:157
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:159
+msgid ""
+"[Policies](../benchmarks/policies.md) — serving presets, custom "
+"`start_cmd` servers, and the policy registry."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:161
+msgid ""
+"[Benchmark Grids](benchmark.md) — running these graphs as the "
+"`llm_plus_policy` / `policy_only` benchmark modes."
+msgstr ""
+
+#: ../../source/examples/steered-policy.md:163
+msgid ""
+"[Collect and Train](collect-and-train.md) — train the policy these graphs"
+" steer, from data collected by a GaP graph."
+msgstr ""
+

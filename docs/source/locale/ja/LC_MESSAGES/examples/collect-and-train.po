@@ -1,0 +1,250 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/collect-and-train.md:1
+msgid "Collect and Train"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:4
+msgid ""
+"Requirements A CUDA GPU with `MUJOCO_GL=egl`, the `quickstart` and "
+"`policy` extras, and a VLM credential (the collection graph's perception "
+"uses one). Training itself happens outside GaP with your framework of "
+"choice."
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:9
+msgid ""
+"[examples/collect_and_train](gh-engine:examples/collect_and_train) closes"
+" the data loop: a verified GaP graph acts as a **scripted expert**, its "
+"rollouts become a demonstration dataset, an external recipe trains a VLA "
+"policy on them, and the trained policy comes back into GaP as its own "
+"**policy-skill** node (like the shipped `pi05-libero` / `molmoact-libero`"
+" skills) — steered by the same perception that collected the data "
+"([Steered Policy](steered-policy.md))."
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:16
+msgid ""
+"The whole example is one script, [collect.py](gh-"
+"engine:examples/collect_and_train/collect.py), plus the engine's "
+"`gap.connector.collector.DataCollector`."
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:20
+msgid "1. Collect demonstrations"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "Flag"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "Default"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "`--episodes`"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "`25`"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "number of rollouts to record"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "`--out`"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "`demos.hdf5`"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "output HDF5 file"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "`--graph`"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "`examples/libero_quickstart/graph`"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "the expert graph to execute"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "`--skills`"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "auto-discovered"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "open-robot-skills checkout path"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "`--suite`"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "`libero_object_all_variance`"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "LIBERO suite"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "`--task`"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "`0`"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:3
+msgid "task id within the suite"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:38
+msgid "The script is short enough to read in full — the core loop is:"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:58
+msgid ""
+"`DataCollector` hooks the connector's step-callback seam, so while an "
+"episode is open it records one synchronized row per control step — no "
+"changes to the graph or the executor. Each episode resets to a fresh "
+"**baked** variation seed (deterministic initial states, not RNG), runs "
+"the expert graph under [checkpoint warnings](../running/checkpoints.md), "
+"and tags the episode with the simulator's own success verdict from "
+"`conn.check_success()`."
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:65
+msgid "2. The HDF5 dataset"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:67
+msgid "`DataCollector` writes a flat, append-only layout:"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:79
+msgid ""
+"This maps 1:1 onto a LeRobot dataset: `/observations/<camera>_rgb` "
+"becomes `observation.images.<camera>`, `/observations/state` becomes "
+"`observation.state`, `/actions` becomes `action`, and `episode_index` / "
+"`frame_index` columns are derived by binning row indices with "
+"`/episode_ends`."
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:85
+msgid "3. Convert and train (external)"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:87
+msgid ""
+"Convert with a small custom LeRobot adapter over the layout above, "
+"**filter to `episode_success == True` episodes**, then train with your "
+"recipe of choice — e.g. [LeRobot](https://github.com/huggingface/lerobot)"
+" ACT/diffusion baselines, or [openpi](https://github.com/Physical-"
+"Intelligence/openpi) fine-tuning (`pi05` configs). GaP takes no position "
+"on the trainer: it only needs the result behind a websocket policy "
+"server."
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:95
+msgid ""
+"The collection script prints `kept` (successful episodes) as it runs. "
+"Because the expert graph is verified and the simulator scores every "
+"episode, filtering to successes is a one-liner at conversion time rather "
+"than a manual review pass."
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:101
+msgid "4. Serve and run the trained policy"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:103
+msgid ""
+"A shipped policy skill auto-boots its preset, so a steered graph "
+"referencing `pi05-libero` / `molmoact-libero` needs nothing extra; to run"
+" one server by hand:"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:111
+#, python-brace-format
+msgid ""
+"For your own checkpoint, the cleanest path is to package it as its own "
+"policy-skill bundle (subclass `gap.runtime.policy_skill.PolicyLoopSkill` "
+"with its own preset). For a quick one-off, reference it from the graph by"
+" a name and override that name in the config's `policies:` block with a "
+"`start_cmd` that carries a `{port}` placeholder:"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:123
+msgid "Then run it inside a steered graph:"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:130
+msgid ""
+"The steered graph hovers above the perceived object and hands control to "
+"your policy — and the hand-off pose matches the distribution this "
+"collection script produced, because both use the same OBB perception and "
+"approach."
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:134
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:136
+msgid ""
+"[Steered Policy](steered-policy.md) — the hybrid graphs that run the "
+"trained policy, and their hand-off tuning."
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:138
+msgid ""
+"[Policies](../benchmarks/policies.md) — serving presets, custom servers, "
+"and the policy registry."
+msgstr ""
+
+#: ../../source/examples/collect-and-train.md:140
+msgid ""
+"[Benchmark Grids](benchmark.md) — score the trained policy as the "
+"`policy_only` / `llm_plus_policy` benchmark modes."
+msgstr ""
+

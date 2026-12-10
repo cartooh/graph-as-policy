@@ -1,0 +1,262 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/benchmark.md:1
+msgid "Benchmark Grids"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:4
+msgid ""
+"Requirements A CUDA GPU with `MUJOCO_GL=egl` for headless rendering, the "
+"`grocery` extra (the benchmark families plan with CuRobo), and an LLM "
+"credential for code generation (`OPENROUTER_API_KEY`, or Vertex via the "
+"config's `llm:` block). The policy modes additionally need a running "
+"policy server."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:10
+msgid ""
+"[examples/benchmark](gh-engine:examples/benchmark) collects ready-to-run "
+"configs for `gap benchmark`, from a one-cell sanity check to the release "
+"acceptance gate. The harness expands a config into a grid of cells "
+"(`modes × families × variations`, times the policy axis for the policy "
+"modes), runs each cell's `task_ids × seeds` trials (generate and/or "
+"execute), and writes `summary.json` / `summary.tsv` plus collated videos "
+"under the config's `output_dir`."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:18
+msgid ""
+"This page tours the example configs; "
+"[Benchmarking](../benchmarks/benchmarking.md) is the full guide and "
+"[Benchmark Config](../reference/benchmark-config.md) the key-by-key "
+"reference."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:22
+msgid "Run it"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:3
+msgid "Config"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:3
+msgid "What it is"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:3
+msgid "[smoke.yaml](gh-engine:examples/benchmark/smoke.yaml)"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:3
+msgid "1 family × 1 variation × 1 mode × 1 task × 1 seed sanity check"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:3
+msgid "[posvar.yaml](gh-engine:examples/benchmark/posvar.yaml)"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:3
+msgid "the LIBERO-PosVar variation × mode ablation grid"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:3
+msgid ""
+"[grocery_acceptance_smoke.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance_smoke.yaml)"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:3
+msgid "the gate's 20-trial smoke (tasks 0–1 × 10 trials)"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:3
+msgid ""
+"[grocery_acceptance.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance.yaml)"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:3
+msgid ""
+"**the release gate**: the full acceptance grid, gated by the config's "
+"`gate_threshold`"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:37
+msgid "Two config shapes"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:39
+msgid ""
+"**Grid mode** — a `benchmark:` block declares the axes, and the harness "
+"takes their cross product. `smoke.yaml` is the minimal case:"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:62
+msgid ""
+"**Suites mode** — no `benchmark:` block; each top-level `suites:` entry "
+"is one cell, and all cells launch concurrently with a per-suite "
+"`num_workers` bound. The acceptance gate uses this shape — see [Grocery "
+"Fulfillment](grocery-fulfillment.md#config-anatomy) for its anatomy."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:67
+msgid ""
+"In both shapes, `skills:` may be omitted entirely: the harness auto-"
+"discovers the open-robot-skills checkout via `$GAP_SKILLS_PATH` or a "
+"checkout next to the GaP repo. Explicit relative paths resolve against "
+"the config file's directory."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:72
+msgid "Gate semantics"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:78
+msgid ""
+"`--gate` exits non-zero when the overall `success_rate` lands below the "
+"config's `gate_threshold` (default 0.90), when any cell errored, or when "
+"no trial ran — wire it into CI or a release checklist as-is."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:81
+msgid ""
+"`--resume` reuses the latest run directory, skips cells whose results "
+"already exist, and rebuilds the merged summary — a 500-trial run survives"
+" interruptions."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:84
+msgid ""
+"`--families` / `--modes` restrict a grid-mode config from the command "
+"line (passing them with a suites-mode config is an error); `--output-dir`"
+" overrides the config's output directory."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:88
+msgid ""
+"Each cell's trials run in parallel worker processes. Spread EGL rendering"
+" across GPUs with `GAP_MUJOCO_EGL_DEVICES=0,1,2` (workers round-robin "
+"across the listed devices) and cap concurrency with the config's "
+"`num_workers` keys."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:92
+msgid "Policy modes"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:94
+msgid ""
+"`posvar.yaml` sweeps three modes over the PosVar variations (`pos_var`, "
+"`permutation`, `basket_swap`, `all`), 10 tasks × 50 seeds each:"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:97
+msgid "`llm_generation` — generated graphs only."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:98
+msgid ""
+"`llm_plus_policy` — a steered hybrid graph that hands off to a VLA "
+"([Steered Policy](steered-policy.md))."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:100
+msgid "`policy_only` — the bare VLA baseline."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:102
+msgid ""
+"The policy modes run a policy **skill** (`pi05-libero` or `molmoact-"
+"libero`), whose preset server the workers auto-boot. To instead share one"
+" **external** server across all workers — the setup below — run it "
+"yourself and override the skill's recipe with a `url:`; the harness then "
+"preflights that websocket and never owns its lifecycle:"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:112
+msgid ""
+"The config overrides the `pi05-libero` skill's serving recipe to point at"
+" that external server (the override key must equal the skill name), with "
+"per-mode worker overrides:"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:136
+msgid ""
+"Point each mode's `workflow_dir` at the graph template you want it to run"
+" — for example [examples/steered_policy/graph_loop](gh-"
+"engine:examples/steered_policy/graph_loop), whose `{{policy_id}}.run` "
+"tool placeholder the harness materializes per cell (substituting the "
+"policy-skill name). The policy modes are throttled to fewer workers than "
+"`llm_generation` because every worker shares one inference endpoint. See "
+"[Policies](../benchmarks/policies.md) for the full policy-serving guide."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:144
+msgid "Reading results"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:151
+msgid ""
+"`summary.tsv` is the human-readable table; the path is printed at the end"
+" of every run."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:153
+msgid ""
+"`summary.json` carries the same data programmatically: the grid echo, the"
+" full per-cell records (with per-task success and completion rates), and "
+"the mode × variation pivot matrix."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:156
+msgid ""
+"With `record_video: true`, per-trial videos are collated into the run "
+"dir's `videos/` folder; open them from disk. `gap viz` browses traces and"
+" image assets — see [Traces](../running/traces.md)."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:160
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/examples/benchmark.md:162
+msgid ""
+"[Benchmarking](../benchmarks/benchmarking.md) — the full harness guide: "
+"modes, families, variations, and output layout."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:164
+msgid "[Benchmark Config](../reference/benchmark-config.md) — every config key."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:165
+msgid ""
+"[Grocery Fulfillment](grocery-fulfillment.md) — what the acceptance "
+"family actually does, with a checked-in generated graph."
+msgstr ""
+
+#: ../../source/examples/benchmark.md:167
+msgid "[Policies](../benchmarks/policies.md) — serving VLAs for the policy modes."
+msgstr ""
+

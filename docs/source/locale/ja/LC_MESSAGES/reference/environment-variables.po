@@ -1,0 +1,906 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/reference/environment-variables.md:1
+msgid "Environment Variables"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:3
+msgid ""
+"This page lists every environment variable the GaP engine and the open-"
+"robot-skills bundles read, grouped by subsystem. Variables are optional "
+"unless marked required; \"unset\" means the documented in-code default "
+"applies."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:9
+msgid ""
+"Explicit function arguments and config-file values beat environment "
+"variables throughout GaP. Use env vars for per-shell or per-worker "
+"configuration; use config files for anything you want recorded with a "
+"run."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:15
+msgid "Engine runtime"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:17
+msgid ""
+"Read by the executor and skill-registry resolution "
+"([Execution](../running/execution.md), [Executor "
+"semantics](executor.md))."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+#: ../../source/reference/environment-variables.md:83
+msgid "Variable"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+#: ../../source/reference/environment-variables.md:83
+msgid "Type / default"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+#: ../../source/reference/environment-variables.md:83
+msgid "Effect"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_TRACE_DIR`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "path; default: the workflow directory"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Trace output directory when no `trace_dir` argument is given to "
+"`gap.execute()` / `WorkflowExecutor`. `gap run` passes `--trace-dir` "
+"explicitly (default `outputs/run_<timestamp>`), so this mostly matters "
+"for programmatic runs. See [Traces](../running/traces.md)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_ITERATION_CAP`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "int; default `10000`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Super-step (node-visit) cap per execution. Exceeding it raises "
+"`PipelineError` (\"possible runaway loop\"). Overridable per-executor via"
+" `node_visit_cap`."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_PARALLEL_CANCEL_GRACE_S`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "float; default `2.0`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Seconds a streaming node gets to honor its `CancelToken` at scope "
+"teardown before the executor force-cancels its future."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_OBSERVATION_STREAM_HZ`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "float; default `10.0`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Poll rate of the graph-scoped observation stream. Precedence: "
+"`workflow.meta.observation_stream_hz` > this variable > the executor's "
+"`observation_hz` argument."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_TRACE_STREAM_SAMPLE_N`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "int; default `1`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Persist every Nth observation-stream read into the trace's "
+"`stream_reads/` records. `0` disables stream-read recording entirely. See"
+" [Traces](../running/traces.md)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_SKILLS_PATH`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`os.pathsep`-separated paths; default: unset"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Skill-registry roots, precedence-ordered. A **full override**: when set, "
+"project/user config and the auto-discovered sibling checkout are skipped."
+" Every entry must be a valid skills checkout (a directory with a `tools/`"
+" or `skills/` bundle root) or resolution fails loudly. See "
+"[Registries](../skills/registries.md)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_PARALLEL_INPROC`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`1`; default: unset"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"With `num_workers <= 1`, runs benchmark trials **in-process** instead of "
+"spawning worker processes. Debug/test hook only — production always "
+"spawns, because in-process cells share one GPU, one GIL, and one set of "
+"guard counters. See [Benchmarking](../benchmarks/benchmarking.md)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:31
+msgid "Safety guards"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:33
+msgid ""
+"Call-count caps for guard-tagged tools (`perception`, `planning`, "
+"`sim_step` — see [Connector tools](connector-tools.md#guard-tags)). Unset"
+" means **unlimited**. Per-workflow `gap.tools.guards.set_limits()` "
+"overrides take priority over the environment; the benchmark harness sets "
+"its `safety_limits:` config block this way per trial. Counters reset at "
+"the start of each `execute()`; a violation raises `GuardLimitExceeded` (a"
+" `BaseException` — not catchable with `except Exception`)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_MAX_PERCEPTION_CALLS`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "int; default: unlimited"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "Cap on `perception`-tagged tool calls per execution."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_MAX_PLANNING_CALLS`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Cap on `planning`-tagged tool calls (e.g. `robot.solve_ik`, curobo "
+"planners)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_MAX_SIM_STEPS`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Cap on `sim_step`-tagged tool calls (all motion tools, `sim.step`, "
+"`sim.apply_policy_action`)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:47
+msgid "Generation and LLM providers"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:49
+msgid ""
+"Read by `gap generate` and the agent pipeline "
+"([Generation](../authoring/generation.md), [LLM providers](../authoring"
+"/llm-providers.md))."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_LLM_CACHE_DIR`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "path; default: unset (caching disabled)"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Disk cache for LLM completions during generation. Keyed by provider + "
+"model + generation knobs + prompt; only correct for deterministic "
+"(temperature-0) calls."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_LLM_NO_CACHE`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`1`/`true`/`yes`/`on`; default: unset"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "Bypass the prompt cache even when a cache dir is configured."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`OPENROUTER_API_KEY`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+#: ../../source/reference/environment-variables.md:83
+msgid "string"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"API key for the default `openrouter` provider (OpenRouter's OpenAI-"
+"compatible chat-completions API). Custom OpenAI-compatible `endpoint:` "
+"configs (e.g. local vLLM) may not need it. Probed by `gap check`."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_REGION`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "strings"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Vertex AI project and region. The benchmark launcher exports them into "
+"spawned workers from the config's `llm.project_id` / `llm.region` so "
+"worker-side SDK clients can authenticate."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GOOGLE_APPLICATION_CREDENTIALS`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+#: ../../source/reference/environment-variables.md:83
+msgid "path"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Explicit Application Default Credentials file for the `vertex` provider; "
+"checked first by the `gap check` credential probe."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`CLOUDSDK_CONFIG`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "path; default: `~/.config/gcloud`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Where `gap check` looks for the gcloud ADC file "
+"(`<dir>/application_default_credentials.json`) when "
+"`GOOGLE_APPLICATION_CREDENTIALS` is unset."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:62
+msgid ""
+"The launcher also forwards a config-file `llm.api_key` into the "
+"`OPENROUTER_API_KEY` variable for spawned benchmark workers, since "
+"config-derived values would not otherwise survive the process spawn."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:66
+msgid "Simulation and environments"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:68
+msgid ""
+"Read by the env layer and the parallel benchmark workers "
+"([Environments](../running/environments.md), [Connectors](../real-"
+"robots/connectors.md))."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`MUJOCO_GL`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "string; workers default to `egl`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"MuJoCo rendering backend. Spawned benchmark workers `setdefault` it to "
+"`egl` (headless GPU rendering); for interactive headless runs set "
+"`MUJOCO_GL=egl` yourself. See [Installation](../getting-"
+"started/installation.md)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_MUJOCO_EGL_DEVICES`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "comma-separated GPU ids; default: unset"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+#, python-format
+msgid ""
+"Round-robins benchmark workers across GPUs: worker *i* gets "
+"`devices[(offset + i) % len]`. E.g. `GAP_MUJOCO_EGL_DEVICES=1,2,3` keeps "
+"GPU 0 free for a co-tenant model server."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_LIBERO_JOINT_MOTION_MODE`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`teleport` | `closed_loop`; default `teleport`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"LIBERO joint-motion mode: `teleport` writes qpos directly with a short "
+"settle (fast, pure-graph workflows); `closed_loop` tracks targets through"
+" physics (mixed policy/graph workflows). Unknown values warn and fall "
+"back to `teleport`. Benchmark workers **overwrite** this per process: "
+"`closed_loop` when the run uses policies, else `teleport`."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_LIBERO_PERTURBED`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+#: ../../source/reference/environment-variables.md:83
+msgid "`1`/`true`/`yes`; default: unset"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Opt into the perturbed LIBERO variant (scripted moving basket) for envs "
+"built without an explicit `perturbed=` kwarg."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_VAB_ROOT`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "path; default: `<repo>/third_party/Variational-Automation-Benchmark`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "Location of the vab LIBERO fork (variance/packing suites)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_LIBERO_PRO_ROOT`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "path; default: `<repo>/third_party/LIBERO-PRO`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "Location of the LIBERO-PRO fork (classic suites)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_UR_URDF`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "path; default: unset (`ur5e_description`)"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "UR URDF used for forward kinematics in the UR+ZED connector."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "`GAP_UR_ZED_CALIB`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid "path to a 4×4 camera→wrist `.npy`; default: unset"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:8
+msgid ""
+"Hand-eye calibration for the UR+ZED connector. Missing calibration "
+"degrades **silently to identity** (warning only) — camera poses then "
+"equal the wrist pose."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:84
+msgid "Two variables in this area are **set by GaP itself**, not by you:"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:86
+msgid ""
+"Spawned benchmark workers export `CUDA_VISIBLE_DEVICES` and "
+"`MUJOCO_EGL_DEVICE_ID` to their assigned GPU id from "
+"`GAP_MUJOCO_EGL_DEVICES`, pinning the whole stack (torch, curobo, EGL) to"
+" one physical device. Don't set these manually for benchmark runs."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:90
+msgid ""
+"`gap.envs.loader` sets `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` (a "
+"`setdefault`) to keep torch ≥ 2.6 loading the LIBERO init-state pickles."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:95
+msgid "Fast execution mode (LIBERO sim)"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:97
+msgid ""
+"Execution-speed optimizations for the LIBERO connector/env, all resolved "
+"in one place (`gap/env_config.py`) and each validated to preserve task "
+"success on the grocery pick-and-place. Fast mode is **on by default** — "
+"set **`GAP_FAST=0`** to restore the conservative (legacy) path. Any "
+"individual flag explicitly set in the environment still **wins** over the"
+" unified default — so you can keep fast mode on and selectively turn one "
+"thing back off, e.g. `GAP_CUROBO_CUDA_GRAPH=0 gap run ...`."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_FAST`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "bool; **default on**"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "—"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Unified switch, **on by default**: streaming + no-motion-render + cuRobo "
+"CUDA graph. Set `GAP_FAST=0` to restore the legacy path. (The OSC servo "
+"is intentionally **excluded** — safe only for free-space legs, so opt in "
+"separately.) The individual flags below override it."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_LIBERO_STREAM`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "bool; default **on**"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "on"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Follow a planned joint trajectory with a continuous path-following servo "
+"(no per-waypoint convergence + settle). `0` restores the legacy per-"
+"waypoint tracking."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_LIBERO_STREAM_MAX_STEP_FRAC`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "float `[0.05, 1.0]`; default `1.0`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`1.0`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Per-tick joint-step clamp as a fraction of the joint controller's "
+"`output_max`. Lower it to be gentler on a carried payload, at some speed "
+"cost."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_LIBERO_SERVO`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "bool; default **off**"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "off (opt-in)"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"OSC Cartesian servo on `go_to_pose_cartesian` legs — the policy's own "
+"actuator (no IK/planning). **Not enabled by `GAP_FAST`**: safe for free-"
+"space transport legs (grocery_fulfillment) but degrades cluttered grasp "
+"legs (grocery_packing, where it stalls near the object). On stall it "
+"restores the pre-servo joint config and falls back to the cuRobo linear "
+"plan."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_LIBERO_MOTION_RENDER`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "off"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Whether to render the cameras during motion segments. `0` skips the per-"
+"step offscreen render (faster); cameras are restored + refreshed before "
+"the next perception read."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_CUROBO_CUDA_GRAPH`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Capture cuRobo's v0.8 pose planner into a CUDA graph — ~8× faster warm "
+"plans after a one-time capture. Biggest win at batch scale; only valid "
+"when the collision world is fixed across plans (e.g. the free-space "
+"`world=off` IK path)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:114
+msgid "Policies"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_OPENPI_DIR`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Your openpi (or MolmoAct-flavored openpi) checkout. The built-in policy "
+"presets (`pi05-libero`, `molmoact-libero`) expand `$GAP_OPENPI_DIR` in "
+"their server start commands. See [Policies](../benchmarks/policies.md)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:120
+msgid "Perception bundles (open-robot-skills)"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:122
+msgid ""
+"Read by bundle code at import or call time; each bundle's `SKILL.md` "
+"declares its requirements, surfaced by `gap check`. See the [Tool "
+"catalog](../skills/tool-catalog.md)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:126
+msgid "vlm bundle"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_VLM_PROVIDER`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`openrouter` | `vertex`; default `openrouter`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "Which backend `vlm.query` / `vlm.query_yes_no` use."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_VLM_MODEL`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "string; default: `gemini-3.1-flash-lite-preview`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Model name. OpenRouter accepts Gemini slugs with or without the `google/`"
+" prefix."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_VLM_BASE_URL`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "URL; default: `https://openrouter.ai/api/v1`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"OpenAI-compatible chat-completions endpoint for the `openrouter` "
+"provider; point it at any other such server, e.g. a local vLLM at "
+"`http://localhost:8000/v1`."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_VLM_API_KEY`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "string; default: unset"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"API key for the `openrouter` provider (the VLM bundle also accepts "
+"`OPENROUTER_API_KEY`); omitted when unset — local servers usually don't "
+"need it."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_VLM_PROJECT_ID`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "Vertex project for the `vertex` provider."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_VLM_REGION`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "string; default `global`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "Vertex region for the `vertex` provider."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:137
+msgid "Other perception bundles"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_SAM3_DEVICE`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "torch device; default `cuda`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "Device for the SAM3 image model and video tracker."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_DINO_DEVICE`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "Device for Grounding DINO."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_DINO_MODEL`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "HF model id; default `IDEA-Research/grounding-dino-base`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "Grounding DINO checkpoint."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_GEMINI_ER_MODEL`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "string; default `gemini-robotics-er-1.5-preview`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "Model for `gemini-er.detect`."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GOOGLE_API_KEY` / `GEMINI_API_KEY`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"API key for the gemini-er bundle, via the google-genai SDK's default "
+"resolution (either works)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_MOLMO_BASE_URL`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "URL; **required** for the molmo bundle"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Molmo has no hosted API — point this at a self-hosted vLLM server's "
+"OpenAI-compatible endpoint, e.g. `http://127.0.0.1:8122/v1`."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_MOLMO_MODEL`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "string; default `allenai/Molmo2-8B`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "Model name served at `GAP_MOLMO_BASE_URL`."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_PERCEPTION_CACHE`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`1` (default) or `0`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Disk cache for the `perceiving-objects` skill: a hit on identical camera "
+"frames + args short-circuits the whole DINO + VLM + SAM pipeline. Set `0`"
+" to disable."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_PERCEPTION_CACHE_DIR`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "path; default: `<skills checkout>/.llm_cache/perceiving-objects`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "Where that cache lives — per-checkout by default, easy to wipe."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`GAP_DECIDE_TRUST_ENV`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"`perceiving-next-item`'s loop router: trust the simulator's "
+"`task_completed` as an immediate loop exit. Off by default — the loop "
+"terminates on its unprivileged VLM completion check + no-progress guard; "
+"opt in on benchmarks where the env's task *is* the instruction to skip "
+"the final verification pass."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:152
+msgid "Miscellaneous"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`HF_TOKEN`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Hugging Face access token for gated model repos, used when bundle weights"
+" download from the Hub. Weights download lazily on first model call; `gap"
+" skills check --download` runs per-bundle `prefetch()` hooks where a "
+"bundle defines one. See [Installation](../getting-"
+"started/installation.md)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`CUDA_HOME`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Required when installing the curobo extra (`pip install -e \"open-robot-"
+"skills[curobo]\" --no-build-isolation`) — cuRobo JIT-compiles CUDA "
+"kernels against your toolkit."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`NO_COLOR`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "any non-empty value"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Disables colored graph rendering in `gap generate` output (color is also "
+"auto-disabled when stdout is not a TTY)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "`CC`"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid "compiler path"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:83
+msgid ""
+"Used by Triton to JIT-compile the SAM3 video tracker's NMS kernels. The "
+"sam3 bundle repairs a missing or stale `CC` automatically, falling back "
+"to the first existing `gcc`/`clang`."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:161
+msgid "Related pages"
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:163
+msgid "[CLI reference](cli.md) — flags that override these variables per command."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:165
+msgid ""
+"[Registries](../skills/registries.md) — full `GAP_SKILLS_PATH` resolution"
+" order."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:167
+msgid ""
+"[Benchmark config](benchmark-config.md) — config-file counterparts "
+"(`safety_limits:`, `llm:`, `policies:`)."
+msgstr ""
+
+#: ../../source/reference/environment-variables.md:169
+msgid "[FAQ](faq.md) — common misconfiguration symptoms."
+msgstr ""
+

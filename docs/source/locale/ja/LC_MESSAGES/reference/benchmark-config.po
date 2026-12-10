@@ -1,0 +1,1184 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/reference/benchmark-config.md:1
+msgid "Benchmark Config Reference"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:3
+msgid ""
+"A benchmark YAML is a **standalone pipeline config** plus, optionally, a "
+"`benchmark:` block. The loader parses the file twice: once as the shared "
+"pipeline config (`task:` / `skills:` / `llm:` / `policies:` / `trials:` "
+"…) and once for the `benchmark:` block, whose presence selects the shape:"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:8
+msgid ""
+"**Grid mode** — `benchmark:` present: sweep `modes × (family, variation) "
+"× policies` cells."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:10
+msgid ""
+"**Suites mode** — no `benchmark:` block: the pipeline's own `suites:` "
+"list is the cell axis."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:13
+msgid ""
+"A YAML with neither a `benchmark:` block nor a `suites:` list raises at "
+"load. For semantics (gating, resume, outputs, GPU spread) see the "
+"[benchmarking guide](../benchmarks/benchmarking.md); for the checked-in "
+"configs see [examples/benchmark](gh-engine:examples/benchmark)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:19
+msgid ""
+"`base:` YAML inheritance is **rejected** with an error — inline every "
+"key. Benchmark YAMLs must be standalone."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:23
+msgid "Shared pipeline keys"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:25
+msgid "These keys apply to both shapes."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:27
+msgid "`task`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "Key"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "Type"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "Default"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "Notes"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "str"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "`\"\"`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid ""
+"The sentinel `\"auto\"` resolves per-task language prompts from LIBERO "
+"suite metadata. Grid cells force `task: \"auto\"` internally regardless."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:33
+msgid "`skills`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "path or list of paths"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "auto-discovered"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#, python-brace-format
+msgid ""
+"Skill registry root(s) the codegen registries are built from. `${VAR}` "
+"env interpolation is applied; relative paths resolve against the YAML's "
+"directory; each path must exist (else `ValueError`). When omitted, "
+"registries are resolved from `$GAP_SKILLS_PATH`, project/user config, or "
+"an `open-robot-skills` checkout next to the GaP repo — see "
+"[Registries](../skills/registries.md)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:39
+msgid "`llm`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:41
+msgid ""
+"The LLM used for graph codegen (`llm_generation` mode and suites mode). "
+"See [LLM providers](../authoring/llm-providers.md)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`llm.provider`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`openrouter`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`openrouter` | `vertex`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`llm.model`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`gemini-3.1-flash-lite-preview` (openrouter)"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "**Required** for `vertex` — omitting it raises `ValueError`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`llm.endpoint`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "null"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid ""
+"OpenAI-compatible base URL or full `/chat/completions` URL; set it to "
+"reach a local vLLM or other OpenAI-compatible server."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`llm.api_key`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Falls back to `OPENROUTER_API_KEY`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`llm.project_id`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "GCP project (vertex)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`llm.region`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "null (`\"global\"` at call time)"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Vertex region."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`llm.temperature`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "float"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`0.7`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Silently omitted for models that reject sampling params."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`llm.max_tokens`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "int"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`20480`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`llm.max_concurrent_requests`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`4`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Per-event-loop semaphore."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`llm.cache_dir`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "path"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Disk LLM response cache (also `GAP_LLM_CACHE_DIR`)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:57
+msgid "`gate_threshold`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "`0.90`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid ""
+"Acceptance bar for `--gate`: pooled success rate must reach it, with no "
+"errored cell and at least one trial."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:63
+msgid ""
+"Placement rules: suites-mode configs put `gate_threshold` at the **top "
+"level**; grid configs put it inside the `benchmark:` block. Both "
+"placements are accepted everywhere — when both are present, the "
+"`benchmark:` block value wins."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:68
+msgid "`policies`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:70
+msgid ""
+"A learned policy is a **skill** (e.g. `pi05-libero`, `molmoact-libero`); "
+"the launcher auto-boots its preset server when a workflow references it, "
+"so the `policies:` block is **optional**. You only add an entry to "
+"**override** how a skill is served, and the entry **key must equal the "
+"skill name**. Each entry is **exactly one** of external, managed, or "
+"preset, and is referenced by the `policy_id` axis (`benchmark.policies` /"
+" `mode_overrides.<mode>.policy_id`), whose values are policy-skill names:"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`policies.<id>.url`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid ""
+"External server, e.g. `ws://host:port` (`wss://` and bare `host:port` "
+"also accepted; the port is required). The harness never starts or stops "
+"it; grid mode preflight-probes it with a 5 s websocket handshake when the"
+" id is named in `benchmark.policies` or a "
+"`mode_overrides.<mode>.policy_id`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`policies.<id>.start_cmd`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#, python-brace-format
+msgid ""
+"Managed server. The `{port}` placeholder is substituted with an OS-"
+"allocated free port; the command runs via the shell in its own process "
+"group and must open `127.0.0.1:{port}` within "
+"`policy_manager.startup_timeout_s`. Torn down (SIGTERM, then SIGKILL "
+"after `evict_grace_s`) when the run ends."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`policies.<id>.env`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "mapping str→str"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid ""
+"Extra environment for the managed subprocess — merged **over** "
+"`os.environ` (config values win key-by-key). Only meaningful with "
+"`start_cmd` / `preset`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`policies.<id>.preset`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid ""
+"Named recipe (e.g. `pi05-libero`, `molmoact-libero`) expanded into a full"
+" managed entry; a sibling `env:` mapping overrides the preset's `env` "
+"key-by-key. See `gap policy list`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:95
+msgid ""
+"Specifying both `url` and `start_cmd` is a config error; so is specifying"
+" neither."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:98
+msgid "`policy_manager`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:100
+msgid "Tuning for the managed-policy lifecycle manager."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`policy_manager.startup_timeout_s`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`120.0`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid ""
+"Wall-clock budget for each managed policy's port to accept TCP "
+"connections. The posvar grid uses `900` — first run downloads "
+"checkpoints."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`policy_manager.evict_grace_s`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`10.0`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Seconds between SIGTERM and SIGKILL at teardown."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:107
+msgid "`trials`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`trials.trials_per_generation`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`30`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Trials per task (alias: `total`)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`trials.task_ids`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "list of int"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`[0]`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Tasks to run."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`trials.code_generations`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`1`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Independent codegen attempts per task."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`trials.regenerate_code_per_trial`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "bool"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "`false`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Re-run codegen for every trial."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`trials.output_dir`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`./outputs`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid ""
+"Resolved to an absolute path at load time; a **relative** value resolves "
+"against the process working directory, not the YAML. Suites-mode runs "
+"write their timestamped run dir here."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`trials.num_workers`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Parallel sim worker processes."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+#: ../../source/reference/benchmark-config.md:121
+msgid "`trials.record_video`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "Record per-trial MP4s."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`trials.enable_tracing`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid ""
+"Per-node execution traces (the acceptance config disables them for "
+"throughput)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`trials.task_timeout_secs`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid "`0`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:18
+msgid ""
+"Per-trial wall-clock watchdog; `0` disables. Exceeding it hard-kills the "
+"trial, recorded as failed with `exit_code=124`. The acceptance config "
+"uses `900` — passing trials measured 391–537 s; a 600 s cap killed on-"
+"track trials."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:122
+msgid ""
+"In **grid mode** the harness overrides most of `trials:` per cell: "
+"`trials_per_generation` ← `benchmark.n_seeds`, `task_ids` ← "
+"`benchmark.task_ids`/`n_tasks`, `num_workers` ← `benchmark.num_workers`, "
+"`record_video` ← `benchmark.record_video`, `output_dir` ← the cell "
+"directory, and `code_generations=1` / `regenerate_code_per_trial=false` "
+"are forced. In **suites mode** the `trials:` block is load-bearing as "
+"written."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:130
+msgid ""
+"The pipeline config also accepts `environment.cameras`, "
+"`safety_limits.*`, `composition.*`, and `max_retries` — codegen knobs "
+"shared with `gap generate`; see [Graph "
+"generation](../authoring/generation.md)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:134
+msgid "Grid mode: the `benchmark:` block"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.families`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "list of str"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`[posvar]`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"Families to sweep — see [Families and variations](#families-and-"
+"variations). Unknown names raise at load."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.variations`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"In-family variation filter; null means every variation of each selected "
+"family. Unknown names raise at load."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.modes`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "all 3"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"Subset of `llm_generation` / `llm_plus_policy` / `policy_only`. Unknown "
+"names raise at load."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.n_tasks`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`10`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Task count when `task_ids` is unset (ids `0..n_tasks-1`)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.task_ids`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Explicit task subset; overrides `n_tasks`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.n_seeds`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`50`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+#, python-format
+msgid ""
+"Trials per task. Seed `i` maps to LIBERO init state `(i-1) % len` — "
+"identical across modes."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.num_workers`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`8`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"Per-cell parallelism, passed to `launch()` as `trials.num_workers`. GPU "
+"spread is `GAP_MUJOCO_EGL_DEVICES=<csv>`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.policies`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`[]`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"The A/B axis: policy-**skill** names (e.g. `pi05-libero`, `molmoact-"
+"libero`), each optionally overridden in the top-level `policies:` block. "
+"When non-empty, every policy-dependent mode runs once per skill and cell "
+"dirs gain a `/<policy_id>/` segment."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.record_video`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Record + collate trial videos into `<run>/videos/`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.output_dir`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`./benchmark_runs`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"Run-dir parent; relative paths resolve against the **YAML's directory**. "
+"Ignored in suites mode (which uses `trials.output_dir`)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.gate_threshold`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Wins over a top-level `gate_threshold`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.smoke`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Parsed and stored but **never read by the harness** — an inert marker."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`benchmark.mode_overrides`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "mapping"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+#, python-brace-format
+msgid "`{}`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Per-mode knobs, below."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:170
+msgid "Families and variations"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:172
+msgid ""
+"Each `(family, variation)` pair maps to a registered suite; the grid "
+"sweeps the union over the selected families."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Family"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Variation"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Suite"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`libero`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`object`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`libero_object`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`libero_pro`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`object_swap`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`libero_object_swap`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`posvar`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`pos_var`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`libero_object_target_pos_var20x20`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`permutation`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`libero_object_target_permutation_variance`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`basket_swap`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`libero_object_target_basket_swap_variance`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`all`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`libero_object_all_variance`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`grocery_packing`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`libero_object_packing`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`permutation_packing`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:186
+msgid ""
+"The four `posvar` suites carry 10 tasks × 50 baked init-state rows each "
+"(`all` is the union of the perturbation kinds). `libero_pro` deliberately"
+" omits an `object` variation — it would duplicate `libero/object`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:190
+msgid "`mode_overrides.<mode>`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:192
+msgid ""
+"Per-mode overrides of the top-level grid sizing; an omitted key (or "
+"`null`) inherits the top-level value."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`mode_overrides.<mode>.n_seeds`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "inherit"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`mode_overrides.<mode>.num_workers`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"Throttle policy modes when sharing one inference endpoint (posvar uses "
+"`4`)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`mode_overrides.<mode>.workflow_dir`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"The workflow template directory. **Required** for `llm_plus_policy` and "
+"`policy_only` — missing it errors every cell of that mode (and therefore "
+"fails `--gate`). Relative paths are absolutized against the YAML's "
+"directory."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`mode_overrides.<mode>.policy_id`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"Which policy **skill** fills the template's `{{policy_id}}` placeholder "
+"when `benchmark.policies` is empty; the value is a skill name (e.g. "
+"`pi05-libero` / `molmoact-libero`). Null falls back to `pi05-libero`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`mode_overrides.<mode>.time_budget_s`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Parsed but **not consumed by any built-in mode** — inert."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`mode_overrides.<mode>.extra`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Forwarded verbatim to the mode (no built-in mode reads more keys)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:204
+msgid "Workflow template placeholders"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:206
+msgid ""
+"Template-driven modes copy `workflow_dir` per task and substitute "
+"`{{key}}` tokens in `workflow.json`:"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Placeholder"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Value"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`{{target}}`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Target object phrase parsed from the LIBERO prompt"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`{{target_full}}`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Same as `{{target}}` (the prompt has no richer descriptor)"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`{{container}}`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Container phrase from the prompt; falls back to `\"basket\"`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`{{policy_id}}`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"Resolved policy-**skill** name (e.g. `pi05-libero`), substituted to form "
+"the `<skill>.run` tool node; default `pi05-libero`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:216
+msgid ""
+"Target/container come from matching the prompt against the pick-and-place"
+" grammar `pick (up) (the) <target> and place it in (the) <container>`. An"
+" unparseable prompt is a hard error only when the template actually "
+"contains a `{{target` token — a template that only parameterizes "
+"`{{policy_id}}` is fine with any prompt."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:222
+msgid "Suites mode: the `suites:` list"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:224
+msgid ""
+"Without a `benchmark:` block, each `suites:` entry is one benchmark cell;"
+" all remaining cells launch concurrently, each bounded by its own "
+"`num_workers`."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:250
+msgid ""
+"Per-suite keys (a `null` override means \"use the top-level `trials:` "
+"value\"):"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`suites[].suite_name`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"Registered suite name. Duplicate names across entries get `_02`, `_03`, …"
+" cell-dir suffixes."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`suites[].task_prompts`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "mapping int→str"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"Per-task language prompts; tasks not listed fall back to `task` (and "
+"`\"auto\"` resolves from LIBERO metadata)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`suites[].task_ids`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Per-suite task subset."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`suites[].trials_per_generation`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Per-suite trial count override."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`suites[].timeout_secs`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Per-suite trial-watchdog override."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`suites[].num_workers`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"Per-suite worker-pool bound; also sets the cell's GPU device-slot offset "
+"(cells are staggered by the cumulative `num_workers` of earlier suites)."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`suites[].objects`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"Arbitrary string pairs, consumed twice: appended to the codegen prompt as"
+" structured object hints, and substituted as `{{<key>}}` tokens into pre-"
+"built workflows."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:262
+msgid ""
+"The `objects:` keys are free-form; the acceptance config's convention is "
+"`target` (the perception phrase), `expected_label` (the success label), "
+"and `shape_hint` (a geometry cue) so codegen writes unambiguous "
+"perception prompts for the LIBERO grocery assets."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:267
+msgid "Suites-mode specifics:"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:269
+msgid ""
+"the run dir lives under `trials.output_dir` (there is no "
+"`benchmark.output_dir`);"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:271
+msgid "`gate_threshold` is read from the top level;"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:272
+msgid "`--families` / `--modes` CLI flags are rejected (exit 2);"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:273
+msgid ""
+"policy preflight is skipped — workers boot exactly what each workflow "
+"references;"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:275
+msgid ""
+"summary rows report mode `llm_generation` with family `suites` and the "
+"cell name as the variation."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:278
+msgid "Validation, rejected and inert keys"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Input"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Behavior"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`base:` present"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`ValueError` — inheritance is not supported."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Neither `benchmark:` nor `suites:`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`ValueError` — nothing to run."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Unknown family / variation / mode"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`ValueError` at load."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "`policies.<id>` with both or neither of `url` / `start_cmd`"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Config error."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Nonexistent `skills:` path"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Parsed, never read — inert marker."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Parsed, resolved, never consumed — inert."
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:290
+msgid "Checked-in configs"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Config"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Shape"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "What it is"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "[smoke.yaml](gh-engine:examples/benchmark/smoke.yaml)"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "grid"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "1 cell: `grocery_packing/object` × `llm_generation` × 1 task × 1 seed"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "[posvar.yaml](gh-engine:examples/benchmark/posvar.yaml)"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"4 posvar variations × 3 modes × 10 tasks × 50 seeds, policy modes "
+"throttled to 4 workers"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"[grocery_acceptance_smoke.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance_smoke.yaml)"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "suites"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid "Nightly smoke: tasks 0–1 × 10 trials = 20 trials, gated at 0.9"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"[grocery_acceptance.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance.yaml)"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:121
+msgid ""
+"**The release gate**: 10 curated suites × 50 trials = 500 trials, gated "
+"at 0.90"
+msgstr ""
+
+#: ../../source/reference/benchmark-config.md:299
+msgid ""
+"See the [benchmarking guide](../benchmarks/benchmarking.md) for how to "
+"run them and read the outputs."
+msgstr ""
+

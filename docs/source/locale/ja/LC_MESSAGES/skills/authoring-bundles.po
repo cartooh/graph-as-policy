@@ -1,0 +1,782 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/skills/authoring-bundles.md:1
+msgid "Authoring Skill Bundles"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:3
+msgid ""
+"This guide shows how to write and package a bundle for a skill registry —"
+" the canonical public one being [open-robot-skills](gh-skills:README.md)."
+" Bundles use the [Anthropic Agent "
+"Skills](https://agentskills.io/specification) directory format "
+"(`SKILL.md` + resources) and are discovered **by path** — never by pip "
+"entry-points. For how registries are resolved and layered, see [Skill "
+"Registries](registries.md); for testing your bundle, see [Testing Skill "
+"Bundles](testing-bundles.md)."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:13
+msgid ""
+"**What is `gap_core`?** As of the `gap-core` / `gap-runtime` workspace "
+"split, bundle authors depend only on **`graph-as-policy-core`** (~150 MB)"
+" — a slim package with no fastapi, JAX, or MuJoCo. The stable authoring "
+"surface (`@tool`, types, errors, `Skill`/`SkillMeta`/`Param`/`Serving`) "
+"lives under `gap_core.*`; the heavy runtime (`gap.execute`, "
+"`gap.connector`, `gap.agent`) stays on the full `graph-as-policy` "
+"distribution. Your bundle's `pyproject.toml` should depend on `graph-as-"
+"policy-core` only."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:23
+msgid "Tools vs skills — the two bundle kinds"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:25
+msgid ""
+"The folder a bundle lives in conveys its kind (`tools/` vs `skills/` — "
+"kind is never declared in frontmatter); both use the same `SKILL.md` "
+"format."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`tools/<bundle>/`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`skills/<bundle>/`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "**What it is**"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "*what the robot can compute*: model-backed callables with no task strategy"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"*what the robot can do*: a manipulation strategy that owns subgraphs in "
+"generated graphs"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "**Naming**"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"named after the **model** (`sam3`, `grounding-dino`, `gemini-er`, "
+"`molmo`, `vlm`, `curobo`, `geometry`)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"named after the **capability** (`perceiving-objects`, `grasping-direct-"
+"ik`, `transporting-objects`, …)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "**Exposes**"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"typed functions via `@tool` in `tools.py` (`sam3.segment_box`, "
+"`curobo.plan_to_pose`)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"LLM guidance (SKILL.md body) + canonical scripts under `scripts/`; *may* "
+"also expose a callable via `tools.py`/`skill.py` when invocable as a "
+"single unit (`pi05-libero`, `molmoact-libero`, `tracking-objects`)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "**Appears in graphs as**"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`type: tool` nodes (and `ctx.tool(...)` calls inside scripts)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "the `skill:` field of a subgraph; its scripts as `type: script` nodes"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "**LLM context**"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "flat tool catalog (name + summary + typed schema)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"the coordinator sees name + description; the subgraph agent gets the full"
+" SKILL.md plus the schemas of its `gap.allowed_tools`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:37
+msgid ""
+"Tool names come from exactly two sources: **connector tools** (`robot.*` "
+"/ `sim.*` — shipped by GaP core; these prefixes are reserved and `@tool` "
+"rejects them — see [Connector Tools](../reference/connector-tools.md)) "
+"and **bundle tools** (`<bundle>.<func>`). The loader rejects name "
+"collisions. All skills are flat — there is no atomic/composite "
+"distinction. Browse what already exists in the [skill catalog](skill-"
+"catalog.md) and [tool catalog](tool-catalog.md)."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:45
+msgid "Repo layout"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:66
+msgid ""
+"One bundle = one directory = one pyproject extra = one PR. Directories "
+"without a `SKILL.md` and underscore-prefixed directories are skipped by "
+"discovery."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:70
+msgid "SKILL.md format"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:72
+msgid ""
+"Frontmatter is YAML between `---` delimiters; everything after the "
+"closing `---` is the **body**, which is handed verbatim to the subgraph "
+"agent (for skills) or shown as tool-bundle documentation. The frontmatter"
+" follows the Agent Skills spec at the top level, with **all GaP "
+"extensions nested under one `gap:` key** so spec fields are never "
+"overloaded."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:78
+msgid "Spec-core fields (top level)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "Field"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "Required"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "Constraint (enforced by the loader)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`name`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "yes"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"must equal the bundle directory name; ≤64 chars; lowercase letters/digits"
+" with single hyphens (`^[a-z0-9]+(?:-[a-z0-9]+)*$`)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`description`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"≤1024 chars; third-person, with a \"Use when …\" sentence — this is the "
+"coordinator's entire view of the bundle. A missing usage cue is a "
+"validation warning engine-side (the bundle reports WARN in `gap skills "
+"check`)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`license`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "no"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "SPDX-ish string"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`compatibility`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"e.g. `requires gap>=0.1`; the loader warns (never errors) when the "
+"installed GaP doesn't satisfy it"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`metadata`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"free-form mapping; the loader reads `metadata.category` and "
+"`metadata.tags` for catalog grouping"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:88
+msgid ""
+"Legacy keys are hard errors with migration hints: `runtime`, `shape`, "
+"`composes`, `category`, `tags`, and `contract` at the top level are "
+"removed (the tools-vs-skills folder split replaces `shape`; "
+"`category`/`tags` move under `metadata:`), and any GaP-extension key "
+"found at the top level instead of under `gap:` is rejected."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:94
+msgid "The `gap:` extension block — every field the loader consumes"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "Used by"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`allowed_tools`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "prompt assembler"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"list of flat tool names this skill's scripts may call; the subgraph agent"
+" receives exactly these schemas"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`exit_conditions`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "coordinator + validator"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+#, python-brace-format
+msgid ""
+"`{exit_name: meaning}`; the coordinator wires conditional edges against "
+"these, and generated subgraphs must declare exactly this set"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`produces_outputs`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "coordinator"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+#, python-brace-format
+msgid ""
+"`{output_name: type_name}` the skill expects callers to bind; names may "
+"contain `<name>` for substitution (e.g. `\"<name>_obb\": "
+"OrientedBoundingBox`)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`required_inputs`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+#, python-brace-format
+msgid "`{input_name: type_name}` the subgraph must declare and bind from upstream"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`canonical_scripts`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "subgraph agent + registry"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"list of `- logical_name: scripts/file.py`; discovered with full typed "
+"schemas so the agent can emit them as `type: script` states"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`prompts`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`load_prompt`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+#, python-brace-format
+msgid "`{logical_name: prompts/file.md}` templates loaded at script runtime"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`references`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "codegen agent"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+#, python-brace-format
+msgid ""
+"list of `{title, path}` entries (or bare path strings) — long-form docs, "
+"lazy-loaded on demand"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`examples`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+#, python-brace-format
+msgid ""
+"list of `{title, path}` entries (or bare path strings) — example "
+"invocations/subgraphs"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`errors`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "list of error strings the skill can raise (e.g. `\"NOT_FOUND: …\"`)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`tips`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "free-form authoring tips"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`hard_rules`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"inline rules or anchored refs into the bundle's own `references/` (e.g. "
+"`perception_pipeline_invariants.md#emit-both-obb-and-mask`)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`streaming`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "validator"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"`true` iff the bundle's callable streams via `ctx.publish`; checked "
+"against `streaming: true` nodes in graphs"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`tools`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "catalog docs"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid ""
+"**tool bundles**: list of `- name: one-line summary` for each `@tool` in "
+"`tools.py` (documentation; authoritative schemas come from the registry)."
+" Names must be namespaced `<bundle>.<func>`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`requires`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+msgid "`gap check`"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:12
+#, python-brace-format
+msgid ""
+"operational requirements: `{gpu: true, env: [VARS…], env_any: [A, B], "
+"weights: true}` — exactly these four keys, all optional; unknown keys are"
+" rejected (a typo would silently disable probes). `requires: {}` = "
+"explicitly nothing"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:113
+msgid ""
+"`params`/`outputs` are **not** frontmatter — they come from Python "
+"introspection of the bundle's callables and scripts."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:117
+#, python-brace-format
+msgid ""
+"In open-robot-skills, `gap.requires` is **mandatory on every tool "
+"bundle** — declare `requires: {}` when the bundle genuinely needs "
+"nothing. A tool bundle without the block has `meta.requires is None` and "
+"silently reports as unconditionally ready in `gap check`; the registry's "
+"[test suite](gh-skills:tests/test_requires_declared.py) rejects that, and"
+" also requires gpu-tagged bundles to declare `requires: {gpu: true}`."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:125
+msgid "Example (skill bundle)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:127
+msgid ""
+"Abridged from the real [skills/perceiving-objects](gh-skills:skills"
+"/perceiving-objects):"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:165
+msgid ""
+"Tool bundles use the same shape with `gap.tools:` instead of "
+"`exit_conditions`/`canonical_scripts`."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:168
+msgid "Authoring a policy bundle"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:170
+msgid ""
+"A third bundle kind lives under `<registry>/policies/<name>/` and wraps a"
+" learned policy server (VLA, diffusion, IL) behind the connector. Pick "
+"this kind when the deliverable is *weights + a serving entrypoint* rather"
+" than scripts or `@tool` callables. The SKILL.md uses the usual shape "
+"with a `gap.serving:` block declaring how to launch the server:"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:186
+msgid ""
+"`gap.execute` spawns the command, dials the protocol, and routes "
+"observations/actions through the connector. See [policies/pi05-libero"
+"](gh-skills:policies/pi05-libero) and [policies/molmoact-libero](gh-"
+"skills:policies/molmoact-libero) in open-robot-skills for working "
+"examples."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:192
+msgid "The authoring contract (stable import surface)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:194
+msgid ""
+"Bundle code imports **only** from these modules; everything else in GaP "
+"is internal and may change without notice (see the [API "
+"reference](../reference/api.md)):"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:208
+msgid ""
+"**Scripts** define `run(ctx: NodeContext, ...) -> Output` with full type "
+"annotations (`Output` a TypedDict). They call tools exclusively through "
+"`ctx.tool(name, **kwargs)` and raise `PipelineError` subclasses on "
+"failure."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:212
+msgid ""
+"**Tool functions** are plain typed functions decorated with "
+"`@tool(name=\"<bundle>.<func>\", summary=\"...\", tags=(...))`. Tags "
+"drive the call-count guard limits: a `perception` / `planning` / "
+"`sim_step` tag puts the tool under the corresponding "
+"`GAP_MAX_PERCEPTION_CALLS` / `GAP_MAX_PLANNING_CALLS` / "
+"`GAP_MAX_SIM_STEPS` budget (see [Environment Variables](../reference"
+"/environment-variables.md))."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:218
+msgid ""
+"**Stateful callable skills** subclass `gap_core.skills.Skill` and define "
+"`run(self, ctx, ...)`. The runtime keeps one instance per skill per "
+"workflow execution — instance attributes persist across visits to the "
+"state and are discarded when the execution ends. Function-style `run(ctx,"
+" ...)` callables work unchanged; subclass only for genuine state needs "
+"(replan caches, trackers accumulating evidence). At most one `Skill` "
+"subclass per module — two is a `ValueError`."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:225
+#, python-brace-format, python-format
+msgid ""
+"**Prompts**: `load_prompt(__package__, \"vlm_pairwise\", n=3, "
+"labels=...)` renders `prompts/vlm_pairwise.md` with `{{ var }}` "
+"substitutions and non-nested `{% if var %}…{% endif %}` blocks (plain "
+"regex substitution; no jinja dependency — an undefined `{{ var }}` raises"
+" `KeyError`). This works because the registry loads canonical scripts "
+"under a synthetic package rooted at the bundle dir (the loader walks up "
+"to `SKILL.md`). Ad-hoc LLM-emitted scripts have no bundle and cannot use "
+"it — by design."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:233
+msgid ""
+"**Streaming skills** declare `gap.streaming: true`, loop with "
+"`ctx.publish(snapshot)` per iteration, and check "
+"`ctx.cancel_token.raise_if_set()` so teardown drains promptly."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:237
+msgid "Lazy model loading (mandatory for tool bundles)"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:239
+msgid ""
+"Importing a bundle's `tools.py` must **never** pull torch / transformers "
+"/ CUDA — discovery imports every bundle, and `gap check` relies on "
+"imports being cheap. The open-robot-skills suite [asserts](gh-"
+"skills:tests/test_bundles_load.py) that after loading every `tools.py`, "
+"none of `torch`, `transformers`, `curobo`, `sam3` is in `sys.modules`. "
+"The pattern, used by every shipped bundle:"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:265
+msgid ""
+"Per-bundle device/model knobs are environment variables with a `GAP_` "
+"prefix, documented in the SKILL.md body."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:268
+msgid "Dependencies: one pip extra per bundle"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:270
+msgid ""
+"open-robot-skills is a single distribution whose wheel ships no code — "
+"bundles are read from the checkout by path. The pyproject exists for the "
+"**dependency mechanism**: each bundle declares its deps as an extra whose"
+" name equals the bundle name (an empty list `[]` when it has none), so "
+"one resolver run surfaces cross-bundle conflicts:"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:286
+msgid ""
+"Run `uv lock` after editing the extras so the committed lockfile stays in"
+" sync. Meta-extras compose bundles: `[quickstart]` (sam3 + grounding-dino"
+" + geometry), `[grocery]` (quickstart + curobo), `[all]`. A missing extra"
+" is a warning in `gap skills check` and a hard test failure in open-"
+"robot-skills."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:292
+msgid ""
+"**uv/pip own code installs; `gap skills check` only verifies.** Nothing "
+"ever installs behind the user's back."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:295
+msgid "Weights: `weights_cached()` and `prefetch()` hooks"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:297
+#, python-brace-format
+msgid ""
+"Bundles that download model weights declare `requires: {weights: true}` "
+"and may define two optional module-level hooks in `tools.py` (or "
+"`skill.py`):"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:301
+msgid ""
+"`weights_cached() -> bool | None` — a **filesystem-only** probe `gap "
+"check` calls to report cache state without downloading anything and "
+"without importing torch. Return `True`/`False`, or `None` for "
+"\"unknown\"; absent hook → \"unknown\". See [tools/grounding-"
+"dino/tools.py](gh-skills:tools/grounding-dino/tools.py) for a real one "
+"(checks the Hugging Face cache for the model's `config.json`)."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:308
+msgid ""
+"`prefetch()` — an explicit download step. `gap skills check --download` "
+"runs each bundle's `prefetch()` after the format checks; bundles without "
+"the hook are reported as `declares no weights (no prefetch())`, and a "
+"hook that raises marks the run failed."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:314
+msgid ""
+"No bundle currently shipped in open-robot-skills defines `prefetch()`, so"
+" today weights download lazily at the first model call rather than during"
+" `--download`. Missing weights never fail `gap check` — the cache state "
+"is an informational line and the bundle stays READY. Set `HF_TOKEN` "
+"before the first call for gated Hugging Face repos."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:321
+msgid "Scaffolding a new bundle"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:328
+msgid ""
+"This creates the bundle directory with a TODO-annotated `SKILL.md` and "
+"either a `tools.py` stub (tool) or `scripts/example.py` + `prompts/` + "
+"`references/` (skill), **plus a unit-test skeleton** "
+"`tests/test_<name_with_underscores>.py` in the owning registry (a "
+"`tests/conftest.py` with the standard session fixtures is created when "
+"missing; an existing test file is never overwritten). It refuses to "
+"overwrite an existing bundle directory, and prints the next steps: "
+"declare the pip extra, then `gap skills check`, then `gap skills test "
+"<name>`."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:338
+msgid ""
+"No registry configured? `gap skills new` exits with a recipe — create one"
+" first with `gap registry init <path> --add`, or pass a target with "
+"`--skills <path>` (see [Skill Registries](registries.md))."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:342
+msgid "Verifying"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:351
+msgid ""
+"`gap skills check` runs two layers per bundle: **format validation** (the"
+" rules live engine-side in [gap/skills/validate.py](gh-"
+"engine:gap/skills/validate.py), so third-party registries get the same "
+"checker the open-robot-skills test suite enforces — frontmatter shape per"
+" kind, every referenced "
+"`canonical_scripts`/`prompts`/`references`/`examples` path exists, "
+"`gap.allowed_tools` resolve against connector tools plus all declared "
+"bundle tools, `produces_outputs`/`required_inputs` type names, the one-"
+"pip-extra-per-bundle convention, and `gap.requires` consistency) and an "
+"**import probe** (each bundle registered individually so one broken "
+"bundle doesn't mask the rest; ImportErrors map to the owning registry's "
+"install line — `uv sync --extra <bundle>` or `pip install "
+"\"<dist>[<bundle>]\"`)."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:364
+msgid ""
+"`gap check` answers the *operational* question — deps importable, "
+"declared `gap.requires` met (GPU via nvidia-smi, env vars), weights "
+"cached — and rolls it up per skill (a skill is blocked by exactly the "
+"not-ready bundles owning its `allowed_tools`; `robot.*`/`sim.*` are "
+"connector-satisfied). In short: `gap skills check` = \"is the bundle "
+"well-formed\"; `gap check` = \"can it run here\". See the [CLI "
+"reference](../reference/cli.md) for all flags, and [Testing Skill Bundles"
+"](testing-bundles.md) for `gap skills test`."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:373
+msgid "Contribution checklist"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:375
+msgid "Before opening the PR (one bundle = one directory = one PR):"
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:377
+msgid ""
+"[ ] `SKILL.md` frontmatter passes the loader: `name` == directory name,"
+"     description ≤1024 chars with a \"Use when …\" sentence, GaP     "
+"extensions under `gap:`."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:380
+msgid ""
+"[ ] Skills declare `gap.exit_conditions` (+ `produces_outputs` /     "
+"`required_inputs` as applicable); tool bundles declare `gap.tools`     "
+"with one line per exposed function."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:383
+#, python-brace-format
+msgid ""
+"[ ] `gap.requires` declared (`{}` when the bundle needs nothing);     "
+"gpu-tagged bundles say `gpu: true`; weight-downloading bundles     "
+"consider a `weights_cached()` hook. `gap check` shows the bundle     "
+"READY (or honestly NOT READY with the right hints)."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:387
+msgid ""
+"[ ] Every path referenced in frontmatter     "
+"(`canonical_scripts`/`prompts`/`references`/`examples`) exists."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:389
+msgid ""
+"[ ] `tools.py` imports clean without torch/transformers in     "
+"`sys.modules` (lazy loading); model/device knobs are `GAP_*` env     vars"
+" documented in the body."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:392
+msgid ""
+"[ ] Dependencies are one extra in `pyproject.toml` (extra name ==     "
+"bundle name); the SKILL.md body shows the     `uv sync --extra <bundle>` "
+"install line; `uv lock` is updated and     `[all]` still resolves."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:396
+msgid ""
+"[ ] Tool names are `<bundle>.<func>` — the `robot.*`/`sim.*` prefixes"
+"     are reserved and will be rejected."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:398
+msgid ""
+"[ ] Unit tests on `FakeContext`/`make_test_observation` cover the happy"
+"     path and at least one failure exit; GPU/LLM paths are marked (see"
+"     [Testing Skill Bundles](testing-bundles.md))."
+msgstr ""
+
+#: ../../source/skills/authoring-bundles.md:401
+msgid ""
+"[ ] `gap skills check`, `gap skills test <bundle>`, and the registry's"
+"     full `pytest tests -q` pass; `ruff check` is clean."
+msgstr ""
+

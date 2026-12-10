@@ -1,0 +1,427 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/authoring/llm-providers.md:1
+msgid "LLM Providers"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:3
+msgid ""
+"One provider layer (`gap.agent.LlmConfig` plus the `complete` / "
+"`complete_with_tools` calls, [gap/agent/llm.py](gh-"
+"engine:gap/agent/llm.py)) drives every LLM call the codegen pipeline "
+"makes. Pick a provider per call with `gap generate --provider/--model`, "
+"or pin everything — endpoint, credentials, temperatures, per-role models "
+"— in a config YAML passed via `--config` (or "
+"`gap.agent.generate(config=...)`)."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:10
+msgid "There are **two separate provider surfaces**:"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "Surface"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "Configured by"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "Governs"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "Codegen LLM"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "`--provider/--model`, `llm:` in the config YAML"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid ""
+"Generation-time calls: coordinator, subgraph agents, checkpoint agent, "
+"validation-fix loop ([Generating graphs](generation.md))."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "Runtime VLM"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "`GAP_VLM_*` environment variables"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid ""
+"Execution-time perception: the `vlm.query` / `vlm.query_yes_no` tools "
+"used by perception skills ([Tool catalog](../skills/tool-catalog.md))."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:17
+msgid ""
+"Setting one does not configure the other — a common surprise when a "
+"generated graph runs perception against the default OpenRouter VLM even "
+"though codegen was pointed at a local vLLM."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:21
+msgid "Provider matrix"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "Provider"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "Default model"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "Credentials"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "Tool-use loop"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "`openrouter` (default)"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "`gemini-3.1-flash-lite-preview`"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "`OPENROUTER_API_KEY` (or `api_key:` in YAML)"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "OpenAI tools API"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "`vertex`"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "ADC (`gcloud auth application-default login`)"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md
+msgid "Gemini via `google-genai` SDK"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:28
+msgid ""
+"Both providers ship a default model, so a bare `gap generate \"<task>\"` "
+"works with only a credential set; override per-call with `--model` (or "
+"`llm.model`) for a specific one."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:32
+msgid ""
+"`openrouter` speaks OpenRouter's OpenAI-compatible chat-completions API; "
+"its `endpoint:` can point at any other OpenAI-compatible server (a local "
+"vLLM, a proxy). On OpenRouter model slugs are usually namespaced (e.g. "
+"`google/gemini-3.1-flash-lite-preview`, `anthropic/claude-sonnet-4.5`); "
+"if the bare default 404s for your account, set `--model` / `llm.model` / "
+"`GAP_LLM_MODEL` to the namespaced slug."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:39
+msgid ""
+"The default (`gemini-3.1-flash-lite-preview`) was picked because on the "
+"public `libero_quickstart` task it codegens a valid 4-subgraph graph in "
+"~18 s (vs. ~50 s for `gemini-2.5-flash`) and picks the same hand-curated "
+"topology (perceptions front-loaded). Override for other tasks where you "
+"want a stronger or different model."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:45
+msgid "openrouter (default; any OpenAI-compatible endpoint)"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:52
+msgid ""
+"By default this targets `https://openrouter.ai/api/v1`. Point it at a "
+"custom OpenAI-compatible endpoint (a local vLLM server, a proxy) via "
+"`endpoint:` in the config YAML:"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:77
+msgid "Details worth knowing:"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:79
+msgid ""
+"`endpoint:` accepts a base URL (`http://host:port/v1`) **or** a full "
+"`.../chat/completions` URL — both work. Unset means OpenRouter."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:81
+msgid ""
+"The key is read from `api_key:` (YAML) or `OPENROUTER_API_KEY`; a keyless"
+" endpoint (e.g. a local vLLM) works with neither set."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:83
+msgid ""
+"Requests run over httpx with a 600 s timeout; 429 triggers exponential "
+"backoff, 5xx and transport errors retry (3 retries), any other 4xx raises"
+" immediately."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:86
+msgid ""
+"vLLM with a reasoning parser can return `content: null` when the whole "
+"response was thinking tokens; GaP coalesces `reasoning_content` so "
+"downstream parsers don't crash."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:89
+msgid ""
+"Tools are translated from the canonical descriptor shape to the OpenAI "
+"tools API automatically."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:92
+msgid "vertex"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:109
+msgid ""
+"Keep `region: global` for the preview Gemini models (`gemini-3.1-pro-"
+"preview`, `gemini-3.1-flash-lite-preview`): they are served from the "
+"global endpoint only — pinning a regional endpoint such as `us-central1` "
+"returns a 404 (\"publisher model not found\")."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:114
+msgid ""
+"Vertex serves **Gemini models only** (Claude-on-Vertex was removed): "
+"requests go through `google-genai` with a native function-calling tool "
+"loop. Authentication is Application Default Credentials. Set the project "
+"with `llm.project_id`; when it is unset, the project falls back to the "
+"`GOOGLE_CLOUD_PROJECT` environment variable. The benchmark launcher "
+"exports `GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_REGION` from the config "
+"into spawned workers."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:122
+msgid "Pipeline config YAML"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:124
+msgid ""
+"`gap generate --config <yaml>` and `PipelineConfig.from_yaml` read one "
+"file (parsed by [gap/agent/config.py](gh-engine:gap/agent/config.py)). "
+"The generation-relevant keys, with defaults:"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:153
+msgid ""
+"**Per-role resolution:** the coordinator uses `coordinator_model`; the "
+"subgraph, checkpoint, and coder agents use `subgraph_model` and "
+"`subgraph_temperature`. Each falls back to `llm.model` / "
+"`llm.temperature` when unset. Note that in the current resolver "
+"`subgraph_temperature` only takes effect when `subgraph_model` is also "
+"set — pin both to control subagent sampling."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:159
+msgid ""
+"`max_subgraph_retries` / `max_coordinator_retries` are parsed but not "
+"currently wired to the runner: every agent role gets 3 attempts. The live"
+" retry knob is `max_validation_retries` (the post-assembly fix loop — see"
+" [Generating graphs](generation.md))."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:163
+#, python-brace-format
+msgid ""
+"`skills:` takes one path or a precedence-ordered list. `${VAR}` "
+"environment interpolation applies to these entries; relative paths "
+"resolve against the YAML file's directory; every entry must exist at load"
+" time or the config raises `ValueError`. When the key is omitted, the "
+"active registries are resolved as usual "
+"([Registries](../skills/registries.md))."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:169
+msgid ""
+"The remaining keys (`task`, `suites`, `trials`, `environment`, "
+"`safety_limits`, `policies`, `policy_manager`) drive benchmark-scale "
+"generation — see the [benchmark config reference](../reference/benchmark-"
+"config.md)."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:174
+msgid ""
+"No `base:` inheritance Earlier configs could inherit from a "
+"`platform.yaml` via `base:`. That is gone — a config carrying `base:` "
+"raises `ValueError` with a migration message. Inline the inherited keys "
+"instead."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:179
+msgid "Temperature and models that reject sampling parameters"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:181
+msgid ""
+"The `openrouter` path forwards `temperature` on every request unless it "
+"is `null`. Some models (for example certain reasoning models routed "
+"through OpenRouter) reject sampling parameters and return a 400 — set "
+"`temperature: null` to omit the parameter entirely."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:186
+msgid "The runtime VLM provider (`GAP_VLM_*`)"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:188
+msgid ""
+"Perception skills (e.g. `perceiving-objects`) call a hosted vision-"
+"language model through the `vlm.query` / `vlm.query_yes_no` tools in the "
+"[tools/vlm](gh-skills:tools/vlm) bundle. This surface is configured "
+"**only** by environment variables, read at execution time. Each "
+"`GAP_VLM_*` knob inherits from the matching `GAP_LLM_*` / google-SDK "
+"variable when unset, so a shell already configured for the agent LLM "
+"doesn't need a parallel set:"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid "Variable"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid "`GAP_VLM_PROVIDER`"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid ""
+"`openrouter` (default) | `vertex`. A per-call `provider=` tool argument "
+"overrides it; inherits `GAP_LLM_PROVIDER` when unset."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid "`GAP_VLM_MODEL`"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid ""
+"Model id. Defaults to `gemini-3.1-flash-lite-preview` on both providers; "
+"inherits `GAP_LLM_MODEL` when unset."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid "`GAP_VLM_BASE_URL`"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid ""
+"`openrouter` only, optional: point at another OpenAI-compatible endpoint "
+"(default `https://openrouter.ai/api/v1`), e.g. "
+"`http://localhost:8000/v1`."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid "`GAP_VLM_API_KEY`"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid ""
+"`openrouter` only, optional bearer token (falls back to "
+"`OPENROUTER_API_KEY`)."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid "`GAP_VLM_PROJECT_ID`"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid "`vertex` only: GCP project (falls back to `GOOGLE_CLOUD_PROJECT`)."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid "`GAP_VLM_REGION`"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:173
+msgid "`vertex` only; defaults to `global`."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:205
+msgid ""
+"The vertex path serves Gemini via `google-genai`, same as codegen, and "
+"likewise needs the `[vertex]` extra. Unlike codegen, the VLM tools pin "
+"`temperature: 0.0` and `max_tokens: 1024` on every provider — perception "
+"callers make binary judgments that depend on deterministic decoding — and"
+" expose no sampling knobs."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:211
+msgid "Example — Gemini on Vertex for runtime perception:"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:223
+msgid ""
+"Perception results are cached per checkout under `<open-robot-"
+"skills>/.llm_cache/perceiving-objects` (override with "
+"`GAP_PERCEPTION_CACHE_DIR`, disable with `GAP_PERCEPTION_CACHE=0`); the "
+"cache key includes `GAP_VLM_PROVIDER` and `GAP_VLM_MODEL`, so swapping "
+"models never returns stale picks. This cache is distinct from the codegen"
+" cache (`GAP_LLM_CACHE_DIR` — see [Generating graphs](generation.md)). "
+"The full list lives in the [environment variable reference](../reference"
+"/environment-variables.md)."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:232
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:234
+msgid ""
+"[Generating graphs from language](generation.md) — the pipeline these "
+"providers power."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:236
+msgid ""
+"[Benchmark config reference](../reference/benchmark-config.md) — the rest"
+" of the YAML schema."
+msgstr ""
+
+#: ../../source/authoring/llm-providers.md:238
+msgid ""
+"[Environment variables](../reference/environment-variables.md) — every "
+"`GAP_*` knob in one table."
+msgstr ""
+

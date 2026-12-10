@@ -1,0 +1,717 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/getting-started/overview.md:1
+msgid "Overview"
+msgstr "概要"
+
+#: ../../source/getting-started/overview.md:3
+msgid ""
+"**The graph is the policy.** GaP compiles a natural-language task into a "
+"typed, verified execution graph of robot skills — and runs the graph, not"
+" a black-box policy, on simulators and real robots."
+msgstr ""
+"**グラフそのものがポリシーです。** GaP "
+"は自然言語のタスクを、ロボットスキルからなる型付き・検証済みの実行グラフにコンパイルし、ブラックボックスのポリシーではなくそのグラフをシミュレーターや実機ロボットで実行します。"
+
+#: ../../source/getting-started/overview.md:17
+msgid "Abstract"
+msgstr "要旨"
+
+#: ../../source/getting-started/overview.md:19
+msgid ""
+"GaP (Graph-as-Policy) targets **Variational Automation (VA)** — tasks a "
+"robot must perform persistently and reliably across many varying "
+"instances (objects vary in geometry and pose), not just solve once. "
+"Model-free policies struggle to close this **reliability gap**. GaP is a "
+"multi-agent coding harness that turns a natural-language task into a "
+"**directed computation graph of modular skills** (MORSL), self-improves "
+"it through simulation rehearsal, and ships it to an edge device for "
+"persistent execution — evaluated across **8 Variational Automation "
+"benchmarks (4 sim + 4 real)**; results are on the [project page](https"
+"://graph-robots.github.io/graph-as-policy-anonymous/)."
+msgstr ""
+"GaP（Graph-as-Policy）が対象とするのは **Variational Automation（VA）** "
+"です。これは一度解くだけでなく、形状や姿勢が異なる多数のインスタンスに対して、ロボットが継続的かつ確実に実行しなければならないタスクです。モデルフリーのポリシーでは、この"
+" **信頼性のギャップ** を埋めるのが困難です。GaP はマルチエージェントのコーディングハーネスで、自然言語のタスクを "
+"**モジュール化されたスキルからなる有向計算グラフ**（MORSL）に変換し、シミュレーションでのリハーサルを通じて自己改善したうえで、エッジデバイスに載せて継続的に実行します。評価は"
+" **8つの Variational Automation ベンチマーク（シミュレーション4つ＋実機4つ）** で行っており、結果は "
+"[プロジェクトページ](https://graph-robots.github.io/graph-as-policy-anonymous/) "
+"に掲載しています。"
+
+#: ../../source/getting-started/overview.md:29
+msgid "**Highlights**"
+msgstr "**ハイライト**"
+
+#: ../../source/getting-started/overview.md:31
+msgid ""
+"We identify **Variational Automation (VA)** — a class of tasks, between "
+"fixed automation and full generalist robotics, where a robot persistently"
+" performs varying instances of a task with non-trivial variation in "
+"object geometry and pose (e.g., sort packages, make coffee, build "
+"sandwiches)."
+msgstr ""
+"**Variational Automation（VA）** "
+"というタスクのクラスを定義します。これは固定的な自動化と完全な汎用ロボティクスの中間に位置し、物体の形状や姿勢に無視できない変化があるタスクのさまざまなインスタンスを、ロボットが継続的に実行するものです（例：荷物の仕分け、コーヒーを淹れる、サンドイッチを作る）。"
+
+#: ../../source/getting-started/overview.md:35
+msgid ""
+"**Graph-as-Policy (GaP)** represents a robot policy as a directed "
+"computation graph of modular perception, planning, and control nodes — "
+"harnessing the open-world adaptivity of LLM coding agents while "
+"preserving an interpretable, reliable structure."
+msgstr ""
+"**Graph-as-Policy（GaP）** "
+"は、ロボットのポリシーを、認識・計画・制御のモジュール化されたノードからなる有向計算グラフとして表現します。LLM "
+"コーディングエージェントのオープンワールドへの適応力を活かしつつ、解釈可能で信頼性の高い構造を保ちます。"
+
+#: ../../source/getting-started/overview.md:39
+msgid ""
+"A hierarchical multi-agent harness decomposes a natural-language task, "
+"has Skill Agents synthesize localized subgraphs from the **Modular Open "
+"Robot Skill Library (MORSL, 51 initial skills)**, and wires them into a "
+"type-checked executable graph."
+msgstr ""
+"階層型のマルチエージェントハーネスが自然言語のタスクを分解し、スキルエージェントが **Modular Open Robot Skill "
+"Library（MORSL、初期スキル51個）** から局所的なサブグラフを合成し、それらを型チェック済みの実行可能なグラフにつなぎ合わせます。"
+
+#: ../../source/getting-started/overview.md:43
+msgid ""
+"GaP rehearses graphs in an internal **Isaac simulation** across parallel "
+"sampled task instances, uses physical contact and state feedback to "
+"localize failures to specific nodes, and iteratively refines graph "
+"topology and parameters before deployment."
+msgstr ""
+"GaP は内部の **Isaac シミュレーション** "
+"で、並列にサンプリングした複数のタスクインスタンスに対してグラフをリハーサルします。物理的な接触や状態のフィードバックを使って失敗の原因を特定のノードに絞り込み、デプロイ前にグラフの構造とパラメータを反復的に改善します。"
+
+#: ../../source/getting-started/overview.md:47
+msgid ""
+"GaP is evaluated on **8 new open VA benchmarks (4 sim + 4 real)** against"
+" VLA, TAMP, and single-agent code-as-policy baselines — see the [project "
+"page](https://graph-robots.github.io/graph-as-policy-anonymous/) for the "
+"results."
+msgstr ""
+"GaP は **8つの新しいオープンな VA ベンチマーク（シミュレーション4つ＋実機4つ）** で、VLA、TAMP、単一エージェントの "
+"code-as-policy といったベースラインと比較評価されています。結果は [プロジェクトページ](https://graph-"
+"robots.github.io/graph-as-policy-anonymous/) をご覧ください。"
+
+#: ../../source/getting-started/overview.md:52
+msgid "What is Variational Automation — and why GaP is different"
+msgstr "Variational Automation とは何か、GaP は何が違うのか"
+
+#: ../../source/getting-started/overview.md:54
+msgid ""
+"Many agentic-coding papers solve a task **once**. GaP targets "
+"**Variational Automation (VA)**: a robot must perform *varying instances*"
+" of a task — persistently and reliably — with non-trivial variation in "
+"the geometry and pose of objects, inside a known, bounded workcell. VA "
+"sits **between fixed automation and full generalist robotics**:"
+msgstr ""
+"エージェント型コーディングの論文の多くは、タスクを **一度だけ** 解きます。GaP が対象とする **Variational "
+"Automation（VA）** では、既知の限られた作業セル内で、物体の形状や姿勢に無視できない変化がある *さまざまなインスタンス* "
+"を、ロボットが継続的かつ確実に実行しなければなりません。VA は **固定的な自動化と完全な汎用ロボティクスの中間** に位置します。"
+
+#: ../../source/getting-started/overview.md:60
+msgid ""
+"**Fixed Automation (FA)** — persistently repeats *identical* motions "
+"(spot welding, spray painting). High reliability, zero adaptivity."
+msgstr ""
+"**Fixed Automation（FA、固定自動化）** — *同一の* "
+"動作を継続的に繰り返します（スポット溶接、スプレー塗装など）。信頼性は高いが、適応性はありません。"
+
+#: ../../source/getting-started/overview.md:62
+msgid ""
+"**Variational Automation (VA)** — persistently performs *varying* "
+"instances (different SKUs, poses, arrangements) within a known workcell. "
+"**This is GaP's target.**"
+msgstr ""
+"**Variational Automation（VA）** — 既知の作業セル内で、*さまざまな* インスタンス（異なる "
+"SKU、姿勢、配置）を継続的に実行します。**これが GaP の対象です。**"
+
+#: ../../source/getting-started/overview.md:65
+msgid ""
+"**Generalist Robotics (GR)** — open-ended tasks via model-free end-to-end"
+" VLA policies. Flexible, but not yet at commercial / industrial "
+"reliability."
+msgstr ""
+"**Generalist Robotics（GR、汎用ロボティクス）** — モデルフリーのエンドツーエンド VLA "
+"ポリシーによるオープンエンドなタスク。柔軟だが、商用・産業用の信頼性にはまだ達していません。"
+
+#: ../../source/getting-started/overview.md:68
+msgid "Why not just single-agent Code-as-Policy?"
+msgstr "単一エージェントの Code-as-Policy ではだめなのか？"
+
+#: ../../source/getting-started/overview.md:71
+msgid ""
+"Single-agent Code-as-Policy (CaP) prompts a coding agent to emit free-"
+"form Python. For persistent, repeated execution this is unstructured: the"
+" context window grows, constraints are hard to obey, and agents are prone"
+" to hallucination and \"cheating\" on success metrics. GaP's directed "
+"computation graph revives the structure proven in the Robot Operating "
+"System (ROS) — routing data through an explicit graph to manage "
+"dependencies and ensure reliable execution — and layers the open-world "
+"adaptivity of pretrained LLM coding agents on top, preserving an "
+"interpretable policy that stays reliable across a VA task's many "
+"instances."
+msgstr ""
+"単一エージェントの Code-as-Policy（CaP）は、コーディングエージェントに自由形式の Python "
+"を出力させます。継続的・反復的な実行にとって、これは構造がありません。コンテキストウィンドウが膨らみ、制約を守るのが難しく、エージェントはハルシネーションや成功指標の「ずる」をしがちです。GaP"
+" の有向計算グラフは、Robot Operating "
+"System（ROS）で実績のある構造、つまり明示的なグラフを通してデータを流し、依存関係を管理して確実な実行を保証する仕組みを復活させ、その上に事前学習済み"
+" LLM コーディングエージェントのオープンワールドへの適応力を重ねます。これにより、VA "
+"タスクの多数のインスタンスにわたって信頼性を保つ、解釈可能なポリシーが得られます。"
+
+#: ../../source/getting-started/overview.md:82
+msgid "The grocery benchmark family, runnable here"
+msgstr "このリポジトリで実行できる食料品ベンチマーク"
+
+#: ../../source/getting-started/overview.md:84
+msgid ""
+"The two simulation benchmarks from the paper's grocery family ship in "
+"this repo as runnable examples — the same graphs, suites, and configs:"
+msgstr "論文の食料品ベンチマーク群のうち、2つのシミュレーションベンチマークは、同じグラフ・スイート・設定のまま、実行可能なサンプルとしてこのリポジトリに含まれています。"
+
+#: ../../source/getting-started/overview.md:87
+msgid ""
+"**[Grocery Fulfillment](../examples/grocery-fulfillment.md)** — pick a "
+"*described* grocery item into the basket under pose / permutation / "
+"basket-swap variations; every graph is LLM-generated per task, and the "
+"full config is the release gate."
+msgstr ""
+"**[Grocery Fulfillment](../examples/grocery-fulfillment.md)** — "
+"姿勢・並び順・バスケット入れ替えの変化がある中で、*説明で指定された* 食料品をバスケットに入れます。グラフはすべてタスクごとに LLM "
+"が生成し、フル設定がリリースゲートになっています。"
+
+#: ../../source/getting-started/overview.md:91
+msgid ""
+"**[Grocery Packing](../examples/grocery-packing.md)** — pack *every* item"
+" with a loop: a static graph with a real backward edge and unprivileged "
+"VLM termination, plus the `gap generate` recipe that reproduces it from "
+"one sentence."
+msgstr ""
+"**[Grocery Packing](../examples/grocery-packing.md)** — ループを使って *すべての* "
+"品物を箱詰めします。本物の逆向きエッジと特権情報を使わない VLM による終了判定を持つ静的グラフに加え、それを1文から再現する `gap "
+"generate` のレシピも含まれます。"
+
+#: ../../source/getting-started/overview.md:96
+msgid ""
+"Quantitative comparisons against VLA, TAMP, and code-as-policy baselines "
+"live on the [project page](https://graph-robots.github.io/graph-as-"
+"policy-anonymous/); this documentation stays with what you can run and "
+"inspect."
+msgstr ""
+"VLA、TAMP、code-as-policy のベースラインとの定量比較は [プロジェクトページ](https://graph-"
+"robots.github.io/graph-as-policy-anonymous/) "
+"にあります。このドキュメントでは、実際に実行して確認できる内容を扱います。"
+
+#: ../../source/getting-started/overview.md:101
+msgid "The policy is the graph"
+msgstr "ポリシーはグラフである"
+
+#: ../../source/getting-started/overview.md:103
+msgid ""
+"Most robot stacks hide the policy: it is a neural network's weights, or "
+"an LLM agent's transient chain of tool calls. In GaP the policy is a "
+"durable, inspectable artifact — a directory containing `workflow.json` (a"
+" version-3 JSON graph), `scripts/` (typed Python step bodies), and "
+"`checkpoints/` (postcondition predicates). You can read it, diff it, "
+"validate it, version it, and execute it deterministically."
+msgstr ""
+"多くのロボットスタックでは、ポリシーは隠れています。ニューラルネットワークの重みであったり、LLM "
+"エージェントの一時的なツール呼び出しの連鎖であったりします。GaP "
+"では、ポリシーは永続的で検査可能な成果物です。`workflow.json`（バージョン3の JSON グラフ）、`scripts/`（型付きの "
+"Python "
+"ステップ本体）、`checkpoints/`（事後条件の述語）を含むディレクトリです。読む、差分を取る、検証する、バージョン管理する、決定的に実行する、といったことができます。"
+
+#: ../../source/getting-started/overview.md:110
+msgid ""
+"Three authoring surfaces produce the *identical* artifact, all gated by "
+"the same strict parser and structural validator:"
+msgstr "3つの作成方法はいずれも *同一の* 成果物を生成し、すべて同じ厳格なパーサーと構造バリデーターを通ります。"
+
+#: ../../source/getting-started/overview.md:113
+msgid ""
+"**`gap generate`** — an LLM pipeline (coordinator → per-subgraph agents →"
+" checkpoint agent → validate/fix loop) compiles one instruction into a "
+"workflow directory. See [Generating graphs](../authoring/generation.md)."
+msgstr ""
+"**`gap generate`** — LLM パイプライン（コーディネーター → サブグラフごとのエージェント → "
+"チェックポイントエージェント → "
+"検証・修正ループ）が、1つの指示をワークフローのディレクトリにコンパイルします。[グラフの生成](../authoring/generation.md)"
+" を参照してください。"
+
+#: ../../source/getting-started/overview.md:116
+msgid ""
+"**`gap.builder`** — a LangGraph-style Python API (`Workflow`/`Subgraph`, "
+"`add_node`/`add_edge`/`add_exit`/`save`). See [The builder "
+"API](../authoring/builder.md)."
+msgstr ""
+"**`gap.builder`** — LangGraph 風の Python "
+"API（`Workflow`/`Subgraph`、`add_node`/`add_edge`/`add_exit`/`save`）。[ビルダー "
+"API](../authoring/builder.md) を参照してください。"
+
+#: ../../source/getting-started/overview.md:119
+msgid ""
+"**Hand-written JSON** — anything that passes validation. See the "
+"[workflow schema reference](../reference/workflow-schema.md)."
+msgstr ""
+"**手書きの JSON** — 検証を通るものなら何でも構いません。[ワークフロースキーマのリファレンス](../reference"
+"/workflow-schema.md) を参照してください。"
+
+#: ../../source/getting-started/overview.md:122
+msgid ""
+"Because the artifact is the contract, execution and verification compose "
+"around it: the executor records a full trace of every run, and LLM-"
+"authored checkpoints are evaluated against simulator ground truth at "
+"every subgraph exit."
+msgstr ""
+"成果物そのものが契約なので、実行と検証はそれを中心に組み立てられます。エグゼキューターはすべての実行の完全なトレースを記録し、LLM "
+"が作成したチェックポイントは、各サブグラフの出口でシミュレーターの正解データと照合して評価されます。"
+
+#: ../../source/getting-started/overview.md:127
+msgid "The executed quickstart workflow graph"
+msgstr "実行されたクイックスタートのワークフローグラフ"
+
+#: ../../source/getting-started/overview.md:131
+msgid ""
+"The graph behind the quickstart: perceive → grasp → transport, with exit "
+"routing and recovery. Rendered from [examples/libero_quickstart](gh-"
+"engine:examples/libero_quickstart)."
+msgstr ""
+"クイックスタートの背後にあるグラフ：認識 → 把持 → "
+"搬送。出口のルーティングとリカバリーを含みます。[examples/libero_quickstart](gh-"
+"engine:examples/libero_quickstart) から描画しています。"
+
+#: ../../source/getting-started/overview.md:136
+msgid "Two ways in"
+msgstr "2つの入り口"
+
+#: ../../source/getting-started/overview.md:138
+msgid ""
+"GaP runs the same workflow artifact however you produce it — by hand or "
+"from language:"
+msgstr "GaP は、手で書いても言語から生成しても、同じワークフロー成果物を実行します。"
+
+#: ../../source/getting-started/overview.md:141
+msgid ""
+"**[Hand-curated quickstart](../examples/libero-quickstart.md)** — the "
+"reference graph for `libero_object_all_variance/0`. Open a sim, perceive,"
+" grasp with in-process IK, transport, verify against ground truth."
+msgstr ""
+"**[手作業で作成したクイックスタート](../examples/libero-quickstart.md)** — "
+"`libero_object_all_variance/0` のリファレンスグラフ。シミュレーションを開き、認識し、プロセス内 IK "
+"で把持し、搬送し、正解データと照合して検証します。"
+
+#: ../../source/getting-started/overview.md:145
+msgid ""
+"**[Generate from language](../authoring/generation.md)** — one sentence "
+"to a validated graph. The coordinator → subgraph-agents → checkpoint-"
+"agent pipeline picks `perceiving-objects`, `grasping-with-planner`, and "
+"`transporting-objects` from the skill registry; the result runs end-to-"
+"end in sim with LLM-authored postcondition checkpoints enforced at every "
+"subgraph exit."
+msgstr ""
+"**[言語から生成](../authoring/generation.md)** — 1文から検証済みのグラフへ。コーディネーター → "
+"サブグラフエージェント → チェックポイントエージェントのパイプラインが、スキルレジストリから `perceiving-objects"
+"`、`grasping-with-planner`、`transporting-objects` "
+"を選びます。結果はシミュレーションでエンドツーエンドに実行され、各サブグラフの出口で LLM が作成した事後条件チェックポイントが適用されます。"
+
+#: ../../source/getting-started/overview.md:151
+msgid ""
+"**[Release gate](../examples/benchmark.md)** — a grid harness with "
+"`--gate` for batch evaluation across modes × families × seeds."
+msgstr ""
+"**[リリースゲート](../examples/benchmark.md)** — `--gate` 付きのグリッドハーネスで、モード × "
+"ファミリー × シードにわたるバッチ評価を行います。"
+
+#: ../../source/getting-started/overview.md:154
+msgid "Two repos, discovered by path"
+msgstr "パスで見つかる2つのリポジトリ"
+
+#: ../../source/getting-started/overview.md:156
+msgid "GaP is split into an engine and a skills library:"
+msgstr "GaP はエンジンとスキルライブラリに分かれています。"
+
+#: ../../source/getting-started/overview.md:158
+msgid ""
+"**[graph-as-policy](gh-engine:.)** (import name `gap`) — the engine: "
+"runtime, validator, agent pipeline, connectors, environments, benchmark "
+"harness, trace viewer."
+msgstr ""
+"**[graph-as-policy](gh-engine:.)**（インポート名 `gap`）— "
+"エンジン本体：ランタイム、バリデーター、エージェントパイプライン、コネクター、環境、ベンチマークハーネス、トレースビューアー。"
+
+#: ../../source/getting-started/overview.md:161
+msgid ""
+"**[open-robot-skills](gh-skills:.)** — the canonical public registry of "
+"skill bundles in the Anthropic Agent Skills format: one directory per "
+"bundle, contributable with a single PR."
+msgstr ""
+"**[open-robot-skills](gh-skills:.)** — Anthropic Agent Skills "
+"形式のスキルバンドルの、正式な公開レジストリ。バンドルごとに1つのディレクトリで、1つの PR でコントリビュートできます。"
+
+#: ../../source/getting-started/overview.md:165
+msgid ""
+"Clone them side by side and every command finds the skills automatically "
+"— discovery is **by path**, never by pip entry points:"
+msgstr ""
+"2つを並べてクローンすれば、すべてのコマンドが自動的にスキルを見つけます。検出は **パスによって** 行われ、pip "
+"のエントリーポイントは使いません。"
+
+#: ../../source/getting-started/overview.md:174
+msgid ""
+"The sibling checkout is only the last layer of a five-level registry "
+"resolution chain (`--skills` flags, `$GAP_SKILLS_PATH`, project "
+"`pyproject.toml`, user config, auto-discovery), so a lab can layer a "
+"private registry that shadows a single public bundle instead of forking "
+"the whole repo. See [Skill registries](../skills/registries.md)."
+msgstr ""
+"並べたチェックアウトは、5段階あるレジストリ解決チェーン（`--skills` フラグ、`$GAP_SKILLS_PATH`、プロジェクトの "
+"`pyproject.toml`、ユーザー設定、自動検出）の最後の層にすぎません。そのため研究室では、リポジトリ全体をフォークしなくても、公開バンドルの1つだけを上書きするプライベートレジストリを重ねられます。[スキルレジストリ](../skills/registries.md)"
+" を参照してください。"
+
+#: ../../source/getting-started/overview.md:180
+msgid "Tools vs skills"
+msgstr "ツールとスキル"
+
+#: ../../source/getting-started/overview.md:182
+msgid "The repo layout mirrors a first-class conceptual split:"
+msgstr "リポジトリの構成は、概念上の重要な区別をそのまま反映しています。"
+
+#: ../../source/getting-started/overview.md:184
+msgid ""
+"**Tools** (`open-robot-skills/tools/<bundle>/`) are *what the robot can "
+"compute*: model-backed typed callables with no task strategy. Tool "
+"bundles are named after the model — `sam3`, `grounding-dino`, `gemini-"
+"er`, `molmo`, `vlm`, `curobo`, `geometry` — and expose functions like "
+"`sam3.segment_text` or `curobo.plan_to_pose`."
+msgstr ""
+"**ツール**（`open-robot-skills/tools/<bundle>/`）は *ロボットが計算できること* "
+"です。タスクの戦略を持たない、モデルに裏付けられた型付きの呼び出し可能オブジェクトです。ツールバンドルはモデル名にちなんで名付けられ（`sam3"
+"`、`grounding-dino`、`gemini-"
+"er`、`molmo`、`vlm`、`curobo`、`geometry`）、`sam3.segment_text` や "
+"`curobo.plan_to_pose` のような関数を公開します。"
+
+#: ../../source/getting-started/overview.md:189
+msgid ""
+"**Skills** (`open-robot-skills/skills/<bundle>/`) are *what the robot can"
+" do*: manipulation strategies that own subgraphs in generated graphs — "
+"`perceiving-objects`, `grasping-with-planner`, `transporting-objects`, "
+"`tracking-objects`, the per-checkpoint learned-policy skills "
+"`pi05-libero` / `molmoact-libero`, and friends. The LLM composes them; so"
+" can you."
+msgstr ""
+"**スキル**（`open-robot-skills/skills/<bundle>/`）は *ロボットができること* "
+"です。生成されたグラフの中でサブグラフを受け持つ操作戦略で、`perceiving-objects`、`grasping-with-planner"
+"`、`transporting-objects`、`tracking-objects`、チェックポイントごとの学習済みポリシースキル "
+"`pi05-libero` / `molmoact-libero` などがあります。LLM "
+"がこれらを組み合わせますが、あなたが組み合わせることもできます。"
+
+#: ../../source/getting-started/overview.md:196
+msgid ""
+"A third tool source ships with the engine itself: **connector tools** "
+"(`robot.*` / `sim.*`), the embodiment surface registered by whichever "
+"simulator or real-robot connector you open. The full taxonomy is in [Core"
+" concepts](concepts.md) and the catalogs in [Skill catalog](../skills"
+"/skill-catalog.md) and [Tool catalog](../skills/tool-catalog.md)."
+msgstr ""
+"3つ目のツールの供給源はエンジン自体に含まれています。**コネクターツール**（`robot.*` / "
+"`sim.*`）で、開いたシミュレーターまたは実機ロボットのコネクターが登録する身体（エンボディメント）側のインターフェースです。分類の全体像は "
+"[コアコンセプト](concepts.md) に、一覧は [スキルカタログ](../skills/skill-catalog.md) と "
+"[ツールカタログ](../skills/tool-catalog.md) にあります。"
+
+#: ../../source/getting-started/overview.md:203
+msgid "Architecture"
+msgstr "アーキテクチャ"
+
+#: ../../source/getting-started/overview.md:231
+msgid ""
+"Everything runs **in one process**: environment, vision models, and IK. "
+"No gRPC, no protobufs, no self-hosted model servers — the data contract "
+"is plain numpy arrays and TypedDicts. A deeper tour of the packages is in"
+" [Architecture](../developers/architecture.md)."
+msgstr ""
+"環境、視覚モデル、IK のすべてが **1つのプロセス内** で動きます。gRPC も protobuf "
+"も、自前でホストするモデルサーバーもありません。データのやり取りは素の numpy 配列と TypedDict だけです。パッケージの詳しい解説は"
+" [アーキテクチャ](../developers/architecture.md) にあります。"
+
+#: ../../source/getting-started/overview.md:236
+msgid "Why GaP"
+msgstr "GaP を選ぶ理由"
+
+#: ../../source/getting-started/overview.md:238
+msgid ""
+"**Language → typed graph.** A coordinator → subgraph-agents → checkpoint-"
+"agent pipeline compiles one instruction into a validated workflow of "
+"skills, with a script-fix loop on validation errors."
+msgstr ""
+"**言語 → 型付きグラフ。** コーディネーター → サブグラフエージェント → "
+"チェックポイントエージェントのパイプラインが、1つの指示をスキルからなる検証済みのワークフローにコンパイルします。検証エラーにはスクリプト修正ループで対処します。"
+
+#: ../../source/getting-started/overview.md:241
+msgid ""
+"**Verified, not hoped.** LLM-authored postcondition checkpoints are "
+"enforced against simulator ground truth at every subgraph exit "
+"(`--checkpoints warn|raise`)."
+msgstr ""
+"**期待ではなく検証。** LLM "
+"が作成した事後条件チェックポイントを、各サブグラフの出口でシミュレーターの正解データと照合して適用します（`--checkpoints "
+"warn|raise`）。"
+
+#: ../../source/getting-started/overview.md:244
+msgid ""
+"**Skills are contributable.** Strategies and model tools live in open-"
+"robot-skills as Agent Skills bundles — one directory, one PR."
+msgstr ""
+"**スキルはコントリビュートできる。** 戦略とモデルツールは Agent Skills バンドルとして open-robot-skills "
+"に置かれています。1つのディレクトリ、1つの PR です。"
+
+#: ../../source/getting-started/overview.md:246
+msgid ""
+"**One process, no servers.** Env + vision models + IK in-process; Ray is "
+"an opt-in extra, never a prerequisite."
+msgstr "**1プロセス、サーバー不要。** 環境・視覚モデル・IK はすべてプロセス内。Ray はオプションの追加機能で、必須ではありません。"
+
+#: ../../source/getting-started/overview.md:248
+msgid ""
+"**The trace is the product.** Every run records `workflow.json`, "
+"`dag_trace.json`, and per-node I/O and assets; `gap viz` browses them and"
+" `gap trace-diff` compares them. See [Traces](../running/traces.md)."
+msgstr ""
+"**トレースこそが成果物。** すべての実行で "
+"`workflow.json`、`dag_trace.json`、ノードごとの入出力とアセットが記録されます。`gap viz` "
+"で閲覧し、`gap trace-diff` で比較できます。[トレース](../running/traces.md) を参照してください。"
+
+#: ../../source/getting-started/overview.md:251
+msgid ""
+"**Benchmarked with a gate.** A grid harness (modes × families × seeds) "
+"with `--gate`: the grocery-fulfillment acceptance config must clear its "
+"configured `gate_threshold` for a release. See "
+"[Benchmarking](../benchmarks/benchmarking.md)."
+msgstr ""
+"**ゲート付きでベンチマーク。** `--gate` 付きのグリッドハーネス（モード × ファミリー × シード）があります。リリースするには"
+"、grocery-fulfillment の受け入れ設定が、設定された `gate_threshold` "
+"を満たす必要があります。[ベンチマーク](../benchmarks/benchmarking.md) を参照してください。"
+
+#: ../../source/getting-started/overview.md:256
+msgid "What you need to try GaP"
+msgstr "GaP を試すのに必要なもの"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Requirement"
+msgstr "要件"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Details"
+msgstr "詳細"
+
+#: ../../source/getting-started/overview.md:127
+msgid "**GPU**"
+msgstr "**GPU**"
+
+#: ../../source/getting-started/overview.md:127
+msgid "1× NVIDIA RTX 4090-class GPU (**≥ 24 GB VRAM**), Linux + EGL."
+msgstr "NVIDIA RTX 4090 クラスの GPU 1基（**VRAM 24 GB 以上**）、Linux + EGL。"
+
+#: ../../source/getting-started/overview.md:127
+msgid "**LLM**"
+msgstr "**LLM**"
+
+#: ../../source/getting-started/overview.md:127
+msgid ""
+"An API key for a coding LLM — **OpenRouter** (default, OpenAI-compatible)"
+" or Vertex — drives the multi-agent codegen harness."
+msgstr ""
+"コーディング用 LLM の API キー。**OpenRouter**（デフォルト、OpenAI 互換）または "
+"Vertex。マルチエージェントのコード生成ハーネスを動かします。"
+
+#: ../../source/getting-started/overview.md:127
+msgid "**VLM**"
+msgstr "**VLM**"
+
+#: ../../source/getting-started/overview.md:127
+msgid ""
+"A vision-language model for perception (object identification & "
+"grounding), plus local **SAM3 + Grounding DINO** weights. A free "
+"[HuggingFace token](https://huggingface.co/settings/tokens) is needed for"
+" the gated SAM3 weights."
+msgstr ""
+"認識（物体の識別とグラウンディング）用の視覚言語モデルと、ローカルの **SAM3 + Grounding DINO** "
+"の重み。アクセス制限付きの SAM3 の重みには、無料の [HuggingFace "
+"トークン](https://huggingface.co/settings/tokens) が必要です。"
+
+#: ../../source/getting-started/overview.md:127
+msgid "**Tooling**"
+msgstr "**ツール類**"
+
+#: ../../source/getting-started/overview.md:127
+msgid ""
+"[uv](https://docs.astral.sh/uv/); the first run downloads ~3.5 GB of "
+"model weights."
+msgstr "[uv](https://docs.astral.sh/uv/)。初回実行時に約 3.5 GB のモデルの重みをダウンロードします。"
+
+#: ../../source/getting-started/overview.md:265
+msgid "Scope of v1"
+msgstr "v1 の範囲"
+
+#: ../../source/getting-started/overview.md:267
+msgid ""
+"v1 draws the line at **language → verified pick-and-place graphs on "
+"LIBERO and real Franka/UR**. Cut for scope and planned to return after "
+"v1: execution-feedback graph repair, learned grasp planners, a remote "
+"model-serving tier, bimanual support, Isaac-based rehearsal, non-pick-"
+"place domains (articulated, contact-rich, long-horizon), and self-hosted "
+"pointing VLMs. Details in the [roadmap](../developers/roadmap.md)."
+msgstr ""
+"v1 の範囲は **LIBERO と実機 Franka/UR での、言語 → 検証済みのピックアンドプレースグラフ** "
+"までです。範囲外として見送り、v1 "
+"以降に戻す予定のものは、実行フィードバックによるグラフ修復、学習ベースの把持プランナー、リモートのモデル提供層、双腕対応、Isaac "
+"ベースのリハーサル、ピックアンドプレース以外の領域（関節物体、接触の多いタスク、長期タスク）、自前ホストの指示（ポインティング）VLM "
+"です。詳しくは [ロードマップ](../developers/roadmap.md) をご覧ください。"
+
+#: ../../source/getting-started/overview.md:274
+msgid "Where to go next"
+msgstr "次に読むもの"
+
+#: ../../source/getting-started/overview.md:127
+msgid "If you want to…"
+msgstr "やりたいこと"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Go to"
+msgstr "参照先"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Install the engine and skills"
+msgstr "エンジンとスキルをインストールする"
+
+#: ../../source/getting-started/overview.md:127
+msgid "[Installation](installation.md)"
+msgstr "[インストール](installation.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Run the sim quickstart"
+msgstr "シミュレーションのクイックスタートを実行する"
+
+#: ../../source/getting-started/overview.md:127
+msgid "[Quickstart](quickstart.md)"
+msgstr "[クイックスタート](quickstart.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Learn the vocabulary (workflow, subgraph, tool, skill, …)"
+msgstr "用語（ワークフロー、サブグラフ、ツール、スキルなど）を知る"
+
+#: ../../source/getting-started/overview.md:127
+msgid "[Core Concepts](concepts.md)"
+msgstr "[コアコンセプト](concepts.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Browse runnable examples, hello-world to real robots"
+msgstr "Hello world から実機ロボットまで、実行可能なサンプルを見る"
+
+#: ../../source/getting-started/overview.md:127
+msgid "[Examples](../examples/index.md)"
+msgstr "[サンプル](../examples/index.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Generate graphs from language"
+msgstr "言語からグラフを生成する"
+
+#: ../../source/getting-started/overview.md:127
+msgid "[Generation](../authoring/generation.md)"
+msgstr "[生成](../authoring/generation.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Author graphs in Python"
+msgstr "Python でグラフを作成する"
+
+#: ../../source/getting-started/overview.md:127
+msgid "[Builder](../authoring/builder.md)"
+msgstr "[ビルダー](../authoring/builder.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Execute graphs and read traces"
+msgstr "グラフを実行してトレースを読む"
+
+#: ../../source/getting-started/overview.md:127
+msgid "[Execution](../running/execution.md) · [Traces](../running/traces.md)"
+msgstr "[実行](../running/execution.md) · [トレース](../running/traces.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Verify runs with checkpoints"
+msgstr "チェックポイントで実行を検証する"
+
+#: ../../source/getting-started/overview.md:127
+msgid "[Checkpoints](../running/checkpoints.md)"
+msgstr "[チェックポイント](../running/checkpoints.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Manage registries and write skill bundles"
+msgstr "レジストリを管理し、スキルバンドルを書く"
+
+#: ../../source/getting-started/overview.md:127
+msgid ""
+"[Registries](../skills/registries.md) · [Authoring bundles](../skills"
+"/authoring-bundles.md)"
+msgstr ""
+"[レジストリ](../skills/registries.md) · [バンドルの作成](../skills/authoring-"
+"bundles.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Run benchmark grids and gates"
+msgstr "ベンチマークのグリッドとゲートを実行する"
+
+#: ../../source/getting-started/overview.md:127
+msgid "[Benchmarking](../benchmarks/benchmarking.md)"
+msgstr "[ベンチマーク](../benchmarks/benchmarking.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Go to real hardware"
+msgstr "実機ハードウェアに移行する"
+
+#: ../../source/getting-started/overview.md:127
+msgid ""
+"[Connectors](../real-robots/connectors.md) · [Safety](../real-"
+"robots/safety.md)"
+msgstr "[コネクター](../real-robots/connectors.md) · [安全性](../real-robots/safety.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Drive GaP from Claude Code"
+msgstr "Claude Code から GaP を操作する"
+
+#: ../../source/getting-started/overview.md:127
+msgid "[Claude Code](../agents/claude-code.md)"
+msgstr "[Claude Code](../agents/claude-code.md)"
+
+#: ../../source/getting-started/overview.md:127
+msgid "Look something up"
+msgstr "調べものをする"
+
+#: ../../source/getting-started/overview.md:127
+msgid ""
+"[CLI](../reference/cli.md) · [Python API](../reference/api.md) · "
+"[Workflow schema](../reference/workflow-schema.md)"
+msgstr ""
+"[CLI](../reference/cli.md) · [Python API](../reference/api.md) · "
+"[ワークフロースキーマ](../reference/workflow-schema.md)"
+

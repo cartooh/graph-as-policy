@@ -21,3 +21,6 @@ node_modules/
 curobo_debug/
 .llm_cache/
 node_data/
+
+# Compiled translations (Sphinx builds them from the .po files)
+*.mo

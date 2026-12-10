@@ -1,0 +1,252 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/agent-quickstart.md:1
+msgid "Agent Quickstart"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:4
+msgid ""
+"**Requirements:** same as the [LIBERO Quickstart](libero-quickstart.md) —"
+" a GPU, the `quickstart` extra, and an LLM API key — plus [Claude "
+"Code](https://claude.com/claude-code) (or another coding agent). Budget "
+"about 10 minutes."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:10
+msgid ""
+"This walkthrough has Claude Code, armed with one skill, drive GaP end-to-"
+"end: it generates a pick-and-place graph from a single sentence, "
+"validates it, and the graph then runs in LIBERO sim. Every command and "
+"output below comes from a real recorded session — **the generated graph "
+"put the cream cheese in the basket in 75 s, on video.**"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:16
+msgid "Two agent layers are involved — don't conflate them:"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:28
+msgid ""
+"Claude Code needs **only the `gap` skill**. The robot bundles in [open-"
+"robot-skills](gh-skills:.) are consumed by GaP's *internal* codegen agent"
+" as files on disk — they do not need to be installed into Claude Code."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:32
+msgid "0. Prerequisites (once)"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:42
+msgid ""
+"Model weights download from HuggingFace at the first model call; "
+"`--download` additionally runs each bundle's optional `prefetch()` hook "
+"where a bundle defines one. See [Installation](../getting-"
+"started/installation.md) for details."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:47
+msgid ""
+"Pick an LLM provider for generation and for the VLM perception bundle "
+"(`gap check` tells you what is configured):"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:58
+msgid ""
+"Provider details: [LLM providers](../authoring/llm-providers.md) for "
+"generation, [LIBERO Quickstart](libero-quickstart.md#vlm-provider) for "
+"the perception VLM."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:62
+msgid "1. Install the agent skill (once)"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:69
+msgid ""
+"Verify in a new Claude Code session: ask *\"What robot skills are "
+"available?\"* — `gap` should be listed. The skill content lives at "
+"[agent/skills/gap](gh-engine:agent/skills/gap) in the engine repo; "
+"install options for other agents (Cursor, Codex CLI, …) are in "
+"[agent/INSTALL.md](gh-engine:agent/INSTALL.md). The full tour of what the"
+" skill teaches the agent — including its safety gates and troubleshooting"
+" playbook — is in [Claude Code](../agents/claude-code.md)."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:77
+msgid "2. Ask Claude Code for a graph"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:79
+msgid "Prompt used in the recorded session:"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:81
+msgid ""
+"Using your gap skill: generate a robot task graph for \"pick up the cream"
+" cheese and put it in the basket\" with output directory "
+"outputs/agent_gen_test. Then validate the generated graph without running"
+" any simulator or real robot."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:86
+msgid ""
+"What the agent does, all taught by the skill — you can run the same three"
+" commands by hand:"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:96
+msgid "Expected ending: `OK: 0 errors` and a workflow directory:"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:109
+msgid ""
+"Generated output lands in `<out>/task_00/` — point `gap run` at the task "
+"subdirectory, not at `--out` itself."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:113
+msgid ""
+"In the recorded session the agent's first `gap generate` hit a missing "
+"vertex SDK — it read the error, ran `uv sync --inexact --extra vertex`, "
+"and retried successfully. That self-repair is the skill's troubleshooting"
+" playbook working as intended."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:118
+msgid ""
+"How the generation pipeline itself works (coordinator, per-subgraph "
+"agents, validation loop) is covered in "
+"[Generation](../authoring/generation.md)."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:121
+msgid "3. Run it in sim (with video)"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:123
+msgid ""
+"The cream-cheese scene is task **1** of the `libero_object_all_variance` "
+"suite (classic LIBERO numbering):"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:132
+msgid "Recorded result:"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:142
+msgid "Frames from the recorded run:"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:148
+msgid "Start — perceive the scene"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:149
+msgid "Initial LIBERO scene with cream cheese and basket"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:154
+msgid "Grasp — planner trajectory to the cream cheese"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:155
+msgid "The arm descending onto the cream cheese"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:160
+msgid "Transport — lift and carry over the basket"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:161
+msgid "The arm carrying the cream cheese toward the basket"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:166
+msgid "End — released in the basket, success"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:167
+msgid "The cream cheese placed in the basket"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:173
+msgid ""
+"You may also see generated *perception-audit* checkpoints report "
+"`passed=False` (e.g. `target_obb_matches_truth`): those compare the "
+"robot-frame perception OBB against the world-frame privileged pose — a "
+"frame mismatch in the generated predicate, not a task failure. The "
+"physical checkpoints (`target_held`, `target_in_basket`) are the ground "
+"truth. Checkpoints run in `warn` mode by default, so the run continues "
+"either way; see [Checkpoints](../running/checkpoints.md)."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:181
+msgid "4. Watch and debug"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:188
+msgid ""
+"The trace browser renders the graph swimlane, per-node resolved inputs "
+"and outputs, and the image assets each node produced (camera frames, "
+"perception masks). Watch the recorded run by opening "
+"`outputs/agent_gen_sim/run_video.mp4` from disk with any video player, "
+"read the raw execution record in `outputs/agent_gen_sim/dag_trace.json`, "
+"and diff two runs with `gap trace-diff <a> <b>`. More in "
+"[Traces](../running/traces.md)."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:196
+msgid "5. Iterate"
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:198
+msgid ""
+"Ask the agent to fix or extend the graph (it edits `workflow.json` / "
+"scripts and re-validates), or hand-author with `gap.builder` — see [Build"
+" a Graph](build-a-graph.md) and the [Builder "
+"guide](../authoring/builder.md)."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:202
+msgid ""
+"Missing a capability? `gap skills new my-skill --kind skill` scaffolds a "
+"bundle **with a unit test**; `gap skills test my-skill` runs it "
+"([Authoring bundles](../skills/authoring-bundles.md), [Testing "
+"bundles](../skills/testing-bundles.md)). Your own registries layer over "
+"the public one: `gap registry init` "
+"([Registries](../skills/registries.md))."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:208
+msgid ""
+"Claiming success rates needs `gap benchmark <yaml> --gate` "
+"([Benchmark](benchmark.md)), not one green run."
+msgstr ""
+
+#: ../../source/examples/agent-quickstart.md:212
+msgid ""
+"The skill hard-gates real-robot commands — an agent will not run `gap run"
+" --real ...` without your explicit confirmation, sim-first. Read [Safety"
+"](../real-robots/safety.md) before any hardware work."
+msgstr ""
+

@@ -1,0 +1,1050 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/skills/tool-catalog.md:1
+msgid "Tool Catalog"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:3
+msgid ""
+"The [open-robot-skills](gh-skills:.) registry ships seven tool bundles "
+"under `tools/`. Each bundle is a directory with a `SKILL.md` (frontmatter"
+" declares the tool list and a `gap.requires` capability block) and a "
+"`tools.py` of `@tool`-decorated functions. Heavy model code lives in "
+"private modules and is imported lazily — importing a bundle never pulls "
+"torch. Tool I/O uses numpy arrays plus the `gap.types` types (`Se3Pose`, "
+"`JointState`, `Trajectory`, `WorldConfig`, `Mask`, `BoundingBox2D`, "
+"`OrientedBoundingBox`, `PointCloud`, ...); failures raise "
+"`gap.errors.ToolError`, `PlanningFailed`, or `PerceptionFailed`."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:13
+msgid ""
+"Each bundle declares a pip extra named after itself, so installs are one "
+"resolver run:"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:21
+msgid ""
+"Requirements Requirements vary per bundle: `sam3` and `grounding-dino` "
+"need a CUDA GPU and downloadable weights, `curobo` needs a CUDA toolkit "
+"at install time, `gemini-er` and `vlm` need API keys, `molmo` needs a "
+"self-hosted vLLM endpoint, and `geometry` needs nothing. `gap check` "
+"reports which bundles are runnable from each bundle's `gap.requires` "
+"declaration."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "Bundle"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "Category"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "Tools"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`gap.requires`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "Env vars (default)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "[sam3](#sam3)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "perception"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "6"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`gpu`, `weights`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`GAP_SAM3_DEVICE` (`cuda`)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "[grounding-dino](#grounding-dino)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "1"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid ""
+"`GAP_DINO_DEVICE` (`cuda`), `GAP_DINO_MODEL` (`IDEA-Research/grounding-"
+"dino-base`)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "[gemini-er](#gemini-er)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`env_any: [GOOGLE_API_KEY, GEMINI_API_KEY]`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`GAP_GEMINI_ER_MODEL` (`gemini-robotics-er-1.5-preview`)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "[molmo](#molmo)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "3"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`env: [GAP_MOLMO_BASE_URL]`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`GAP_MOLMO_BASE_URL` (required), `GAP_MOLMO_MODEL` (`allenai/Molmo2-8B`)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "[vlm](#vlm)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "2"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`env_any: [OPENROUTER_API_KEY, GAP_VLM_API_KEY, GAP_VLM_PROJECT_ID]`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`GAP_VLM_*` — see below"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "[curobo](#curobo)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "planning"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "10"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`gpu`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "— (`CUDA_HOME` at install time)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "[geometry](#geometry)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "18"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "none (CPU, no weights)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "—"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:38
+msgid "sam3"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:40
+msgid ""
+"Segment Anything 3: text-, point-, and box-prompted instance segmentation"
+" plus a stateful streaming video tracker. Source: [tools/sam3](gh-"
+"skills:tools/sam3)."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "Tool"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "Signature"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "Returns"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`sam3.segment_text`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(image, query, max_results=5)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid ""
+"`{masks, scores, boxes}` score-sorted best-first; `max_results <= 0` "
+"returns everything"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`sam3.segment_point`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(image, pixel_x, pixel_y)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{masks, scores}` (multimask, best-first)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`sam3.segment_box`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(image, box, pixel_x=0.0, pixel_y=0.0, use_point=False)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{masks, scores}`; with `use_point=True` the pixel refines the box prompt"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`sam3.tracker_init`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid ""
+"`(image, text=\"\", box=None, pixel_x=0.0, pixel_y=0.0, use_point=False, "
+"object_name=\"\")`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{tracker_id, initial_mask, initial_box, score, object_present}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`sam3.tracker_update`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(tracker_id, image)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{mask, box, confidence, object_present}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`sam3.tracker_close`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(tracker_id)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{closed}` — idempotent"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:53
+#, python-brace-format
+msgid ""
+"**Requirements.** `gap.requires: {gpu, weights}`. Extra `sam3` installs "
+"torch, torchvision, the upstream `sam3` package pinned to `b26a5f3`, plus"
+" `decord2` and `pycocotools`. Weights download on the first model build. "
+"`GAP_SAM3_DEVICE` selects the device (default `cuda`); the image model "
+"also runs on `cpu` (slowly), the video tracker is CUDA-only in practice. "
+"The upstream package's metadata pins `numpy==1.26` — the repo's `uv.lock`"
+" relaxes it, but plain pip may downgrade numpy."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:61
+#: ../../source/skills/tool-catalog.md:311
+#: ../../source/skills/tool-catalog.md:371
+msgid "**Behavior.**"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:63
+#, python-format
+msgid ""
+"Tracker prompt precedence is **box > point > text**; a point prompt is "
+"converted to a small box (10% of image). No prompt at all raises "
+"`ToolError`; a prompt that finds nothing returns `object_present=False` "
+"with an empty `tracker_id` (no exception)."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:67
+msgid ""
+"**Sessions and TTL**: tracker sessions idle longer than 120 s are evicted"
+" lazily on the next tracker call; an unknown or evicted `tracker_id` "
+"raises `ToolError`."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:70
+msgid ""
+"**Drift handling** in `tracker_update`: a mask-area jump > 1.5× the "
+"running median, or confidence < 0.30, holds the **last good mask** with "
+"`confidence=0.0` and `object_present=True` (\"drifting — skip this "
+"frame\"); after 5 consecutive drift hits `object_present=False` and the "
+"caller should re-init."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:75
+msgid ""
+"The video tracker JIT-compiles Triton NMS kernels via the `CC` env var; "
+"the bundle forces `CC` to a real compiler before tracker use (a stale "
+"`CC` otherwise surfaces as `FileNotFoundError` in `tracker_init`)."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:80
+msgid "grounding-dino"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:82
+msgid ""
+"Zero-shot 2D detection (`IDEA-Research/grounding-dino-base` via "
+"transformers). Source: [tools/grounding-dino](gh-skills:tools/grounding-"
+"dino)."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`grounding-dino.detect`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(image, query, box_threshold=0.20, text_threshold=0.20)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{detections: [{box, label, score}]}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:89
+#, python-brace-format
+msgid ""
+"**Requirements.** `gap.requires: {gpu, weights}`. Extra `grounding-dino` "
+"installs `torch>=2.7` and `transformers>=4.41`; weights download from "
+"HuggingFace on first call. `GAP_DINO_DEVICE` (default `cuda`; CPU works "
+"but is slow) and `GAP_DINO_MODEL` (default `IDEA-Research/grounding-dino-"
+"base`). The module also exposes a `weights_cached()` probe so `gap check`"
+" can report weight presence without downloading."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:97
+msgid ""
+"**Behavior.** The text encoder expects period-terminated phrases (`\"red "
+"cube. green cube.\"`); a missing final period is appended automatically, "
+"but separate multiple objects yourself. The 0.20/0.20 defaults are "
+"deliberately low for recall; zero or negative thresholds fall back to the"
+" defaults. `label` strings are the matched text spans, not your full "
+"query. Empty `detections` means not-found — don't retry blindly with the "
+"same prompt."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:105
+msgid "gemini-er"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:107
+msgid ""
+"Hosted open-vocabulary 2D detection on Gemini Robotics-ER. Zero GPU. "
+"Source: [tools/gemini-er](gh-skills:tools/gemini-er)."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`gemini-er.detect`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(image, query, model=None)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:114
+#, python-brace-format
+msgid ""
+"**Requirements.** `gap.requires: {env_any: [GOOGLE_API_KEY, "
+"GEMINI_API_KEY]}`. Extra `gemini-er` installs `google-genai`. "
+"`GAP_GEMINI_ER_MODEL` overrides the model (default `gemini-robotics-"
+"er-1.5-preview`)."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:119
+#, python-brace-format
+msgid ""
+"**Behavior.** The model emits Gemini's `box_2d` convention (`[ymin, xmin,"
+" ymax, xmax]` normalized 0–1000); the tool converts to pixel-space `{x1, "
+"y1, x2, y2}` and clamps to image bounds. `score` defaults to 1.0 when the"
+" model reports none. No match (or unparseable output) returns an empty "
+"list, never an error. This is the hosted, GPU-free alternative to "
+"`grounding-dino.detect` and `molmo.point_prompt`."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:127
+msgid "molmo"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:129
+msgid ""
+"Visual pointing and Q&A against a **self-hosted** Molmo vLLM endpoint "
+"(OpenAI-compatible). The bundle itself is zero-GPU (httpx client only), "
+"but Molmo has no hosted API. Source: [tools/molmo](gh-"
+"skills:tools/molmo)."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`molmo.point_prompt`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(image, query)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid ""
+"`{pixel_x, pixel_y, found}` — first detected point; `found=False` with "
+"zeros when unparseable"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`molmo.query`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(prompt, image=None)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{text}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`molmo.query_yes_no`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{answer, text}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:139
+#, python-brace-format
+msgid ""
+"**Requirements.** `gap.requires: {env: [GAP_MOLMO_BASE_URL]}`; no local "
+"deps. `GAP_MOLMO_MODEL` selects the served model (default "
+"`allenai/Molmo2-8B`). The `SKILL.md` ships a vLLM hosting recipe:"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:153
+msgid ""
+"On a dedicated GPU, `--gpu-memory-utilization 0.85 --max-num-batched-"
+"tokens 8192` gives roughly 2× perception throughput."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:156
+msgid ""
+"**Behavior.** `point_prompt` sends the canonical `\"Point at <query>\"` "
+"prompt and parses all four Molmo point output formats (Molmo2 `<points "
+"coords=...>`, Molmo1 `<point x= y=>`, legacy `<points x1= y1=>`, plain "
+"`x, y`), converting normalized coordinates to pixels. `query_yes_no` "
+"coerces with the verbatim substring rule: `answer` is true iff `\"yes\"` "
+"appears in the lowercased reply. A backend unreachable after 3 retries "
+"(exponential backoff) raises `ToolError`."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:164
+msgid "vlm"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:166
+msgid ""
+"Free-form and yes/no visual Q&A against a hosted VLM, behind a two-"
+"provider switch. Zero GPU. Source: [tools/vlm](gh-skills:tools/vlm)."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`vlm.query`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(prompt, image=None, images=None, provider=None, model=None)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`vlm.query_yes_no`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:174
+#, python-brace-format
+msgid ""
+"**Requirements.** `gap.requires: {env_any: [OPENROUTER_API_KEY, "
+"GAP_VLM_API_KEY, GAP_VLM_PROJECT_ID]}` — one provider must be configured."
+" Six env vars:"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "Env var"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "Default"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`GAP_VLM_PROVIDER`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`openrouter` | `vertex`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`openrouter`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`GAP_VLM_MODEL`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid ""
+"Model name (OpenRouter accepts Gemini slugs with or without the `google/`"
+" prefix)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`gemini-3.1-flash-lite-preview`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`GAP_VLM_BASE_URL`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "OpenAI-compatible endpoint (openrouter provider)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`https://openrouter.ai/api/v1`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`GAP_VLM_API_KEY`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "API key for the openrouter provider (or `OPENROUTER_API_KEY`)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`GAP_VLM_PROJECT_ID`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "GCP project (vertex provider)"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`GAP_VLM_REGION`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "Vertex region"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`global`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:187
+msgid ""
+"The `openrouter` provider talks to OpenRouter's OpenAI-compatible chat-"
+"completions API (`OPENROUTER_API_KEY`, or `GAP_VLM_API_KEY`), and points "
+"at any other OpenAI-compatible server (e.g. local vLLM) via "
+"`GAP_VLM_BASE_URL`; the `vertex` provider routes GEMINI models through "
+"google-genai and needs the engine's vertex extra (`pip install \"graph-"
+"as-policy[vertex]\"`). An unknown provider name raises `ToolError` "
+"listing the valid choices."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:195
+msgid ""
+"**Behavior.** All providers pin temperature 0.0 and max_tokens 1024; "
+"there is no system-prompt knob by design. `images=` accepts multiple "
+"context images. `query_yes_no` appends an explicit \"Answer with the "
+"single word YES or NO first\" instruction and coerces via the first "
+"standalone `yes`/`no` word (word-boundary regex), falling back to the "
+"legacy substring check — without the instruction, affirmative prose "
+"containing no literal \"yes\" gets silently mislabeled as `False` (the "
+"documented cream-cheese failure mode that `molmo.query_yes_no`, which "
+"keeps the verbatim substring rule, is still subject to)."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:205
+msgid "curobo"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:207
+msgid ""
+"NVIDIA cuRobo motion planning: collision-free trajectories, attached- "
+"object transport, constrained linear moves, IK, batch feasibility, and "
+"trajectory validation. Source: [tools/curobo](gh-skills:tools/curobo). "
+"Trajectories in/out are GaP `Trajectory` dicts; worlds are `WorldConfig` "
+"dicts built with `geometry.build_world_config`."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:213
+#, python-brace-format
+msgid ""
+"**Requirements.** `gap.requires: {gpu: true}`. cuRobo JIT-compiles CUDA "
+"extensions at install time — build isolation must be off and `CUDA_HOME` "
+"must match your torch build:"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:222
+msgid ""
+"The extra pins `nvidia-curobo` to NVlabs SHA `4ea7736` (the \"cuRoboV2 "
+"research release\") plus `cuda-core[cu12]>=0.7`, `torch>=2.7`, and "
+"`trimesh`. The first planner call per process pays JIT/warmup latency; "
+"planner instances are cached (recreating them per call corrupts CUDA "
+"graph state), and GPU access is serialized by a module lock."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:228
+msgid ""
+"**Signatures** (planning failure returns `success=False`; infrastructure "
+"errors raise `PlanningFailed`):"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:313
+msgid ""
+"**Version split.** The planners (`plan_to_grasp_poses`, "
+"`plan_with_grasped_object`, `plan_linear`, `plan_directed_linear`, "
+"`plan_to_pose`) target the cuRobo **v0.8** MotionPlanner API, and "
+"`plan_grasp_motion` requires v0.8. `solve_ik` and "
+"`batch_grasp_feasibility` are built on the **v0.7** IKSolver API that "
+"v0.8 removed — on a v0.8-only install they raise `PlanningFailed`; plan "
+"via the goalset tools instead. The validators use the v0.7 MotionGen "
+"path."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:321
+msgid ""
+"**Frames and the fingertip offset.** Grasp/target poses are in the robot-"
+"base frame. With `grasp_pose_is_fingertip=True` (the default) grasp "
+"positions are fingertip-pad centers, converted solver-side to the "
+"`panda_hand` frame with the 0.1029 m offset along hand Z."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:325
+msgid ""
+"Always pass the grasp target's mesh name in `ignore_obstacle_names` for "
+"`plan_to_grasp_poses` / `batch_grasp_feasibility` — closing on the target"
+" is not a collision."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:328
+msgid ""
+"`robot_collision_sphere_buffer=-0.01` is intentionally negative: it "
+"shrinks the robot collision spheres 1 cm to reduce IK failures against "
+"dense perception meshes."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:331
+msgid ""
+"`use_cuda_graph` must stay `False` for the validators, and "
+"`validate_joint_trajectory_grasped` always invalidates the planner cache "
+"afterward so the attachment cannot leak — expect the next planning call "
+"to re-create the planner."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:335
+msgid ""
+"Set `debug_out_dir` on the grasp/transport planners to dump world and "
+"robot-sphere OBJ/PLY artifacts on failure; plan results (success and "
+"failure) are appended to an `events.jsonl` log in the same place. The "
+"value is treated as a trace directory — artifacts land under "
+"`<debug_out_dir>/data/gap/skills/curobo/`; with no value the fallback is "
+"`./curobo_debug*` in the working directory."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:342
+msgid "geometry"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:344
+msgid ""
+"Pure-math CPU geometry: back-projection, transforms, OBB fitting, grasp "
+"derivation, and collision-world reconstruction. No GPU, no weights. "
+"Source: [tools/geometry](gh-skills:tools/geometry). Extra `geometry` "
+"installs `open3d>=0.18` and `scikit-learn>=1.3` (cv2/scipy come with GaP "
+"core); the module imports lazily, so light tools work without the extra."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.depth_to_point_cloud`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(depth, intrinsics)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{points}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.mask_to_world_points`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(mask, depth, intrinsics, camera_pose)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{points}` — keeps depths in [0.015, 20.0] m"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.pixel_to_world_point`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(pixel_x, pixel_y, depth, intrinsics, camera_pose)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{point}`; `ToolError` on OOB pixel / invalid depth"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.transform_points`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(points, transform)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.exclude_robot_points`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(points, joint_positions, distance_threshold=0.05)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{points}` — 7-DOF Franka only; other arms pass through"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.filter_noise`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(points, eps=0.005, min_samples=10)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{points}` — returns the original cloud if DBSCAN labels everything noise"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.compute_obb`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(points)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{obb}`; `PerceptionFailed` on < 4 points"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.filter_and_compute_obb`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{obb}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.top_down_grasp_from_obb`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(obb, z_offset=0.0)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{pose}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.top_down_grasp_candidates`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(obb, z_offset=-0.04)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{candidates: {poses}}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.select_top_down_grasp`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(grasp_poses, gripper_position=None)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.front_grasp_from_obb`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(obb, approach_offset=0.08, approach_hint=None, z_offset=0.0)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid ""
+"`{grasp_pose, pre_grasp_pose, approach_direction, slide_axis}`; "
+"`PlanningFailed` when the approach is near-vertical"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.build_world_config`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid ""
+"`(cameras, object_masks=None, voxel_size=0.005, noise_eps=0.01, "
+"noise_min_samples=5, table_z_threshold=0.0, mesh_alpha=0.03, "
+"robot_joint_state=None, robot_distance_threshold=0.15, "
+"robot_file=\"franka.yml\", target_obb=None, target_obb_name=\"target\")`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{config, mesh_names}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.rotate_quat_z90`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(quat)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{quat}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.compute_drop_position`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(container_obb, clearance=0.05, object_z_extent=0.0)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{position}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.compute_xy_distance`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(point_a, point_b)`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{distance}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.iou`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(box_a, box_b)` — `[x1, y1, x2, y2]` boxes"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+#, python-brace-format
+msgid "`{iou}`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`geometry.pose_distance`"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:20
+msgid "`(a, b)` — `[x, y, z]` points"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:373
+msgid ""
+"**OBB `extent` holds HALF-extents** (gap.types convention). `compute_obb`"
+" is upright-only — rotation only around world Z — and extents use the "
+"2nd/98th percentile of points, not strict min/max. Single-camera 2.5D "
+"clouds bias OBB centers a few cm toward the camera."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:377
+msgid ""
+"`top_down_grasp_candidates` defaults to `z_offset=-0.04` (fingertip 4 cm "
+"below the OBB top); with `0.0` the fingers close *above* the object — a "
+"silent empty grip. Grasp Z is clamped to −0.05 m (the table-clearance "
+"floor; the LIBERO table top is at world z = 0). `poses[0]` is the "
+"canonical primary, `poses[1]` its 90°-rotated alternate, followed by the "
+"enriched fan for a planner goalset."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:383
+msgid ""
+"`top_down_grasp_from_obb` yaw is **not** derived from the OBB — fingers "
+"may close across the wide axis; use the candidate fan when orientation "
+"matters."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:386
+msgid ""
+"`build_world_config`: table removal only runs when `table_z_threshold != "
+"0` (typical −0.01); robot-point exclusion is Franka-only and skips "
+"non-7-DOF joint states; prefer explicit `object_masks` over the "
+"`target_obb` projection fallback (the projection is a corner-AABB "
+"approximation inflated by 2 cm). The excluded target is returned in "
+"`mesh_names` so planners can `ignore_obstacle_names` it."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:393
+msgid ""
+"Output dicts are wrappers: bind `Ref(\"node.obb\")`, "
+"`Ref(\"node.points\")`, `Ref(\"node.pose\")`, `Ref(\"node.position\")` — "
+"never a bare `Ref(\"node\")`. Cloud-consuming tools take `points=`, not "
+"`point_cloud=`."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:397
+msgid "The canonical perception-to-grasp chain"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:399
+msgid ""
+"The tool bundles compose into one recipe that every grasp workflow in the"
+" [skill catalog](skill-catalog.md) instantiates:"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:423
+msgid ""
+"Pick the detector for your platform — `grounding-dino` (local GPU), "
+"`gemini-er` (hosted API, zero GPU), or `molmo.point_prompt` (self-hosted "
+"pointing) — and the rest of the chain is identical. The `vlm` tools slot "
+"in wherever semantic judgment is needed: target disambiguation among "
+"detections, checkpoint verification, and policy termination."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:430
+msgid "See also"
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:432
+msgid ""
+"[Skill catalog](skill-catalog.md) — the skill bundles that orchestrate "
+"these tools into subgraphs."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:434
+msgid ""
+"[Skill registries](registries.md) — discovery, `gap check`, and the `gap "
+"tools` commands."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:436
+msgid "[Authoring bundles](authoring-bundles.md) — writing your own tool bundle."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:438
+msgid ""
+"[Connector tools](../reference/connector-tools.md) — the `robot.*` / "
+"`sim.*` tools the connector provides alongside these."
+msgstr ""
+
+#: ../../source/skills/tool-catalog.md:440
+msgid ""
+"[Environment variables](../reference/environment-variables.md) — the full"
+" env var reference."
+msgstr ""
+

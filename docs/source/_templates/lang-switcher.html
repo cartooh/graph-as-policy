@@ -1,0 +1,7 @@
+{#- English <-> 日本語 link. The Japanese build lives in the ja/ subfolder of
+    the English build (see docs/build.sh). -#}
+{%- if language == "ja" %}
+<a class="nav-link" href="{{ pathto('../' + pagename + '.html', 1) }}" title="English version">English</a>
+{%- else %}
+<a class="nav-link" href="{{ pathto('ja/' + pagename + '.html', 1) }}" title="日本語版">日本語</a>
+{%- endif %}

@@ -1,0 +1,1567 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/reference/api.md:1
+msgid "Python API Reference"
+msgstr ""
+
+#: ../../source/reference/api.md:3
+msgid ""
+"The curated public Python surface of the `gap` package (distribution "
+"`graph-as-policy`, version `0.1.0.dev0`). Every signature below is "
+"verified against the source tree; follow the source links for full "
+"docstrings."
+msgstr ""
+
+#: ../../source/reference/api.md:7
+msgid ""
+"`import gap` is deliberately light: submodules (`gap.connector`, "
+"`gap.agent`, `gap.builder`, ...) load lazily on first attribute access, "
+"so importing `gap` never pulls in torch, MuJoCo, or JAX."
+msgstr ""
+
+#: ../../source/reference/api.md:11
+msgid "Top level"
+msgstr ""
+
+#: ../../source/reference/api.md:13
+msgid "Source: [gap/runtime/execute.py](gh-engine:gap/runtime/execute.py)"
+msgstr ""
+
+#: ../../source/reference/api.md:15
+msgid "gap.execute"
+msgstr ""
+
+#: ../../source/reference/api.md:30
+msgid "Execute a workflow graph and return an `ExecutionResult`."
+msgstr ""
+
+#: ../../source/reference/api.md:32
+msgid ""
+"**graph** — a workflow directory or `workflow.json` path (`str | Path`), "
+"a materialized workflow `dict`, or any object exposing `to_dict()` (a "
+"[`gap.builder.Workflow`](#building)). Dicts and builder objects are "
+"materialized to a temporary directory first."
+msgstr ""
+
+#: ../../source/reference/api.md:36
+msgid ""
+"**connector** — duck-typed: anything with a `.tool_registry` (a "
+"`gap.tools.ToolRegistry` carrying the `robot.*` / `sim.*` tools), a zero-"
+"arg `.get_observation` poll function, and optionally `.world_snapshot` "
+"(ground truth, enables checkpoint enforcement) and `.capabilities`. "
+"`None` runs tools-only against the default `@tool` registry (tests, dry "
+"runs)."
+msgstr ""
+
+#: ../../source/reference/api.md:42
+msgid ""
+"**skills** — skill registry root(s): one path or a precedence-ordered "
+"sequence. When omitted, registries resolve via "
+"`gap.skills.resolve_registries` (`$GAP_SKILLS_PATH` list > project "
+"`[tool.gap]` > user config > the open-robot-skills checkout next to the "
+"GaP checkout); if none are found, execution proceeds without a skill "
+"registry."
+msgstr ""
+
+#: ../../source/reference/api.md:48
+#, python-brace-format
+msgid ""
+"**inputs** — initial inputs, addressable at the top level as `{\"$ref\": "
+"\"in.<name>\"}` and as base producers for subgraph input binding."
+msgstr ""
+
+#: ../../source/reference/api.md:50
+msgid ""
+"**trace_dir** — trace output directory (default: `GAP_TRACE_DIR` or the "
+"workflow directory). See [Traces](../running/traces.md)."
+msgstr ""
+
+#: ../../source/reference/api.md:52
+msgid ""
+"**checkpoints** — `\"off\" | \"warn\" | \"raise\"`, the enforcement mode "
+"for `validate=True` postcondition checkpoints. Only active when the "
+"connector exposes `world_snapshot`; `\"raise\"` converts a failed hard "
+"checkpoint into a `VerificationFailed` (which, like every execution "
+"error, lands in `result.error`)."
+msgstr ""
+
+#: ../../source/reference/api.md:57
+msgid "**max_node_workers** — thread budget per parallel super-step."
+msgstr ""
+
+#: ../../source/reference/api.md:60
+msgid ""
+"`gap.execute` **never raises on workflow failure.** Any exception thrown "
+"during execution is caught and stored in `result.error`, with "
+"`result.success == False`. Code after `gap.execute(...)` always runs. "
+"(The one designed exception: `GuardLimitExceeded` is a `BaseException` — "
+"see [Errors](#errors).)"
+msgstr ""
+
+#: ../../source/reference/api.md:67
+msgid "ExecutionResult"
+msgstr ""
+
+#: ../../source/reference/api.md:81
+msgid "Other top-level exports"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "Attribute"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "Resolves to"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`gap.execute`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`gap.runtime.execute.execute`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`gap.connector`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "the [`gap.connector`](#connectors) module"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`gap.agent`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "the [`gap.agent`](#generation) module"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`gap.builder`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "the [`gap.builder`](#building) module"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`gap.benchmark`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "the [`gap.benchmark`](#benchmarking) module"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`gap.viz`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "the [`gap.viz`](#visualization) module"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`gap.types`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "the [`gap.types`](#types) module"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`gap.errors`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "the [`gap.errors`](#errors) module"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`gap.NodeContext`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid ""
+"`gap.runtime.context.NodeContext` — the `ctx` passed to script nodes "
+"(`ctx.tool(name, **kwargs)`, `ctx.publish(value)`, `ctx.cancel_token`)"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`gap.CancelToken`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid ""
+"`gap.runtime.context.CancelToken` — cooperative cancellation; streaming "
+"skills call `ctx.cancel_token.raise_if_set()` per iteration"
+msgstr ""
+
+#: ../../source/reference/api.md:96
+msgid "Connectors"
+msgstr ""
+
+#: ../../source/reference/api.md:98
+msgid "Source: [gap/connector](gh-engine:gap/connector)"
+msgstr ""
+
+#: ../../source/reference/api.md:100
+msgid ""
+"`gap.connector` exports `sim`, `real`, `SimConnector`, `RealConnector`, "
+"`Connector`, `Capabilities`, and `DataCollector`. A connector owns one "
+"environment instance and exposes:"
+msgstr ""
+
+#: ../../source/reference/api.md:104
+msgid ""
+"`tool_registry` — a fresh `ToolRegistry` with the connector's `robot.*` "
+"(and, for sims, `sim.*`) tools registered (see [Connector tools"
+"](connector-tools.md));"
+msgstr ""
+
+#: ../../source/reference/api.md:107
+msgid ""
+"`get_observation()` — the env obs dict converted to a "
+"[`gap.types.Observation`](#types);"
+msgstr ""
+
+#: ../../source/reference/api.md:109
+msgid "`capabilities` — what this backend can do;"
+msgstr ""
+
+#: ../../source/reference/api.md:110
+msgid ""
+"`close()` plus context-manager support (`with gap.connector.sim(...) as "
+"conn:`)."
+msgstr ""
+
+#: ../../source/reference/api.md:112
+msgid "gap.connector.sim"
+msgstr ""
+
+#: ../../source/reference/api.md:127
+msgid ""
+"Requires the `[libero]` extra (see [Installation](../getting-"
+"started/installation.md)); raises `ImportError` with an install hint when"
+" `gap.envs` is unavailable."
+msgstr ""
+
+#: ../../source/reference/api.md:131
+msgid ""
+"**env** — registry name (`\"libero\"`, ...) resolved via "
+"`gap.envs.registry.resolve`. See "
+"[Environments](../running/environments.md)."
+msgstr ""
+
+#: ../../source/reference/api.md:133
+msgid ""
+"**task** — `\"suite/task_id\"` (e.g. `\"libero_object/0\"`), a `(suite, "
+"task_id)` tuple, or a bare `int` task id (the env's registry key doubles "
+"as the suite name, e.g. `sim(\"libero_object\", task=3)`)."
+msgstr ""
+
+#: ../../source/reference/api.md:136
+msgid ""
+"**cameras** — camera-name override (default: the env's "
+"`EnvConfig.default_cameras`)."
+msgstr ""
+
+#: ../../source/reference/api.md:138
+msgid ""
+"**headless** — pass `False` to enable rendering even without video "
+"recording."
+msgstr ""
+
+#: ../../source/reference/api.md:140
+msgid ""
+"**seed** — stashed and consumed by the connector's first `reset()` (one "
+"reset, not two)."
+msgstr ""
+
+#: ../../source/reference/api.md:142
+msgid ""
+"**record_video** — construct with rendering enabled and start frame "
+"capture on reset."
+msgstr ""
+
+#: ../../source/reference/api.md:144
+msgid "**env_kwargs** — extra keyword arguments forwarded to the env factory."
+msgstr ""
+
+#: ../../source/reference/api.md:146
+msgid ""
+"`SimConnector` additionally exposes `reset(seed=None) -> Observation`, "
+"`check_success() -> tuple[bool, float]`, `get_state() -> dict` (ground-"
+"truth arm states + object poses), `world_snapshot()`, `start_video(*, "
+"clear=True)`, and `save_video(output_path, fps=20, clear=False) -> dict`."
+msgstr ""
+
+#: ../../source/reference/api.md:151
+msgid "gap.connector.real"
+msgstr ""
+
+#: ../../source/reference/api.md:167
+msgid "Requires real hardware — read [Safety](../real-robots/safety.md) first."
+msgstr ""
+
+#: ../../source/reference/api.md:169
+msgid ""
+"**robot** — `\"franka\"` (robots_realtime msgpack bridge, full motion) or"
+" `\"ur_zed\"` (UR + ZED, **perception-only**: the registry contains only "
+"observation/camera tools, so accidental motion is structurally "
+"impossible). Anything else raises `ValueError`."
+msgstr ""
+
+#: ../../source/reference/api.md:173
+msgid ""
+"**rr_config** / **rr_autostart** / **rr_log_path** / **port** — Franka "
+"only: the rr-session client YAML (default "
+"`configs/franka/franka_robotiq_client.yaml`, resolved against the "
+"`third_party/robots_realtime` checkout), whether to spawn the client "
+"automatically (`False` restores the two-terminal debug flow), its log tee"
+" path, and the msgpack server port (default 9000). Passing "
+"`rr_config`/`port` with `robot=\"ur_zed\"` raises `ValueError`."
+msgstr ""
+
+#: ../../source/reference/api.md:180
+msgid ""
+"**wait_timeout_s** — the factory blocks in `wait_ready(timeout_s, "
+"poll_s=0.5)` until the first RGB frame arrives, then returns; on timeout "
+"it closes the connector and raises `TimeoutError` carrying a wire-stage "
+"diagnosis."
+msgstr ""
+
+#: ../../source/reference/api.md:184
+msgid ""
+"**env_kwargs** — e.g. `host=` for franka; `robot_ip=`, "
+"`calibration_path=` for ur_zed."
+msgstr ""
+
+#: ../../source/reference/api.md:187
+msgid ""
+"See [Connectors](../real-robots/connectors.md) for the hardware setup "
+"these factories assume."
+msgstr ""
+
+#: ../../source/reference/api.md:190
+msgid "Capabilities"
+msgstr ""
+
+#: ../../source/reference/api.md:201
+msgid ""
+"`gap.execute` and the benchmark harness branch on these instead of "
+"`isinstance` checks. `SimConnector` reports each flag from what the env "
+"actually supports (e.g. `world_state` requires a reachable MuJoCo sim); "
+"`RealConnector` reports **all False** — no scripted reset, no success "
+"check, no ground truth on hardware, so checkpoints degrade to a logged "
+"skip."
+msgstr ""
+
+#: ../../source/reference/api.md:207
+msgid "DataCollector"
+msgstr ""
+
+#: ../../source/reference/api.md:213
+msgid ""
+"Records synchronized obs/action/reward rows from a connector into an "
+"`.h5`/`.hdf5` file, with `start_episode()` / episode-boundary tracking. "
+"Used by the [collect-and-train example](../examples/collect-and-"
+"train.md)."
+msgstr ""
+
+#: ../../source/reference/api.md:217
+msgid "Generation"
+msgstr ""
+
+#: ../../source/reference/api.md:219
+msgid "Source: [gap/agent/\\_\\_init\\_\\_.py](gh-engine:gap/agent/__init__.py)"
+msgstr ""
+
+#: ../../source/reference/api.md:221
+msgid ""
+"Requires an LLM API key (`OPENROUTER_API_KEY` by default — see [LLM "
+"providers](../authoring/llm-providers.md)) and at least one skill "
+"registry (resolution failure raises `FileNotFoundError`)."
+msgstr ""
+
+#: ../../source/reference/api.md:225
+msgid "gap.agent.generate / generate_sync"
+msgstr ""
+
+#: ../../source/reference/api.md:241
+msgid ""
+"Compiles a language instruction into a typed, verified workflow graph: a "
+"coordinator decides the topology, one subgraph agent per subgraph fills "
+"in structure + scripts, a whole-workflow checkpoint agent authors "
+"postcondition sidecars, then the result is validated with a bounded LLM "
+"script-fix loop. See [Generation](../authoring/generation.md)."
+msgstr ""
+
+#: ../../source/reference/api.md:247
+msgid ""
+"**model** — LLM model override (default: the provider default, "
+"`gemini-3.1-flash-lite-preview` on openrouter)."
+msgstr ""
+
+#: ../../source/reference/api.md:249
+msgid "**provider** — `\"openrouter\"` | `\"vertex\"`."
+msgstr ""
+
+#: ../../source/reference/api.md:250
+msgid ""
+"**out_dir** — the workflow folder is written to `<out_dir>/task_00`; "
+"defaults to `outputs/generated_<timestamp>`."
+msgstr ""
+
+#: ../../source/reference/api.md:252
+msgid ""
+"**config** — a `PipelineConfig` or YAML path for full control; the "
+"`skills`/`model`/`provider` arguments override the corresponding config "
+"fields."
+msgstr ""
+
+#: ../../source/reference/api.md:256
+msgid ""
+"Raises `RuntimeError` when generation fails (LLM retries exhausted, "
+"missing capabilities reported, or the assembled workflow does not load) "
+"and `FileNotFoundError` when no skill registry is given or discoverable."
+msgstr ""
+
+#: ../../source/reference/api.md:260
+msgid "GeneratedGraph"
+msgstr ""
+
+#: ../../source/reference/api.md:271
+msgid ""
+"`str(graph)` (and therefore `print(graph)`) renders the graph as box-"
+"drawing terminal text via `gap.viz.to_text`."
+msgstr ""
+
+#: ../../source/reference/api.md:274
+msgid "Configuration dataclasses"
+msgstr ""
+
+#: ../../source/reference/api.md:276
+msgid ""
+"`PipelineConfig` (source: [gap/agent/config.py](gh-"
+"engine:gap/agent/config.py)) — load with "
+"`PipelineConfig.from_yaml(path)`. Key fields:"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "Field"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "Default"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`task`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`\"\"`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "the task instruction (when driven from YAML)"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`llm`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`LlmConfig()`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "provider/model settings (below)"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`composition`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`CompositionConfig()`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "multi-agent knobs (below)"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`skills`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`None`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "registry root(s); `None` resolves via env/config/auto-discovery"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`safety_limits`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "50 / 20 / 5000"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`max_perception_calls`, `max_planning_calls`, `max_sim_steps` guard limits"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`environment.cameras`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`[\"agentview\", \"robot0_eye_in_hand\"]`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "cameras advertised to the agents"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`max_retries`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`3`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "LLM call retry budget"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`trials`, `suites`, `policies`, `policy_manager`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "—"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "benchmark-harness fields (see [Benchmark config](benchmark-config.md))"
+msgstr ""
+
+#: ../../source/reference/api.md:291
+msgid "`LlmConfig` (source: [gap/agent/llm.py](gh-engine:gap/agent/llm.py)):"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`provider`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`\"openrouter\"`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`\"openrouter\"` | `\"vertex\"`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`model`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid ""
+"`None` uses the provider default (openrouter: `gemini-3.1-flash-lite-"
+"preview`)"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`endpoint`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid ""
+"OpenAI-compatible base URL (or full `.../chat/completions` URL); set it "
+"to reach a local vLLM or other OpenAI-compatible server"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`api_key`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "falls back to `OPENROUTER_API_KEY` (openrouter)"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`project_id`, `region`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "Vertex AI only"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`temperature`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`0.7`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "omitted for models that reject sampling parameters; `None` always omits"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`max_tokens`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`20480`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`max_concurrent_requests`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`4`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "per-event-loop request semaphore"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`cache_dir`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "disk response cache; falls back to `GAP_LLM_CACHE_DIR`"
+msgstr ""
+
+#: ../../source/reference/api.md:305
+msgid "`CompositionConfig`:"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`subgraph_temperature`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`0.3`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "temperature for subagent calls"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`subgraph_model`, `coordinator_model`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "per-role model overrides (default `llm.model`)"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`max_subgraph_retries`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`2`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "per-subagent retry limit on validation failure"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`max_coordinator_retries`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "coordinator retry limit"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`max_validation_retries`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "LLM fix-loop attempts for graph validation errors"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`checkpoint_agent`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "`True`"
+msgstr ""
+
+#: ../../source/reference/api.md:59
+msgid "run the whole-workflow checkpoint pass"
+msgstr ""
+
+#: ../../source/reference/api.md:316
+msgid ""
+"`gap.agent` also exports the lower-level LLM calls `complete` and "
+"`complete_with_tools` (system + messages → assistant text, with an "
+"optional native tool-use loop)."
+msgstr ""
+
+#: ../../source/reference/api.md:320
+msgid "Building"
+msgstr ""
+
+#: ../../source/reference/api.md:322
+msgid "Source: [gap/builder/core.py](gh-engine:gap/builder/core.py)"
+msgstr ""
+
+#: ../../source/reference/api.md:324
+msgid ""
+"`gap.builder` exports `Workflow`, `Subgraph`, `WorkflowSpec`, `Ref`, "
+"`START`, `END`, and `BuilderError`. The API mirrors LangGraph: "
+"`add_node`, `add_edge`, `add_conditional_edges`. For a guided walkthrough"
+" see [the builder guide](../authoring/builder.md); for the JSON the "
+"builder emits see the [workflow schema](workflow-schema.md)."
+msgstr ""
+
+#: ../../source/reference/api.md:330
+msgid "Ref, START, END"
+msgstr ""
+
+#: ../../source/reference/api.md:338
+#, python-brace-format
+msgid ""
+"Use `Ref` inline in any `inputs={...}` dict to reference another node's "
+"output, or a subgraph-bound input as `Ref(\"in.<name>\")`. `START`/`END` "
+"are the virtual edge endpoints; node names may not collide with them."
+msgstr ""
+
+#: ../../source/reference/api.md:342
+msgid "Subgraph"
+msgstr ""
+
+#: ../../source/reference/api.md:348
+msgid ""
+"Author one self-contained subgraph. Valid node types inside a subgraph "
+"are `tool`, `script`, `router`, and `noop`."
+msgstr ""
+
+#: ../../source/reference/api.md:354
+msgid ""
+"Adds a node. `type=\"tool\"` requires `tool=` (flat dispatch name); "
+"`type=\"script\"` and `type=\"router\"` require `script=` (path relative "
+"to the workflow directory). `streaming=True` is only valid on tool/script"
+" nodes."
+msgstr ""
+
+#: ../../source/reference/api.md:362
+msgid ""
+"Static edge / conditional dispatch. `router_field` names the output field"
+" to switch on; leave it `None` for `type=\"router\"` nodes (the routing "
+"function returns the target name directly). One conditional entry per "
+"source — a second call for the same `src` raises `BuilderError`."
+msgstr ""
+
+#: ../../source/reference/api.md:370
+#, python-brace-format
+msgid ""
+"Declares a cross-subgraph input. `type_name` is a name from "
+"`gap.schema.TYPE_REGISTRY` (e.g. `\"OrientedBoundingBox\"`); reference it"
+" in node inputs as `Ref(f\"in.{name}\")`."
+msgstr ""
+
+#: ../../source/reference/api.md:377
+msgid ""
+"Declares a success-outcome marker: creates a `noop` node and registers it"
+" as an exit success value (the common, `router_field: null` mode). Call "
+"once per success outcome. Mutually exclusive with `set_exit_router`."
+msgstr ""
+
+#: ../../source/reference/api.md:384
+msgid ""
+"Data-dependent exit routing: the exit value is read from `router_field` "
+"on the terminal node's output. No `noop` markers are created."
+msgstr ""
+
+#: ../../source/reference/api.md:396
+msgid ""
+"Declares a postcondition checkpoint. `predicate` is evaluated against a "
+"`gap.runtime.verify.World` snapshot taken at subgraph exit. "
+"`validate=True` (default) marks a *hard* postcondition, enforced when the"
+" connector exposes ground truth; `validate=False` checkpoints are probes "
+"that never gate. More than 6 checkpoints per subgraph emits a "
+"`UserWarning`. Checkpoints are never serialized into `workflow.json` — "
+"they live in `checkpoints/<subgraph>.py` sidecars (see "
+"[Checkpoints](../running/checkpoints.md))."
+msgstr ""
+
+#: ../../source/reference/api.md:408
+msgid ""
+"Writes the checkpoint sidecar (`None` if no checkpoints are declared). "
+"The sidecar embeds the original builder source block, which is normally "
+"set by the generation pipeline; hand-authors write sidecars by hand "
+"instead, like [examples/libero_quickstart](gh-"
+"engine:examples/libero_quickstart/graph/checkpoints/grasp_sg.py)."
+msgstr ""
+
+#: ../../source/reference/api.md:418
+msgid ""
+"Standalone subgraph JSON is non-canonical — executors consume subgraphs "
+"only inside a workflow's `subgraphs` map."
+msgstr ""
+
+#: ../../source/reference/api.md:421
+msgid "Workflow"
+msgstr ""
+
+#: ../../source/reference/api.md:427
+msgid ""
+"Author the top-level workflow. Top-level nodes are typically `subgraph` "
+"and `end`; `tool`/`script`/`router`/`noop` are also allowed."
+msgstr ""
+
+#: ../../source/reference/api.md:434
+#, python-brace-format
+msgid ""
+"All six node types. `type=\"subgraph\"` requires `ref=` (a key in the "
+"registered subgraphs); `type=\"end\"` requires `status=\"success\"` or "
+"`\"failure\"` and accepts `recovery=` — a sequence of `{\"tool\": ..., "
+"\"inputs\": {...}}` dicts (or `ToolCall` objects) run best-effort when "
+"that end node is reached."
+msgstr ""
+
+#: ../../source/reference/api.md:444
+msgid ""
+"Same as `Subgraph`. Top-level conditional edges on subgraph nodes use "
+"`router_field=\"exit\"` (remapped internally to the subgraph's exit "
+"value)."
+msgstr ""
+
+#: ../../source/reference/api.md:454
+msgid ""
+"`save(validate=True)` raises `GraphValidationError` on error-level issues"
+" and resolves script paths against the JSON file's parent directory — "
+"saving to a temp location away from your `scripts/` breaks script "
+"introspection. `Workflow.load` → `to_dict()` round-trips byte-"
+"equivalently for any valid `workflow.json`."
+msgstr ""
+
+#: ../../source/reference/api.md:460
+msgid "WorkflowSpec"
+msgstr ""
+
+#: ../../source/reference/api.md:466
+msgid ""
+"Coordinator-output scaffold: workflow topology plus subgraph *metadata "
+"stubs* (no nodes/edges inside the subgraphs — the generation pipeline's "
+"subgraph agents fill those in afterward). Methods:"
+msgstr ""
+
+#: ../../source/reference/api.md:478
+#, python-brace-format
+msgid ""
+"`declare_subgraph`'s `inputs`/`outputs` are `{name: type_name_str}` type "
+"declarations (not data bindings); `stage` must be `\"grasp\"`, "
+"`\"transport\"`, `\"place\"`, or `None`."
+msgstr ""
+
+#: ../../source/reference/api.md:482
+msgid "Benchmarking"
+msgstr ""
+
+#: ../../source/reference/api.md:484
+msgid ""
+"Source: [gap/benchmark/\\_\\_init\\_\\_.py](gh-"
+"engine:gap/benchmark/__init__.py)"
+msgstr ""
+
+#: ../../source/reference/api.md:495
+msgid ""
+"Runs a benchmark grid from a config object or YAML path (synchronous; an "
+"async `gap.benchmark.run_benchmark` is also exported). With `gate=True`, "
+"the returned summary's `ok` is `False` when the overall success rate "
+"falls below `config.gate_threshold` (default `0.90`), when any cell "
+"errored, or when no trial ran. `resume=True` reuses the latest run "
+"directory under `config.output_dir`, skipping cells whose results already"
+" exist; the merged summary is rebuilt over old + new cells."
+msgstr ""
+
+#: ../../source/reference/api.md:503
+msgid ""
+"`BenchmarkSummary` fields: `ok`, `gated`, `gate_threshold`, "
+"`success_rate` (trial-pooled), `completion_rate` (trial-weighted), "
+"`n_trials`, `n_success`, `run_dir`, `cells`, and `summary` (the merged "
+"dict also written to `<run>/summary.json`)."
+msgstr ""
+
+#: ../../source/reference/api.md:508
+msgid ""
+"The module also exports `BenchmarkConfig`, `BenchmarkModeOverride`, "
+"`DEFAULT_GATE_THRESHOLD`, `KNOWN_FAMILIES`, `KNOWN_MODES`, "
+"`FAMILY_SUITES`, and `POSVAR_SUITES` — see [Benchmark config](benchmark-"
+"config.md) for the YAML shape and "
+"[Benchmarking](../benchmarks/benchmarking.md) for the workflow."
+msgstr ""
+
+#: ../../source/reference/api.md:514
+msgid "Visualization"
+msgstr ""
+
+#: ../../source/reference/api.md:516
+msgid "Source: [gap/viz/\\_\\_init\\_\\_.py](gh-engine:gap/viz/__init__.py)"
+msgstr ""
+
+#: ../../source/reference/api.md:529
+msgid ""
+"Serves the interactive trace visualizer (FastAPI + the bundled React "
+"frontend) over `root`, scanned recursively for trials (directories "
+"containing `dag_trace.json` or `workflow.json`). `services` points at an "
+"open-robot-skills checkout so node tooltips show port schemas. The web UI"
+" renders PNG/JPEG node assets inline; recorded videos are written to the "
+"trace directory and viewed from disk, not played in the browser."
+msgstr ""
+
+#: ../../source/reference/api.md:548
+msgid ""
+"Renders a v3 workflow to a paper-ready matplotlib figure. The `out` "
+"suffix selects the format; when `also_png=True` and `out` is not already "
+"a PNG, a sibling `.png` is written too. `data_edges=True` overlays dashed"
+" data-flow (`$ref`) edges. Lazy import — `import gap.viz` does not pull "
+"in matplotlib."
+msgstr ""
+
+#: ../../source/reference/api.md:562
+msgid ""
+"Renders a v3 workflow as Unicode box-drawing terminal text (pure stdlib; "
+"this is what `print(generated_graph)` and `gap generate` show). Default "
+"width cap 76 columns, floor 24; `color=True` emits ANSI colors."
+msgstr ""
+
+#: ../../source/reference/api.md:566
+msgid "Testing"
+msgstr ""
+
+#: ../../source/reference/api.md:568
+msgid ""
+"Source: [gap/testing/\\_\\_init\\_\\_.py](gh-"
+"engine:gap/testing/__init__.py)"
+msgstr ""
+
+#: ../../source/reference/api.md:571
+msgid ""
+"`gap.testing` exports exactly four names: `FakeContext`, "
+"`ToolCallRecord`, `make_test_observation`, and `assert_graph_valid`. "
+"There is no `FakeConnector` and no `connector_contract_suite`."
+msgstr ""
+
+#: ../../source/reference/api.md:576
+msgid ""
+"These are the same fixtures GaP's own suite uses, exported so a skill "
+"bundle can be unit-tested without a robot, a GPU, or an LLM. See [Testing"
+" bundles](../skills/testing-bundles.md) for the workflow."
+msgstr ""
+
+#: ../../source/reference/api.md:580
+msgid "FakeContext"
+msgstr ""
+
+#: ../../source/reference/api.md:586
+msgid ""
+"A `NodeContext` stand-in with scripted per-tool responses. Each "
+"`tool_responses` value is one of:"
+msgstr ""
+
+#: ../../source/reference/api.md:589
+msgid "a **plain value** — returned on every call;"
+msgstr ""
+
+#: ../../source/reference/api.md:590
+msgid ""
+"a **callable** — invoked with the call kwargs (raise inside it to "
+"exercise error paths);"
+msgstr ""
+
+#: ../../source/reference/api.md:592
+msgid ""
+"a **list** — values popped front-to-back, one per call; exhausting the "
+"list raises `ToolError`."
+msgstr ""
+
+#: ../../source/reference/api.md:595
+msgid ""
+"Tools without a scripted response raise `ToolError`, so tests fail loudly"
+" on unexpected calls. Surface:"
+msgstr ""
+
+#: ../../source/reference/api.md:607
+msgid "ToolCallRecord"
+msgstr ""
+
+#: ../../source/reference/api.md:616
+msgid "make_test_observation"
+msgstr ""
+
+#: ../../source/reference/api.md:632
+#, python-brace-format
+msgid ""
+"Renders a synthetic tabletop scene of colored axis-aligned boxes with a "
+"real pinhole camera model: the returned `depth` + `intrinsics` + camera "
+"`pose` reproject exactly onto the boxes' world-space surfaces, so "
+"perception math (mask → points → OBB) can be tested against true "
+"numerics, not mocks. `objects` entries are `(name, center_xyz, size_xyz)`"
+" with **full** extents in meters (default: one 6 cm cube at the origin). "
+"Returns `(observation, ground_truth)` where `ground_truth` maps each "
+"object name to `{\"center\", \"size\", \"color\", \"mask\"}` plus "
+"`\"camera_pose_mat\"` (the 4x4 camera-to-world matrix)."
+msgstr ""
+
+#: ../../source/reference/api.md:642
+msgid "assert_graph_valid"
+msgstr ""
+
+#: ../../source/reference/api.md:648
+msgid ""
+"Loads and structurally validates a graph (dict, `workflow.json` path, or "
+"workflow directory); raises `AssertionError` listing every error-level "
+"finding. Pass registries to also check tool/skill bindings."
+msgstr ""
+
+#: ../../source/reference/api.md:652
+msgid "Types"
+msgstr ""
+
+#: ../../source/reference/api.md:654
+msgid "Source: [gap/types.py](gh-engine:gap/types.py)"
+msgstr ""
+
+#: ../../source/reference/api.md:656
+msgid ""
+"Plain `TypedDict`s carrying numpy arrays — no protobuf. Traces serialize "
+"them directly and `$ref` dataflow walks them as plain dicts."
+msgstr ""
+
+#: ../../source/reference/api.md:660
+msgid ""
+"**Quaternions are wxyz (scalar-first) everywhere in GaP.** LIBERO/MuJoCo "
+"and scipy use xyzw internally; env classes convert at the boundary with "
+"`quat_xyzw_to_wxyz`. And **`OrientedBoundingBox.extent` holds half-"
+"extents** along the box's local axes — not full sizes."
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "Type"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "Shape"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`Vec3`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{x, y, z}` floats"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`Quaternion`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{w, x, y, z}` — **wxyz scalar-first**"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`Se3Pose`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{position: Vec3, rotation: Quaternion}`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`OrientedBoundingBox`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid ""
+"`{center: Vec3, extent: Vec3, orientation: Quaternion}` — extent = "
+"**half**-extents"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`BoundingBox2D`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{x1, y1, x2, y2}` pixels, top-left → bottom-right"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`Mask`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`np.ndarray`, `uint8 [H, W]`, 0 = background, 255 = foreground"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`CameraFrame`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid ""
+"`{name, rgb, depth, intrinsics, pose}` — `rgb` `uint8 [H, W, 3]`; `depth`"
+" `float32 [H, W]` meters; `intrinsics` `float64 [3, 3]` pinhole K; `pose`"
+" camera-to-world"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`PointCloud`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{points: float32 [N, 3], colors?: float32 [N, 3] in [0, 1]}`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`JointState`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{positions: float64 [dof] radians, names?}`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`Trajectory`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{waypoints: list[JointState]}`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`GripperState`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{position: float}` — meters, **0.0 = closed**"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`ArmState`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{joint_state, gripper_fraction, ee_pose, gripper_qpos?, proprio_state?}`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`Observation`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{cameras: list[CameraFrame], arms: list[ArmState]}`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`CollisionMesh`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{name, vertices, faces, pose}`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`WorldConfig`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{meshes: list[CollisionMesh]}`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`GraspCandidates`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{poses: list[Se3Pose] (best-first), scores?}`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`FunctionalFeature`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid ""
+"`{kind, pose: Se3Pose, axis: Vec3, description?, confidence?, "
+"fit_quality?, radius_inner?, radius_outer?, length?, usable_length?, "
+"insertion_depth?, seating_margin?, local_center?}` — a loop, shaft, tip, "
+"aperture, surface or region with the metric geometry a mate needs"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`CollisionSphere`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid "`{center: [x, y, z], radius}` meters, in `AttachedObject.frame`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`AttachedObject`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid ""
+"`{frame, spheres: list[CollisionSphere], sphere_fit_type?, "
+"sphere_radius_shrink_m?}` — a held object's collision model in the TCP "
+"frame"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`PoseWaypoint`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid ""
+"`{pose: Se3Pose, mode?, cartesian?, allow_goal_contact?, "
+"allow_start_contact?}`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`PoseSequence`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid ""
+"`{waypoints: list[PoseWaypoint], time_scale?, world_config?, "
+"attached_object?}` — an ordered TCP plan with what it was solved against"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+msgid "`Centerline`"
+msgstr ""
+
+#: ../../source/reference/api.md:659
+#, python-brace-format
+msgid ""
+"`{points: [[x, y, z], ...], arclength_m, radius_m, nodes, ordered, "
+"visibility?, tracked?}` — an ordered centreline of a deformable linear "
+"object"
+msgstr ""
+
+#: ../../source/reference/api.md:691
+msgid ""
+"`ArmState` semantics: `gripper_fraction` runs **0.0 closed → 1.0 open** "
+"(note the opposite anchor from `GripperState.position`, which is a width "
+"in meters where 0.0 = closed); `ee_pose` is the end-effector in world "
+"frame; `proprio_state` is the policy-training-exact layout (e.g. the "
+"openpi-LIBERO `[eef_pos(3), axisangle(3), gripper_qpos(2)]`) and must "
+"**never** be transformed by the runtime."
+msgstr ""
+
+#: ../../source/reference/api.md:698
+msgid "Helpers:"
+msgstr ""
+
+#: ../../source/reference/api.md:709
+msgid ""
+"Subgraph `inputs:` declarations name these types via the "
+"`gap.schema.TYPE_REGISTRY` (aliases: `\"Pose\"` → `Se3Pose`, "
+"`\"CameraObservation\"` → `CameraFrame`, `\"ObservationResponse\"` → "
+"`Observation`, plus `str`/`int`/`float`/`bool` scalars)."
+msgstr ""
+
+#: ../../source/reference/api.md:714
+msgid "Skills"
+msgstr ""
+
+#: ../../source/reference/api.md:716
+msgid "Source: [gap/skills/\\_\\_init\\_\\_.py](gh-engine:gap/skills/__init__.py)"
+msgstr ""
+
+#: ../../source/reference/api.md:718
+msgid ""
+"The stable import surface for skill-bundle authors (see [Authoring "
+"bundles](../skills/authoring-bundles.md)). Exports: `Skill`, `SkillMeta`,"
+" `SkillRequires`, `Param`, `CanonicalScript`, `SkillsRegistry`, "
+"`SkillInfo`, `ScriptInfo`, `RegistrySet`, `RegistrySpec`, `load_skills`, "
+"`load_registry_set`, `resolve_registries`, `as_registry_paths`, "
+"`find_skills_path`, `looks_like_skills_checkout`, `parse_skill_md`, "
+"`load_prompt`, and `tool` (the `@tool` decorator, re-exported from "
+"`gap.tools`)."
+msgstr ""
+
+#: ../../source/reference/api.md:727
+msgid "Skill"
+msgstr ""
+
+#: ../../source/reference/api.md:737
+msgid ""
+"Base class for **stateful, class-based skills**. The runtime instantiates"
+" one instance per skill per workflow execution; instance attributes "
+"persist across all visits to the corresponding node during that execution"
+" and are discarded at executor teardown. Function-style skills (a module-"
+"level `run(ctx, ...)`) work unchanged — subclassing is opt-in for genuine"
+" state needs (replan caches, trackers accumulating evidence). `meta` is a"
+" `ClassVar[SkillMeta]`; the base `run` raises `NotImplementedError`."
+msgstr ""
+
+#: ../../source/reference/api.md:745
+msgid "load_skills"
+msgstr ""
+
+#: ../../source/reference/api.md:752
+msgid ""
+"Builds a `SkillsRegistry` from one open-robot-skills checkout, "
+"discovering both bundle roots (`<root>/tools/`, `<root>/skills/`) and "
+"assigning each bundle its `kind` from its folder. Bundle-name collisions "
+"raise `ValueError`. For multi-registry resolution use "
+"`resolve_registries(...) -> RegistrySet` and "
+"`load_registry_set(registry_set, *, only=None, disable=None)`, which "
+"merge registries in precedence order with first-wins shadowing — see "
+"[Registries](../skills/registries.md)."
+msgstr ""
+
+#: ../../source/reference/api.md:761
+msgid "parse_skill_md"
+msgstr ""
+
+#: ../../source/reference/api.md:767
+msgid ""
+"Reads a bundle's `SKILL.md` and produces a `SkillMeta`. Required "
+"frontmatter: `name` (must equal the bundle directory name) and "
+"`description`; all GaP extensions live under one `gap:` key. `params` and"
+" `outputs` are *not* frontmatter — they come from Python introspection of"
+" the bundle's callables. Raises `FileNotFoundError` for a missing file "
+"and `ValueError` for malformed frontmatter."
+msgstr ""
+
+#: ../../source/reference/api.md:774
+msgid ""
+"`SkillMeta` carries the parsed contract: `allowed_tools`, "
+"`exit_conditions`, `produces_outputs`, `required_inputs`, "
+"`canonical_scripts`, `prompts`, `references`, `examples`, `errors`, "
+"`tips`, `hard_rules`, `streaming`, `tools`, and `requires: SkillRequires "
+"| None` (`gpu`, `env`, `env_any`, `weights` — consumed by `gap check`)."
+msgstr ""
+
+#: ../../source/reference/api.md:780
+msgid "Errors"
+msgstr ""
+
+#: ../../source/reference/api.md:782
+msgid "Source: [gap/errors.py](gh-engine:gap/errors.py)"
+msgstr ""
+
+#: ../../source/reference/api.md:784
+msgid ""
+"All runtime errors derive from `PipelineError(Exception)` — with one "
+"deliberate exception:"
+msgstr ""
+
+#: ../../source/reference/api.md:788
+msgid ""
+"`GuardLimitExceeded` inherits from **`BaseException`**, not `Exception`. "
+"A bare `except Exception:` in skill code cannot swallow it — safety call-"
+"count guard violations always terminate the workflow."
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "Exception"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "Raised when"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`PipelineError`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "base class for pipeline execution failures"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`PerceptionFailed`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "object not detected or segmentation failed"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`PlanningFailed`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "motion planning failed after retries"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`GraspFailed`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "gripper position indicates an empty grasp or a dropped object"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`ValidationFailed`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "a VLM validation check rejected a result"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`VerificationFailed`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "a postcondition checkpoint failed (`checkpoints=\"raise\"`)"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`ToolError(tool, detail=\"\")`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "a tool call failed; carries `.tool` and `.detail`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`WorkflowValidationError`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "workflow JSON is structurally invalid (strict parsing: any unknown key)"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`GraphValidationError(issues)`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid ""
+"subclass of `WorkflowValidationError`; pre-execution validation found "
+"errors — carries `.issues: list[ValidationIssue]` and summarizes the "
+"first 5"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`NodeExecutionError(node_id, cause)`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "a node failed during execution; carries `.node_id` and `.cause`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`TaskCancelled`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid ""
+"a long-running skill / parallel branch was cancelled cooperatively "
+"(`ctx.cancel_token.raise_if_set()`); catchable as a `PipelineError`, "
+"routable via `on_error`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`StreamUnavailable(cause=None)`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "the observation stream produced no first sample within the timeout"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "`GuardLimitExceeded`"
+msgstr ""
+
+#: ../../source/reference/api.md:787
+msgid "a safety call-count guard was exceeded — **`BaseException`**"
+msgstr ""
+
+#: ../../source/reference/api.md:809
+#, python-brace-format
+msgid ""
+"`ValidationIssue` is a dataclass `{severity, node_id, field, message}` "
+"with `severity` either `\"error\"` or `\"warning\"`."
+msgstr ""
+
+#: ../../source/reference/api.md:812
+msgid ""
+"One generation-side error lives outside `gap.errors`: "
+"`gap.agent.subgraph_runner.CodegenError(RuntimeError)` — raised by the "
+"generation pipeline when the coordinator or a subgraph agent exhausts its"
+" retries (the `gap.agent.generate` facade converts terminal failures into"
+" `RuntimeError`)."
+msgstr ""
+
+#: ../../source/reference/api.md:818
+msgid ""
+"Inside graphs, exceptions interact with control flow: a subgraph's "
+"`on_error` declaration converts any in-subgraph exception into an exit "
+"value; without it, the exception crashes the workflow — and lands in "
+"`ExecutionResult.error`, since [`gap.execute`](#top-level) never raises. "
+"See the [executor reference](executor.md) for the full semantics."
+msgstr ""
+

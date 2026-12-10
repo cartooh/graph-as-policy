@@ -1,0 +1,287 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/generate-a-graph.md:1
+msgid "Generate a Graph"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:3
+msgid ""
+"One natural-language instruction goes through the LLM agent pipeline "
+"(coordinator → per-subgraph agents → checkpoint agent → validation + "
+"script-fix loop) and comes out as a typed, verified workflow directory — "
+"the **same artifact** [gap.builder](build-a-graph.md) authors by hand and"
+" `gap run` executes."
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:10
+msgid ""
+"End-to-end `gap generate \"<task>\"` + `gap run --sim` works end-to-end "
+"on the public quickstart task. The coordinator picks `perceiving-objects`"
+" + `grasping-with-planner` + `transporting-objects` from the registry "
+"without any prompt hinting; the runtime then runs the generated workflow "
+"in sim against LLM-authored postcondition checkpoints. `gemini-3.1-flash-"
+"lite-preview` on the default `openrouter` provider is the fastest path; "
+"Vertex works too — see [Providers](#providers)."
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:21
+msgid ""
+"Requirements An LLM credential (`OPENROUTER_API_KEY` by default — see "
+"[Providers](#providers)) plus the engine install (`uv sync`) and the "
+"open-robot-skills checkout. Generation runs without the simulator — only "
+"an LLM credential and the open-robot-skills checkout are required; "
+"running the result in sim has the usual [quickstart requirements"
+"](../getting-started/quickstart.md)."
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:29
+msgid "Source: [examples/generate_a_graph](gh-engine:examples/generate_a_graph)."
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:31
+msgid "CLI"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:39
+msgid ""
+"The open-robot-skills checkout is auto-discovered (`$GAP_SKILLS_PATH` or "
+"the checkout next to the graph-as-policy checkout); pass `--skills "
+"/path/to/open-robot-skills` to override (repeatable, precedence-ordered)."
+" Other flags:"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "Flag"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "Default"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "`--skills PATH`"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "resolved registry set"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "Skill registry root(s); repeatable"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "`--provider`"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "`openrouter`"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "`openrouter` | `vertex`"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "`--model`"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "provider default"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "LLM model override"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "`--out DIR`"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "`outputs/generated_<timestamp>`"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "Output directory"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "`--config YAML`"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "—"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "Pipeline config (llm/composition/skills knobs)"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "`-v, --verbose`"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "off"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:20
+msgid "Debug logging"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:54
+msgid ""
+"The generated workflow lands in `<out>/task_00/`, not in `--out` itself —"
+" point `gap run` at the task subdirectory (`my_graph/task_00`)."
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:58
+msgid "Python"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:72
+msgid ""
+"`print(graph)` renders the workflow as box-drawing text — the same output"
+" `gap generate` prints. On the checked-in [sample_generated_graph](gh-"
+"engine:examples/grocery_fulfillment/sample_generated_graph):"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:107
+msgid ""
+"`gap.agent.generate` is the async variant with the same signature; "
+"`gap.viz.to_text(workflow)` renders any workflow dict or directory the "
+"same way."
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:111
+msgid ""
+"[generate.py](gh-engine:examples/generate_a_graph/generate.py) wraps this"
+" in a small CLI:"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:118
+msgid "What the output directory contains"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:134
+msgid ""
+"[grocery_fulfillment/sample_generated_graph](gh-"
+"engine:examples/grocery_fulfillment/sample_generated_graph) is a checked-"
+"in, unedited example of one (its `workflow.json`, `scripts/`, and "
+"`checkpoints/` — the `agent_traces/` and `multi_agent_meta.json` debug "
+"artifacts are not committed)."
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:139
+msgid "Validate and run the result"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:148
+msgid ""
+"Or in Python: `gap.execute(graph.path, gap.connector.sim(\"libero\", "
+"task=...))`. See [Execution](../running/execution.md) and "
+"[Traces](../running/traces.md)."
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:152
+msgid "Providers"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:53
+msgid "Provider"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:53
+msgid "Setup"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:53
+msgid "`openrouter` (default)"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:53
+#, python-brace-format
+msgid ""
+"`export OPENROUTER_API_KEY=...`; the default model is `gemini-3.1-flash-"
+"lite-preview` (OpenRouter accepts Gemini slugs with or without the "
+"`google/` prefix). Reach any other OpenAI-compatible server (e.g. local "
+"vLLM) via a `--config` YAML with `llm: {provider: openrouter, endpoint: "
+"...}`"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:53
+msgid "`vertex`"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:53
+#, python-brace-format
+msgid ""
+"`gcloud auth application-default login`, the `vertex` extra, and a "
+"`--config` YAML setting `llm: {provider: vertex, project_id: ..., region:"
+" ...}`; GEMINI models only"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:159
+#, python-brace-format
+msgid ""
+"Both providers default to `gemini-3.1-flash-lite-preview`; override per "
+"call with `--model gemini-3.1-pro-preview` (or `llm: {model: ...}` in the"
+" config). OpenRouter accepts Gemini slugs with or without the `google/` "
+"prefix."
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:164
+msgid ""
+"Pick per call with `--provider`/`--model`, or pin everything (endpoint, "
+"temperature, max tokens, concurrency, per-agent models) in a config YAML "
+"passed via `--config`:"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:175
+msgid ""
+"See [LLM providers](../authoring/llm-providers.md) for the full config "
+"reference, and [Generation](../authoring/generation.md) for how the "
+"multi-agent pipeline works."
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:179
+msgid "Benchmark-scale generation"
+msgstr ""
+
+#: ../../source/examples/generate-a-graph.md:181
+msgid ""
+"Generating one graph is the unit; the benchmark harness drives the same "
+"pipeline over task × seed grids. See [grocery_fulfillment](grocery-"
+"fulfillment.md) for the flagship recipe — `gap generate` on grocery "
+"instructions under pose / permutation / basket-swap variations, gated by "
+"the config's `gate_threshold` — and "
+"[Benchmarking](../benchmarks/benchmarking.md) for the harness. A single "
+"green run is not a success-rate claim: gate it with `gap benchmark <yaml>"
+" --gate`."
+msgstr ""
+

@@ -1,0 +1,293 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/index.md:1
+msgid "Examples"
+msgstr ""
+
+#: ../../source/examples/index.md:3
+msgid ""
+"Examples ordered as a learning path — from the end-to-end quickstart to "
+"the release gate and real robots. Install per [Installation](../getting-"
+"started/installation.md); the **Needs** column names the `uv sync --extra"
+" …` set, plus any credential or hardware. **Time** is steady-state wall-"
+"clock: the first run of a session additionally pays one-time costs — cold"
+" vision-model loads, and for CuRobo examples a one-time CUDA-kernel JIT "
+"(~40 s) — so expect minutes before the quoted per-trial rate kicks in."
+msgstr ""
+
+#: ../../source/examples/index.md:12
+msgid ""
+"All examples live under [examples/](gh-engine:examples) in the engine "
+"repo, each with a README and runnable code."
+msgstr ""
+
+#: ../../source/examples/index.md:15
+msgid "Start here"
+msgstr ""
+
+#: ../../source/examples/index.md:17
+msgid "Zero to a verified rollout."
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "Example"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "What it shows"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "Needs"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "Time"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "[libero_quickstart](libero-quickstart.md)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid ""
+"The end-to-end hero: DINO + SAM3 + VLM perception → OBB grasp → "
+"transport, verified against sim ground truth"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "`quickstart` + GPU + LLM key"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "~25–55 s/trial"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "[grocery_packing](grocery-packing.md)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid ""
+"A static graph with a real **backward edge**: perceive → grasp → "
+"transport, looped until every item is in the basket, with unprivileged "
+"VLM termination"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "`grocery` (CUDA) + GPU + LLM key"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "~min/item"
+msgstr ""
+
+#: ../../source/examples/index.md:24
+msgid "Author & generate graphs"
+msgstr ""
+
+#: ../../source/examples/index.md:26
+msgid ""
+"Two producers of the same artifact — `gap.builder` by hand, the LLM "
+"pipeline from one instruction; both pass the same validator and run with "
+"the same `gap run`."
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "[build_a_graph](build-a-graph.md)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid ""
+"The full authoring example: 4 subgraphs, a ground-truth checkpoint, "
+"recovery actions, optional `--execute`"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "`uv sync`"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "~1 min"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "[generate_a_graph](generate-a-graph.md)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "Instruction → validated workflow dir; CLI + Python, all providers"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "`uv sync` + LLM key"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "minutes"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "[agent_quickstart](agent-quickstart.md)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid ""
+"Step-by-step: Claude Code (one skill) generates a graph from a sentence →"
+" validate → sim run → video"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "`quickstart` + GPU + LLM key + Claude Code"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "~10 min"
+msgstr ""
+
+#: ../../source/examples/index.md:36
+msgid "Benchmarks & evaluation"
+msgstr ""
+
+#: ../../source/examples/index.md:38
+msgid "The configs that gate releases."
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "[grocery_fulfillment](grocery-fulfillment.md)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid ""
+"The flagship acceptance family: graphs **LLM-generated per task**, "
+"nothing hand-written"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "`grocery` (CUDA) + LLM key"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "minutes (smoke)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "[benchmark](benchmark.md)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid ""
+"Grid harness configs: 1-cell smoke → position-variance (posvar) grid → "
+"the release gate (`--gate` exits non-zero below the config's threshold)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "minutes → hours"
+msgstr ""
+
+#: ../../source/examples/index.md:45
+msgid "Learned policies"
+msgstr ""
+
+#: ../../source/examples/index.md:47
+msgid ""
+"Graphs and policies are complements: graphs steer, collect for, and "
+"verify learned policies."
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "[steered_policy](steered-policy.md)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid ""
+"Hybrid graphs: perceive + hover above the target, then hand control to a "
+"VLA (vision-language-action) policy"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "`quickstart` + `policy` + LLM key"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "~min/trial"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "[collect_and_train](collect-and-train.md)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid ""
+"Graph as scripted expert → HDF5/LeRobot dataset → train externally → "
+"policy back in a graph"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "collection: s/episode"
+msgstr ""
+
+#: ../../source/examples/index.md:55
+msgid "Real robots"
+msgstr ""
+
+#: ../../source/examples/index.md:57
+msgid ""
+"**These move hardware. Read [Safety](../real-robots/safety.md) before "
+"anything else.**"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "[cable_ur](cable-ur.md)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid ""
+"Perception-only UR + ZED connector — motion structurally impossible "
+"(read-only RTDE)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "`real` + ZED SDK + UR arm"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "seconds"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "[real_franka_pick_place](real-franka-pick-place.md)"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "Franka + Robotiq pick-place loop via the robots_realtime bridge"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "`real` + Franka/Robotiq/ZED"
+msgstr ""
+
+#: ../../source/examples/index.md
+msgid "s/cycle"
+msgstr ""
+

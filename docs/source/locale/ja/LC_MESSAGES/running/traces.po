@@ -1,0 +1,388 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/running/traces.md:1
+msgid "Traces and the Trial Browser"
+msgstr ""
+
+#: ../../source/running/traces.md:3
+msgid ""
+"Every GaP run records a full trace by default: the executed workflow, "
+"every node's resolved inputs and outputs, every tool sub-call, and auto-"
+"extracted visual assets (camera frames, masks, point clouds). The on-disk"
+" layout is a stability contract consumed by two tools — the `gap viz` "
+"browser and `gap trace-diff` — so you can debug a rollout long after the "
+"process exited."
+msgstr ""
+
+#: ../../source/running/traces.md:9
+msgid "Where traces go:"
+msgstr ""
+
+#: ../../source/running/traces.md:11
+msgid ""
+"`gap run` writes to `./outputs/run_<timestamp>` unless you pass `--trace-"
+"dir PATH`; `--no-trace` disables tracing entirely."
+msgstr ""
+
+#: ../../source/running/traces.md:13
+msgid ""
+"Programmatically, the precedence is the `trace_dir` argument > the "
+"`GAP_TRACE_DIR` environment variable > the workflow directory itself."
+msgstr ""
+
+#: ../../source/running/traces.md:16
+msgid "Trial directory anatomy"
+msgstr ""
+
+#: ../../source/running/traces.md:18
+msgid "A *trial* is one executed run. Its directory looks like this:"
+msgstr ""
+
+#: ../../source/running/traces.md:50
+msgid "The pieces:"
+msgstr ""
+
+#: ../../source/running/traces.md:52
+msgid ""
+"**`workflow.json` + `scripts/`** — a copy-once snapshot of what actually "
+"ran, so the trace stays interpretable after you edit the source graph."
+msgstr ""
+
+#: ../../source/running/traces.md:54
+msgid ""
+"**`dag_trace.json`** — the structured trace: a `nodes[]` list (name, node"
+" type, start/finish timestamps, `duration_ms`, status "
+"`pending|running|ok|error|skipped`, condition results, error messages, "
+"asset names), an `edges[]` list, and a sequenced `events[]` log "
+"(`node_started`, `node_finished`, `inputs_recorded`, `output_recorded`, "
+"`subcall_recorded`, `stream_read`, `condition_evaluated`, "
+"`error_recorded`, ...)."
+msgstr ""
+
+#: ../../source/running/traces.md:61
+msgid ""
+"**`node_data/<id>/`** — per-node payloads. Node ids inside subgraphs are "
+"fully qualified as `<subgraph>.<node>`. `request.json` + "
+"`request.meta.json` capture the exact tool request for replay; each "
+"`ctx.tool(...)` call made by a script gets its own numbered directory "
+"under `calls/`."
+msgstr ""
+
+#: ../../source/running/traces.md:66
+msgid ""
+"**Assets** — image-, mask-, depth- and pointcloud-shaped numpy values are"
+" extracted structurally to files: `*_rgb.png` (uint8 HxWx3), "
+"`*_mask.png`, `*_depth.npy` (float32), `*_cloud.npz` (positions + "
+"optional colors)."
+msgstr ""
+
+#: ../../source/running/traces.md:71
+msgid ""
+"`dag_trace.json` is flushed when the run reaches an **end node**. On a "
+"crash path (an exception that never reaches an end node), `node_data/` "
+"contents are present but `dag_trace.json` is not written — `gap viz` will"
+" show the trial with an empty trace, falling back to the static graph."
+msgstr ""
+
+#: ../../source/running/traces.md:77
+msgid "Large-array summarization"
+msgstr ""
+
+#: ../../source/running/traces.md:79
+msgid ""
+"Trace JSON stays human-sized: any ndarray with **100 or more elements** "
+"is collapsed to the string `\"<ndarray shape=(480, 640, 3) "
+"dtype=uint8>\"`, and `bytes` values to `\"<bytes len=N>\"`. Real pixel "
+"and point data lives only in the extracted `assets/` files. Arrays under "
+"100 elements (poses, joint vectors, OBB corners) are inlined as lists."
+msgstr ""
+
+#: ../../source/running/traces.md:85
+msgid ""
+"For high-rate observation streams, `GAP_TRACE_STREAM_SAMPLE_N` (default "
+"`1`) persists every Nth `.latest()` read; `0` disables stream-read "
+"recording. See [Environment variables](../reference/environment-"
+"variables.md)."
+msgstr ""
+
+#: ../../source/running/traces.md:89
+msgid "The trial browser: gap viz"
+msgstr ""
+
+#: ../../source/running/traces.md:97
+msgid ""
+"`gap viz` starts a local FastAPI server (default `127.0.0.1:9432`) and "
+"opens your browser. Anything under `--root` that contains a "
+"`dag_trace.json` (an executed trial) or a `workflow.json` (a static graph"
+" with an empty trace) is discovered as a trial; copies under `codegen` "
+"directories are skipped."
+msgstr ""
+
+#: ../../source/running/traces.md:102
+msgid "Three views"
+msgstr ""
+
+#: ../../source/running/traces.md:107
+msgid "State Machine"
+msgstr ""
+
+#: ../../source/running/traces.md:108
+msgid ""
+"The workflow graph: subgraphs expand and collapse on click, with control "
+"edges, data edges, and typed ports. Best for \"what is this graph?\""
+msgstr ""
+
+#: ../../source/running/traces.md:112
+msgid "Execution"
+msgstr ""
+
+#: ../../source/running/traces.md:113
+msgid ""
+"Swimlanes — one column per subgraph, sequence-ordered step cards with "
+"status dots and transition arcs. Best for \"what happened, in what "
+"order?\""
+msgstr ""
+
+#: ../../source/running/traces.md:117
+msgid "3D Scene"
+msgstr ""
+
+#: ../../source/running/traces.md:118
+msgid ""
+"An embedded viser replay of the rollout: animated arm(s), camera frusta, "
+"point clouds, OBB wireframes. Requires the trial to contain `scene_log/` "
+"data."
+msgstr ""
+
+#: ../../source/running/traces.md:124
+msgid ""
+"The browser opens on the Execution view when the trial has recorded "
+"steps, otherwise on the State Machine. If a trace has no event stream "
+"(e.g. a crashed run), a degraded banner appears and step ordering falls "
+"back to coarse timestamps."
+msgstr ""
+
+#: ../../source/running/traces.md:129
+msgid "Per-node inspection"
+msgstr ""
+
+#: ../../source/running/traces.md:131
+msgid "Clicking a node or step card opens the inspector with tabs for:"
+msgstr ""
+
+#: ../../source/running/traces.md:133
+msgid ""
+"**Summary** — sequence, duration, asset counts, plus clickable data "
+"provenance (\"inputs sourced from\" / \"outputs consumed by\" the "
+"producing and consuming steps)."
+msgstr ""
+
+#: ../../source/running/traces.md:136
+msgid ""
+"**Inputs / Output** — the recorded `resolved_inputs.json` and "
+"`output.json`; static port schemas are shown when no runtime JSON exists."
+msgstr ""
+
+#: ../../source/running/traces.md:138
+msgid "**Script** — the script or router source as it ran."
+msgstr ""
+
+#: ../../source/running/traces.md:139
+msgid ""
+"**Calls** — expandable cards per `ctx.tool` sub-call with "
+"request/response JSON and inline image assets (zoomable lightbox)."
+msgstr ""
+
+#: ../../source/running/traces.md:143
+msgid ""
+"Videos are not played in the browser. `gap run --record-video` saves "
+"`<trace-dir>/run_video.mp4`, but the viz UI renders PNG/JPEG assets only "
+"— open the mp4 from disk with your video player."
+msgstr ""
+
+#: ../../source/running/traces.md:148
+#, python-brace-format
+msgid ""
+"Node replay (`POST /api/node/{id}/replay`) re-issues a node's saved tool "
+"request through the live tool registry. It is best-effort: requests whose"
+" large arrays were summarized in the trace are replayed with placeholder "
+"strings, so replay works best for tools with compact inputs (poses, "
+"names, parameters). The 3D Scene replay runs as a separate viser server "
+"on port 8890; only one replay server runs at a time."
+msgstr ""
+
+#: ../../source/running/traces.md:155
+msgid "Multiple trials"
+msgstr ""
+
+#: ../../source/running/traces.md:157
+msgid ""
+"When the root contains more than one trial, a sidebar rail lists them and"
+" the browser loads the first. If you call the REST API directly "
+"(`/api/trial`, `/api/workflow`, ...), you must disambiguate with "
+"`?trial=<path>` — with multiple trials and no `trial` parameter the API "
+"returns HTTP 400 (\"Multiple trials available — specify ?trial=<path>\")."
+" Benchmark output trees can surface many trials this way, since every "
+"directory with a `dag_trace.json` counts."
+msgstr ""
+
+#: ../../source/running/traces.md:165
+msgid "Port schemas with --services"
+msgstr ""
+
+#: ../../source/running/traces.md:167
+msgid ""
+"Node tooltips and the inputs/output fallback views show typed port "
+"schemas resolved from the tool registry. Without `--services`, only "
+"built-in `@tool` plugins are registered — connector tools (`robot.*`, "
+"`sim.*`) and bundle tools show no schemas, and replaying their nodes "
+"fails with a tool-not-found error. Point `--services` at your [open-"
+"robot-skills](../skills/registries.md) checkout to register bundle tools "
+"and get full schemas."
+msgstr ""
+
+#: ../../source/running/traces.md:175
+msgid "Generation traces"
+msgstr ""
+
+#: ../../source/running/traces.md:177
+msgid ""
+"[`gap generate`](../authoring/generation.md) records its own trace inside"
+" the emitted workflow directory, under `agent_traces/` — every prompt and"
+" raw LLM response from the pipeline:"
+msgstr ""
+
+#: ../../source/running/traces.md:201
+msgid ""
+"When a generated graph misbehaves, read these alongside the execution "
+"trace: the execution trace tells you *what* the graph did; "
+"`agent_traces/` tells you *why the LLM authored it that way* (and what "
+"the validator made it fix)."
+msgstr ""
+
+#: ../../source/running/traces.md:205
+msgid "Comparing runs: gap trace-diff"
+msgstr ""
+
+#: ../../source/running/traces.md:207
+msgid ""
+"`gap trace-diff` aligns two `dag_trace.json` files by **node name** and "
+"reports where they agree — the backbone of the rehearse-in-sim, run-on-"
+"hardware workflow:"
+msgstr ""
+
+#: ../../source/running/traces.md:217
+msgid ""
+"Both arguments may be trace directories or the `dag_trace.json` files "
+"themselves. Per matched node it reports:"
+msgstr ""
+
+#: ../../source/running/traces.md:220
+msgid "**verdict agreement** — both `ok`, or both not-`ok`;"
+msgstr ""
+
+#: ../../source/running/traces.md:221
+msgid "**status agreement** — exact status string match;"
+msgstr ""
+
+#: ../../source/running/traces.md:222
+msgid ""
+"**condition agreement** — same `condition_result.met` outcome (or both "
+"absent)."
+msgstr ""
+
+#: ../../source/running/traces.md:225
+msgid ""
+"The summary includes the aggregate agreement rates, the **first "
+"divergence** (in trace A's DAG order), and any nodes present in only one "
+"trace (rehearsal-only / real-only — reported, never matched). Because "
+"alignment is by node name, both runs must come from the same "
+"`workflow.json`; comparing different graphs yields zero matched nodes."
+msgstr ""
+
+#: ../../source/running/traces.md:231
+msgid "Exit codes are CI-friendly:"
+msgstr ""
+
+#: ../../source/running/traces.md:142
+msgid "Code"
+msgstr ""
+
+#: ../../source/running/traces.md:142
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/running/traces.md:142
+msgid "`0`"
+msgstr ""
+
+#: ../../source/running/traces.md:142
+msgid "At least one matched node and verdict agreement is 1.0"
+msgstr ""
+
+#: ../../source/running/traces.md:142
+msgid "`1`"
+msgstr ""
+
+#: ../../source/running/traces.md:142
+msgid "Some matched node disagreed on verdict"
+msgstr ""
+
+#: ../../source/running/traces.md:142
+msgid "`2`"
+msgstr ""
+
+#: ../../source/running/traces.md:142
+msgid ""
+"Zero matched nodes (different graphs; a missing `dag_trace.json` raises "
+"an error instead)"
+msgstr ""
+
+#: ../../source/running/traces.md:239
+msgid ""
+"`--out PATH` writes the structured diff as JSON; `--quiet` suppresses the"
+" human-readable summary. The same machinery is available programmatically"
+" as `gap.runtime.trace_diff.diff_trace_dirs(a, b)` with "
+"`format_summary()` / `to_json_dict()` renderers."
+msgstr ""
+
+#: ../../source/running/traces.md:244
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/running/traces.md:246
+msgid "[Executing graphs](execution.md) — how runs produce these traces."
+msgstr ""
+
+#: ../../source/running/traces.md:247
+msgid ""
+"[Checkpoints](checkpoints.md) — ground-truth verification recorded "
+"alongside the trace."
+msgstr ""
+
+#: ../../source/running/traces.md:248
+msgid ""
+"[CLI reference](../reference/cli.md) — full flag listings for `gap run`, "
+"`gap viz`, and `gap trace-diff`."
+msgstr ""
+

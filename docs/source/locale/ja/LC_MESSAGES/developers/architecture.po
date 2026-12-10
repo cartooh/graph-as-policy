@@ -1,0 +1,471 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/developers/architecture.md:1
+msgid "Architecture"
+msgstr ""
+
+#: ../../source/developers/architecture.md:3
+msgid ""
+"How GaP is put together and why: the principles behind the engine, a map "
+"of its modules, the design decisions contributors most often ask about, "
+"the acceptance gates that defined the v1 release, and how the project is "
+"packaged. This page adapts the release design doc ([docs/design.md](gh-"
+"engine:docs/design.md)) for a public audience; for the user-facing "
+"vocabulary (graph, node, tool, skill, connector, checkpoint, trace) start"
+" with [Concepts](../getting-started/concepts.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:11
+msgid "Principles"
+msgstr ""
+
+#: ../../source/developers/architecture.md:13
+msgid ""
+"GaP is a port of a working research codebase, restructured around five "
+"explicit principles:"
+msgstr ""
+
+#: ../../source/developers/architecture.md:16
+msgid ""
+"**As easy to use as a Python library.** `pip install`, four lines of "
+"Python, and an LLM API key. The quickstart needs zero self-hosted servers"
+" and zero extra terminals."
+msgstr ""
+
+#: ../../source/developers/architecture.md:19
+msgid ""
+"**In-process by default.** The simulator, the vision models, and IK all "
+"run in one Python process. Ray is an opt-in extra for scale-out "
+"benchmarking — never a prerequisite."
+msgstr ""
+
+#: ../../source/developers/architecture.md:22
+msgid ""
+"**Plain Python, no protos.** gRPC and protobuf were deleted everywhere. "
+"Typed dicts + numpy arrays are the data contract. The only wire protocol "
+"left in the system is the msgpack bridge to real robots."
+msgstr ""
+
+#: ../../source/developers/architecture.md:25
+msgid ""
+"**Two repos.** The engine ([graph-as-policy](gh-engine:.)) and the "
+"contributable skill library ([open-robot-skills](gh-skills:.), in the "
+"Anthropic Agent Skills format) are separate repos. Skills are discovered "
+"by filesystem path, not by pip entry points — see [Skill "
+"registries](../skills/registries.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:30
+msgid ""
+"**Minimum viable abstraction.** Working code was ported with seam "
+"changes, not rewritten around speculative interfaces. There is no plugin "
+"system where a function call suffices, and no pluggable backend where one"
+" implementation is enough (the connector's IK is a deliberate example)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:35
+msgid "The two repos"
+msgstr ""
+
+#: ../../source/developers/architecture.md:62
+msgid "Three flows cross this boundary:"
+msgstr ""
+
+#: ../../source/developers/architecture.md:64
+msgid ""
+"**execute** — graph + connector + skills → `ExecutionResult` + trace "
+"([Executing graphs](../running/execution.md))"
+msgstr ""
+
+#: ../../source/developers/architecture.md:66
+msgid ""
+"**generate** — instruction + skill catalog → validated workflow directory"
+" ([Generating graphs](../authoring/generation.md))"
+msgstr ""
+
+#: ../../source/developers/architecture.md:68
+msgid ""
+"**benchmark** — config → grid of generate/execute cells → summary + "
+"videos ([Benchmarking](../benchmarks/benchmarking.md))"
+msgstr ""
+
+#: ../../source/developers/architecture.md:71
+msgid ""
+"The dependency is one-way: open-robot-skills bundles import GaP's stable "
+"authoring surface (`gap.NodeContext`, `gap.types`, `gap.errors`, "
+"`gap.skills`, `gap.testing`); the engine never imports the skills repo — "
+"it discovers bundle directories on disk and loads them."
+msgstr ""
+
+#: ../../source/developers/architecture.md:76
+msgid "Module map"
+msgstr ""
+
+#: ../../source/developers/architecture.md:78
+msgid ""
+"**[gap/agent/](gh-engine:gap/agent)** — the LLM generation pipeline: a "
+"coordinator agent decides the subgraph topology, per-subgraph agents "
+"write the state machines and inline scripts, a checkpoint agent authors "
+"postcondition predicates, and a script-fix loop (≤2 attempts) repairs "
+"validation errors. `llm.py` is the provider layer (`openrouter` default, "
+"`vertex`) for generation — the runtime `vlm` tool bundle carries its own "
+"equivalent provider config (`GAP_VLM_*`); `launcher.py` and `parallel.py`"
+" run generate/execute trials (including the benchmark's multiprocess "
+"worker pool). See [Generating graphs](../authoring/generation.md) and "
+"[LLM providers](../authoring/llm-providers.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:88
+msgid ""
+"**[gap/runtime/](gh-engine:gap/runtime)** — the execution engine: "
+"`workflow.py` (strict v3 schema parsing), `validate.py` (structural and "
+"type rules), `executor.py` (the super-step scheduler), `context.py` "
+"(`NodeContext`, the whole skill-facing surface), `tracing.py`, "
+"`observation_stream.py`, the policy loop (`policy.py`, "
+"`policy_manager.py`, `policy_presets.py`), and `verify/` (the "
+"`World`/`Body`/`Robot` predicate vocabulary behind checkpoints). See the "
+"[executor reference](../reference/executor.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:96
+msgid ""
+"**[gap/tools/](gh-engine:gap/tools)** — the `ToolRegistry`: the `@tool` "
+"decorator, schema extraction from type hints, name-collision rejection, "
+"dispatch, and `guards.py` (tag-based call-count limits). "
+"`ray_executor.py` holds the opt-in `@ray.remote` wrappers."
+msgstr ""
+
+#: ../../source/developers/architecture.md:100
+msgid ""
+"**[gap/connector/](gh-engine:gap/connector)** — the embodiment layer: "
+"`sim()` / `real()` factories, the `Connector` base class, in-process "
+"pyroki IK (`ik.py`), the robots_realtime session launcher "
+"(`rr_launcher.py`), the HDF5 data collector (`collector.py`), and the "
+"world-snapshot adapter checkpoints evaluate against."
+msgstr ""
+
+#: ../../source/developers/architecture.md:105
+msgid ""
+"**[gap/envs/](gh-engine:gap/envs)** — concrete environments behind a lazy"
+" registry: LIBERO (plus the perturbed variant), the real Franka env, the "
+"UR+ZED env, and the msgpack bridge real robots speak. Factories are "
+"dotted paths, so importing the registry never pulls in mujoco or pyzed."
+msgstr ""
+
+#: ../../source/developers/architecture.md:109
+msgid ""
+"**[gap/benchmark/](gh-engine:gap/benchmark)** — the grid harness: "
+"config/family expansion (`modes × families × variations × task_ids × "
+"seeds`), per-cell launch, report math, and the `--gate` / `--resume` "
+"machinery. See [Benchmarking](../benchmarks/benchmarking.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:113
+msgid ""
+"**[gap/viz/](gh-engine:gap/viz)** — the FastAPI + React trial browser "
+"(`gap viz`), the swimlane graph builder, the 3D replay (viser), and "
+"`render.py` (graph → PDF/PNG). The pre-built frontend ships in the wheel "
+"(see [Packaging](#packaging))."
+msgstr ""
+
+#: ../../source/developers/architecture.md:117
+msgid ""
+"**[gap/cli/](gh-engine:gap/cli)** — one module per subcommand with lazy-"
+"import dispatch, so `gap --help` and `gap skills list` work on a bare "
+"install without importing heavy dependencies. See the [CLI "
+"reference](../reference/cli.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:121
+msgid ""
+"**[gap/builder/](gh-engine:gap/builder)** — the Python authoring API "
+"(`Workflow`/`Subgraph`); it emits the identical on-disk artifact the LLM "
+"pipeline produces, through the same validation. See [The builder "
+"API](../authoring/builder.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:125
+msgid ""
+"**[gap/skills/](gh-engine:gap/skills)** — registry resolution and "
+"precedence, SKILL.md frontmatter parsing, the `Skill` base class for "
+"stateful bundles, prompt loading, and the capability probes behind `gap "
+"check`."
+msgstr ""
+
+#: ../../source/developers/architecture.md:129
+msgid ""
+"**[gap/testing/](gh-engine:gap/testing)** — the public test fixtures, "
+"exported for bundle authors and engine contributors alike: `FakeContext`,"
+" `ToolCallRecord`, `make_test_observation`, `assert_graph_valid`. See "
+"[Testing bundles](../skills/testing-bundles.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:134
+msgid ""
+"Three top-level modules round out the package: `types.py` (the data "
+"vocabulary), `schema.py` (the type-name registry), and `errors.py` (the "
+"`PipelineError` hierarchy)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:138
+msgid "Key design decisions"
+msgstr ""
+
+#: ../../source/developers/architecture.md:140
+msgid "A data vocabulary instead of protos"
+msgstr ""
+
+#: ../../source/developers/architecture.md:142
+msgid ""
+"[gap/types.py](gh-engine:gap/types.py) replaces the old protobuf message "
+"definitions with numpy-first TypedDicts: `Se3Pose`, "
+"`OrientedBoundingBox`, `CameraFrame` (rgb `u8[H,W,3]`, depth `f32[H,W]` "
+"in meters, intrinsics `f64[3,3]`), `Mask`, `PointCloud`, `JointState`, "
+"`Trajectory`, `ArmState`, `Observation`, `WorldConfig`, "
+"`GraspCandidates`. Nothing is byte-packed in-process; conversions from "
+"simulator buffers happen once, inside the env classes. Two conventions "
+"are load-bearing:"
+msgstr ""
+
+#: ../../source/developers/architecture.md:150
+msgid ""
+"**Quaternions are wxyz, scalar-first.** LIBERO's xyzw is converted at the"
+" env boundary, nowhere else."
+msgstr ""
+
+#: ../../source/developers/architecture.md:152
+msgid ""
+"**`ArmState.proprio_state` is policy-training-exact** — its layout "
+"matches what learned policies were trained on and is never transformed."
+msgstr ""
+
+#: ../../source/developers/architecture.md:155
+msgid ""
+"[gap/schema.py](gh-engine:gap/schema.py) maps the type-name strings used "
+"by subgraph `inputs:`/`outputs:` declarations to these definitions; the "
+"validator and the viz frontend consult it instead of proto descriptors."
+msgstr ""
+
+#: ../../source/developers/architecture.md:159
+msgid "One dispatch surface for tools"
+msgstr ""
+
+#: ../../source/developers/architecture.md:161
+msgid ""
+"Every callable a graph can reach is registered in the `ToolRegistry` and "
+"dispatched by name — `ctx.tool(name, **kwargs)` from scripts, or `type: "
+"tool` nodes in the graph. The `@tool` decorator extracts typed schemas "
+"from type hints; the same schemas drive validation and the LLM's tool "
+"catalogs, so the model sees exactly what the validator enforces. Names "
+"are namespaced: `robot.*`/`sim.*` are reserved for connectors, "
+"`<model>.<func>` (e.g. `curobo.plan_to_pose`, `sam3.segment_text`) for "
+"tool bundles; the loader rejects collisions."
+msgstr ""
+
+#: ../../source/developers/architecture.md:170
+msgid ""
+"Safety guards hook this single dispatch point: tools carry tags "
+"(`perception`, `planning`, `sim_step`), and per-tag call-count limits — "
+"from `safety_limits` in a task config or `GAP_MAX_*` environment "
+"variables — decrement on every call. `GuardLimitExceeded` subclasses "
+"`BaseException` on purpose, so a skill's `except Exception` cannot "
+"swallow it. Ordinary failures are `PipelineError` subclasses "
+"(`PerceptionFailed`, `PlanningFailed`, `GraspFailed`, …), which the "
+"executor wraps and routes through subgraph `on_error` edges."
+msgstr ""
+
+#: ../../source/developers/architecture.md:179
+msgid "The connector is the embodiment"
+msgstr ""
+
+#: ../../source/developers/architecture.md:181
+msgid ""
+"A graph never talks to MuJoCo or a robot driver directly. The [connector"
+"](../real-robots/connectors.md) owns the environment (sim) or the robot "
+"link (real), and registers the `robot.*`/`sim.*` tools that form the "
+"embodiment surface — the same tool names whether the body is LIBERO or a "
+"physical Franka (see the [connector tools reference](../reference"
+"/connector-tools.md)). Inverse kinematics is built into the connector "
+"(pyroki, JAX on CPU, always in-process) — deliberately not pluggable. "
+"Motion *planning* is a separate concern: the `curobo` tool bundle "
+"produces collision-aware trajectories that skills execute via "
+"`robot.execute_trajectory`. All motion tools take `arm_id=0`, leaving the"
+" door open for multi-arm support post-v1."
+msgstr ""
+
+#: ../../source/developers/architecture.md:193
+msgid "Super-step execution"
+msgstr ""
+
+#: ../../source/developers/architecture.md:195
+msgid ""
+"The executor is a frontier scheduler: each super-step runs every ready "
+"node concurrently, collects results, routes conditional edges on exit "
+"values, and advances the frontier. Subgraphs execute recursively with "
+"their own input bindings and `on_error` routing; streaming nodes publish "
+"snapshots that downstream nodes consume via `$ref`; `Send` fan-out "
+"launches dynamic parallel branches from router nodes; a node-visit cap "
+"guards against runaway cycles; and `end` nodes can carry best-effort "
+"recovery tool calls (open the gripper, go home). The semantics are "
+"specified in the [executor reference](../reference/executor.md) and the "
+"[workflow schema](../reference/workflow-schema.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:206
+msgid "The trace is a stability guarantee"
+msgstr ""
+
+#: ../../source/developers/architecture.md:208
+msgid ""
+"Tracing is on by default — the trace is the product, not a debug flag. "
+"Every run writes `workflow.json`, `dag_trace.json`, and `node_data/<id>/`"
+" with per-node inputs/outputs and extracted PNG/NPZ assets "
+"([Traces](../running/traces.md)). This on-disk layout is one of the "
+"project's two declared stability guarantees (the other is the skill-"
+"authoring import surface): `gap viz`, `gap trace-diff`, and users' own "
+"tooling depend on it, the deterministic tracing tests pin it, and changes"
+" to it require a migration note — see [Contributing](contributing.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:218
+msgid "Release gates"
+msgstr ""
+
+#: ../../source/developers/architecture.md:220
+msgid ""
+"v1 was defined by four acceptance gates, and the first remains the "
+"regression bar for every release:"
+msgstr ""
+
+#: ../../source/developers/architecture.md:223
+msgid ""
+"**G1 — Grocery fulfillment gate.** `gap benchmark` in `llm_generation` "
+"mode on the grocery-fulfillment suites must clear the config's "
+"`gate_threshold`, with CuRobo motion planning and the grasping/transport "
+"skills in the prompt. The pinned config is "
+"[examples/benchmark/grocery_acceptance.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance.yaml); `gap benchmark "
+"--gate` exits non-zero below threshold."
+msgstr ""
+
+#: ../../source/developers/architecture.md:230
+msgid ""
+"**G2 — Correct generation.** `gap.agent.generate` on grocery-fulfillment "
+"instructions produces graphs that pass the equivalence suite and execute "
+"to success — the *generated* code clears G1, not just hand-written "
+"graphs."
+msgstr ""
+
+#: ../../source/developers/architecture.md:234
+msgid ""
+"**G3 — Steered policy works.** The hover-then-handover example (perceive "
+"→ approach above the target → hand control to a learned policy) runs end "
+"to end — see [Steered policy](../examples/steered-policy.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:237
+msgid ""
+"**G4 — Quickstart is one command** on the stated hardware floor: **1× "
+"NVIDIA RTX 4090 (≥24 GB VRAM) + Linux + EGL**, an LLM API key, the two "
+"repos cloned side by side, and a one-time multi-GB model-weight download "
+"on first use (`HF_TOKEN` for the gated SAM3 weights). The floor is stated"
+" up front — no pretending it runs on a laptop CPU."
+msgstr ""
+
+#: ../../source/developers/architecture.md:243
+msgid "Packaging"
+msgstr ""
+
+#: ../../source/developers/architecture.md:245
+msgid ""
+"**Distribution `graph-as-policy`, import `gap`**, console script `gap`, "
+"Python ≥ 3.10, MIT license."
+msgstr ""
+
+#: ../../source/developers/architecture.md:247
+msgid ""
+"**Core dependencies are lean** — numpy/scipy, FastAPI/uvicorn, httpx (the"
+" OpenRouter / OpenAI-compatible LLM client), pyroki + JAX (CPU) for in-"
+"process IK, msgpack, imaging libraries. No grpcio, no protobuf, no torch "
+"in core."
+msgstr ""
+
+#: ../../source/developers/architecture.md:251
+msgid ""
+"**Extras** gate the heavy stacks: `[libero]` (MuJoCo/robosuite/the posvar"
+" LIBERO fork — `mujoco==3.6.0` is pinned exactly because the acceptance "
+"numbers were measured on it), `[ray]`, `[real]`, `[vertex]`, `[policy]`, "
+"plus meta-extras `[quickstart]`, `[grocery]`, and `[all]` that span both "
+"repos. open-robot-skills mirrors this with one extra per bundle. See "
+"[Installation](../getting-started/installation.md)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:257
+msgid ""
+"**uv-first.** The committed `uv.lock` pins the exact environment the "
+"measured results were produced on; `[tool.uv.sources]` resolves the "
+"vendored submodules and the side-by-side open-robot-skills checkout. pip "
+"is supported with the submodules named explicitly."
+msgstr ""
+
+#: ../../source/developers/architecture.md:261
+msgid ""
+"**The viz frontend ships pre-built.** `gap/viz/frontend/dist/` is checked"
+" into the repo and included in the wheel as package data, so pip users "
+"get `gap viz` without Node. CI asserts the wheel contains `dist/` and "
+"leaks no `frontend/src/` or `node_modules` — see "
+"[Contributing](contributing.md#what-ci-enforces)."
+msgstr ""
+
+#: ../../source/developers/architecture.md:266
+msgid ""
+"**Pinned submodules** under `third_party/`: robots_realtime, the "
+"Variational-Automation-Benchmark fork, robosuite, and LIBERO-PRO."
+msgstr ""
+
+#: ../../source/developers/architecture.md:269
+msgid "Where next"
+msgstr ""
+
+#: ../../source/developers/architecture.md:271
+msgid ""
+"[Contributing](contributing.md) — dev setup, test markers, what CI "
+"enforces"
+msgstr ""
+
+#: ../../source/developers/architecture.md:273
+msgid "[Roadmap](roadmap.md) — the v1 line and the named post-v1 cuts"
+msgstr ""
+
+#: ../../source/developers/architecture.md:274
+msgid ""
+"[Workflow schema](../reference/workflow-schema.md) and [executor "
+"semantics](../reference/executor.md) — the normative specs"
+msgstr ""
+
+#: ../../source/developers/architecture.md:276
+msgid ""
+"[Authoring bundles](../skills/authoring-bundles.md) — extending the "
+"skills repo instead of the engine"
+msgstr ""
+

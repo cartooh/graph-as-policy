@@ -1,0 +1,292 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/developers/contributing.md:1
+msgid "Contributing"
+msgstr ""
+
+#: ../../source/developers/contributing.md:3
+msgid ""
+"Thanks for helping! This page covers contributions to the **engine repo**"
+" ([graph-as-policy](gh-engine:.)): how to set up a dev environment, how "
+"the test suite is organized, what CI enforces, and how to build these "
+"docs."
+msgstr ""
+
+#: ../../source/developers/contributing.md:8
+msgid ""
+"**Skill and tool bundles** are contributed to the sibling [open-robot-"
+"skills](gh-skills:.) repo instead — one directory, one PR. See [Authoring"
+" bundles](../skills/authoring-bundles.md) for the bundle format and its "
+"contribution checklist, and [Testing bundles](../skills/testing-"
+"bundles.md) for the scaffolded tests."
+msgstr ""
+
+#: ../../source/developers/contributing.md:15
+msgid "Dev setup"
+msgstr ""
+
+#: ../../source/developers/contributing.md:26
+msgid ""
+"The default test suite runs on a **bare install** — no GPU, no sim stack,"
+" no API keys:"
+msgstr ""
+
+#: ../../source/developers/contributing.md:33
+msgid ""
+"If you forgot `--recurse-submodules`, `git submodule update --init` fixes"
+" `uv sync`'s \"does not appear to be a Python project\" error. More "
+"install detail (extras, pip path, CUDA notes): [Installation](../getting-"
+"started/installation.md)."
+msgstr ""
+
+#: ../../source/developers/contributing.md:38
+msgid "Test markers"
+msgstr ""
+
+#: ../../source/developers/contributing.md:40
+msgid ""
+"`pyproject.toml` sets `addopts = \"-m 'not llm and not gpu and not sim "
+"and not real'\"`, so the heavy suites are deselected by default and opt-"
+"in. Every test also runs under a 300-second timeout (`timeout = 300`, via"
+" pytest-timeout)."
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "Marker"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "Needs"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "Run with"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "*(none)*"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "nothing (CPU, core deps)"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "`pytest tests -q` — the PR gate, py3.10/3.11/3.12"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "`sim`"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "`[libero]` extra (MuJoCo/EGL)"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "`pytest tests -q -m sim`"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "`gpu`"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "model weights + NVIDIA GPU"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "`pytest tests -q -m gpu`"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "`llm`"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "`OPENROUTER_API_KEY` (token budget!)"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "`pytest tests -q -m llm`"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "`real`"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "robot hardware"
+msgstr ""
+
+#: ../../source/developers/contributing.md:7
+msgid "manual release checklist"
+msgstr ""
+
+#: ../../source/developers/contributing.md:53
+msgid ""
+"The split follows one design rule: **every LLM boundary has a recorded "
+"artifact.** The deterministic suite exercises parsing, validation, "
+"execution, tracing, and viz against canned LLM outputs and golden graphs;"
+" `llm`-marked tests regenerate those artifacts live and check structural "
+"*equivalence*, not byte-equality."
+msgstr ""
+
+#: ../../source/developers/contributing.md:59
+msgid "What CI enforces"
+msgstr ""
+
+#: ../../source/developers/contributing.md:61
+msgid ""
+"CI ([.github/workflows/ci.yml](gh-engine:.github/workflows/ci.yml)) runs "
+"three jobs on every push to `main` and every pull request."
+msgstr ""
+
+#: ../../source/developers/contributing.md:64
+msgid "Lint"
+msgstr ""
+
+#: ../../source/developers/contributing.md:70
+msgid ""
+"ruff is pinned to a minor line, `>=0.15,<0.16` — ruff adds and retires "
+"rules between minors, and the repo is kept clean against exactly this "
+"line. Keep your local ruff on it too:"
+msgstr ""
+
+#: ../../source/developers/contributing.md:78
+msgid "Bare-install test matrix"
+msgstr ""
+
+#: ../../source/developers/contributing.md:80
+msgid ""
+"The default suite must **collect and pass on a bare install**. CI runs "
+"`pip install -e .` with no extras on Python 3.10, 3.11, and 3.12, then:"
+msgstr ""
+
+#: ../../source/developers/contributing.md:88
+msgid ""
+"The collect-only gate is the canary for the most common regression: "
+"importing a heavy dependency at module scope. The practical rule — never "
+"import mujoco/torch/transformers/gymnasium/pyzed at the top of any module"
+" a test file imports. Use the lazy-import pattern: import inside the "
+"function or factory, and raise an error with a pip hint when the "
+"dependency is missing."
+msgstr ""
+
+#: ../../source/developers/contributing.md:95
+msgid "Wheel contents"
+msgstr ""
+
+#: ../../source/developers/contributing.md:97
+msgid ""
+"CI builds the wheel and asserts its contents with a small script: "
+"`gap/viz/frontend/dist/` (including `index.html`) must ship — pip users "
+"get `gap viz` without Node — and no `frontend/src/` or `node_modules` "
+"files may leak into the wheel. `dist/` is checked into the repo for the "
+"same reason."
+msgstr ""
+
+#: ../../source/developers/contributing.md:103
+msgid ""
+"If you touch `gap/viz/frontend/src/`, rebuild `dist/` and commit it **in "
+"the same PR** — otherwise the wheel ships a stale frontend that no test "
+"notices."
+msgstr ""
+
+#: ../../source/developers/contributing.md:108
+msgid "Pull request guidelines"
+msgstr ""
+
+#: ../../source/developers/contributing.md:110
+msgid "**Keep PRs focused** — one subsystem per PR."
+msgstr ""
+
+#: ../../source/developers/contributing.md:111
+msgid ""
+"**New runtime behavior needs deterministic tests.** Use the public "
+"[gap.testing](gh-engine:gap/testing) fixtures — `FakeContext` (a "
+"`NodeContext` stand-in with scripted per-tool responses and a full call "
+"log), `make_test_observation` (geometrically consistent synthetic camera "
+"data), `assert_graph_valid` — not live models or API calls."
+msgstr ""
+
+#: ../../source/developers/contributing.md:116
+msgid ""
+"**Respect the stability guarantees.** The on-disk trace layout "
+"(`dag_trace.json`, `node_data/<id>/` — see "
+"[Traces](../running/traces.md)) and the skill-authoring import surface "
+"(`gap.NodeContext`, `gap.types`, `gap.errors`, `gap.skills`, "
+"`gap.testing`) are commitments to users. Changes to either need a strong "
+"justification and a migration note."
+msgstr ""
+
+#: ../../source/developers/contributing.md:121
+msgid ""
+"**Don't bump submodule pins** (`third_party/`) as a side effect of an "
+"unrelated change."
+msgstr ""
+
+#: ../../source/developers/contributing.md:123
+msgid ""
+"**Hardware-touching changes**: state what robot you ran on, and read "
+"[Safety](../real-robots/safety.md) first. Safety-relevant bugs get the "
+"`safety` label and priority review."
+msgstr ""
+
+#: ../../source/developers/contributing.md:127
+msgid "Building the docs"
+msgstr ""
+
+#: ../../source/developers/contributing.md:129
+msgid ""
+"The docs live in `docs/` (Sphinx + MyST markdown) with their own "
+"requirements file:"
+msgstr ""
+
+#: ../../source/developers/contributing.md:139
+msgid ""
+"The build treats **warnings as errors** (`sphinx-build -W --keep-going`) "
+"— a broken cross-reference or unbalanced directive fails the build, so "
+"run it locally before pushing docs changes."
+msgstr ""
+
+#: ../../source/developers/contributing.md:143
+msgid "Where next"
+msgstr ""
+
+#: ../../source/developers/contributing.md:145
+msgid ""
+"[Architecture](architecture.md) — the design rationale behind the modules"
+" you are changing"
+msgstr ""
+
+#: ../../source/developers/contributing.md:147
+msgid "[Roadmap](roadmap.md) — what is deliberately out of scope right now"
+msgstr ""
+
+#: ../../source/developers/contributing.md:148
+msgid ""
+"[Authoring bundles](../skills/authoring-bundles.md) — contributing skills"
+" instead of engine code"
+msgstr ""
+

@@ -1,0 +1,1301 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/reference/cli.md:1
+msgid "CLI Reference"
+msgstr ""
+
+#: ../../source/reference/cli.md:3
+msgid ""
+"The `gap` command is the single entry point to the engine. Subcommands "
+"register lazily, so `gap --help` stays fast even though some commands "
+"pull in heavy dependencies (MuJoCo, JAX) when they actually run."
+msgstr ""
+
+#: ../../source/reference/cli.md:11
+msgid ""
+"Running `gap` with no subcommand prints help and exits 1. The same "
+"applies to the command groups `gap skills`, `gap tools`, `gap registry`, "
+"and `gap policy` when called without a sub-subcommand."
+msgstr ""
+
+#: ../../source/reference/cli.md:16
+msgid ""
+"Ground truth is always `gap <command> --help` in your checkout. This page"
+" is verified against the parser source; if the two ever disagree, trust "
+"`--help`."
+msgstr ""
+
+#: ../../source/reference/cli.md:21
+msgid "Exit codes"
+msgstr ""
+
+#: ../../source/reference/cli.md:23
+msgid "Every command follows the same convention:"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "Code"
+msgstr ""
+
+#: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+#: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`0`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "Success"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`1`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid ""
+"The operation ran but failed (run failure, validation errors, failed "
+"checks, no matches)"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`2`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid ""
+"Usage or resolution error (bad arguments, unresolvable registries, broken"
+" config)"
+msgstr ""
+
+#: ../../source/reference/cli.md:31
+msgid ""
+"Command-specific meanings (for example, `gap trace-diff` exit 2 = traces "
+"did not align) are documented per command below."
+msgstr ""
+
+#: ../../source/reference/cli.md:34
+msgid "Common options: registries"
+msgstr ""
+
+#: ../../source/reference/cli.md:36
+msgid ""
+"Most commands accept the same two flags for choosing where skill bundles "
+"come from:"
+msgstr ""
+
+#: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+#: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
+msgid "Flag"
+msgstr ""
+
+#: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+#: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
+msgid "Type / default"
+msgstr ""
+
+#: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+msgid "`--skills PATH`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "string, repeatable; default: resolved registry set"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid ""
+"Registry checkout root(s), precedence-ordered. A **full override**: "
+"configured and auto-discovered registries are suppressed."
+msgstr ""
+
+#: ../../source/reference/cli.md:15 ../../source/reference/cli.md:139
+#: ../../source/reference/cli.md:391
+msgid "`--registry NAME`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "string; default: all active registries"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "Restrict the command to one active registry by name."
+msgstr ""
+
+#: ../../source/reference/cli.md:44
+msgid ""
+"Without `--skills`, registries resolve in precedence order: "
+"`$GAP_SKILLS_PATH` → project `pyproject.toml` `[tool.gap].registries` → "
+"user config `~/.config/gap/registries.toml` → an auto-discovered `open-"
+"robot-skills` checkout next to the engine checkout. `$GAP_SKILLS_PATH`, "
+"when set, is likewise a full override; the project, user-config, and "
+"auto-discovered layers merge, and same-named bundles in higher-precedence"
+" registries shadow lower ones. See [Registries](../skills/registries.md) "
+"for the full resolution rules and [Environment variables](environment-"
+"variables.md) for `GAP_SKILLS_PATH`."
+msgstr ""
+
+#: ../../source/reference/cli.md:54
+msgid "gap run"
+msgstr ""
+
+#: ../../source/reference/cli.md:60
+msgid ""
+"Execute (or validate) a workflow graph. By default the graph runs "
+"**tools-only** — no robot, no simulator — which is enough for graphs that"
+" only call computation tools. Pass `--sim` to run against a LIBERO "
+"simulation or `--real` to drive hardware. Tracing is **on by default**: "
+"every run writes a trace directory under `outputs/run_<timestamp>` unless"
+" you opt out. See [Execution](../running/execution.md) for the run "
+"lifecycle and [Traces](../running/traces.md) for what lands in the trace "
+"directory."
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`GRAPH`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15 ../../source/reference/cli.md:139
+#: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
+msgid "path, required"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid ""
+"Workflow directory or `workflow.json` (a directory gets `workflow.json` "
+"appended)."
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`--sim SUITE/TASK`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "string; default: none (tools-only)"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid ""
+"Run against a sim connector, e.g. `libero_object/0`. Only the LIBERO "
+"family is supported; the value is `suite/task_index`."
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+#, python-brace-format
+msgid "`--real {franka,ur_zed}`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "choice; default: none"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid ""
+"Run against real hardware. `franka` = robots_realtime msgpack bridge; "
+"`ur_zed` = perception-only UR + ZED. Mutually exclusive with `--sim`."
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`--rr-config YAML`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "path; default: `configs/franka/franka_robotiq_client.yaml`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "franka only: rr-session config, relative to `third_party/robots_realtime`."
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`--no-rr-autostart`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+#: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
+msgid "flag"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid ""
+"franka only: do not spawn rr-session; run it yourself in a second "
+"terminal."
+msgstr ""
+
+#: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+msgid "repeatable; default: resolved registries"
+msgstr ""
+
+#: ../../source/reference/cli.md:15 ../../source/reference/cli.md:139
+#: ../../source/reference/cli.md:391
+msgid "See [Common options](#common-options-registries)."
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`--validate-only`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid ""
+"Validate the graph without executing it; prints each issue and an "
+"`OK`/`FAIL` summary."
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`--no-trace`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "Disable trace output."
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`--trace-dir DIR`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "path; default: `outputs/run_<timestamp>`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "Trace output directory."
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`--no-video`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid ""
+"Sim only: disable run-video recording. Video is **on by default** for sim"
+" runs (saved to `<trace-dir>/run_video.mp4` plus per-camera videos when "
+"the env buffers them); pass this to skip rendering. Silently a no-op for "
+"`--real` / tools-only runs, and skipped (with a `note:` line) when "
+"combined with `--no-trace`."
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+#, python-brace-format
+msgid "`--checkpoints {off,warn,raise}`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "choice; default: `warn`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "Checkpoint enforcement mode. See [Checkpoints](../running/checkpoints.md)."
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "`--inputs K=V ...`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid "repeatable `k=v`; default: none"
+msgstr ""
+
+#: ../../source/reference/cli.md:15
+msgid ""
+"Initial workflow inputs. Values are parsed as JSON when possible, else "
+"kept as strings. An entry without `=` is an error."
+msgstr ""
+
+#: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
+#: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
+msgid "`-v, --verbose`"
+msgstr ""
+
+#: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
+#: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
+msgid "Enable debug logging."
+msgstr ""
+
+#: ../../source/reference/cli.md:85
+msgid ""
+"Exit codes: `0` run succeeded (or validation passed); `1` run failed, "
+"validation found error-severity issues, the workflow failed to load, "
+"`--sim` and `--real` were combined, or an `--inputs` entry was malformed."
+msgstr ""
+
+#: ../../source/reference/cli.md:97
+msgid ""
+"`--sim` needs the `[libero]` extra (MuJoCo is pinned to `==3.6.0` — minor"
+" MuJoCo bumps shift contact dynamics enough to move grasp success rates) "
+"and a GPU for the perception bundles. `--real ur_zed` needs the `[real]` "
+"extra plus a manual ZED SDK (`pyzed`) install. Before any `--real` run, "
+"read [Safety](../real-robots/safety.md)."
+msgstr ""
+
+#: ../../source/reference/cli.md:104
+msgid "gap generate"
+msgstr ""
+
+#: ../../source/reference/cli.md:110
+msgid ""
+"Generate a workflow graph from a natural-language instruction using an "
+"LLM pipeline over your active skill registries. On success it writes the "
+"graph to the output directory, prints a colored text rendering of the "
+"graph (color is suppressed when output is piped or `NO_COLOR` is set), "
+"and tells you how to run it. See [Generation](../authoring/generation.md)"
+" for how the pipeline works and [LLM providers](../authoring/llm-"
+"providers.md) for provider setup."
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "`INSTRUCTION`"
+msgstr ""
+
+#: ../../source/reference/cli.md:96 ../../source/reference/cli.md:139
+#: ../../source/reference/cli.md:391 ../../source/reference/cli.md:560
+msgid "string, required"
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "The task, e.g. `\"pick up the alphabet soup and put it in the basket\"`."
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid ""
+"See [Common options](#common-options-registries). A `skills:` entry in "
+"`--config` also works."
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+#, python-brace-format
+msgid "`--provider {openrouter,vertex}`"
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "choice; default: `openrouter`"
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "LLM provider override."
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "`--model MODEL`"
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "string; default: the provider default"
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "LLM model override."
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "`--out DIR`"
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "path; default: `outputs/generated_<timestamp>`"
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "Output directory."
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "`--config YAML`"
+msgstr ""
+
+#: ../../source/reference/cli.md:96 ../../source/reference/cli.md:391
+#: ../../source/reference/cli.md:560
+msgid "path; default: none"
+msgstr ""
+
+#: ../../source/reference/cli.md:96
+msgid "Pipeline config YAML (llm / composition / skills knobs)."
+msgstr ""
+
+#: ../../source/reference/cli.md:128
+msgid ""
+"Exit codes: `0` graph written; `1` generation failed (prints `FAIL: "
+"<error>`); `2` registry resolution failed when no `--skills` or config-"
+"provided registries were given."
+msgstr ""
+
+#: ../../source/reference/cli.md:140
+msgid ""
+"Requires an LLM credential: `OPENROUTER_API_KEY` or Vertex application-"
+"default credentials. The `vertex` provider needs the `[vertex]` extra."
+msgstr ""
+
+#: ../../source/reference/cli.md:145
+msgid "gap check"
+msgstr ""
+
+#: ../../source/reference/cli.md:151
+msgid ""
+"The capability report: which tool bundles are operational on this "
+"machine, and which skills are therefore runnable. It probes the "
+"environment (Python and GaP versions, GPU, LLM credentials for both "
+"providers), lists active registries, reports each bundle as `READY` / "
+"`NOT READY` / `SHADOWED` with dependency, requirement, and weights probes"
+" plus fix hints, and rolls blocked skills up to the tools that block "
+"them."
+msgstr ""
+
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+msgid "string; default: all"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Restrict the report to one active registry."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+#, python-brace-format
+msgid "`--format {pretty,json}`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+msgid "choice; default: `pretty`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "`json` emits a stable machine-readable schema."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "`--strict`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Exit 1 when any non-shadowed bundle is not ready (CI gating)."
+msgstr ""
+
+#: ../../source/reference/cli.md:166
+msgid ""
+"Exit codes: `0` whenever a report is produced — the command is diagnostic"
+" by design, so a laptop with no GPU still exits 0; `1` only with "
+"`--strict` when any non-shadowed bundle is not ready **or zero registries"
+" resolved**; `2` usage or resolution errors."
+msgstr ""
+
+#: ../../source/reference/cli.md:175
+msgid "gap registry"
+msgstr ""
+
+#: ../../source/reference/cli.md:181
+msgid ""
+"Manage skill registries — local bundle checkouts, layered by precedence. "
+"See [Registries](../skills/registries.md) for the underlying model."
+msgstr ""
+
+#: ../../source/reference/cli.md:184
+msgid ""
+"Registry names must match `^[a-z0-9]+(-[a-z0-9]+)*$` (lowercase letters, "
+"digits, hyphens)."
+msgstr ""
+
+#: ../../source/reference/cli.md:187
+msgid "gap registry init"
+msgstr ""
+
+#: ../../source/reference/cli.md:193
+msgid ""
+"Scaffold a new, empty registry: a `pyproject.toml` (depending on `graph-"
+"as-policy`, with pytest config that deselects `gpu`/`llm` markers by "
+"default), `tools/`, `skills/`, a `tests/conftest.py` with session-scoped "
+"registry fixtures, a `README.md`, and a `.gitignore`."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "`PATH`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Directory to scaffold the registry into."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "`--name NAME`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "string; default: the directory name"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Registry/distribution name."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "`--add`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Also add it to the user config (highest precedence)."
+msgstr ""
+
+#: ../../source/reference/cli.md:204
+msgid ""
+"Exit codes: `0` scaffolded; `1` the directory already contains a "
+"`pyproject.toml`, `tools/`, or `skills/` (refuses to overwrite); `2` "
+"invalid name."
+msgstr ""
+
+#: ../../source/reference/cli.md:212
+msgid "gap registry list"
+msgstr ""
+
+#: ../../source/reference/cli.md:218
+msgid ""
+"Show the active registries in precedence order, with columns PRIORITY / "
+"NAME / PATH / SOURCE / DIST / TOOLS / SKILLS / STATUS. This is where "
+"typos show up: configured-but-broken entries are surfaced with a status "
+"like `broken (not a registry checkout)` or `shadowed path`, and a note is"
+" printed when a `--skills` or `$GAP_SKILLS_PATH` override is suppressing "
+"your configured registries."
+msgstr ""
+
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+msgid "Output format."
+msgstr ""
+
+#: ../../source/reference/cli.md:229
+msgid "Exit code: always `0`."
+msgstr ""
+
+#: ../../source/reference/cli.md:231
+msgid "gap registry add"
+msgstr ""
+
+#: ../../source/reference/cli.md:237
+msgid ""
+"Add a registry to the user or project config. The new entry is "
+"**prepended**, making it the highest-precedence entry in that config — "
+"its bundles shadow same-named bundles in later entries and in lower-"
+"precedence layers (a project-config entry still outranks user-config "
+"ones). Remote URLs are rejected: clone the registry locally first, then "
+"add the local path."
+msgstr ""
+
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+msgid "`NAME`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Registry name (lowercase letters / digits / hyphens)."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid ""
+"Registry checkout root (a local directory containing `tools/` or "
+"`skills/`)."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "`--user`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "flag (default)"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Write to `~/.config/gap/registries.toml`."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "`--project`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Write to the nearest `pyproject.toml` `[tool.gap].registries`."
+msgstr ""
+
+#: ../../source/reference/cli.md:251
+msgid ""
+"Exit codes: `0` added; `1` duplicate name, or `--project` with a multi-"
+"line `registries = [...]` array (only single-line arrays are edited "
+"automatically — fix by hand); `2` remote URL, a directory that is not a "
+"registry checkout, an invalid name, or `--project` with no "
+"`pyproject.toml` found."
+msgstr ""
+
+#: ../../source/reference/cli.md:261
+msgid "gap registry remove"
+msgstr ""
+
+#: ../../source/reference/cli.md:267
+msgid "Remove a registry from the user or project config."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Registry name to remove."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "User config."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "The nearest `pyproject.toml` `[tool.gap].registries`."
+msgstr ""
+
+#: ../../source/reference/cli.md:275
+msgid ""
+"Exit codes: `0` removed; `1` name not found; `2` `--project` with no "
+"`pyproject.toml`."
+msgstr ""
+
+#: ../../source/reference/cli.md:278
+msgid "gap tools"
+msgstr ""
+
+#: ../../source/reference/cli.md:284
+msgid ""
+"Inspect the merged tool catalog: connector `robot.*`/`sim.*` tools "
+"(registered at run time), bundle `@tool` functions (live-introspected "
+"with full schemas), core codegen meta-tools, and static rows parsed from "
+"`SKILL.md` for bundles whose dependencies are not installed. See the "
+"[Tool catalog](../skills/tool-catalog.md)."
+msgstr ""
+
+#: ../../source/reference/cli.md:290
+msgid "gap tools list"
+msgstr ""
+
+#: ../../source/reference/cli.md:297
+msgid ""
+"List every tool in the active registries. Bundles whose deps are missing "
+"still appear, as static rows with status `static (deps not installed — "
+"<install hint>)`."
+msgstr ""
+
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+msgid "Restrict to one active registry."
+msgstr ""
+
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+#, python-brace-format
+msgid "`--format {pretty,markdown,json}`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Output format. Pretty truncates long summaries."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "`--tag TAG`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "string; default: none"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Only tools carrying this tag."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+#, python-brace-format
+msgid "`--scope {runtime,codegen}`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
+msgid "choice; default: both"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Only tools of this scope (`runtime` = dispatchable from graphs)."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "`--static`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Never import bundles — catalog from `SKILL.md` declarations only."
+msgstr ""
+
+#: ../../source/reference/cli.md:310
+msgid ""
+"Exit codes: `0` at least one tool listed; `1` **zero tools matched** the "
+"filters; `2` resolution errors."
+msgstr ""
+
+#: ../../source/reference/cli.md:317
+msgid "gap tools show"
+msgstr ""
+
+#: ../../source/reference/cli.md:323
+msgid ""
+"Full input/output schema (type, required, default, description) and a "
+"one-line runnability verdict for one tool — e.g. `ready`, `not-ready — "
+"gpu: ...`, or `satisfied by the live connector at run time`. When the "
+"bundle's deps are not installed, the summary degrades to the `SKILL.md` "
+"declaration and the schemas are unavailable."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "Tool name, e.g. `geometry.compute_obb`."
+msgstr ""
+
+#: ../../source/reference/cli.md:336
+msgid ""
+"Exit codes: `0` found; `1` unknown tool (prints `did you mean:` "
+"suggestions); `2` resolution errors."
+msgstr ""
+
+#: ../../source/reference/cli.md:339
+msgid "gap skills"
+msgstr ""
+
+#: ../../source/reference/cli.md:345
+msgid ""
+"Inspect, verify, scaffold, and test skill bundles. All subcommands accept"
+" `--skills` and `--registry` as in [Common options](#common-options-"
+"registries). See [Authoring bundles](../skills/authoring-bundles.md) and "
+"[Testing bundles](../skills/testing-bundles.md) for the workflows behind "
+"`new` and `test`."
+msgstr ""
+
+#: ../../source/reference/cli.md:352
+msgid "gap skills list"
+msgstr ""
+
+#: ../../source/reference/cli.md:358
+msgid ""
+"List discovered bundles across registries, with columns KIND / NAME / "
+"REGISTRY / DESCRIPTION / TOOLS. Shadowed bundles are marked `(shadowed)`;"
+" bundles with a broken `SKILL.md` show `(SKILL.md rejected)`."
+msgstr ""
+
+#: ../../source/reference/cli.md:362 ../../source/reference/cli.md:454
+msgid ""
+"Exit codes: `0` bundles listed; `1` no bundles found; `2` resolution "
+"errors."
+msgstr ""
+
+#: ../../source/reference/cli.md:365
+msgid "gap skills check"
+msgstr ""
+
+#: ../../source/reference/cli.md:371
+msgid ""
+"Validate every bundle in two passes: a static format check (`SKILL.md` "
+"frontmatter per kind, resources on disk, resolvable `allowed_tools`, type"
+" names, pip-extra convention) and a per-bundle import probe. Each bundle "
+"is registered individually so one broken bundle cannot mask others; "
+"`ImportError`s are mapped to install hints. Prints `[kind] name: "
+"PASS|WARN|FAIL` per bundle, then totals."
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid "`--download`"
+msgstr ""
+
+#: ../../source/reference/cli.md:139
+msgid ""
+"After the checks, run each bundle's optional `prefetch()` hook to "
+"download model weights. A prefetch failure counts as a failure."
+msgstr ""
+
+#: ../../source/reference/cli.md:384
+msgid ""
+"Exit codes: `0` all bundles pass (warnings allowed); `1` any `FAIL`, any "
+"prefetch failure, or no bundles found; `2` resolution errors."
+msgstr ""
+
+#: ../../source/reference/cli.md:392
+msgid ""
+"`--download` is a hook mechanism: it invokes `prefetch()` on bundles that"
+" define one. In [open-robot-skills](gh-skills:README.md) the perception "
+"bundles (`sam3`, `grounding-dino`) define a `prefetch()`, so their "
+"weights download eagerly here; bundles without one report `declares no "
+"weights (no prefetch())` and their weights download lazily at the first "
+"model call instead."
+msgstr ""
+
+#: ../../source/reference/cli.md:400
+msgid "gap skills install"
+msgstr ""
+
+#: ../../source/reference/cli.md:407
+msgid ""
+"Sync per-bundle virtual environments via `uv sync --project "
+"<bundle_dir>`. Bundles without a `pyproject.toml` (in-process tools, pure"
+" skills) inherit gap's own venv and are skipped with a note. To wipe a "
+"venv later, just `rm -rf <bundle>/.venv`."
+msgstr ""
+
+#: ../../source/reference/cli.md:412
+msgid ""
+"Selection precedence: explicit `BUNDLE` names > `--workflow` discovery > "
+"`--all`."
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "`BUNDLE ...`"
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "names; default: none"
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "Install exactly these bundles."
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "`--all`"
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid ""
+"Install every bundle with a `pyproject.toml` across active registries — "
+"the full set, including the heavyweight learned-policy bundles."
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "`--workflow DIR`"
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid ""
+"Install just the bundles a workflow references — both `type: tool` nodes "
+"and `ctx.tool(\"<bundle>.…\")` calls inside the graph's scripts. The lean"
+" option when you only run one example."
+msgstr ""
+
+#: ../../source/reference/cli.md:423
+msgid ""
+"Exit codes: `0` all selected bundles synced (or skipped as venv-less); "
+"`1` any `uv sync` failure; `2` resolution errors, unknown bundle names, "
+"or nothing selected."
+msgstr ""
+
+#: ../../source/reference/cli.md:433
+msgid "gap skills table"
+msgstr ""
+
+#: ../../source/reference/cli.md:440
+msgid ""
+"Dump a catalog table of all discovered bundles using static `SKILL.md` "
+"parsing only — no imports, so it works without any bundle deps installed."
+" Columns: Bundle / Kind / Registry / Description / Tools / Extra (the "
+"`dist[bundle]` pip extra). Markdown output is paste-ready for registry "
+"READMEs: bundle names link to `tools/<name>/` or `skills/<name>/`, and "
+"multiple registries emit one `### <registry>` section each."
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+#, python-brace-format
+msgid "`--kind {tool,skill}`"
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "Only bundles of this kind; markdown output then drops the Kind column."
+msgstr ""
+
+#: ../../source/reference/cli.md:457
+msgid "gap skills new"
+msgstr ""
+
+#: ../../source/reference/cli.md:463
+msgid ""
+"Scaffold a new bundle into the **primary** (highest-precedence) registry."
+" Tool kind: `SKILL.md` plus a `tools.py` with a `@tool`-decorated "
+"`<name>.run`. Skill kind: `SKILL.md` (with `allowed_tools`, "
+"`exit_conditions`, `produces_outputs`, `required_inputs`, "
+"`canonical_scripts`) plus `scripts/example.py`, `prompts/`, and "
+"`references/`. Both kinds get a generated unit test "
+"(`tests/test_<name>.py`, hyphens mapped to underscores; skipped if it "
+"already exists) and a `conftest.py` if missing. Prints three next steps: "
+"declare the pip extra, run `gap skills check`, run `gap skills test`."
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "Bundle name (== directory name)."
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "choice, **required**"
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "Bundle kind: `tools/<name>` or `skills/<name>`."
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "string; default: primary registry"
+msgstr ""
+
+#: ../../source/reference/cli.md:481
+msgid ""
+"Exit codes: `0` scaffolded; `1` the bundle directory already exists; `2` "
+"no registry resolved (printed with hints)."
+msgstr ""
+
+#: ../../source/reference/cli.md:488
+msgid "gap skills test"
+msgstr ""
+
+#: ../../source/reference/cli.md:494
+msgid ""
+"Run bundle unit tests with `pytest`, invoked **from each owning "
+"registry's root** so that registry's `[tool.pytest.ini_options]` governs."
+" The default registry scaffold deselects `gpu` and `llm` markers, so GPU "
+"tests need an explicit `-- -m gpu`. With no bundle names, every "
+"registry's full suite runs. Per-bundle the target is "
+"`tests/test_<name>.py` (hyphens mapped to underscores), falling back to "
+"`-k` on the underscored name."
+msgstr ""
+
+#: ../../source/reference/cli.md:502
+msgid ""
+"Flags must come **before** bundle names; everything from the first "
+"`-`-prefixed positional onward is passed through to pytest (use `--` as "
+"the separator)."
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "`BUNDLES`"
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "strings; default: everything"
+msgstr ""
+
+#: ../../source/reference/cli.md:391
+msgid "Bundle names to test."
+msgstr ""
+
+#: ../../source/reference/cli.md:512
+msgid ""
+"Exit codes: `0` all invocations passed; `1` any pytest invocation failed "
+"— pytest's \"no tests collected\" (rc 5) counts as a failure only when "
+"bundles were named explicitly; `2` unknown bundle name or resolution "
+"errors."
+msgstr ""
+
+#: ../../source/reference/cli.md:522
+msgid ""
+"Tests run with the **current** Python interpreter. A registry that keeps "
+"its own virtual environment should run `uv run pytest` inside that "
+"registry instead."
+msgstr ""
+
+#: ../../source/reference/cli.md:527
+msgid "gap benchmark"
+msgstr ""
+
+#: ../../source/reference/cli.md:534
+msgid ""
+"Run a benchmark sweep or an acceptance gate. The config YAML is either a "
+"`benchmark:` grid block (families × variations × modes) or a plain "
+"pipeline config with `suites:` (suites mode). Prints a `benchmark "
+"complete: S/N trials (success_rate=..., completion_rate=...)` line and "
+"the path to the merged `summary.tsv`. See "
+"[Benchmarking](../benchmarks/benchmarking.md) for the workflow and "
+"[Benchmark config](benchmark-config.md) for the YAML schema."
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "`CONFIG`"
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "Benchmark YAML (grid or suites mode)."
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "`--gate`"
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid ""
+"Exit nonzero when the overall success rate is below the config's "
+"`gate_threshold` (default `0.90`), when any cell errored, or when no "
+"trial ran. Prints `gate PASS` or `gate FAIL`."
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "`--resume`"
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid ""
+"Reuse the latest run dir, skip cells whose results exist, and rebuild the"
+" merged summary."
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "`--families FAMILY ...`"
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "strings; default: all"
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "Restrict the grid to these families (grid mode only)."
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "`--modes MODE ...`"
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "Restrict the grid to these modes (grid mode only)."
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "`--output-dir DIR`"
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "path; default: from config"
+msgstr ""
+
+#: ../../source/reference/cli.md:521
+msgid "Override the config's output directory."
+msgstr ""
+
+#: ../../source/reference/cli.md:552
+msgid ""
+"Exit codes: `0` benchmark completed (and `gate PASS` when `--gate`); `1` "
+"the run raised an exception, or `--gate` failed; `2` the config failed to"
+" load, or `--families`/`--modes` were passed against a suites-mode "
+"config."
+msgstr ""
+
+#: ../../source/reference/cli.md:561
+msgid ""
+"Sim benchmarks need the `[libero]` extra and a GPU; install the `[ray]` "
+"extra for parallel workers."
+msgstr ""
+
+#: ../../source/reference/cli.md:565
+msgid "gap viz"
+msgstr ""
+
+#: ../../source/reference/cli.md:571
+msgid ""
+"Serve the interactive web-based trace visualizer (uvicorn/FastAPI, core "
+"dependencies only). It scans the root directory recursively for trials, "
+"prints the URL, root, trial count, and the first 10 trials, then opens "
+"your browser. The UI renders PNG/JPEG trace assets; recorded "
+"`run_video.mp4` files live in the trace directory and are viewed from "
+"disk, not played in the browser. See [Traces](../running/traces.md)."
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "`--root ROOT`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "path; default: `outputs`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "Root output directory, scanned recursively for trials."
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "`--services PATH`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid ""
+"An open-robot-skills checkout; its bundles register tools used to enrich "
+"node tooltips with port schemas. (Note: this is `--services`, not "
+"`--skills`.)"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "`--port PORT`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "int; default: `9432`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "Port to serve on."
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "`--host HOST`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "string; default: `127.0.0.1`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "Host to bind to."
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "`--no-browser`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "Don't open the browser automatically (otherwise it opens after 1 second)."
+msgstr ""
+
+#: ../../source/reference/cli.md:587
+msgid ""
+"Exit codes: `0` on shutdown; `1` when the root directory does not exist "
+"(message to stderr)."
+msgstr ""
+
+#: ../../source/reference/cli.md:594
+msgid "gap policy"
+msgstr ""
+
+#: ../../source/reference/cli.md:600
+msgid ""
+"Manage learned-policy servers: spawn a server from a named preset, or "
+"list the presets. The server process runs inside your openpi/MolmoAct "
+"checkout (pointed to by `$GAP_OPENPI_DIR`, shell-expanded at spawn) — the"
+" GPU lives there. On the GaP side, learned-policy graph nodes need the "
+"`[policy]` extra (a thin openpi websocket client, no JAX). See "
+"[Policies](../benchmarks/policies.md)."
+msgstr ""
+
+#: ../../source/reference/cli.md:607
+msgid "gap policy serve"
+msgstr ""
+
+#: ../../source/reference/cli.md:613
+msgid ""
+"Spawn a policy server from a preset and block until Ctrl-C, then shut it "
+"down."
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "`PRESET`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "Preset name (see `gap policy list`), e.g. `pi05-libero`."
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "int; default: an OS-allocated free port"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "Serve on this port. Pass it explicitly when you need a stable endpoint."
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "`--startup-timeout SECS`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "float; default: `900.0`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid ""
+"How long to wait for the server port to open. The generous default exists"
+" because the first run downloads checkpoints."
+msgstr ""
+
+#: ../../source/reference/cli.md:622
+msgid ""
+"Exit codes: `0` after a clean Ctrl-C shutdown; `1` the server failed to "
+"spawn; `2` unknown preset."
+msgstr ""
+
+#: ../../source/reference/cli.md:629
+msgid "gap policy list"
+msgstr ""
+
+#: ../../source/reference/cli.md:635
+msgid ""
+"List the known policy presets. Currently two: `pi05-libero` (openpi "
+"`pi05_libero` checkpoint, served by openpi's `serve_policy.py`) and "
+"`molmoact-libero` (`allenai/MolmoAct-7B-D-LIBERO-0812`, a vLLM-style "
+"server speaking the openpi websocket protocol). Exit code: always `0`."
+msgstr ""
+
+#: ../../source/reference/cli.md:640
+msgid "gap trace-diff"
+msgstr ""
+
+#: ../../source/reference/cli.md:646
+msgid ""
+"Align two run traces by node name and report per-node and aggregate "
+"verdict agreement — built for rehearsal-vs-real comparisons in CI. "
+"Positionals accept trace directories or `dag_trace.json` files directly."
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "`TRACE_A`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid ""
+"First trace directory (or its `dag_trace.json`) — e.g. the rehearsal / "
+"reference run."
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "`TRACE_B`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "Second trace directory (or its `dag_trace.json`) — e.g. the real run."
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "`--out PATH`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "Write the structured diff as JSON to this path (parent dirs created)."
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "`--quiet`"
+msgstr ""
+
+#: ../../source/reference/cli.md:560
+msgid "Suppress the human-readable summary; only write `--out` if set."
+msgstr ""
+
+#: ../../source/reference/cli.md:657
+msgid ""
+"Exit codes: `0` at least one node matched **and** the verdict agreement "
+"rate is exactly `1.0`; `1` the traces aligned but disagreed (agreement < "
+"1.0); `2` **no alignment** — zero nodes matched by name, a distinct "
+"condition from disagreement."
+msgstr ""
+

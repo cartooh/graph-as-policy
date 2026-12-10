@@ -1,0 +1,367 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/skills/testing-bundles.md:1
+msgid "Testing Skill Bundles"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:3
+msgid ""
+"Every bundle in a registry ships unit tests that run on a CPU-only "
+"machine — no robot, no GPU, no LLM key. The engine makes this practical "
+"by exporting its own test fakes as a public module, `gap.testing`, and by"
+" giving the CLI a registry-aware test runner, `gap skills test`. This "
+"page covers both, plus the marker conventions that keep heavy tests opt-"
+"in."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:9
+msgid ""
+"If you haven't written a bundle yet, start with [Authoring Skill Bundles"
+"](authoring-bundles.md)."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:12
+msgid "The gap.testing surface"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:14
+msgid "`gap.testing` exports exactly four names:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:25
+msgid ""
+"These are the same fakes GaP's own suite uses; anything else under "
+"`gap.testing` is internal."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:28
+msgid "FakeContext"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:34
+msgid ""
+"A `NodeContext` stand-in with scripted per-tool responses. "
+"`tool_responses` maps a tool name to one of **three forms**:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:45
+msgid "**Plain value** — returned on every call."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:46
+msgid ""
+"**Callable** — invoked with the call's kwargs; its return value is "
+"returned. Raise inside it to exercise error paths."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:48
+msgid ""
+"**List** — values popped front-to-back, one per call. When the list is "
+"exhausted, the next call raises `ToolError` with detail `\"FakeContext: "
+"scripted responses exhausted\"`."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:52
+msgid ""
+"Calling a tool with **no scripted response** also raises `ToolError` "
+"(listing the scripted names), so tests fail loudly on unexpected calls."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:56
+msgid ""
+"Lists are always interpreted as call sequences. To make a tool return a "
+"list *value* on every call, wrap it in a callable: `\"my.tool\": lambda "
+"**kw: [1, 2, 3]`."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:61
+msgid "The context surface matches what scripts use at runtime:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:55
+msgid "Attribute"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:55
+msgid "Behavior"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:55
+msgid "`ctx.tool(name, **kwargs)`"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:55
+msgid "dispatches a scripted response; thread-safe; records every call"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:55
+msgid "`ctx.publish(value)`"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:55
+msgid "appends to `ctx.published` (for streaming skills)"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:55
+msgid "`ctx.cancel_token`"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:55
+msgid "a real `gap.runtime.context.CancelToken`"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:55
+msgid "`ctx.policy_executor`"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:55
+msgid "`None`"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:70
+msgid "Assertion helpers:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:72
+msgid "`ctx.calls` — the full call log, a list of `ToolCallRecord`."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:73
+msgid "`ctx.calls_to(tool)` — records for one tool name."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:74
+msgid "`ctx.call_count(tool)` — number of calls to one tool name."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:75
+msgid "`ctx.published` — everything passed to `ctx.publish`."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:77
+msgid "ToolCallRecord"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:79
+msgid ""
+"A two-field dataclass: `ToolCallRecord(tool: str, kwargs: dict)`. Useful "
+"for asserting not just *that* a tool was called but *with what*:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:87
+msgid "make_test_observation"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:103
+msgid ""
+"Renders a synthetic tabletop scene — colored axis-aligned boxes seen by a"
+" real pinhole camera model — into a GaP `Observation`. The point is "
+"**geometric consistency**: `depth`, `intrinsics`, and the camera `pose` "
+"reproject exactly onto the box surfaces, so perception math (mask → "
+"points → OBB) is tested against true numerics, not mocks."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:109
+msgid ""
+"`objects` is a list of `(name, center_xyz, size_xyz)` boxes (full "
+"extents, meters). The default scene is one 6 cm cube at the origin, "
+"sitting on the table."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:112
+#, python-brace-format
+msgid ""
+"Returns `(observation, ground_truth)`. `ground_truth` maps each object "
+"name to `{\"center\", \"size\", \"color\", \"mask\"}` — the mask is "
+"boolean pixel *ownership* after occlusion — plus a top-level "
+"`\"camera_pose_mat\"` (4×4 camera-to-world matrix)."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:116
+msgid ""
+"The observation holds one camera frame (float32 depth) and a stub 7-DOF "
+"arm at gripper fraction 1.0. Sky pixels get depth `0.0` (invalid), "
+"matching sim conventions — not `inf`."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:121
+msgid ""
+"`make_test_observation` requires scipy (for the look-at camera rotation)."
+" scipy is a base dependency of the GaP engine, so it is already present "
+"wherever GaP is installed — your bundle's extra does not need it."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:126
+msgid "assert_graph_valid"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:132
+msgid ""
+"Loads and structurally validates a workflow graph, raising "
+"`AssertionError` with the full issue list when any **error**-severity "
+"finding exists (warnings pass). `graph` may be a dict (written to a "
+"temporary `workflow.json`), a file path, or a directory (in which case "
+"`workflow.json` inside it is loaded). Pass registries to enable the "
+"deeper schema checks. Use it to keep a bundle's `examples/` subgraphs "
+"loadable:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:146
+msgid "Test layout and fixtures"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:148
+msgid ""
+"Registry tests live centrally in `<registry>/tests/`, one file per bundle"
+" or group, named `test_<bundle_with_underscores>.py`. Both `gap registry "
+"init` and `gap skills new` scaffold a `tests/conftest.py` with two "
+"session-scoped fixtures:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:169
+msgid ""
+"`load_skills` imports each bundle's `tools.py` (firing its `@tool` "
+"decorators into the pending queue), and `discover_pending()` drains them "
+"into a `ToolRegistry` — so `tool_registry` contains every bundle tool "
+"with its introspected schema. `gap skills new` also writes a starter "
+"`tests/test_<name_with_underscores>.py` for the bundle (and never "
+"overwrites an existing one)."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:176
+msgid "Writing the tests"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:178
+msgid ""
+"The standard pattern: can the *model-backed* tools with `FakeContext`, "
+"delegate the pure-CPU tools (like `geometry.*`) to their **real** "
+"implementations, and check the result against `make_test_observation`'s "
+"ground truth. From the open-robot-skills suite "
+"([tests/test_skills_perception.py](gh-"
+"skills:tests/test_skills_perception.py)):"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:222
+msgid ""
+"Cover the happy path and at least one failure exit per skill. For tool "
+"bundles, the scaffolded test asserts registration and a clean typed "
+"schema:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:234
+msgid ""
+"Anything that loads model weights gets `@pytest.mark.gpu`; anything that "
+"hits a live LLM API gets `@pytest.mark.llm`."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:237
+msgid "Running tests: gap skills test"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:246
+msgid "Mechanics worth knowing:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:248
+msgid ""
+"**It runs your current interpreter**: `sys.executable -m pytest`, with "
+"the working directory set to each owning registry's root, so the "
+"registry's own `[tool.pytest.ini_options]` (marker deselects, testpaths) "
+"governs — exactly like running pytest there by hand. A registry with its "
+"own separate venv should be tested with `uv run pytest` in that registry "
+"instead."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:254
+msgid ""
+"**Pytest passthrough**: everything from the first dash-prefixed "
+"positional token on is forwarded to pytest. Put `gap` flags (`--skills`, "
+"`--registry`) *before* the `--`; argparse folds the post-`--` tokens into"
+" the positional list, so flags placed after it would be swallowed as "
+"pytest args."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:259
+msgid ""
+"**Per-bundle targeting**: the runner prefers "
+"`tests/test_<name_with_underscores>.py`; if that file doesn't exist it "
+"falls back to `pytest tests -k <name_with_underscores>` and prints a "
+"note."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:263
+msgid ""
+"**Exit codes**: unknown bundle names exit 2 listing the known names; "
+"pytest exit 5 (\"no tests collected\") is an error for explicitly named "
+"bundles but only a note for full-suite runs; the command exits 1 if any "
+"group failed, else 0."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:267
+msgid ""
+"Bundles are grouped per owning registry in precedence order; the first "
+"registry claiming a name owns it."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:270
+msgid "Markers: keeping the default run CPU-only"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:272
+msgid "The open-robot-skills pytest config deselects heavy tests by default:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:284
+msgid ""
+"So `gap skills test` (and a bare `pytest tests -q`) must stay green on a "
+"CPU-only machine. The GaP engine repo uses the same convention with two "
+"extra markers, `sim` (MuJoCo/EGL) and `real` (robot hardware), and a "
+"300-second per-test timeout."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:289
+msgid "Run the deselected smokes explicitly when you have the hardware:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:297
+msgid ""
+"A plain `pytest tests` silently skips every `gpu`/`llm` test — passing "
+"locally does not mean the GPU path works. Run `-- -m gpu` on a GPU "
+"machine before claiming a model-backed bundle is done."
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:302
+msgid "Pre-PR gate"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:304
+msgid "From the registry root:"
+msgstr ""
+
+#: ../../source/skills/testing-bundles.md:312
+msgid ""
+"See the [contribution checklist](authoring-bundles.md#contribution-"
+"checklist) for everything else reviewers look for."
+msgstr ""
+

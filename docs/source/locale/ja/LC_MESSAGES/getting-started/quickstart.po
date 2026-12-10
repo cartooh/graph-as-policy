@@ -1,0 +1,387 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/getting-started/quickstart.md:1
+msgid "Quickstart: The 15-Minute Tour"
+msgstr "クイックスタート：15分ツアー"
+
+#: ../../source/getting-started/quickstart.md:3
+msgid "Zero to a verified rollout, with the trace open. You will:"
+msgstr "ゼロから、トレースを開いた状態での検証済みの実行まで。このツアーでは次のことを行います。"
+
+#: ../../source/getting-started/quickstart.md:5
+msgid ""
+"run the checked-in quickstart graph on the LIBERO simulator — vision "
+"models, IK, and the sim in one process;"
+msgstr ""
+"リポジトリに含まれるクイックスタートのグラフを LIBERO "
+"シミュレーターで実行する（視覚モデル、IK、シミュレーションが1つのプロセスで動きます）。"
+
+#: ../../source/getting-started/quickstart.md:7
+msgid "read the recorded trace, the artifact everything else revolves around;"
+msgstr "記録されたトレースを読む。トレースは、ほかのすべての中心となる成果物です。"
+
+#: ../../source/getting-started/quickstart.md:8
+msgid "browse it in `gap viz`;"
+msgstr "`gap viz` でトレースを閲覧する。"
+
+#: ../../source/getting-started/quickstart.md:9
+msgid "generate your own graph from one sentence;"
+msgstr "1文から自分のグラフを生成する。"
+
+#: ../../source/getting-started/quickstart.md:10
+msgid ""
+"loop the same machinery: pack *every* item on the table, through a graph "
+"with a real backward edge."
+msgstr "同じ仕組みをループさせる。本物の逆向きエッジを持つグラフで、テーブル上の *すべての* 品物を箱詰めします。"
+
+#: ../../source/getting-started/quickstart.md:17
+msgid ""
+"![quickstart rollout on LIBERO: perceive, grasp, "
+"transport](../_static/quickstart_rollout.gif)"
+msgstr "![LIBERO でのクイックスタートの実行：認識、把持、搬送](../_static/quickstart_rollout.gif)"
+
+#: ../../source/getting-started/quickstart.md:17
+msgid "quickstart rollout on LIBERO: perceive, grasp, transport"
+msgstr "LIBERO でのクイックスタートの実行：認識、把持、搬送"
+
+#: ../../source/getting-started/quickstart.md:19
+msgid "*\"pick up the soup can and put it in the basket\" — live rollout*"
+msgstr "*「スープ缶を持ち上げてバスケットに入れる」— 実行中の様子*"
+
+#: ../../source/getting-started/quickstart.md:23
+msgid "![the executed quickstart workflow graph](../_static/quickstart_graph.png)"
+msgstr "![実行されたクイックスタートのワークフローグラフ](../_static/quickstart_graph.png)"
+
+#: ../../source/getting-started/quickstart.md:23
+msgid "the executed quickstart workflow graph"
+msgstr "実行されたクイックスタートのワークフローグラフ"
+
+#: ../../source/getting-started/quickstart.md:25
+msgid "*the graph that ran it*"
+msgstr "*それを実行したグラフ*"
+
+#: ../../source/getting-started/quickstart.md:30
+msgid ""
+"Requirements Linux + an NVIDIA GPU with EGL (~10 GB VRAM covers this "
+"quickstart; [Installation](installation.md) recommends ≥24 GB for the "
+"full stack), the [two repos installed](installation.md) with `uv sync && "
+"uv run gap skills install --all`, and an LLM API key (`export "
+"OPENROUTER_API_KEY=...`, or [another provider](../authoring/llm-"
+"providers.md)). The first run downloads ~3.5 GB of model weights, and the"
+" gated SAM3 weights are in this quickstart's perception path — so set "
+"`HF_TOKEN` first; see [Model weights](installation.md#model-weights). The"
+" closing packing segment (minute 12–15) additionally needs the CuRobo "
+"planning stack: `CUDA_HOME=/usr/local/cuda uv sync --extra grocery`."
+msgstr ""
+"必要なもの：Linux + EGL 対応の NVIDIA GPU（このクイックスタートなら VRAM 約 10 GB で足ります。スタック全体には"
+" [インストール](installation.md) で 24 GB 以上を推奨しています）、`uv sync && uv run gap "
+"skills install --all` で [インストールした2つのリポジトリ](installation.md)、LLM の API "
+"キー（`export OPENROUTER_API_KEY=...`、または [ほかのプロバイダー](../authoring/llm-"
+"providers.md)）。最初の実行では約 3.5 GB "
+"のモデルの重みをダウンロードします。このクイックスタートの認識処理ではアクセス制限付きの SAM3 の重みを使うので、先に `HF_TOKEN` "
+"を設定してください。[モデルの重み](installation.md#model-weights) "
+"を参照してください。最後の箱詰めのパート（12〜15分）では、さらに CuRobo "
+"の計画スタックが必要です：`CUDA_HOME=/usr/local/cuda uv sync --extra grocery`。"
+
+#: ../../source/getting-started/quickstart.md:43
+msgid "Minute 0–6: run the quickstart graph"
+msgstr "0〜6分：クイックスタートのグラフを実行する"
+
+#: ../../source/getting-started/quickstart.md:45
+msgid ""
+"LIBERO sim + Grounding DINO + SAM3 + a hosted VLM + in-process IK, "
+"executing a perceive → grasp → transport graph:"
+msgstr ""
+"LIBERO シミュレーション + Grounding DINO + SAM3 + ホスト型 VLM + プロセス内 IK で、認識 → 把持 →"
+" 搬送のグラフを実行します。"
+
+#: ../../source/getting-started/quickstart.md:55
+msgid ""
+"`MUJOCO_GL=egl` selects headless GPU rendering and is required on every "
+"sim command; `--sim SUITE/TASK` picks the seeded LIBERO task variation."
+msgstr ""
+"`MUJOCO_GL=egl` はヘッドレスの GPU レンダリングを選ぶ設定で、シミュレーションを使うすべてのコマンドで必要です。`--sim "
+"SUITE/TASK` で、シード付きの LIBERO タスクのバリエーションを選びます。"
+
+#: ../../source/getting-started/quickstart.md:58
+msgid ""
+"While it runs (~25–55 s per trial, measured on an A100 — the **first** "
+"trial of a session runs minutes longer while the vision models load cold;"
+" steady-state kicks in from the second trial), what you are watching in "
+"the log: perception (Grounding DINO proposes boxes, a hosted VLM picks "
+"the right one, SAM3 segments it), geometry (mask + depth → oriented "
+"bounding box → top-down grasp candidates), then motion (align, descend, "
+"close, transport). That one command, in one process:"
+msgstr ""
+"実行中（A100 で測定して1試行あたり約25〜55秒。セッションの **最初の** "
+"試行は視覚モデルをゼロから読み込むため数分長くかかり、2回目の試行から安定します）、ログに表示されるのは次の処理です。認識（Grounding "
+"DINO が候補の枠を提案し、ホスト型 VLM が正しいものを選び、SAM3 がそれをセグメンテーションする）、幾何処理（マスク + 深度 → "
+"向き付きバウンディングボックス → "
+"上からの把持候補）、そして動作（位置合わせ、下降、把持、搬送）です。この1つのコマンドが、1つのプロセスで次のことを行いました。"
+
+#: ../../source/getting-started/quickstart.md:66
+msgid "launched LIBERO (MuJoCo + EGL) on the seeded task variation;"
+msgstr "シード付きのタスクのバリエーションで LIBERO（MuJoCo + EGL）を起動した。"
+
+#: ../../source/getting-started/quickstart.md:67
+msgid ""
+"found the can and the basket with Grounding DINO + SAM3, disambiguated by"
+" a hosted VLM;"
+msgstr "Grounding DINO + SAM3 で缶とバスケットを見つけ、ホスト型 VLM で曖昧さを解消した。"
+
+#: ../../source/getting-started/quickstart.md:69
+msgid ""
+"fused masks + depth into oriented bounding boxes and derived a top-down "
+"grasp;"
+msgstr "マスクと深度を統合して向き付きバウンディングボックスを作り、上からの把持を導いた。"
+
+#: ../../source/getting-started/quickstart.md:71
+msgid "executed perceive → grasp → transport with in-process IK;"
+msgstr "プロセス内 IK で認識 → 把持 → 搬送を実行した。"
+
+#: ../../source/getting-started/quickstart.md:72
+msgid ""
+"verified `target_held` against simulator ground truth at the subgraph "
+"exit;"
+msgstr "サブグラフの出口で、`target_held` をシミュレーターの正解データと照合して検証した。"
+
+#: ../../source/getting-started/quickstart.md:74
+msgid "recorded the full trace to `outputs/`."
+msgstr "完全なトレースを `outputs/` に記録した。"
+
+#: ../../source/getting-started/quickstart.md:76
+msgid ""
+"Two flags worth knowing now: `--validate-only` checks a graph (structure "
+"plus skill registry) without touching a sim, and `--checkpoints "
+"off|warn|raise` (default `warn`) controls how ground-truth postcondition "
+"checkpoints are enforced at subgraph exits — see "
+"[Checkpoints](../running/checkpoints.md)."
+msgstr ""
+"今のうちに知っておくと便利なフラグが2つあります。`--validate-only` "
+"はシミュレーションを使わずにグラフ（構造とスキルレジストリ）をチェックします。`--checkpoints "
+"off|warn|raise`（デフォルトは "
+"`warn`）は、サブグラフの出口で正解データに基づく事後条件チェックポイントをどう適用するかを制御します。[チェックポイント](../running/checkpoints.md)"
+" を参照してください。"
+
+#: ../../source/getting-started/quickstart.md:82
+msgid "Reading the trace"
+msgstr "トレースを読む"
+
+#: ../../source/getting-started/quickstart.md:84
+msgid "When it finishes, the **trace** is in `outputs/run_<timestamp>/`:"
+msgstr "実行が終わると、**トレース** は `outputs/run_<timestamp>/` に保存されています。"
+
+#: ../../source/getting-started/quickstart.md:94
+msgid ""
+"`node_data/` is where debugging lives: the perception node's directory "
+"holds the camera frames it saw (PNG), the masks and point clouds it "
+"produced (NPZ), and the VLM exchange; the grasp nodes record the poses "
+"they targeted. If a run fails, the failing node's directory shows exactly"
+" what it was looking at when it failed. The full layout is specified in "
+"[Traces](../running/traces.md) — it is a stability guarantee, safe to "
+"build tooling against."
+msgstr ""
+"デバッグの中心は `node_data/` "
+"です。認識ノードのディレクトリには、そのノードが見たカメラ画像（PNG）、生成したマスクと点群（NPZ）、VLM "
+"とのやり取りが入っています。把持ノードは目標にした姿勢を記録します。実行が失敗した場合、失敗したノードのディレクトリを見れば、失敗したときに何を見ていたかが正確にわかります。完全な構成は"
+" [トレース](../running/traces.md) "
+"で規定されています。この構成は安定性が保証されているので、これを前提にツールを作っても問題ありません。"
+
+#: ../../source/getting-started/quickstart.md:102
+msgid ""
+"A rollout video is recorded automatically for sim runs: the run is saved "
+"as `<trace-dir>/run_video.mp4` alongside the JSON for easy sharing (plus "
+"per-camera videos when the env buffers them). Open it from disk with any "
+"player. Pass `--no-video` if you want to skip rendering."
+msgstr ""
+"シミュレーションでの実行では、実行の様子が自動で録画されます。共有しやすいように、JSON と並べて `<trace-"
+"dir>/run_video.mp4` "
+"として保存されます（環境がバッファしていれば、カメラごとの動画も保存されます）。ディスクから任意のプレーヤーで開いてください。描画を省略したい場合は"
+" `--no-video` を付けます。"
+
+#: ../../source/getting-started/quickstart.md:107
+msgid "Minute 6–8: browse it"
+msgstr "6〜8分：トレースを閲覧する"
+
+#: ../../source/getting-started/quickstart.md:113
+msgid ""
+"Click into the trial: the graph renders as swimlanes (one per subgraph) "
+"with the executed route highlighted; clicking a node shows its inputs, "
+"outputs, timings, and assets — the same `node_data/` you just saw, with "
+"images inline. When two runs disagree, `gap trace-diff <trial_a> "
+"<trial_b>` diffs them structurally."
+msgstr ""
+"試行をクリックして開くと、グラフがスイムレーン（サブグラフごとに1レーン）で表示され、実行されたルートが強調されます。ノードをクリックすると、その入力、出力、所要時間、アセットが表示されます。先ほど見た"
+" `node_data/` と同じ内容で、画像もその場で表示されます。2つの実行の結果が食い違う場合は、`gap trace-diff "
+"<trial_a> <trial_b>` で構造的な差分を取れます。"
+
+#: ../../source/getting-started/quickstart.md:119
+msgid "Minute 8–12: generate your own"
+msgstr "8〜12分：自分のグラフを生成する"
+
+#: ../../source/getting-started/quickstart.md:125
+msgid ""
+"The agent pipeline — coordinator → per-subgraph agents → checkpoint agent"
+" — picks skills from the open-robot-skills catalog, writes the subgraphs "
+"and their scripts, attaches ground-truth checkpoints, and validates the "
+"result; on validation errors a script-fix loop repairs its own output "
+"(you'll see those attempts in the log). The compiled policy prints in the"
+" terminal as a box-drawing graph, and the artifact lands in "
+"`outputs/generated_<timestamp>/task_00/` — the same shape as the "
+"quickstart graph's, so you already know how to read it. Run it:"
+msgstr ""
+"エージェントパイプライン（コーディネーター → サブグラフごとのエージェント → チェックポイントエージェント）が、open-robot-"
+"skills "
+"のカタログからスキルを選び、サブグラフとそのスクリプトを書き、正解データに基づくチェックポイントを付け、結果を検証します。検証エラーがあれば、スクリプト修正ループが自分の出力を修復します（その試行はログで確認できます）。コンパイルされたポリシーは罫線で描いたグラフとしてターミナルに表示され、成果物は"
+" `outputs/generated_<timestamp>/task_00/` "
+"に保存されます。クイックスタートのグラフと同じ構成なので、読み方はもうわかるはずです。実行してみましょう。"
+
+#: ../../source/getting-started/quickstart.md:140
+msgid ""
+"`gap run` must target the `task_00/` subdirectory, not the `--out` "
+"directory itself — generation writes one folder per task."
+msgstr ""
+"`gap run` には `--out` のディレクトリそのものではなく、`task_00/` "
+"サブディレクトリを指定してください。生成はタスクごとに1つのフォルダーを書き出します。"
+
+#: ../../source/getting-started/quickstart.md:144
+msgid ""
+"[Generation](../authoring/generation.md) covers the pipeline, providers, "
+"and config in depth."
+msgstr "パイプライン、プロバイダー、設定の詳細は [生成](../authoring/generation.md) で説明しています。"
+
+#: ../../source/getting-started/quickstart.md:147
+msgid "Minute 12–15: loop it — pack every item"
+msgstr "12〜15分：ループさせる — すべての品物を箱詰めする"
+
+#: ../../source/getting-started/quickstart.md:149
+msgid ""
+"One pick is a straight line through the graph. The packing example runs "
+"the same perceive → grasp → transport machinery **in a loop**: transport "
+"routes *back* to perception, and the graph keeps picking until a VLM "
+"confirms every grocery item is in the basket."
+msgstr ""
+"1回のピックは、グラフを一直線に通るだけです。箱詰めのサンプルは、同じ認識 → 把持 → 搬送の仕組みを **ループで** "
+"実行します。搬送から認識へ *戻る* ルートがあり、すべての食料品がバスケットに入ったと VLM が確認するまで、グラフはピックを続けます。"
+
+#: ../../source/getting-started/quickstart.md:169
+msgid ""
+"Watch the first pass land and the route bend backward: `transport "
+"--placed--> perceive_next` resolves to an already-completed node, so the "
+"executor resets and re-runs the loop body — re-perceiving *both* the next"
+" item and the basket every iteration. Termination is **unprivileged**: a "
+"per-pass VLM completion check, not a simulator verdict, decides when the "
+"table is clear, so the same policy runs unchanged on a real robot. Seeing"
+" the backward edge fire once is the point of this segment; a full pack "
+"takes roughly a minute per item (plus a one-time ~40 s CuRobo kernel JIT "
+"on the first planning call), so let it finish in the background and open "
+"`gap viz` after — `perceive_next` is visited once per object."
+msgstr ""
+"最初のパスが完了し、ルートが逆向きに曲がるところを見てください。`transport --placed--> perceive_next` "
+"はすでに完了したノードへ向かうので、エグゼキューターはリセットしてループ本体を再実行し、繰り返しのたびに次の品物とバスケットの *両方* "
+"を認識し直します。終了判定は **特権情報を使いません**。テーブルが片付いたかどうかは、シミュレーターの判定ではなくパスごとの VLM "
+"による完了チェックで決まるので、同じポリシーを実機ロボットでもそのまま実行できます。このパートの目的は、逆向きエッジが1回発動するのを見ることです。全部を箱詰めするには品物1つあたり約1分かかります（加えて、最初の計画呼び出しで"
+" CuRobo のカーネルの JIT コンパイルが1回だけ約40秒かかります）。バックグラウンドで最後まで実行させておき、後で `gap viz`"
+" を開いてください。`perceive_next` は物体ごとに1回ずつ訪れられています。"
+
+#: ../../source/getting-started/quickstart.md:181
+msgid ""
+"[Grocery Packing](../examples/grocery-packing.md) dissects the loop in "
+"depth: the subgraphs, the backward-edge (subgraph-revisit) semantics, the"
+" layered termination signals, and the `gap generate` recipe that "
+"reproduces this same graph from one sentence."
+msgstr ""
+"[Grocery Packing](../examples/grocery-packing.md) "
+"では、ループを詳しく分析しています。サブグラフ、逆向きエッジ（サブグラフの再訪）の意味、階層化された終了シグナル、そして同じグラフを1文から再現する"
+" `gap generate` のレシピを扱います。"
+
+#: ../../source/getting-started/quickstart.md:186
+msgid "Where next"
+msgstr "次に読むもの"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid "You want to"
+msgstr "やりたいこと"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid "Go to"
+msgstr "参照先"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid "See everything GaP can do"
+msgstr "GaP でできることを一通り見る"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid "[Examples gallery](../examples/index.md)"
+msgstr "[サンプル一覧](../examples/index.md)"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid "Understand the vocabulary precisely"
+msgstr "用語を正確に理解する"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid "[Concepts](concepts.md)"
+msgstr "[コンセプト](concepts.md)"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid "Author graphs in Python"
+msgstr "Python でグラフを作成する"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid ""
+"[Build a graph](../examples/build-a-graph.md) · [The builder "
+"API](../authoring/builder.md)"
+msgstr ""
+"[グラフを作る](../examples/build-a-graph.md) · [ビルダー "
+"API](../authoring/builder.md)"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid "Write or contribute a skill"
+msgstr "スキルを書く・コントリビュートする"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid "[Authoring bundles](../skills/authoring-bundles.md)"
+msgstr "[バンドルの作成](../skills/authoring-bundles.md)"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid "Make a success-rate claim"
+msgstr "成功率を主張する"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid ""
+"[Benchmarking](../benchmarks/benchmarking.md) — one green run is not a "
+"number"
+msgstr "[ベンチマーク](../benchmarks/benchmarking.md) — 1回うまくいっただけでは数値になりません"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid "Move a real robot"
+msgstr "実機ロボットを動かす"
+
+#: ../../source/getting-started/quickstart.md:139
+msgid ""
+"[Safety](../real-robots/safety.md) **first**, then [Franka pick & "
+"place](../examples/real-franka-pick-place.md)"
+msgstr ""
+"**まず** [安全性](../real-robots/safety.md) を読み、次に [Franka "
+"でのピックアンドプレース](../examples/real-franka-pick-place.md) へ"
+

@@ -1,0 +1,976 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/reference/workflow-schema.md:1
+msgid "Workflow JSON Schema"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:3
+msgid ""
+"This page is the reference for the v3 `workflow.json` format — the on-"
+"disk representation of a GaP graph. The loader lives in "
+"[gap/runtime/workflow.py](gh-engine:gap/runtime/workflow.py) and the "
+"structural validator in [gap/runtime/validate.py](gh-"
+"engine:gap/runtime/validate.py). For how a loaded graph actually runs, "
+"see [Executor Semantics](executor.md)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:10
+msgid ""
+"A GaP workflow is a **dual control/data graph of subgraphs**. The top "
+"level is a DAG-with-loops of `subgraph` and `end` nodes wired by edges "
+"and conditional edges; each subgraph is a self-contained inner graph of "
+"`tool` / `script` / `router` / `noop` nodes with the same edge "
+"vocabulary, declared typed inputs/outputs, and a small set of typed exit "
+"conditions. Control flow — loops, retries, fallbacks — is expressed "
+"entirely as edges between subgraphs routed on exit conditions. There are "
+"no retry counters, no `branch_on` constructs, and no magic strings."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:19
+msgid "Data flows two ways:"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:21
+#, python-brace-format
+msgid ""
+"**Inside a subgraph** — tagged-object references (`{\"$ref\": "
+"\"node.field.subfield\"}`) pull values from upstream node outputs."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:23
+msgid ""
+"**Across subgraphs** — by **output name**: a subgraph declares typed "
+"`inputs`, and at entry each input binds to the most recent upstream "
+"subgraph that declared an output of the same name."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:27
+msgid ""
+"Values on the wire are plain Python: TypedDicts from `gap.types` and "
+"numpy arrays. There is no in-process serialization layer; the schema's "
+"type-name strings (`\"OrientedBoundingBox\"`, `\"PointCloud\"`, …) "
+"resolve through the `gap.schema` registry, and node I/O schemas come from"
+" Python type-hint introspection."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:33
+msgid "Top-level workflow.json"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+#: ../../source/reference/workflow-schema.md:76
+msgid "Field"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+#: ../../source/reference/workflow-schema.md:76
+msgid "Type"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+#: ../../source/reference/workflow-schema.md:76
+msgid "Required"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+#: ../../source/reference/workflow-schema.md:76
+msgid "Notes"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "`version`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "int"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+#: ../../source/reference/workflow-schema.md:76
+msgid "yes"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "Must be `3`."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "`meta`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+#: ../../source/reference/workflow-schema.md:76
+msgid "object"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+#: ../../source/reference/workflow-schema.md:76
+msgid "no"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid ""
+"Free-form strings. `name`/`description` recommended; "
+"`observation_stream_hz` is consumed by the executor (see [Observation "
+"stream](executor.md#observation-stream))."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "`nodes`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "yes, non-empty"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "Node name → NodeDef. Names `START`/`END` are reserved."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "`edges`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "list of `[src, dst]`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid ""
+"Static edges. Multiple outgoing edges from one node = parallel fan-out in"
+" the same super-step."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "`conditional_edges`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+#, python-brace-format
+msgid ""
+"Source node → `{router_field, mapping}` ([Conditional edges"
+"](#conditional-edges))."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "`subgraphs`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md
+msgid "Name → SubgraphDef. Top level only — subgraphs do not nest."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:74
+msgid "Unknown keys anywhere are a hard load-time error (strict-key parsing)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:77
+msgid "Legacy v2 constructs are rejected with targeted migration messages:"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:79
+msgid ""
+"node types `service`/`skill`/`policy` — rewrite as `type: \"tool\"` with "
+"a flat dispatch name;"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:81
+#, python-brace-format
+msgid ""
+"recovery entries with `service`/`method` keys — rewrite as `{\"tool\": "
+"..., \"inputs\": ...}`;"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:83
+msgid "the retired `exit.values` key — split into `success_values` + `on_error`."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:86
+msgid "Subgraph definition (SubgraphDef)"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`skill`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "string"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"Owning skill bundle (legacy key `agent` is accepted as an alias). Scripts"
+" in this subgraph import under the bundle's synthetic package, which "
+"enables `load_prompt`."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`inputs`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+#, python-brace-format
+msgid ""
+"`{name: type-name string}`. Type names resolve through the `gap.schema` "
+"registry. Referenced inside as `{\"$ref\": \"in.<name>\"}`."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`outputs`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+#, python-brace-format
+msgid ""
+"`{name: {\"$ref\": ...}}` bindings from internal node fields to declared "
+"output names."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`nodes` / `edges` / `conditional_edges`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "—"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "yes / no / no"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"Same shape as the top level. Valid inner node types: `tool`, `script`, "
+"`router`, `noop`. A node named `in` is rejected (reserved)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`exit`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+#, python-brace-format
+msgid ""
+"`{router_field, success_values}` — see [Exit declaration](#subgraph-exit-"
+"declaration)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`on_error`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"The single failure exit value — see [the on_error failure exit](#the-"
+"on_error-failure-exit)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`stage`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "Canonical pick-and-place stage tag; ignored by the runtime."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:121
+msgid "Node definition by type (NodeDef)"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`tool`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`script`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`router`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`subgraph`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`noop`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`end`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`tool` (flat dispatch name)"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "**required**"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`script` (path relative to workflow dir)"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "**required** (routing function)"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`ref` (subgraph name)"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`streaming`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`status` (`\"success\"`/`\"failure\"`)"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`recovery` (list of ToolCalls)"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "optional"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:133
+msgid ""
+"**`tool`** — dispatches the flat name through the `ToolRegistry`: "
+"connector tools (`robot.get_observation`, `sim.check_success`), tool-"
+"bundle functions (`sam3.segment_box`, `geometry.iou`), or a callable "
+"skill bundle registered under its own name (`pi05-libero.run`). Returns "
+"whatever the tool returns. See [Connector Tools](connector-tools.md) for "
+"the `robot.*`/`sim.*` surface."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:139
+msgid ""
+"**`script`** — imports the Python file and calls its typed `run(ctx: "
+"NodeContext, ...) -> Output` function, where `Output` is a TypedDict (or "
+"`None`). Resolved workflow inputs not in the `run()` signature are "
+"dropped with a warning; declared output keys missing from the returned "
+"dict are an execution error."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:144
+#, python-brace-format
+msgid ""
+"**`router`** — runs its script like a script node, but the returned dict "
+"must carry a `route` key: a **string** (static dispatch — looked up in "
+"the node's `conditional_edges` mapping) or a **list** of `{\"to\", "
+"\"inputs\"}` dicts ([Send fan-out](executor.md#send-dynamic-fan-out))."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:148
+msgid ""
+"**`subgraph`** — top level only; recurses into the referenced SubgraphDef"
+" ([Subgraph node execution](executor.md#subgraph-node-execution))."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:150
+msgid ""
+"**`noop`** — a passthrough marker with empty output; used as a named "
+"subgraph terminal (success exit) when `exit.router_field` is null."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:152
+msgid ""
+"**`end`** — top level only; terminates the workflow with `status`, after "
+"running its `recovery` tool calls best-effort ([End nodes and "
+"recovery](executor.md#end-nodes-and-recovery))."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:156
+msgid ""
+"The `streaming: true` flag is valid only on `tool` and `script` nodes; it"
+" marks the node as a detached producer that publishes snapshots via "
+"`ctx.publish` and is consumed via `$ref` ([Streaming nodes](executor.md"
+"#streaming-nodes))."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:161
+msgid "Recovery ToolCall"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:167
+msgid ""
+"Recovery actions live outside the node-dispatch system: a short list of "
+"best-effort tool calls run when the workflow lands on an end node. `tool`"
+" is the same flat dispatch namespace as `type: tool` nodes; `inputs` are "
+"literal values (no `$ref` resolution). Failures are logged and never "
+"raise."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:172
+msgid "Conditional edges"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "Source node type"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`router_field`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "Dispatch value"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "must be `null`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "the routing function's returned `route` string"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`\"exit\"` (aliased to the reserved `_exit` output key)"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "the subgraph's exit value"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "any other"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "required string"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "that field of the source node's output"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:187
+msgid ""
+"The resolved value must be a key in `mapping` — anything else is a "
+"runtime `PipelineError`. Mapping targets are node names (or `END` inside "
+"subgraphs)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:190
+msgid "Subgraph exit declaration"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:196
+msgid ""
+"The subgraph's terminal node is the one whose edge points to `END`. Two "
+"modes:"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:199
+msgid ""
+"**`router_field: null`** (the common case): the terminal node's *name* "
+"becomes the exit value. Every entry of `success_values` must be a "
+"declared `noop` node — the success exits are literally named markers in "
+"the graph."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:202
+msgid ""
+"**`router_field: \"<field>\"`** (data-dependent exit): the exit value is "
+"read from that field on the terminal node's output. Success values are "
+"returned strings and must **not** collide with node names."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:206
+#, python-brace-format
+msgid ""
+"At runtime the resolved exit value must be a member of `success_values ∪ "
+"{on_error}`; anything else raises."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:209
+msgid "The on_error failure exit"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:211
+msgid ""
+"`on_error` names the exit value emitted when **any node in the subgraph "
+"raises**. Without it, exceptions propagate and abort the workflow (the "
+"exception surfaces in `ExecutionResult.error`). With it, the exception is"
+" caught, the declared value becomes the subgraph's exit condition "
+"(bypassing the terminal-node path), and the top-level conditional edge "
+"routes accordingly — the idiom for \"any failure → abort\" wiring."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:218
+msgid ""
+"`on_error` is a pure symbol: it must not be a declared node (S9) and must"
+" not appear as a conditional-edges mapping target inside the subgraph "
+"(S10). [Checkpoints](../running/checkpoints.md) are not evaluated on the "
+"`on_error` path (the postcondition is moot)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:223
+msgid "Reference syntax (`$ref`)"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:234
+msgid "Resolution rules (`gap.runtime.workflow.resolve_ref`):"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:236
+msgid ""
+"The head must be a node name in the current scope or the reserved "
+"pseudostate `in` (bound subgraph inputs). References **cannot escape the "
+"current subgraph** — cross-subgraph data crosses only through declared "
+"`inputs`/`outputs`."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:240
+msgid ""
+"If the head's value exposes a callable `.latest()` (a streaming "
+"`StreamSlot` or the observation stream), it is invoked transparently to "
+"snapshot the latest published value before walking sub-fields."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:243
+msgid ""
+"Each subsequent path part is, in order: an integer index into a "
+"list/tuple (negative indices allowed), a **dict key** (checked before "
+"attributes, so TypedDict keys like `\"items\"` are never shadowed by dict"
+" methods), then an attribute."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:247
+#, python-brace-format
+msgid ""
+"Inside literal lists, refs resolve element-wise: `[\"a\", {\"$ref\": "
+"\"x.y\"}]` is a legal input value."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:250
+msgid ""
+"A tagged object is used instead of a string DSL so the validator can "
+"distinguish refs from literals by structure, and literal lists are never "
+"ambiguous with references."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:254
+msgid "Dataflow typing"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:256
+msgid ""
+"**Type-name strings** in subgraph `inputs` declarations (`\"Se3Pose\"`, "
+"`\"PointCloud\"`, `\"Mask\"`, …) resolve through the `gap.schema` "
+"registry of `gap.types` TypedDicts. An unknown name fails validation, not"
+" mid-execution. `\"Any\"`/`\"dict\"` are open escape hatches; "
+"`\"ObservationStream\"` marks the injected stream."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:261
+msgid ""
+"**Tool nodes** get their I/O schemas from the registry's `UnitSchema` "
+"(extracted from the tool function's type hints at registration)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:263
+msgid ""
+"**Script nodes** get theirs from `run()`'s signature: every non-`ctx` "
+"parameter must carry a type annotation; the return annotation must be a "
+"TypedDict (or `None`). Supported hint shapes: scalars, TypedDicts, "
+"`list[...]`, `dict`, `T | None`, `Any`, `ObservationStream`, bare classes"
+" (`np.ndarray`)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:268
+msgid ""
+"Cross-binding compatibility: same-name structured types match by name; "
+"`int`/`float` interchange; `Any`/`dict` match anything; fields whose "
+"hints cannot be introspected degrade to lenient. Note that the structural"
+" validator currently enforces cross-subgraph wiring by *name* only (W8); "
+"this field-level compatibility relation is defined but not enforced at "
+"validation time."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:275
+msgid "Validation rules"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:277
+msgid "Validation has two layers:"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:279
+msgid ""
+"The **loader** (`load_workflow`) enforces syntax: strict keys at every "
+"level, version check, per-type required fields, reserved-name rejection "
+"(`START`/`END`/`in`), `streaming` only on tool/script, and the v2-leakage"
+" migration errors above. Loader violations raise "
+"`WorkflowValidationError` immediately."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:284
+msgid ""
+"The **structural validator** (`validate_workflow`) returns a list of "
+"`ValidationIssue` objects; the executor hard-fails on any "
+"`error`-severity issue before running and logs warnings."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:288
+msgid "Workflow level"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "#"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "Severity"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "Rule"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "W1"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "error"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`version == 3`."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "W2"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "At least one edge from `START`."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "W3"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "Every edge endpoint is `START`, `END`, or a declared node."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "W4"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"Every non-end node is reachable from `START` (through edges and "
+"conditional mappings)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "W5"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"Every node has an outgoing edge or a conditional-edges entry, unless it "
+"is `type: end`."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "W6"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"Conditional-edges sources are declared nodes; every mapping target is a "
+"declared node or `END`."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "W7"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "Every `subgraph` node's `ref` resolves to a declared subgraph."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "W8"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"Every reachable subgraph's declared input is supplied — by the executor-"
+"injected `observation_stream` or by a reachable upstream subgraph "
+"declaring an output of the same name."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "At least one `end` node exists."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:302
+msgid "Subgraph level"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "S1"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "S2"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"Every node reachable from `START` (streaming nodes that are direct "
+"`START` targets count)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "S3"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"Streaming nodes are pure sources: no outgoing edges, no conditional-edges"
+" entry."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "S4"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"Streaming-flag/skill-contract consistency: a `streaming: true` node must "
+"invoke a skill whose bundle contract declares `streaming: true`, and vice"
+" versa (enforced when a skill registry is provided)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "S5"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"`$ref` heads reference declared nodes, or `in.<name>` for declared inputs"
+" / `in.observation_stream`. Edge and conditional targets are declared."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "S6"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "Subgraph `outputs` bind to declared, non-end nodes."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "S7"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`exit.success_values` is non-empty."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "S8"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"Conditional edges from a non-router source declare `router_field`; from a"
+" router source `router_field` is null."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "S9"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`on_error` is not a declared node name."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "S10"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "`on_error` is not a conditional-edges mapping target."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "S11"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid ""
+"`router_field: null` ⇒ every success value is a declared `noop` node; "
+"`router_field` set ⇒ success values must not collide with node names."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "Non-streaming, non-end nodes need an outgoing edge or conditional entry."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:76
+msgid "Declared input type names resolve in the `gap.schema` registry."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:321
+msgid ""
+"Schema **introspection** failures degrade to warning-level issues rather "
+"than blocking. In particular, a `tool` node whose tool is not yet "
+"registered at validate time (e.g. `robot.*` connector tools that only "
+"register when a connector attaches) produces a warning listing the "
+"available tools — typos in connector tool names surface at runtime, not "
+"validation."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:328
+#, python-brace-format
+msgid ""
+"At graph-generation time the validator additionally reconciles each "
+"subgraph's `success_values ∪ {on_error}` against the owning skill's "
+"declared `exit_conditions` (from `SKILL.md` frontmatter); the executor "
+"skips this check. See [Generating Graphs](../authoring/generation.md)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:333
+msgid "Reserved names"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "Name"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "Where"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "`START`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "edge endpoint"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid ""
+"Virtual entry: `START → x` edges seed the frontier. Never declared as a "
+"node."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "`END`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "edge / mapping target"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid ""
+"Virtual exit: an edge `x → END` marks `x` as the scope's terminal node. "
+"Never declared as a node."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "`in`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "`$ref` head"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid ""
+"Pseudostate holding bound subgraph inputs (`in.<name>`). A subgraph node "
+"named `in` is rejected at load time."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "`in.observation_stream`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "`$ref` / input name"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "The executor-injected observation stream (when the connector polls)."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "`_exit`"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid "output key"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:320
+msgid ""
+"Reserved key on a subgraph node's result carrying its exit value; "
+"`router_field: \"exit\"` is an alias for it."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:343
+msgid "Authoring surfaces"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:345
+msgid ""
+"Three equivalent ways to produce a v3 graph — the executor treats them "
+"identically:"
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:348
+msgid ""
+"**`gap generate`** — the LLM pipeline emits a workflow dir ([Generating "
+"Graphs](../authoring/generation.md))."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:350
+msgid ""
+"**`gap.builder`** — `Workflow` / `Subgraph` with `add_node` / `add_edge` "
+"/ `add_conditional_edges` / `add_exit` / `set_outputs` / "
+"`add_checkpoint`; `save()` runs the same loader + validator ([Builder "
+"API](../authoring/builder.md))."
+msgstr ""
+
+#: ../../source/reference/workflow-schema.md:354
+msgid "**Hand-written JSON** — anything that passes the rules on this page."
+msgstr ""
+

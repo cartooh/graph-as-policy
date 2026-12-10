@@ -1,0 +1,655 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/getting-started/concepts.md:1
+msgid "Core Concepts"
+msgstr "コアコンセプト"
+
+#: ../../source/getting-started/concepts.md:3
+msgid ""
+"This page defines the vocabulary the rest of the documentation uses. Skim"
+" the table, then read the sections for the concepts you will touch first."
+" The normative specifications live in the reference section: [workflow "
+"schema](../reference/workflow-schema.md) and [executor "
+"semantics](../reference/executor.md)."
+msgstr ""
+"このページでは、ドキュメント全体で使う用語を定義します。まず表にざっと目を通し、最初に触れる概念の節を読んでください。正式な仕様はリファレンスにあります：[ワークフロースキーマ](../reference"
+"/workflow-schema.md) と [エグゼキューターの動作仕様](../reference/executor.md)。"
+
+#: ../../source/getting-started/concepts.md
+msgid "Concept"
+msgstr "概念"
+
+#: ../../source/getting-started/concepts.md
+msgid "One-line definition"
+msgstr "ひとことで言うと"
+
+#: ../../source/getting-started/concepts.md
+msgid "**Workflow / graph**"
+msgstr "**ワークフロー／グラフ**"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"The v3 JSON policy artifact: a top-level DAG of nodes plus named "
+"subgraphs."
+msgstr "v3 の JSON によるポリシー成果物。ノードからなる最上位の DAG と、名前付きのサブグラフで構成されます。"
+
+#: ../../source/getting-started/concepts.md
+msgid "**Node**"
+msgstr "**ノード**"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"One unit in a graph: `tool` | `script` | `router` | `subgraph` | `noop` |"
+" `end`."
+msgstr "グラフの1つの単位：`tool` | `script` | `router` | `subgraph` | `noop` | `end`。"
+
+#: ../../source/getting-started/concepts.md
+msgid "**Subgraph**"
+msgstr "**サブグラフ**"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"A self-contained inner graph owned by one skill, with typed "
+"inputs/outputs, exit declarations, and optional `on_error`."
+msgstr "1つのスキルが受け持つ、自己完結した内部グラフ。型付きの入出力、出口の宣言、任意の `on_error` を持ちます。"
+
+#: ../../source/getting-started/concepts.md
+msgid "**Tool**"
+msgstr "**ツール**"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"The unit of *execution*: one typed callable dispatched by flat name "
+"through the ToolRegistry."
+msgstr "*実行* の単位：ToolRegistry を通じてフラットな名前で呼び出される、1つの型付きの呼び出し可能オブジェクト。"
+
+#: ../../source/getting-started/concepts.md
+msgid "**Skill**"
+msgstr "**スキル**"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"The unit of *packaging, discovery, and LLM context*: an Agent Skills "
+"bundle (`SKILL.md` + scripts/prompts/references)."
+msgstr ""
+"*パッケージ化・検出・LLM コンテキスト* の単位：Agent Skills のバンドル（`SKILL.md` + "
+"スクリプト／プロンプト／参考資料）。"
+
+#: ../../source/getting-started/concepts.md
+msgid "**Connector**"
+msgstr "**コネクター**"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"The embodiment: owns a simulator or robot link and registers the "
+"`robot.*`/`sim.*` tools."
+msgstr "身体（エンボディメント）：シミュレーターまたはロボットとの接続を持ち、`robot.*`/`sim.*` のツールを登録します。"
+
+#: ../../source/getting-started/concepts.md
+msgid "**Checkpoint**"
+msgstr "**チェックポイント**"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"An authored postcondition predicate over a world snapshot, evaluated when"
+" its subgraph exits."
+msgstr "ワールドのスナップショットに対する、作成された事後条件の述語。そのサブグラフを出るときに評価されます。"
+
+#: ../../source/getting-started/concepts.md
+msgid "**Trial / trace**"
+msgstr "**試行／トレース**"
+
+#: ../../source/getting-started/concepts.md
+msgid "One execution of a graph, and the on-disk record it produces."
+msgstr "グラフの1回の実行と、それがディスクに残す記録。"
+
+#: ../../source/getting-started/concepts.md
+msgid "**Registry**"
+msgstr "**レジストリ**"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"A local directory of skill bundles; multiple registries layer by "
+"precedence."
+msgstr "スキルバンドルを置くローカルのディレクトリ。複数のレジストリが優先順位に従って重なります。"
+
+#: ../../source/getting-started/concepts.md:21
+msgid "Workflow (graph)"
+msgstr "ワークフロー（グラフ）"
+
+#: ../../source/getting-started/concepts.md:23
+msgid "A **workflow** is the policy artifact: a directory containing"
+msgstr "**ワークフロー** はポリシーの成果物で、次の内容を含むディレクトリです。"
+
+#: ../../source/getting-started/concepts.md:31
+msgid ""
+"`workflow.json` has exactly these top-level keys: `version` (must be "
+"`3`), `meta` (`name`, `description`), `nodes`, `edges`, "
+"`conditional_edges`, and `subgraphs`. Parsing is **strict**: any unknown "
+"key anywhere is a hard error, and legacy v2 constructs are rejected with "
+"targeted migration messages rather than silently misread."
+msgstr ""
+"`workflow.json` の最上位のキーは、ちょうど次のとおりです：`version`（`3` "
+"でなければなりません）、`meta`（`name`、`description`）、`nodes`、`edges`、`conditional_edges`、`subgraphs`。解析は"
+" **厳格** です。どこかに未知のキーがあれば即エラーになり、旧 v2 "
+"の構文は黙って誤読されるのではなく、移行方法を示すメッセージとともに拒否されます。"
+
+#: ../../source/getting-started/concepts.md:37
+#, python-brace-format
+msgid ""
+"Control flow is explicit. `START` and `END` are virtual node names — "
+"`[\"START\", \"x\"]` edges seed execution, an edge to `END` marks a "
+"scope's terminal node, and neither is ever declared. Multiple outgoing "
+"edges from one node run their targets concurrently in the same scheduler "
+"*super-step*; data flows per input via `{\"$ref\": "
+"\"node.field.subfield\"}` references rather than shared channels."
+msgstr ""
+"制御フローは明示的です。`START` と `END` は仮想的なノード名です。`[\"START\", \"x\"]` "
+"のエッジが実行の起点になり、`END` "
+"へのエッジはスコープの終端ノードを示します。どちらも宣言することはありません。1つのノードから複数のエッジが出ている場合、その行き先は同じスケジューラーの"
+" *スーパーステップ* 内で並行に実行されます。データは共有チャネルではなく、入力ごとに `{\"$ref\": "
+"\"node.field.subfield\"}` という参照で流れます。"
+
+#: ../../source/getting-started/concepts.md:44
+msgid ""
+"The top level of a typical generated workflow is small — subgraph nodes, "
+"end nodes, and conditional edges that route on each subgraph's exit "
+"value:"
+msgstr "典型的な生成されたワークフローの最上位は小さなものです。サブグラフのノード、終了ノード、そして各サブグラフの出口の値でルーティングする条件付きエッジだけです。"
+
+#: ../../source/getting-started/concepts.md:67
+msgid "Node types"
+msgstr "ノードの種類"
+
+#: ../../source/getting-started/concepts.md
+msgid "Type"
+msgstr "種類"
+
+#: ../../source/getting-started/concepts.md
+msgid "Requires"
+msgstr "必須項目"
+
+#: ../../source/getting-started/concepts.md
+msgid "What it does"
+msgstr "動作"
+
+#: ../../source/getting-started/concepts.md
+msgid "`tool`"
+msgstr "`tool`"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"Calls one registered tool by flat name (`robot.close_gripper`, "
+"`sam3.segment_text`, …)."
+msgstr "登録済みのツールを1つ、フラットな名前で呼び出します（`robot.close_gripper`、`sam3.segment_text` など）。"
+
+#: ../../source/getting-started/concepts.md
+msgid "`script`"
+msgstr "`script`"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"Runs a Python module from `scripts/` defining a typed `run(ctx, ...)` "
+"that returns a TypedDict (or `None`)."
+msgstr ""
+"`scripts/` にある Python モジュールを実行します。モジュールは型付きの `run(ctx, ...)` "
+"を定義し、TypedDict（または `None`）を返します。"
+
+#: ../../source/getting-started/concepts.md
+msgid "`router`"
+msgstr "`router`"
+
+#: ../../source/getting-started/concepts.md
+#, python-brace-format
+msgid ""
+"Like `script`, but it returns `{\"route\": ...}` and the route steers "
+"control flow: a string mapped through `conditional_edges`, or a list of "
+"`{\"to\", \"inputs\"}` *Send* dicts for dynamic fan-out."
+msgstr ""
+"`script` と似ていますが、`{\"route\": ...}` を返し、その route が制御フローを決めます。route "
+"は、`conditional_edges` で対応付けられる文字列か、動的なファンアウトのための `{\"to\", \"inputs\"}` "
+"形式の *Send* 辞書のリストです。"
+
+#: ../../source/getting-started/concepts.md
+msgid "`subgraph`"
+msgstr "`subgraph`"
+
+#: ../../source/getting-started/concepts.md
+msgid "`ref`"
+msgstr "`ref`"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"Enters a named subgraph from the top-level `subgraphs` map. Top level "
+"only."
+msgstr "最上位の `subgraphs` マップにある名前付きのサブグラフに入ります。最上位でのみ使えます。"
+
+#: ../../source/getting-started/concepts.md
+msgid "`noop`"
+msgstr "`noop`"
+
+#: ../../source/getting-started/concepts.md
+msgid "—"
+msgstr "—"
+
+#: ../../source/getting-started/concepts.md
+#, python-brace-format
+msgid ""
+"Passthrough that returns `{}`; used as a named success terminal inside "
+"subgraphs."
+msgstr "`{}` を返すだけの素通しノード。サブグラフ内で、名前付きの成功の終端として使います。"
+
+#: ../../source/getting-started/concepts.md
+msgid "`end`"
+msgstr "`end`"
+
+#: ../../source/getting-started/concepts.md
+msgid "`status`"
+msgstr "`status`"
+
+#: ../../source/getting-started/concepts.md
+msgid ""
+"Terminates the workflow with `\"success\"` or `\"failure\"`; may carry "
+"best-effort `recovery` tool calls (open gripper, go home). Top level "
+"only."
+msgstr ""
+"ワークフローを `\"success\"` または `\"failure\"` で終了します。ベストエフォートの `recovery` "
+"ツール呼び出し（グリッパーを開く、ホーム位置に戻るなど）を持たせることができます。最上位でのみ使えます。"
+
+#: ../../source/getting-started/concepts.md:78
+msgid ""
+"`tool` and `script` nodes may set `streaming: true`: the node is spawned "
+"detached, never blocks readiness, must have no outgoing edges, and "
+"publishes snapshots that consumers read transparently via `$ref` — that "
+"is how a camera feed coexists with a step-by-step graph."
+msgstr ""
+"`tool` と `script` のノードには `streaming: true` "
+"を設定できます。このノードは切り離して起動され、準備完了の判定を妨げることはなく、出ていくエッジを持ってはいけません。発行したスナップショットは、利用側が"
+" `$ref` で透過的に読み取ります。カメラの映像を、ステップごとに進むグラフと共存させるにはこの仕組みを使います。"
+
+#: ../../source/getting-started/concepts.md:83
+msgid "Subgraphs, exits, and `on_error`"
+msgstr "サブグラフ、出口、`on_error`"
+
+#: ../../source/getting-started/concepts.md:85
+msgid ""
+"A **subgraph** is an inner graph owned by one skill. Its declaration "
+"carries:"
+msgstr "**サブグラフ** は、1つのスキルが受け持つ内部グラフです。その宣言には次のものが含まれます。"
+
+#: ../../source/getting-started/concepts.md:88
+msgid ""
+"`skill` — the owning skill bundle (e.g. `perceiving-objects`); this is "
+"what places the bundle's SKILL.md in front of the generating LLM."
+msgstr ""
+"`skill` — 受け持つスキルバンドル（例：`perceiving-objects`）。これによって、そのバンドルの SKILL.md "
+"が生成を担う LLM に渡されます。"
+
+#: ../../source/getting-started/concepts.md:90
+#, python-brace-format
+msgid ""
+"`inputs` — typed declarations (`{\"target_name\": \"str\"}`); nodes "
+"inside reference them as `{\"$ref\": \"in.target_name\"}`. Type names "
+"resolve through the `gap.schema` registry (`Observation`, `Se3Pose`, "
+"`OrientedBoundingBox`, scalars, …)."
+msgstr ""
+"`inputs` — 型付きの宣言（`{\"target_name\": \"str\"}`）。内部のノードは `{\"$ref\": "
+"\"in.target_name\"}` のように参照します。型名は `gap.schema` "
+"のレジストリで解決されます（`Observation`、`Se3Pose`、`OrientedBoundingBox`、スカラー型など）。"
+
+#: ../../source/getting-started/concepts.md:94
+msgid ""
+"`outputs` — named `$ref` bindings into inner-node results. Dataflow "
+"*between* subgraphs is by name matching: a subgraph input is satisfied by"
+" any upstream subgraph declaring a same-named output."
+msgstr ""
+"`outputs` — 内部ノードの結果を指す、名前付きの `$ref` の対応付け。サブグラフ *間* "
+"のデータの流れは名前の一致で決まります。サブグラフの入力は、同じ名前の出力を宣言している上流のサブグラフがあれば満たされます。"
+
+#: ../../source/getting-started/concepts.md:97
+msgid ""
+"`exit` — how the subgraph reports what happened, and `on_error` — what it"
+" reports when something raises."
+msgstr "`exit` — サブグラフが何が起きたかを報告する方法。`on_error` — 例外が発生したときに報告する値。"
+
+#: ../../source/getting-started/concepts.md:100
+msgid "The exit declaration has two modes:"
+msgstr "出口の宣言には2つのモードがあります。"
+
+#: ../../source/getting-started/concepts.md:102
+msgid ""
+"`\"router_field\": null` — the exit value is the *name* of the terminal "
+"node reached; `success_values` must name declared `noop` nodes (the "
+"common case: `add_exit(\"found\")` in the builder)."
+msgstr ""
+"`\"router_field\": null` — 出口の値は、到達した終端ノードの *名前* です。`success_values` "
+"には宣言済みの `noop` ノードの名前を指定しなければなりません（よくある使い方で、ビルダーでは `add_exit(\"found\")` "
+"に当たります）。"
+
+#: ../../source/getting-started/concepts.md:105
+msgid ""
+"`\"router_field\": \"some_field\"` — the exit value is read from that "
+"field of the terminal node's output; success values must *not* be node "
+"names."
+msgstr ""
+"`\"router_field\": \"some_field\"` — "
+"出口の値は、終端ノードの出力のそのフィールドから読み取ります。成功の値にノード名を指定しては *いけません*。"
+
+#: ../../source/getting-started/concepts.md:108
+#, python-brace-format
+msgid ""
+"`on_error` is a symbol, never a node: any exception inside the subgraph "
+"is caught and surfaced as that exit value, so the top-level graph can "
+"route failures to a recovery `end` node. Without `on_error`, an exception"
+" crashes the whole workflow. The resolved exit value must be in "
+"`success_values ∪ {on_error}`. At the top level, conditional edges on a "
+"subgraph node route on `\"router_field\": \"exit\"`."
+msgstr ""
+"`on_error` "
+"はノードではなく、常にシンボルです。サブグラフ内で発生した例外はすべて捕捉されてその出口の値として報告されるので、最上位のグラフは失敗をリカバリー用の"
+" `end` ノードにルーティングできます。`on_error` がないと、例外はワークフロー全体をクラッシュさせます。解決された出口の値は "
+"`success_values ∪ {on_error}` に含まれていなければなりません。最上位では、サブグラフノードの条件付きエッジは "
+"`\"router_field\": \"exit\"` でルーティングします。"
+
+#: ../../source/getting-started/concepts.md:115
+msgid ""
+"Subgraphs do not nest, and `$ref`s cannot cross a subgraph boundary — all"
+" coupling goes through declared inputs and outputs."
+msgstr "サブグラフは入れ子にできず、`$ref` はサブグラフの境界を越えられません。つながりはすべて、宣言された入力と出力を通します。"
+
+#: ../../source/getting-started/concepts.md:118
+msgid "Tools"
+msgstr "ツール"
+
+#: ../../source/getting-started/concepts.md:120
+msgid ""
+"A **tool** is the unit of execution: one typed callable dispatched by "
+"flat name through the engine's `ToolRegistry`, either as a `type: tool` "
+"node or from inside a script via `ctx.tool(name, **kwargs)`. Inputs and "
+"outputs are introspected from type hints into a schema (`gap tools show "
+"<name>` prints it live). Tools come from three sources sharing one "
+"namespace:"
+msgstr ""
+"**ツール** は実行の単位です。エンジンの `ToolRegistry` "
+"を通じてフラットな名前で呼び出される1つの型付きの呼び出し可能オブジェクトで、`type: tool` ノードとして、またはスクリプト内から "
+"`ctx.tool(name, **kwargs)` で使います。入力と出力は型ヒントから調べられてスキーマになります（`gap tools "
+"show <name>` で実際のスキーマを表示できます）。ツールは、1つの名前空間を共有する3つの供給源から来ます。"
+
+#: ../../source/getting-started/concepts.md:126
+msgid ""
+"**Connector tools** — `robot.*` and `sim.*`. These prefixes are reserved:"
+" only a connector can claim them, so a graph can never invent motion. "
+"They are the embodiment surface (`robot.get_observation`, "
+"`robot.go_to_pose`, `sim.step`, …) shipped by the engine, not by skill "
+"bundles. See the [connector tool reference](../reference/connector-"
+"tools.md)."
+msgstr ""
+"**コネクターツール** — `robot.*` と "
+"`sim.*`。これらの接頭辞は予約されていて、コネクターだけが使えます。そのため、グラフが勝手に動作を作り出すことはできません。これらは身体側のインターフェース（`robot.get_observation`、`robot.go_to_pose`、`sim.step`"
+" など）で、スキルバンドルではなくエンジンに含まれています。[コネクターツールのリファレンス](../reference/connector-"
+"tools.md) を参照してください。"
+
+#: ../../source/getting-started/concepts.md:131
+msgid ""
+"**Bundle tools** — `<bundle>.<func>`, e.g. `sam3.segment_text`, "
+"`curobo.plan_to_pose`, `geometry.iou`. Defined with the `@tool` decorator"
+" in a tool bundle's `tools.py`; the bundle name is the model name."
+msgstr ""
+"**バンドルツール** — "
+"`<bundle>.<func>`。例：`sam3.segment_text`、`curobo.plan_to_pose`、`geometry.iou`。ツールバンドルの"
+" `tools.py` で `@tool` デコレーターを使って定義します。バンドル名はモデル名です。"
+
+#: ../../source/getting-started/concepts.md:134
+msgid "**Plugin tools** — your own `@tool` functions, registered the same way."
+msgstr "**プラグインツール** — 自分で書いた `@tool` 関数。同じ方法で登録します。"
+
+#: ../../source/getting-started/concepts.md:136
+msgid ""
+"Tools can carry tags (`perception`, `planning`, `sim_step`) that subject "
+"them to call-count guards (`GAP_MAX_PERCEPTION_CALLS` and friends) — a "
+"runaway graph hits a limit instead of burning API quota or sim time."
+msgstr ""
+"ツールにはタグ（`perception`、`planning`、`sim_step`）を付けられ、タグ付きのツールは呼び出し回数の上限（`GAP_MAX_PERCEPTION_CALLS`"
+" など）の対象になります。暴走したグラフは、API の利用枠やシミュレーション時間を使い果たす前に上限で止まります。"
+
+#: ../../source/getting-started/concepts.md:140
+msgid ""
+"Graph `script` nodes are *neither* tools nor skills: they are per-graph "
+"generated code that calls tools."
+msgstr "グラフの `script` ノードは、ツールでもスキルでも *ありません*。ツールを呼び出す、グラフごとに生成されたコードです。"
+
+#: ../../source/getting-started/concepts.md:143
+msgid "Skills"
+msgstr "スキル"
+
+#: ../../source/getting-started/concepts.md:145
+msgid ""
+"A **skill** is the unit of packaging, discovery, and LLM context: a "
+"bundle directory in the Agent Skills format. Its `SKILL.md` carries YAML "
+"frontmatter (`name` must equal the directory name; `description` says "
+"when to use it) plus GaP extensions under a single `gap:` key — allowed "
+"tools, exit conditions, typed `required_inputs`/`produces_outputs`, "
+"canonical scripts, prompts, and runtime requirements. The markdown body "
+"is guidance the generating LLM reads verbatim."
+msgstr ""
+"**スキル** は、パッケージ化・検出・LLM コンテキストの単位で、Agent Skills 形式のバンドルのディレクトリです。その "
+"`SKILL.md` には YAML のフロントマター（`name` はディレクトリ名と同じでなければならず、`description` "
+"にはいつ使うかを書きます）と、1つの `gap:` キーの下にまとめた GaP の拡張（使ってよいツール、出口の条件、型付きの "
+"`required_inputs`/`produces_outputs`、正規のスクリプト、プロンプト、実行時の要件）が含まれます。Markdown"
+" の本文は、生成を担う LLM がそのまま読むガイダンスです。"
+
+#: ../../source/getting-started/concepts.md:153
+msgid "The bundle's *kind* is determined by its folder, never by frontmatter:"
+msgstr "バンドルの *種類* はフロントマターではなく、置かれたフォルダーで決まります。"
+
+#: ../../source/getting-started/concepts.md:155
+msgid ""
+"`tools/<bundle>/` — a **tool bundle**: model-backed `@tool` functions. "
+"Tool bundles never own subgraphs."
+msgstr ""
+"`tools/<bundle>/` — **ツールバンドル**：モデルに裏付けられた `@tool` "
+"関数。ツールバンドルがサブグラフを受け持つことはありません。"
+
+#: ../../source/getting-started/concepts.md:157
+msgid ""
+"`skills/<bundle>/` — a **skill bundle**: a strategy that owns subgraphs "
+"in generated graphs, bundling canonical scripts (emitted as `type: "
+"script` nodes) and LLM guidance; some are also callable as a single unit."
+msgstr ""
+"`skills/<bundle>/` — **スキルバンドル**：生成されたグラフの中でサブグラフを受け持つ戦略。正規のスクリプト（`type: "
+"script` ノードとして出力されます）と LLM 向けのガイダンスをまとめたものです。1つの単位として呼び出せるものもあります。"
+
+#: ../../source/getting-started/concepts.md:162
+msgid ""
+"So \"tool vs skill\" is *what the robot can compute* vs *what the robot "
+"can do*. See [Authoring bundles](../skills/authoring-bundles.md) for the "
+"full format."
+msgstr ""
+"つまり「ツールとスキル」の違いは、*ロボットが計算できること* と *ロボットができること* の違いです。完全な形式は "
+"[バンドルの作成](../skills/authoring-bundles.md) を参照してください。"
+
+#: ../../source/getting-started/concepts.md:166
+msgid "Connectors"
+msgstr "コネクター"
+
+#: ../../source/getting-started/concepts.md:168
+msgid ""
+"A **connector** is the embodiment object: it owns a simulator environment"
+" or a real-robot link and registers the `robot.*`/`sim.*` tools that "
+"graphs execute against. You create one and pass it to `gap.execute`:"
+msgstr ""
+"**コネクター** は身体を表すオブジェクトです。シミュレーター環境または実機ロボットとの接続を持ち、グラフが実行時に使う "
+"`robot.*`/`sim.*` のツールを登録します。コネクターを1つ作り、`gap.execute` に渡します。"
+
+#: ../../source/getting-started/concepts.md:177
+msgid ""
+"The same graph runs on either — but capabilities differ by design: "
+"simulator connectors expose `sim.*` tools and a privileged world snapshot"
+" (which is what checkpoints evaluate against); real connectors register "
+"no `sim.*` tools, and a perception-only connector like `ur_zed` registers"
+" no motion tools at all, making unintended motion structurally "
+"impossible. See [Connectors](../real-robots/connectors.md) and [Safety"
+"](../real-robots/safety.md)."
+msgstr ""
+"同じグラフがどちらでも動きますが、機能は意図的に異なります。シミュレーターのコネクターは `sim.*` "
+"ツールと特権的なワールドのスナップショット（チェックポイントの評価に使うもの）を提供します。実機のコネクターは `sim.*` "
+"ツールを登録しません。`ur_zed` "
+"のような認識専用のコネクターは動作用のツールを一切登録しないので、意図しない動作は構造的に起こりえません。[コネクター](../real-"
+"robots/connectors.md) と [安全性](../real-robots/safety.md) を参照してください。"
+
+#: ../../source/getting-started/concepts.md:185
+msgid "Checkpoints"
+msgstr "チェックポイント"
+
+#: ../../source/getting-started/concepts.md:187
+msgid ""
+"A **checkpoint** is an authored postcondition: a Python predicate over a "
+"privileged `World` snapshot (optionally also the subgraph's outputs), "
+"evaluated when its subgraph exits. Checkpoints live in sidecar modules — "
+"`checkpoints/<subgraph_name>.py` exporting a `CHECKPOINTS` list — and are"
+" never referenced from `workflow.json`; the executor auto-loads them by "
+"path."
+msgstr ""
+"**チェックポイント** は作成された事後条件です。特権的な `World` スナップショット（必要に応じてサブグラフの出力も）に対する "
+"Python の述語で、そのサブグラフを出るときに評価されます。チェックポイントは別のモジュール（`CHECKPOINTS` リストを公開する "
+"`checkpoints/<subgraph_name>.py`）に置かれ、`workflow.json` "
+"から参照されることはありません。エグゼキューターがパスをもとに自動で読み込みます。"
+
+#: ../../source/getting-started/concepts.md:194
+msgid "Two flavors:"
+msgstr "2つの種類があります。"
+
+#: ../../source/getting-started/concepts.md:196
+msgid ""
+"**Hard checkpoints** (`validate=True`, the default) are enforced "
+"according to the checkpoint mode: `off`, `warn` (default, log and "
+"continue), or `raise` (fail the run with `VerificationFailed`). Select "
+"the mode with `gap run --checkpoints …` or `gap.execute(..., "
+"checkpoints=...)`."
+msgstr ""
+"**ハードチェックポイント**（`validate=True`、デフォルト）は、チェックポイントモードに従って適用されます：`off`、`warn`（デフォルト。ログに記録して続行）、`raise`（`VerificationFailed`"
+" で実行を失敗させる）。モードは `gap run --checkpoints …` または `gap.execute(..., "
+"checkpoints=...)` で選びます。"
+
+#: ../../source/getting-started/concepts.md:201
+msgid ""
+"**Probes** (`validate=False`) surface in feedback but never gate "
+"anything; the executor skips them entirely at enforcement time."
+msgstr "**プローブ**（`validate=False`）はフィードバックに表示されますが、何も止めません。適用時には、エグゼキューターはプローブを完全にスキップします。"
+
+#: ../../source/getting-started/concepts.md:204
+msgid ""
+"Checkpoints are never evaluated on an `on_error` exit (the subgraph "
+"already declared failure), and when the connector exposes no world "
+"snapshot — real robots — enforcement degrades to a single warning and the"
+" run proceeds. See [Checkpoints](../running/checkpoints.md)."
+msgstr ""
+"`on_error` "
+"の出口ではチェックポイントは評価されません（サブグラフがすでに失敗を宣言しているため）。また、コネクターがワールドのスナップショットを提供しない場合（実機ロボット）は、適用が1回の警告に格下げされ、実行は続行します。[チェックポイント](../running/checkpoints.md)"
+" を参照してください。"
+
+#: ../../source/getting-started/concepts.md:209
+msgid "Trials and traces"
+msgstr "試行とトレース"
+
+#: ../../source/getting-started/concepts.md:211
+msgid ""
+"A **trial** is one execution of a graph; a **trace** is its on-disk "
+"record. Tracing is on by default — `gap run` writes "
+"`outputs/run_<timestamp>/`:"
+msgstr ""
+"**試行** はグラフの1回の実行で、**トレース** はそのディスク上の記録です。トレースはデフォルトで有効で、`gap run` は "
+"`outputs/run_<timestamp>/` に書き出します。"
+
+#: ../../source/getting-started/concepts.md:222
+msgid ""
+"This layout is a stability guarantee consumed by `gap viz` (the trial "
+"browser) and `gap trace-diff` (structural comparison of two trials). "
+"Benchmarks aggregate success over many seeded trials. See "
+"[Traces](../running/traces.md)."
+msgstr ""
+"この構成は安定性が保証されていて、`gap viz`（試行ブラウザー）と `gap trace-"
+"diff`（2つの試行の構造的な比較）が利用しています。ベンチマークは、シード付きの多数の試行にわたって成功を集計します。[トレース](../running/traces.md)"
+" を参照してください。"
+
+#: ../../source/getting-started/concepts.md:227
+msgid "Registries"
+msgstr "レジストリ"
+
+#: ../../source/getting-started/concepts.md:229
+msgid ""
+"A **registry** is a local directory containing `tools/` and/or `skills/` "
+"bundle roots — [open-robot-skills](gh-skills:.) is the canonical public "
+"one. Several registries can be active at once, resolved by precedence:"
+msgstr ""
+"**レジストリ** は、`tools/` と `skills/` のどちらか、または両方のバンドルのルートを含むローカルのディレクトリです"
+"。[open-robot-skills](gh-skills:.) "
+"が正式な公開レジストリです。複数のレジストリを同時に有効にでき、優先順位に従って解決されます。"
+
+#: ../../source/getting-started/concepts.md:233
+msgid "`--skills PATH` flags (repeatable) — full override"
+msgstr "`--skills PATH` フラグ（複数指定可）— 完全に上書き"
+
+#: ../../source/getting-started/concepts.md:234
+msgid "`$GAP_SKILLS_PATH` (an OS-pathsep-separated list) — full override"
+msgstr "`$GAP_SKILLS_PATH`（OS のパス区切り文字で区切ったリスト）— 完全に上書き"
+
+#: ../../source/getting-started/concepts.md:235
+msgid "the nearest `pyproject.toml` with `[tool.gap].registries`"
+msgstr "`[tool.gap].registries` を持つ、いちばん近い `pyproject.toml`"
+
+#: ../../source/getting-started/concepts.md:236
+msgid "`~/.config/gap/registries.toml`, managed by `gap registry add/remove`"
+msgstr "`gap registry add/remove` で管理する `~/.config/gap/registries.toml`"
+
+#: ../../source/getting-started/concepts.md:237
+msgid "an `open-robot-skills` checkout next to the engine (auto-discovered)"
+msgstr "エンジンの隣にある `open-robot-skills` のチェックアウト（自動検出）"
+
+#: ../../source/getting-started/concepts.md:239
+msgid ""
+"Layers 3–5 merge; the first two replace everything. When two registries "
+"ship a bundle with the same name, the higher-precedence one wins with a "
+"loud warning — so a lab registry can shadow a single public bundle "
+"instead of forking the repo. See [Registries](../skills/registries.md)."
+msgstr ""
+"3〜5番目の層は統合され、最初の2つはすべてを置き換えます。2つのレジストリが同じ名前のバンドルを持っている場合、優先順位の高い方が採用され、目立つ警告が出ます。そのため、研究室のレジストリはリポジトリをフォークせずに、公開バンドルの1つだけを上書きできます。[レジストリ](../skills/registries.md)"
+" を参照してください。"
+
+#: ../../source/getting-started/concepts.md:244
+msgid "How the pieces fit"
+msgstr "各要素の関係"
+
+#: ../../source/getting-started/concepts.md:246
+msgid ""
+"One sentence end to end: `gap generate` asks an LLM to compose **skills**"
+" into a **workflow** of **subgraphs** whose nodes call **tools**; you "
+"execute it against a **connector** with `gap run`, the executor enforces "
+"**checkpoints** at every subgraph exit, and the **trial trace** is what "
+"you debug with `gap viz`. Try it in the [15-minute tour](quickstart.md)."
+msgstr ""
+"最初から最後までを1文で言うと：`gap generate` が LLM に **スキル** を組み合わせさせて、**ツール** "
+"を呼び出すノードを持つ **サブグラフ** からなる **ワークフロー** を作らせます。それを `gap run` で **コネクター** "
+"に対して実行すると、エグゼキューターが各サブグラフの出口で **チェックポイント** を適用し、デバッグには `gap viz` で "
+"**試行のトレース** を使います。[15分ツアー](quickstart.md) で試してみてください。"
+

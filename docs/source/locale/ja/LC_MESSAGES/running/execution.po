@@ -1,0 +1,669 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/running/execution.md:1
+msgid "Executing Graphs"
+msgstr ""
+
+#: ../../source/running/execution.md:3
+msgid ""
+"A GaP graph is a directory: a `workflow.json` plus optional `scripts/` "
+"(script-node bodies) and `checkpoints/` (postcondition sidecars). You "
+"execute one of two ways — `gap run` from the shell, or `gap.execute()` "
+"from Python. Both drive the same executor; the CLI is a thin wrapper that"
+" builds a connector, parses inputs, and picks a trace directory for you."
+msgstr ""
+
+#: ../../source/running/execution.md:20
+msgid "Run with the CLI"
+msgstr ""
+
+#: ../../source/running/execution.md:22
+msgid "The graph argument"
+msgstr ""
+
+#: ../../source/running/execution.md:24
+msgid ""
+"`gap run GRAPH` accepts either a workflow directory or a direct path to a"
+" `workflow.json`. A directory has `workflow.json` appended automatically:"
+msgstr ""
+
+#: ../../source/running/execution.md:32
+msgid ""
+"Script-node paths inside the workflow resolve relative to the workflow "
+"directory, so always keep `workflow.json` next to its `scripts/`."
+msgstr ""
+
+#: ../../source/running/execution.md:35
+msgid "Choosing a connector"
+msgstr ""
+
+#: ../../source/running/execution.md:37
+msgid ""
+"By default `gap run` executes **tools-only**: no robot, no sim — nodes "
+"run against the resolved skill registries and GaP's core tools. This is "
+"how you run pure codegen/test graphs like "
+"[build_a_graph](../examples/build-a-graph.md) on any machine."
+msgstr ""
+
+#: ../../source/running/execution.md:41
+msgid ""
+"`--sim SUITE/TASK` builds a LIBERO simulation connector, e.g. `--sim "
+"libero_object/0` or `--sim libero_object_all_variance/3`. The value is a "
+"suite name plus a task index; see [Simulators and "
+"Environments](environments.md) for every suite and the task-numbering "
+"rules."
+msgstr ""
+
+#: ../../source/running/execution.md:47
+msgid ""
+"Requirements `--sim` needs the `[libero]` extra (Linux + NVIDIA GPU + "
+"EGL) and `MUJOCO_GL=egl` for headless rendering — see [Installation"
+"](../getting-started/installation.md)."
+msgstr ""
+
+#: ../../source/running/execution.md:51
+#, python-brace-format
+msgid "`--real {franka,ur_zed}` builds a real-hardware connector instead:"
+msgstr ""
+
+#: ../../source/running/execution.md:53
+msgid ""
+"`franka` — full motion control over the robots_realtime msgpack bridge. "
+"By default GaP spawns the `rr-session` client itself; `--no-rr-autostart`"
+" restores the two-terminal debug flow, and `--rr-config YAML` picks an "
+"rr-session config (relative to `third_party/robots_realtime`; default "
+"`configs/franka/franka_robotiq_client.yaml`)."
+msgstr ""
+
+#: ../../source/running/execution.md:58
+msgid "`ur_zed` — perception-only UR + ZED. No motion tools are ever registered."
+msgstr ""
+
+#: ../../source/running/execution.md:61
+msgid ""
+"Read the [safety notes](../real-robots/safety.md) before driving "
+"hardware. `--sim` and `--real` are mutually exclusive — passing both "
+"aborts the command."
+msgstr ""
+
+#: ../../source/running/execution.md:65
+msgid ""
+"See [Connectors](../real-robots/connectors.md) for the hardware setup "
+"behind both real backends."
+msgstr ""
+
+#: ../../source/running/execution.md:68
+msgid "Passing inputs"
+msgstr ""
+
+#: ../../source/running/execution.md:70
+#, python-brace-format
+msgid ""
+"`--inputs` takes `K=V` pairs and seeds the workflow's initial inputs (the"
+" values nodes reference as `{\"$ref\": \"in.<name>\"}`). Each value is "
+"parsed as JSON when possible and kept as a plain string otherwise:"
+msgstr ""
+
+#: ../../source/running/execution.md:79
+msgid ""
+"Here `max_attempts` arrives as an `int`, `use_depth` as a `bool`, "
+"`offsets` as a list, and `target_label` as a string (it is not valid "
+"JSON, so it falls back). An entry without `=` aborts the command with an "
+"error."
+msgstr ""
+
+#: ../../source/running/execution.md:83
+msgid "Checkpoint enforcement"
+msgstr ""
+
+#: ../../source/running/execution.md:85
+#, python-brace-format
+msgid ""
+"`--checkpoints {off,warn,raise}` (default `warn`) controls how "
+"postcondition checkpoints in `checkpoints/<subgraph>.py` are enforced "
+"after each subgraph:"
+msgstr ""
+
+#: ../../source/running/execution.md:88
+msgid "`off` — skip evaluation entirely."
+msgstr ""
+
+#: ../../source/running/execution.md:89
+msgid "`warn` — evaluate, log failures, keep running."
+msgstr ""
+
+#: ../../source/running/execution.md:90
+msgid "`raise` — abort the run at the first failed `validate=True` checkpoint."
+msgstr ""
+
+#: ../../source/running/execution.md:92
+msgid ""
+"Checkpoints need ground-truth world snapshots, which only sim connectors "
+"provide; on tools-only and real runs enforcement degrades to a one-shot "
+"warning and the run proceeds. See [Checkpoints and "
+"Verification](checkpoints.md)."
+msgstr ""
+
+#: ../../source/running/execution.md:96
+msgid "Traces and video"
+msgstr ""
+
+#: ../../source/running/execution.md:98
+msgid ""
+"Tracing is **on by default**: every run writes per-node inputs/outputs, "
+"model calls, and rendered frames into `./outputs/run_<timestamp>` (e.g. "
+"`outputs/run_20260612_153000`). `--trace-dir DIR` redirects it; `--no-"
+"trace` turns the timestamped directory off. Browse recorded runs with "
+"`gap viz` — see [Traces and the Trial Browser](traces.md)."
+msgstr ""
+
+#: ../../source/running/execution.md:105
+msgid ""
+"The executor always records a trace. With `--no-trace`, it falls back to "
+"`$GAP_TRACE_DIR` if set, otherwise the workflow directory itself — so the"
+" trace artifacts land next to your `workflow.json` rather than "
+"disappearing."
+msgstr ""
+
+#: ../../source/running/execution.md:110
+msgid ""
+"`--record-video` (sim only) saves the run as `<trace-dir>/run_video.mp4`,"
+" plus one `run_video_<camera>.mp4` per camera when the env buffers per-"
+"camera frames. It requires both a sim connector and tracing — `--record-"
+"video` without `--sim`, or combined with `--no-trace`, exits with code 2."
+" On success the command prints `video: <path> (<n> frames)`. Videos are "
+"watched from disk; the `gap viz` UI renders the trace's image assets, not"
+" the mp4."
+msgstr ""
+
+#: ../../source/running/execution.md:117
+msgid "Skill registries"
+msgstr ""
+
+#: ../../source/running/execution.md:119
+msgid ""
+"`--skills PATH` (repeatable, precedence-ordered) overrides the resolved "
+"registry set entirely. Without it, GaP resolves registries via "
+"`$GAP_SKILLS_PATH`, the project's `[tool.gap]` table, the user config, or"
+" an `open-robot-skills` checkout next to the GaP checkout — see "
+"[Registries](../skills/registries.md)."
+msgstr ""
+
+#: ../../source/running/execution.md:124
+msgid "Flag reference"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Flag"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Default"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Meaning"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`GRAPH` (positional)"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "—"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Workflow directory or `workflow.json` path"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`--sim SUITE/TASK`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "off (tools-only)"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "LIBERO sim connector, e.g. `libero_object/0`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+#, python-brace-format
+msgid "`--real {franka,ur_zed}`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "off"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Real-hardware connector"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`--rr-config YAML`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`configs/franka/franka_robotiq_client.yaml`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "franka only: rr-session config, relative to `third_party/robots_realtime`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`--no-rr-autostart`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "autostart"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "franka only: don't spawn rr-session; run it yourself"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`--skills PATH`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "resolved registry set"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Skill registry root(s); repeatable, full override"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`--validate-only`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Validate the graph without executing"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`--no-trace`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "tracing on"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Don't create the timestamped trace directory"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`--trace-dir DIR`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`outputs/run_<timestamp>`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Trace output directory"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`--record-video`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Sim only: save `<trace-dir>/run_video.mp4`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+#, python-brace-format
+msgid "`--checkpoints {off,warn,raise}`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`warn`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Checkpoint enforcement mode"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`--inputs K=V ...`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "none"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Initial workflow inputs, JSON-typed"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`-v, --verbose`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Debug logging"
+msgstr ""
+
+#: ../../source/running/execution.md:142
+msgid "Output and exit codes"
+msgstr ""
+
+#: ../../source/running/execution.md:144
+msgid ""
+"A run prints a status line, the trace path, one line per checkpoint "
+"result, and the error when the workflow failed:"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Exit code"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`0`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Run succeeded (or `--validate-only` found no errors)"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`1`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid ""
+"Run failed, validation found error-severity issues, or bad usage (`--sim`"
+" with `--real`, malformed `--inputs`)"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`2`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`--record-video` without `--sim`, or with `--no-trace`"
+msgstr ""
+
+#: ../../source/running/execution.md:160
+msgid ""
+"This matches the CLI-wide convention (0 success, 1 operation failed, 2 "
+"usage error) documented in the [CLI reference](../reference/cli.md)."
+msgstr ""
+
+#: ../../source/running/execution.md:163
+msgid "Validate without executing"
+msgstr ""
+
+#: ../../source/running/execution.md:165
+msgid ""
+"`--validate-only` loads the workflow, resolves the active skill "
+"registries, and runs the structural validator — no connector, no "
+"execution, no trace:"
+msgstr ""
+
+#: ../../source/running/execution.md:173
+msgid ""
+"Every issue prints on its own line; the command exits 0 when there are no"
+" error-severity issues and 1 otherwise (including when `workflow.json` "
+"fails to load). Tools that aren't in any resolved registry degrade to "
+"warnings — connector `robot.*`/`sim.*` tools only exist at run time, so a"
+" graph that uses them validates clean with warnings. Validation rules are"
+" listed in the [workflow schema reference](../reference/workflow-"
+"schema.md)."
+msgstr ""
+
+#: ../../source/running/execution.md:180
+msgid ""
+"Run `--validate-only` after every hand edit and in CI; it catches "
+"dangling edges, unreachable nodes, bad `$ref` targets, and type "
+"mismatches before you spend sim time."
+msgstr ""
+
+#: ../../source/running/execution.md:184
+msgid "Run from Python"
+msgstr ""
+
+#: ../../source/running/execution.md:186
+msgid "`gap.execute()` is the one-call facade behind `gap run`:"
+msgstr ""
+
+#: ../../source/running/execution.md:205
+msgid "The full signature:"
+msgstr ""
+
+#: ../../source/running/execution.md:220
+msgid "Accepted graph forms"
+msgstr ""
+
+#: ../../source/running/execution.md:222
+msgid "`graph` accepts four forms:"
+msgstr ""
+
+#: ../../source/running/execution.md:224
+msgid "a `str`/`Path` to a workflow **directory**,"
+msgstr ""
+
+#: ../../source/running/execution.md:225
+msgid "a `str`/`Path` to a **`workflow.json`** file,"
+msgstr ""
+
+#: ../../source/running/execution.md:226
+msgid "a materialized workflow **dict**,"
+msgstr ""
+
+#: ../../source/running/execution.md:227
+msgid ""
+"any object with a `to_dict()` method — i.e. a "
+"[`gap.builder.Workflow`](../authoring/builder.md)."
+msgstr ""
+
+#: ../../source/running/execution.md:230
+msgid ""
+"Dicts and builder objects are written to a temporary directory before "
+"execution. Only `workflow.json` is materialized there, so graphs "
+"containing **script nodes must be passed as a directory path** (or saved "
+"with `Workflow.save()` first) so their `scripts/` resolve."
+msgstr ""
+
+#: ../../source/running/execution.md:235
+msgid "Connector, skills, and tracing"
+msgstr ""
+
+#: ../../source/running/execution.md:237
+msgid ""
+"`connector=None` runs tools-only against the default `@tool` registry — "
+"useful for tests and dry runs (see [Testing bundles](../skills/testing-"
+"bundles.md)). The connector argument is duck-typed: anything exposing "
+"`tool_registry`, `get_observation`, and optionally "
+"`world_snapshot`/`capabilities` works."
+msgstr ""
+
+#: ../../source/running/execution.md:242
+msgid ""
+"`skills` takes one path or a precedence-ordered sequence of registry "
+"roots. When omitted, the same resolution chain as the CLI applies "
+"(`$GAP_SKILLS_PATH` → project `[tool.gap]` → user config → sibling `open-"
+"robot-skills` checkout); when nothing resolves, execution proceeds "
+"without a skill registry."
+msgstr ""
+
+#: ../../source/running/execution.md:247
+msgid ""
+"Unlike the CLI, `gap.execute()` does **not** invent a timestamped "
+"directory: with `trace_dir=None` the trace goes to `$GAP_TRACE_DIR` or "
+"the workflow directory itself (for dict/builder graphs, that is the temp "
+"dir). Pass `trace_dir=` when you want the CLI-style layout."
+msgstr ""
+
+#: ../../source/running/execution.md:252
+msgid "ExecutionResult"
+msgstr ""
+
+#: ../../source/running/execution.md:254
+msgid ""
+"`gap.execute()` **never raises on workflow failure** — exceptions are "
+"caught and returned in the result:"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Field"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Type"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`success`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`bool`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "True iff no exception and the run reached a `success` end node"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`exit_status`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`str | None`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`\"success\"`, `\"failure\"`, or `None` when no end node was reached"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`outputs`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`dict`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+#, python-brace-format
+msgid "`{subgraph_name: bound outputs}`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`trace_path`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`Path | None`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Directory the trace was written to"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`checkpoint_results`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`list`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`CheckpointResult` per evaluated checkpoint"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`error`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`Exception | None`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "The exception when the workflow crashed"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`duration_s`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "`float`"
+msgstr ""
+
+#: ../../source/running/execution.md:104
+msgid "Wall-clock execution time"
+msgstr ""
+
+#: ../../source/running/execution.md:267
+msgid ""
+"With `checkpoints=\"raise\"`, a failed `validate=True` checkpoint raises "
+"`VerificationFailed` *inside* the run — it aborts the workflow and lands "
+"in `result.error` like any other failure. Safety guards are the one "
+"exception to \"never raises\": `GuardLimitExceeded` inherits from "
+"`BaseException` and propagates out of `gap.execute()` so nothing can "
+"swallow it."
+msgstr ""
+
+#: ../../source/running/execution.md:273
+msgid ""
+"See the [executor reference](../reference/executor.md) for what happens "
+"between START and END."
+msgstr ""
+
+#: ../../source/running/execution.md:276
+msgid "Next steps"
+msgstr ""
+
+#: ../../source/running/execution.md:278
+msgid ""
+"[Simulators and Environments](environments.md) — suites, seeds, cameras, "
+"video"
+msgstr ""
+
+#: ../../source/running/execution.md:279
+msgid "[Traces and the Trial Browser](traces.md) — what lands in the trace dir"
+msgstr ""
+
+#: ../../source/running/execution.md:280
+msgid ""
+"[Checkpoints and Verification](checkpoints.md) — writing postcondition "
+"sidecars"
+msgstr ""
+
+#: ../../source/running/execution.md:281
+msgid ""
+"[Build a graph in Python](../authoring/builder.md) — author what you just"
+" ran"
+msgstr ""
+

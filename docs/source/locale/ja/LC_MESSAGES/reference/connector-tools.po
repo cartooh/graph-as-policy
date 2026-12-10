@@ -1,0 +1,594 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, the graph-as-policy authors
+# This file is distributed under the same license as the graph-as-policy
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: graph-as-policy 0.1.0.dev0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/reference/connector-tools.md:1
+msgid "Connector Tools"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:3
+msgid ""
+"Every connector ships a small, fixed set of embodiment tools: thirteen "
+"`robot.*` tools registered by the connector base class, plus six `sim.*` "
+"tools added by simulation connectors. These are the engine's entire "
+"built-in tool surface — everything else (perception, geometry, motion "
+"planning) comes from skill bundles, documented in the [Tool "
+"catalog](../skills/tool-catalog.md)."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:10
+msgid "Graphs reach these tools two ways:"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:12
+msgid ""
+"a `type: \"tool\"` node in `workflow.json`, e.g. `\"tool\": "
+"\"robot.go_to_pose\"`;"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:13
+msgid "`ctx.tool(\"robot.go_to_pose\", pose=..., ...)` from inside a script node."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:15
+msgid ""
+"Both go through the same flat dispatch surface, so the names below are "
+"exactly what you write in either place. The registry is built once per "
+"connector ([`gap/connector/core.py`](gh-engine:gap/connector/core.py)); "
+"bundle `@tool` registrations are drained into it by `gap.execute(..., "
+"skills=...)`."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:21
+msgid "Conventions"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:23
+#, python-brace-format
+msgid ""
+"**Poses** are `Se3Pose` dicts: `{\"position\": {\"x\", \"y\", \"z\"}, "
+"\"rotation\": {\"w\", \"x\", \"y\", \"z\"}}` — quaternions are **wxyz "
+"scalar-first** everywhere in GaP."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:26
+msgid "**Gripper fraction** is `0.0` = fully closed, `1.0` = fully open."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:27
+#, python-brace-format
+msgid ""
+"**Joint configs** are `{\"positions\": [...]}` dicts (a bare list is also"
+" accepted); a **trajectory** is `{\"waypoints\": [joint_config, ...]}`."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:29
+msgid ""
+"Failures raise `ToolError(tool, detail)` — a `PipelineError` subclass "
+"that workflow `on_error` exits can catch."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:32
+msgid "Guard tags"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:34
+msgid ""
+"Each tool carries zero or one guard tag. Tags feed the call-count guards "
+"in `gap.tools.guards`: when a cap is configured — via the "
+"`GAP_MAX_SIM_STEPS` / `GAP_MAX_PLANNING_CALLS` / "
+"`GAP_MAX_PERCEPTION_CALLS` environment variables or per-workflow "
+"`guards.set_limits()` — every dispatch of a tagged tool increments a "
+"process-wide counter against it (uncapped categories skip the counter "
+"entirely). Exceeding a cap raises `GuardLimitExceeded`, which "
+"deliberately extends `BaseException` so a runaway loop cannot swallow it "
+"with `except Exception`. See [Environment variables](environment-"
+"variables.md#safety-guards) and [Executor semantics](executor.md)."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "Tag"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "Cap variable"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "Tools"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "*(none)*"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "—"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid ""
+"the five `robot.get_*` getters, `sim.reset`, `sim.check_success`, "
+"`sim.enable_video`, `sim.save_video`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`sim_step`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`GAP_MAX_SIM_STEPS`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "all seven `robot.*` motion tools, `sim.step`, `sim.apply_policy_action`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`planning`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`GAP_MAX_PLANNING_CALLS`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.solve_ik`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:52
+msgid ""
+"No connector tool carries the `perception` tag — that one is used by "
+"perception bundles (see the [Tool catalog](../skills/tool-catalog.md))."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:55
+msgid "robot.* — observation getters"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:57
+msgid "Untagged, read-only, available on every connector (sim and real)."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "Tool"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "Parameters"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "Returns"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.get_observation`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid ""
+"`Observation`: `{\"cameras\": [CameraFrame, ...], \"arms\": [ArmState, "
+"...]}`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.get_camera_pose`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`camera_name: str`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid ""
+"`{\"pose\": Se3Pose}` (camera-to-world); `ToolError` if the camera is "
+"unknown"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.get_ee_pose`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`arm_id: int = 0`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid "`{\"pose\": Se3Pose}` — end-effector in world frame"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.get_gripper`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid "`{\"position\": float}` — open fraction, 0 closed → 1 open"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.get_gripper_pose`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid "`{\"pose\": Se3Pose}` — same pose as `robot.get_ee_pose`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:67
+msgid "robot.* — motion (tag: `sim_step`)"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.go_to_pose`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid ""
+"`pose: Se3Pose`, `tolerance: float = 0.0`, `max_steps: int = 0`, "
+"`tcp_offset = None`, `arm_id: int = 0`, `z_approach: float = 0.0`, "
+"`nonblocking: bool = False`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`None`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.go_to_pose_cartesian`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`pose: Se3Pose`, `arm_id: int = 0`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.move_to_joints`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`joint_config`, `tolerance: float = 0.0`, `max_steps: int = 0`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.execute_trajectory`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid ""
+"`trajectory: Trajectory`, `subsample: int = 0`, `tolerance: float = 0.0`,"
+" `max_steps_per_waypoint: int = 0`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.go_home`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.open_gripper`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`settle_steps: int = 40`, `arm_id: int = 0`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid "`{\"position\": float}` — measured fraction after settling"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.close_gripper`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`settle_steps: int = 60`, `arm_id: int = 0`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid "`{\"position\": float}`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:79
+msgid ""
+"Behavioral details, verified against [`gap/connector/core.py`](gh-"
+"engine:gap/connector/core.py):"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:82
+#, python-brace-format
+msgid ""
+"**`robot.go_to_pose`** solves IK for the world-frame pose, then runs a "
+"blocking joint move. Zero-valued parameters take embodiment defaults: "
+"`tolerance <= 0` → 0.01 rad (7-DOF Panda) or 0.03 rad (6-DOF arms); "
+"`max_steps <= 0` → 120 (Panda) or 300 (6-DOF). `tcp_offset=None` defaults"
+" to `{\"x\": 0, \"y\": 0, \"z\": -0.1}` (meters, EE frame). `z_approach >"
+" 0` first moves to a point that far above the target. `nonblocking=True` "
+"forces `max_steps=0`, publishing the command once and returning "
+"immediately — each new call supersedes the last. IK failure raises "
+"`ToolError`."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:91
+msgid ""
+"**`robot.go_to_pose_cartesian`** plans a straight Cartesian line from the"
+" current EE pose and executes it. The target must already be in the **IK "
+"link frame** (`panda_hand` for Franka, `link_6` for 6-DOF arms). Raises "
+"`ToolError` when the linear plan fails."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:95
+msgid ""
+"**`robot.move_to_joints`** blocks until convergence; `tolerance <= 0` → "
+"0.01 rad, `max_steps <= 0` → 120. Empty `joint_config` raises "
+"`ToolError`."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:98
+msgid ""
+"**`robot.execute_trajectory`** runs waypoints with defaults `subsample` →"
+" 1, `tolerance` → 0.01, `max_steps_per_waypoint` → 120. It forces the env"
+" into `closed_loop` joint-motion mode for the duration (qpos-teleporting "
+"per waypoint would bypass contact integration and break descents into "
+"objects). On envs with a streaming joint interface, `subsample` is "
+"ignored — the dense interpolation *is* the control sequence."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:105
+msgid ""
+"**`robot.go_home`** moves every arm to the `EnvConfig.home_joints` "
+"configuration (Franka default when unset). **On real hardware it is a no-"
+"op**: when `config.is_real` is true the call logs a warning and returns "
+"without moving, to avoid blind multi-joint sweeps into the workspace."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:110
+msgid ""
+"**`robot.open_gripper` / `robot.close_gripper`** set the gripper fraction"
+" and run a physics settle loop (`settle_steps <= 0` falls back to the "
+"40/60-step defaults), then return the measured fraction."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:114
+msgid "robot.* — planning (tag: `planning`)"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`pose: Se3Pose`, `tcp_offset = None`, `arm_id: int = 0`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid ""
+"`{\"joint_config\": {\"positions\": [...]}, \"success\": True}`; "
+"`ToolError(\"Target pose is unreachable\")` on failure"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:120
+msgid ""
+"IK runs in-process via the pyroki backend, seeded from the current joint "
+"positions. The first solve per robot JIT-compiles (a few seconds); "
+"subsequent solves take milliseconds."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:124
+msgid "sim.* — simulation control"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:126
+msgid ""
+"Registered only by `SimConnector` ([`gap/connector/sim.py`](gh-"
+"engine:gap/connector/sim.py)). **Real connectors never get `sim.*` "
+"tools** — the base-class registration hook is a no-op, so a graph that "
+"calls `sim.check_success` simply has no such tool on hardware (validation"
+" flags it as a warning before the run)."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`sim.reset`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`seed: int = 0`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid "`{\"observation\": Observation}`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`sim.step`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`gripper_fraction: float = -1.0`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid "`{\"observation\", \"reward\", \"terminated\", \"truncated\"}`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`sim.check_success`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid "`{\"task_completed\": bool, \"reward\": float}`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`sim.apply_policy_action`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`action: list[float]`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`sim.enable_video`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`enabled: bool = True`, `clear: bool = True`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`sim.save_video`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`output_path: str`, `fps: int = 20`, `clear: bool = False`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+#, python-brace-format
+msgid "`{\"success\": bool, \"file_path\": str, \"num_frames\": int}`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:141
+msgid ""
+"**`sim.reset`** — `seed=0` means *unseeded*; any other value seeds the "
+"episode's initial state."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:143
+msgid ""
+"**`sim.step`** advances one control step holding the current pose; "
+"`gripper_fraction >= 0` sets the gripper first (negative leaves it)."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:145
+msgid ""
+"**`sim.apply_policy_action`** forwards one low-level action verbatim to "
+"the env's passthrough controller. Only envs exposing "
+"`apply_policy_action` support it — currently `FrankaLiberoEnv`, whose "
+"action space is the 7-dim OSC_POSE layout `[Δx, Δy, Δz, Δrx, Δry, Δrz, "
+"gripper]` used by pi05-libero (positive gripper = close). Other envs "
+"raise `ToolError`. This is the hand-off point for learned policies — see "
+"[Policies](../benchmarks/policies.md)."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:152
+msgid ""
+"**`sim.save_video`** encodes the buffered frames with libx264 and also "
+"writes per-camera extras as `<stem>_<cam>.mp4` next to the main file. An "
+"empty buffer returns `success: True` with `num_frames: 0`; encoding "
+"errors return `success: False` rather than raising."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:157
+msgid "Availability by backend"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "Backend"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.*` getters (5)"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`robot.*` motion (7)"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`sim.*` (6)"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`gap.connector.sim(\"libero\", ...)`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "yes"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`gap.connector.real(\"franka\")`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "yes (`robot.go_home` is a no-op)"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "**no**"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md
+msgid "`gap.connector.real(\"ur_zed\")`"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:165
+msgid ""
+"The UR+ZED connector is perception-only: it registers exactly the five "
+"observation getters, so accidental motion is structurally impossible — "
+"there is no motion tool to call ([`gap/connector/real.py`](gh-"
+"engine:gap/connector/real.py)). See [Connectors](../real-"
+"robots/connectors.md) for backend setup and [Safety](../real-"
+"robots/safety.md) for the full real-robot gating story."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:173
+msgid ""
+"Real connectors also report `Capabilities(reset=False, "
+"success_check=False, video=False, world_state=False)` even though the env"
+" classes expose shims for interface parity. Harness code must branch on "
+"`connector.capabilities`, not on whether a method exists."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:179
+msgid "Related pages"
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:181
+msgid ""
+"[Tool catalog](../skills/tool-catalog.md) — bundle-provided tools "
+"(`sam3.*`, `geometry.*`, `curobo.*`, ...)."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:183
+msgid ""
+"[Workflow schema](workflow-schema.md) — how `type: \"tool\"` nodes bind "
+"inputs and outputs."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:185
+msgid ""
+"[Executor semantics](executor.md) — dispatch, guards, and tracing of "
+"`ctx.tool` calls."
+msgstr ""
+
+#: ../../source/reference/connector-tools.md:187
+msgid ""
+"[Environments](../running/environments.md) — the env registry behind each"
+" connector."
+msgstr ""
+
