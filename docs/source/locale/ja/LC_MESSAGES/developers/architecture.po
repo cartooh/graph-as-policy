@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/developers/architecture.md:1
 msgid "Architecture"
-msgstr ""
+msgstr "アーキテクチャ"
 
 #: ../../source/developers/architecture.md:3
 msgid ""
@@ -34,16 +34,23 @@ msgid ""
 "vocabulary (graph, node, tool, skill, connector, checkpoint, trace) start"
 " with [Concepts](../getting-started/concepts.md)."
 msgstr ""
+"GaP "
+"がどのように構成されているか、そしてなぜそうなっているかを説明します。エンジンの背後にある原則、モジュールの全体図、コントリビューターからよく質問される設計上の判断、v1"
+" "
+"リリースを定義した受け入れゲート、そしてプロジェクトのパッケージングを扱います。このページは、リリース設計ドキュメント（[docs/design.md"
+"](gh-"
+"engine:docs/design.md)）を一般向けに書き直したものです。ユーザー向けの用語（グラフ、ノード、ツール、スキル、コネクター、チェックポイント、トレース）については、まず[コンセプト"
+"](../getting-started/concepts.md)を読んでください。"
 
 #: ../../source/developers/architecture.md:11
 msgid "Principles"
-msgstr ""
+msgstr "原則"
 
 #: ../../source/developers/architecture.md:13
 msgid ""
 "GaP is a port of a working research codebase, restructured around five "
 "explicit principles:"
-msgstr ""
+msgstr "GaP は、実際に動いていた研究用コードベースを移植し、5 つの明確な原則に沿って再構成したものです："
 
 #: ../../source/developers/architecture.md:16
 msgid ""
@@ -51,6 +58,8 @@ msgid ""
 "Python, and an LLM API key. The quickstart needs zero self-hosted servers"
 " and zero extra terminals."
 msgstr ""
+"**Python ライブラリと同じくらい簡単に使える。** `pip install`、4 行の Python、そして LLM の API "
+"キーだけです。クイックスタートには、自前でホストするサーバーも追加のターミナルも一切不要です。"
 
 #: ../../source/developers/architecture.md:19
 msgid ""
@@ -58,6 +67,8 @@ msgid ""
 "run in one Python process. Ray is an opt-in extra for scale-out "
 "benchmarking — never a prerequisite."
 msgstr ""
+"**デフォルトはインプロセス。** シミュレーター、ビジョンモデル、IK はすべて 1 つの Python プロセス内で動きます。Ray "
+"はベンチマークをスケールアウトするためのオプトインの extra であり、前提条件になることはありません。"
 
 #: ../../source/developers/architecture.md:22
 msgid ""
@@ -65,6 +76,8 @@ msgid ""
 "Typed dicts + numpy arrays are the data contract. The only wire protocol "
 "left in the system is the msgpack bridge to real robots."
 msgstr ""
+"**プレーンな Python、proto なし。** gRPC と protobuf はすべて削除しました。型付きの dict と numpy "
+"配列がデータ契約です。システムに残っている唯一のワイヤープロトコルは、実機ロボットとの msgpack ブリッジです。"
 
 #: ../../source/developers/architecture.md:25
 msgid ""
@@ -74,6 +87,10 @@ msgid ""
 "by filesystem path, not by pip entry points — see [Skill "
 "registries](../skills/registries.md)."
 msgstr ""
+"**2 つのリポジトリ。** エンジン（[graph-as-policy](gh-engine:.)）と、コントリビュート可能なスキルライブラリ"
+"（[open-robot-skills](gh-skills:.)、Anthropic の Agent Skills "
+"形式）は別々のリポジトリです。スキルは pip "
+"のエントリーポイントではなく、ファイルシステムのパスで検出されます。[スキルレジストリ](../skills/registries.md)を参照してください。"
 
 #: ../../source/developers/architecture.md:30
 msgid ""
@@ -82,32 +99,41 @@ msgid ""
 "system where a function call suffices, and no pluggable backend where one"
 " implementation is enough (the connector's IK is a deliberate example)."
 msgstr ""
+"**必要最小限の抽象化。** "
+"動いているコードは、憶測に基づくインターフェースに合わせて書き直すのではなく、継ぎ目の部分だけを変更して移植しました。関数呼び出しで足りるところにプラグインシステムはなく、実装が"
+" 1 つで十分なところに差し替え可能なバックエンドはありません（コネクターの IK は意図的な例です）。"
 
 #: ../../source/developers/architecture.md:35
 msgid "The two repos"
-msgstr ""
+msgstr "2 つのリポジトリ"
 
 #: ../../source/developers/architecture.md:62
 msgid "Three flows cross this boundary:"
-msgstr ""
+msgstr "この境界をまたぐフローは 3 つあります："
 
 #: ../../source/developers/architecture.md:64
 msgid ""
 "**execute** — graph + connector + skills → `ExecutionResult` + trace "
 "([Executing graphs](../running/execution.md))"
 msgstr ""
+"**execute** — グラフ + コネクター + スキル → `ExecutionResult` + "
+"トレース（[グラフの実行](../running/execution.md)）"
 
 #: ../../source/developers/architecture.md:66
 msgid ""
 "**generate** — instruction + skill catalog → validated workflow directory"
 " ([Generating graphs](../authoring/generation.md))"
 msgstr ""
+"**generate** — 指示文 + スキルカタログ → "
+"検証済みのワークフローディレクトリ（[グラフの生成](../authoring/generation.md)）"
 
 #: ../../source/developers/architecture.md:68
 msgid ""
 "**benchmark** — config → grid of generate/execute cells → summary + "
 "videos ([Benchmarking](../benchmarks/benchmarking.md))"
 msgstr ""
+"**benchmark** — 設定 → generate/execute のセルからなるグリッド → サマリー + "
+"動画（[ベンチマーク](../benchmarks/benchmarking.md)）"
 
 #: ../../source/developers/architecture.md:71
 msgid ""
@@ -116,10 +142,12 @@ msgid ""
 "`gap.skills`, `gap.testing`); the engine never imports the skills repo — "
 "it discovers bundle directories on disk and loads them."
 msgstr ""
+"依存関係は一方向です。open-robot-skills のバンドルは、GaP "
+"の安定した作成用インターフェース（`gap.NodeContext`、`gap.types`、`gap.errors`、`gap.skills`、`gap.testing`）をインポートします。エンジンがスキルのリポジトリをインポートすることはなく、ディスク上のバンドルディレクトリを検出して読み込みます。"
 
 #: ../../source/developers/architecture.md:76
 msgid "Module map"
-msgstr ""
+msgstr "モジュールマップ"
 
 #: ../../source/developers/architecture.md:78
 msgid ""
@@ -134,6 +162,14 @@ msgid ""
 "worker pool). See [Generating graphs](../authoring/generation.md) and "
 "[LLM providers](../authoring/llm-providers.md)."
 msgstr ""
+"**[gap/agent/](gh-engine:gap/agent)** — LLM "
+"による生成パイプラインです。コーディネーターエージェントがサブグラフのトポロジーを決め、サブグラフごとのエージェントがステートマシンとインラインスクリプトを書き、チェックポイントエージェントが事後条件の述語を作成し、スクリプト修正ループ（最大"
+" 2 回）が検証エラーを修復します。`llm.py` は生成用のプロバイダー層（デフォルトは `openrouter`、ほかに "
+"`vertex`）です。実行時の `vlm` "
+"ツールバンドルは、同等のプロバイダー設定（`GAP_VLM_*`）を独自に持っています。`launcher.py` と `parallel.py`"
+" は generate/execute "
+"の試行を実行します（ベンチマークのマルチプロセスワーカープールを含みます）。[グラフの生成](../authoring/generation.md)と"
+" [LLM プロバイダー](../authoring/llm-providers.md)を参照してください。"
 
 #: ../../source/developers/architecture.md:88
 msgid ""
@@ -146,6 +182,11 @@ msgid ""
 "`World`/`Body`/`Robot` predicate vocabulary behind checkpoints). See the "
 "[executor reference](../reference/executor.md)."
 msgstr ""
+"**[gap/runtime/](gh-engine:gap/runtime)** — 実行エンジンです。`workflow.py`（厳密な v3"
+" "
+"スキーマのパース）、`validate.py`（構造と型のルール）、`executor.py`（スーパーステップのスケジューラー）、`context.py`（`NodeContext`。スキルから見えるインターフェースのすべて）、`tracing.py`、`observation_stream.py`、ポリシーループ（`policy.py`、`policy_manager.py`、`policy_presets.py`）、そして"
+" `verify/`（チェックポイントを支える `World`/`Body`/`Robot` "
+"の述語語彙）で構成されます。[エグゼキューターのリファレンス](../reference/executor.md)を参照してください。"
 
 #: ../../source/developers/architecture.md:96
 msgid ""
@@ -154,6 +195,10 @@ msgid ""
 "dispatch, and `guards.py` (tag-based call-count limits). "
 "`ray_executor.py` holds the opt-in `@ray.remote` wrappers."
 msgstr ""
+"**[gap/tools/](gh-engine:gap/tools)** — `ToolRegistry` です。`@tool` "
+"デコレーター、型ヒントからのスキーマ抽出、名前衝突の拒否、ディスパッチ、そして "
+"`guards.py`（タグに基づく呼び出し回数の上限）を含みます。`ray_executor.py` にはオプトインの "
+"`@ray.remote` ラッパーがあります。"
 
 #: ../../source/developers/architecture.md:100
 msgid ""
@@ -163,6 +208,10 @@ msgid ""
 "(`rr_launcher.py`), the HDF5 data collector (`collector.py`), and the "
 "world-snapshot adapter checkpoints evaluate against."
 msgstr ""
+"**[gap/connector/](gh-engine:gap/connector)** — 身体（エンボディメント）の層です。`sim()` "
+"/ `real()` ファクトリー、`Connector` 基底クラス、インプロセスの pyroki "
+"IK（`ik.py`）、robots_realtime のセッションランチャー（`rr_launcher.py`）、HDF5 "
+"データコレクター（`collector.py`）、そしてチェックポイントの評価対象となるワールドのスナップショットのアダプターを含みます。"
 
 #: ../../source/developers/architecture.md:105
 msgid ""
@@ -171,6 +220,11 @@ msgid ""
 "UR+ZED env, and the msgpack bridge real robots speak. Factories are "
 "dotted paths, so importing the registry never pulls in mujoco or pyzed."
 msgstr ""
+"**[gap/envs/](gh-engine:gap/envs)** — "
+"遅延レジストリの背後にある具体的な環境です。LIBERO（および摂動を加えたバリアント）、実機の Franka 環境、UR+ZED "
+"環境、そして実機ロボットが通信に使う msgpack "
+"ブリッジがあります。ファクトリーはドット区切りのパスで指定されるため、レジストリをインポートしても mujoco や pyzed "
+"が読み込まれることはありません。"
 
 #: ../../source/developers/architecture.md:109
 msgid ""
@@ -179,6 +233,10 @@ msgid ""
 "seeds`), per-cell launch, report math, and the `--gate` / `--resume` "
 "machinery. See [Benchmarking](../benchmarks/benchmarking.md)."
 msgstr ""
+"**[gap/benchmark/](gh-engine:gap/benchmark)** — "
+"グリッド実行のハーネスです。設定とファミリーの展開（`modes × families × variations × task_ids × "
+"seeds`）、セルごとの起動、レポートの集計、そして `--gate` / `--resume` "
+"の仕組みを含みます。[ベンチマーク](../benchmarks/benchmarking.md)を参照してください。"
 
 #: ../../source/developers/architecture.md:113
 msgid ""
@@ -187,6 +245,9 @@ msgid ""
 "`render.py` (graph → PDF/PNG). The pre-built frontend ships in the wheel "
 "(see [Packaging](#packaging))."
 msgstr ""
+"**[gap/viz/](gh-engine:gap/viz)** — FastAPI + React による試行ブラウザー（`gap "
+"viz`）、スイムレーングラフのビルダー、3D リプレイ（viser）、そして `render.py`（グラフ → "
+"PDF/PNG）です。ビルド済みのフロントエンドは wheel に同梱されます（[パッケージング](#packaging)を参照）。"
 
 #: ../../source/developers/architecture.md:117
 msgid ""
@@ -195,6 +256,10 @@ msgid ""
 "install without importing heavy dependencies. See the [CLI "
 "reference](../reference/cli.md)."
 msgstr ""
+"**[gap/cli/](gh-engine:gap/cli)** — サブコマンドごとに 1 "
+"モジュールで、遅延インポートによるディスパッチを行います。そのため `gap --help` や `gap skills list` "
+"は、重い依存関係をインポートせずに最小構成のインストールでも動作します。[CLI "
+"リファレンス](../reference/cli.md)を参照してください。"
 
 #: ../../source/developers/architecture.md:121
 msgid ""
@@ -203,6 +268,10 @@ msgid ""
 "pipeline produces, through the same validation. See [The builder "
 "API](../authoring/builder.md)."
 msgstr ""
+"**[gap/builder/](gh-engine:gap/builder)** — Python の作成用 "
+"API（`Workflow`/`Subgraph`）です。LLM "
+"パイプラインが生成するものとまったく同じディスク上の成果物を、同じ検証を通して出力します。[ビルダー "
+"API](../authoring/builder.md) を参照してください。"
 
 #: ../../source/developers/architecture.md:125
 msgid ""
@@ -211,6 +280,9 @@ msgid ""
 "stateful bundles, prompt loading, and the capability probes behind `gap "
 "check`."
 msgstr ""
+"**[gap/skills/](gh-engine:gap/skills)** — レジストリの解決と優先順位、SKILL.md "
+"のフロントマターのパース、状態を持つバンドル用の `Skill` 基底クラス、プロンプトの読み込み、そして `gap check` "
+"を支える機能プローブです。"
 
 #: ../../source/developers/architecture.md:129
 msgid ""
@@ -219,6 +291,9 @@ msgid ""
 " `ToolCallRecord`, `make_test_observation`, `assert_graph_valid`. See "
 "[Testing bundles](../skills/testing-bundles.md)."
 msgstr ""
+"**[gap/testing/](gh-engine:gap/testing)** — "
+"公開テストフィクスチャーです。バンドルの作者とエンジンのコントリビューターの両方に向けてエクスポートされています：`FakeContext`、`ToolCallRecord`、`make_test_observation`、`assert_graph_valid`。[バンドルのテスト](../skills"
+"/testing-bundles.md)を参照してください。"
 
 #: ../../source/developers/architecture.md:134
 msgid ""
@@ -226,14 +301,17 @@ msgid ""
 "vocabulary), `schema.py` (the type-name registry), and `errors.py` (the "
 "`PipelineError` hierarchy)."
 msgstr ""
+"パッケージの残りは、トップレベルの 3 "
+"つのモジュールです：`types.py`（データ語彙）、`schema.py`（型名のレジストリ）、`errors.py`（`PipelineError`"
+" の階層）。"
 
 #: ../../source/developers/architecture.md:138
 msgid "Key design decisions"
-msgstr ""
+msgstr "主要な設計上の判断"
 
 #: ../../source/developers/architecture.md:140
 msgid "A data vocabulary instead of protos"
-msgstr ""
+msgstr "proto の代わりにデータ語彙"
 
 #: ../../source/developers/architecture.md:142
 msgid ""
@@ -246,18 +324,25 @@ msgid ""
 "simulator buffers happen once, inside the env classes. Two conventions "
 "are load-bearing:"
 msgstr ""
+"[gap/types.py](gh-engine:gap/types.py) は、従来の protobuf メッセージ定義を numpy 中心の "
+"TypedDict に置き換えます：`Se3Pose`、`OrientedBoundingBox`、`CameraFrame`（rgb は "
+"`u8[H,W,3]`、depth はメートル単位の `f32[H,W]`、内部パラメーターは "
+"`f64[3,3]`）、`Mask`、`PointCloud`、`JointState`、`Trajectory`、`ArmState`、`Observation`、`WorldConfig`、`GraspCandidates`。プロセス内でバイト列にパックされるものはなく、シミュレーターのバッファーからの変換は環境クラスの内部で一度だけ行われます。次の"
+" 2 つの規約は、全体がこれに依存している重要なものです："
 
 #: ../../source/developers/architecture.md:150
 msgid ""
 "**Quaternions are wxyz, scalar-first.** LIBERO's xyzw is converted at the"
 " env boundary, nowhere else."
-msgstr ""
+msgstr "**クォータニオンは wxyz（スカラーが先頭）です。** LIBERO の xyzw は環境の境界で変換され、それ以外の場所では変換されません。"
 
 #: ../../source/developers/architecture.md:152
 msgid ""
 "**`ArmState.proprio_state` is policy-training-exact** — its layout "
 "matches what learned policies were trained on and is never transformed."
 msgstr ""
+"**`ArmState.proprio_state` はポリシーの学習時と厳密に一致します** — "
+"そのレイアウトは学習済みポリシーが学習に使ったものと同じで、変換されることはありません。"
 
 #: ../../source/developers/architecture.md:155
 msgid ""
@@ -265,10 +350,13 @@ msgid ""
 "by subgraph `inputs:`/`outputs:` declarations to these definitions; the "
 "validator and the viz frontend consult it instead of proto descriptors."
 msgstr ""
+"[gap/schema.py](gh-engine:gap/schema.py) は、サブグラフの `inputs:`/`outputs:` "
+"宣言で使われる型名の文字列を、これらの定義に対応付けます。バリデーターと viz のフロントエンドは、proto "
+"のディスクリプターの代わりにこれを参照します。"
 
 #: ../../source/developers/architecture.md:159
 msgid "One dispatch surface for tools"
-msgstr ""
+msgstr "ツールのディスパッチ経路は 1 つ"
 
 #: ../../source/developers/architecture.md:161
 msgid ""
@@ -281,6 +369,12 @@ msgid ""
 "`<model>.<func>` (e.g. `curobo.plan_to_pose`, `sam3.segment_text`) for "
 "tool bundles; the loader rejects collisions."
 msgstr ""
+"グラフから到達できる呼び出し可能なものはすべて `ToolRegistry` に登録され、名前でディスパッチされます。スクリプトからは "
+"`ctx.tool(name, **kwargs)`、グラフ内では `type: tool` ノードを使います。`@tool` "
+"デコレーターは型ヒントから型付きスキーマを抽出します。同じスキーマが検証と LLM "
+"向けのツールカタログの両方に使われるため、モデルにはバリデーターが強制する内容がそのまま見えます。名前には名前空間があります。`robot.*`/`sim.*`"
+" "
+"はコネクター用に予約されており、`<model>.<func>`（例：`curobo.plan_to_pose`、`sam3.segment_text`）はツールバンドル用です。ローダーは名前の衝突を拒否します。"
 
 #: ../../source/developers/architecture.md:170
 msgid ""
@@ -293,10 +387,16 @@ msgid ""
 "(`PerceptionFailed`, `PlanningFailed`, `GraspFailed`, …), which the "
 "executor wraps and routes through subgraph `on_error` edges."
 msgstr ""
+"安全ガードは、この唯一のディスパッチ箇所にフックします。ツールはタグ（`perception`、`planning`、`sim_step`）を持ち、タグごとの呼び出し回数の上限（タスク設定の"
+" `safety_limits` または環境変数 `GAP_MAX_*` "
+"で指定）が呼び出しのたびに減っていきます。`GuardLimitExceeded` は意図的に `BaseException` "
+"のサブクラスにしてあるため、スキルの `except Exception` で握りつぶすことはできません。通常の失敗は "
+"`PipelineError` のサブクラス（`PerceptionFailed`、`PlanningFailed`、`GraspFailed` "
+"など）であり、エグゼキューターがラップしてサブグラフの `on_error` エッジへルーティングします。"
 
 #: ../../source/developers/architecture.md:179
 msgid "The connector is the embodiment"
-msgstr ""
+msgstr "コネクターが身体（エンボディメント）である"
 
 #: ../../source/developers/architecture.md:181
 msgid ""
@@ -312,10 +412,18 @@ msgid ""
 "`robot.execute_trajectory`. All motion tools take `arm_id=0`, leaving the"
 " door open for multi-arm support post-v1."
 msgstr ""
+"グラフが MuJoCo やロボットドライバーと直接やり取りすることはありません。[コネクター](../real-"
+"robots/connectors.md)が環境（シミュレーター）またはロボットとの接続（実機）を所有し、身体（エンボディメント）のインターフェースとなる"
+" `robot.*`/`sim.*` ツールを登録します。身体が LIBERO でも物理的な Franka "
+"でも、ツール名は同じです（[コネクターツールのリファレンス](../reference/connector-"
+"tools.md)を参照）。逆運動学はコネクターに組み込まれており（pyroki、CPU 上の "
+"JAX、常にインプロセス）、意図的に差し替え不可にしています。動作 *計画* は別の関心事です。`curobo` "
+"ツールバンドルが衝突を考慮した軌道を生成し、スキルがそれを `robot.execute_trajectory` "
+"で実行します。動作系のツールはすべて `arm_id=0` を受け取り、v1 以降の複数アーム対応への余地を残しています。"
 
 #: ../../source/developers/architecture.md:193
 msgid "Super-step execution"
-msgstr ""
+msgstr "スーパーステップ実行"
 
 #: ../../source/developers/architecture.md:195
 msgid ""
@@ -330,10 +438,16 @@ msgid ""
 "specified in the [executor reference](../reference/executor.md) and the "
 "[workflow schema](../reference/workflow-schema.md)."
 msgstr ""
+"エグゼキューターはフロンティアスケジューラーです。各スーパーステップでは、実行可能なノードをすべて並行して実行し、結果を集め、出口の値に基づいて条件付きエッジをルーティングし、フロンティアを進めます。サブグラフは、独自の入力バインディングと"
+" `on_error` ルーティングを伴って再帰的に実行されます。ストリーミングノードはスナップショットを公開し、下流のノードが `$ref` "
+"経由でそれを利用します。`Send` "
+"によるファンアウトは、ルーターノードから動的な並列ブランチを起動します。ノード訪問回数の上限が、暴走するサイクルを防ぎます。そして `end` "
+"ノードには、ベストエフォートのリカバリー用ツール呼び出し（グリッパーを開く、ホームに戻る）を持たせることができます。動作仕様は[エグゼキューターのリファレンス](../reference/executor.md)と[ワークフロースキーマ](../reference"
+"/workflow-schema.md)で規定されています。"
 
 #: ../../source/developers/architecture.md:206
 msgid "The trace is a stability guarantee"
-msgstr ""
+msgstr "トレースは安定性の保証である"
 
 #: ../../source/developers/architecture.md:208
 msgid ""
@@ -346,16 +460,22 @@ msgid ""
 "tooling depend on it, the deterministic tracing tests pin it, and changes"
 " to it require a migration note — see [Contributing](contributing.md)."
 msgstr ""
+"トレースはデフォルトで有効です。トレースはデバッグ用のフラグではなく、成果物そのものだからです。すべての実行は "
+"`workflow.json`、`dag_trace.json`、そしてノードごとの入出力と抽出された PNG/NPZ アセットを収めた "
+"`node_data/<id>/` "
+"を書き出します（[トレース](../running/traces.md)）。このディスク上のレイアウトは、プロジェクトが宣言している 2 "
+"つの安定性保証の 1 つです（もう 1 つはスキル作成用のインポートインターフェース）。`gap viz`、`gap trace-"
+"diff`、そしてユーザー自身のツールがこれに依存しており、決定的なトレーステストがこれを固定しています。変更する場合は移行ノートが必要です。[コントリビュート](contributing.md)を参照してください。"
 
 #: ../../source/developers/architecture.md:218
 msgid "Release gates"
-msgstr ""
+msgstr "リリースゲート"
 
 #: ../../source/developers/architecture.md:220
 msgid ""
 "v1 was defined by four acceptance gates, and the first remains the "
 "regression bar for every release:"
-msgstr ""
+msgstr "v1 は 4 つの受け入れゲートによって定義されました。1 つ目は、今もすべてのリリースにおけるリグレッションの基準です："
 
 #: ../../source/developers/architecture.md:223
 msgid ""
@@ -367,6 +487,12 @@ msgid ""
 "engine:examples/benchmark/grocery_acceptance.yaml); `gap benchmark "
 "--gate` exits non-zero below threshold."
 msgstr ""
+"**G1 — 食料品フルフィルメントゲート。** grocery-fulfillment スイートに対する `llm_generation` "
+"モードの `gap benchmark` が、設定の `gate_threshold` を上回る必要があります。このとき、CuRobo "
+"の動作計画と把持・搬送スキルをプロンプトに含めます。固定された設定は "
+"[examples/benchmark/grocery_acceptance.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance.yaml) です。`gap benchmark "
+"--gate` は、しきい値を下回ると非ゼロで終了します。"
 
 #: ../../source/developers/architecture.md:230
 msgid ""
@@ -375,6 +501,8 @@ msgid ""
 "to success — the *generated* code clears G1, not just hand-written "
 "graphs."
 msgstr ""
+"**G2 — 正しい生成。** grocery-fulfillment の指示文に対する `gap.agent.generate` "
+"が、同値性スイートに合格し、実行して成功するグラフを生成します。つまり、手書きのグラフだけでなく *生成された* コードが G1 を通過します。"
 
 #: ../../source/developers/architecture.md:234
 msgid ""
@@ -382,6 +510,9 @@ msgid ""
 "→ approach above the target → hand control to a learned policy) runs end "
 "to end — see [Steered policy](../examples/steered-policy.md)."
 msgstr ""
+"**G3 — ステアリング付きポリシーが動作する。** hover-then-handover のサンプル（認識 → 対象の上方へ接近 → "
+"学習済みポリシーに制御を引き渡す）が最初から最後まで動作します。[ステアリング付きポリシー](../examples/steered-"
+"policy.md)を参照してください。"
 
 #: ../../source/developers/architecture.md:237
 msgid ""
@@ -391,16 +522,22 @@ msgid ""
 "on first use (`HF_TOKEN` for the gated SAM3 weights). The floor is stated"
 " up front — no pretending it runs on a laptop CPU."
 msgstr ""
+"**G4 — クイックスタートはコマンド 1 つ。** 明示されたハードウェアの最低要件で動作します： **NVIDIA RTX 4090 × "
+"1（VRAM 24 GB 以上）+ Linux + EGL** 、LLM の API キー、隣り合わせにクローンした 2 "
+"つのリポジトリ、そして初回利用時に一度だけ行う数 GB のモデル重みのダウンロード（アクセス制限付きの SAM3 の重みには `HF_TOKEN`"
+" が必要）。最低要件は最初に明示しています。ノート PC の CPU で動くかのように装うことはしません。"
 
 #: ../../source/developers/architecture.md:243
 msgid "Packaging"
-msgstr ""
+msgstr "パッケージング"
 
 #: ../../source/developers/architecture.md:245
 msgid ""
 "**Distribution `graph-as-policy`, import `gap`**, console script `gap`, "
 "Python ≥ 3.10, MIT license."
 msgstr ""
+"**ディストリビューション名は `graph-as-policy`、インポート名は `gap`** 。コンソールスクリプトは "
+"`gap`、Python 3.10 以上、MIT ライセンスです。"
 
 #: ../../source/developers/architecture.md:247
 msgid ""
@@ -409,6 +546,9 @@ msgid ""
 "process IK, msgpack, imaging libraries. No grpcio, no protobuf, no torch "
 "in core."
 msgstr ""
+"**コアの依存関係は軽量です** — numpy/scipy、FastAPI/uvicorn、httpx（OpenRouter / OpenAI "
+"互換の LLM クライアント）、インプロセス IK 用の pyroki + JAX（CPU）、msgpack、画像処理ライブラリ。コアには "
+"grpcio も protobuf も torch もありません。"
 
 #: ../../source/developers/architecture.md:251
 msgid ""
@@ -419,6 +559,12 @@ msgid ""
 "repos. open-robot-skills mirrors this with one extra per bundle. See "
 "[Installation](../getting-started/installation.md)."
 msgstr ""
+"**extra** が重いスタックを切り分けます：`[libero]`（MuJoCo/robosuite/posvar LIBERO "
+"フォーク。受け入れの数値がこのバージョンで計測されたため、`mujoco==3.6.0` "
+"に厳密に固定されています）、`[ray]`、`[real]`、`[vertex]`、`[policy]`、加えて両方のリポジトリにまたがるメタ "
+"extra の `[quickstart]`、`[grocery]`、`[all]`。open-robot-skills も、バンドルごとに 1 "
+"つの extra という形でこれに対応しています。[インストール](../getting-"
+"started/installation.md)を参照してください。"
 
 #: ../../source/developers/architecture.md:257
 msgid ""
@@ -427,6 +573,9 @@ msgid ""
 "vendored submodules and the side-by-side open-robot-skills checkout. pip "
 "is supported with the submodules named explicitly."
 msgstr ""
+"**uv を優先。** コミットされた `uv.lock` は、計測結果を得たときの環境を厳密に固定します。`[tool.uv.sources]`"
+" は、同梱したサブモジュールと、隣り合わせに置いた open-robot-skills のチェックアウトを解決します。pip "
+"もサポートしており、その場合はサブモジュールを明示的に指定します。"
 
 #: ../../source/developers/architecture.md:261
 msgid ""
@@ -436,36 +585,44 @@ msgid ""
 "leaks no `frontend/src/` or `node_modules` — see "
 "[Contributing](contributing.md#what-ci-enforces)."
 msgstr ""
+"**viz のフロントエンドはビルド済みで同梱されます。** `gap/viz/frontend/dist/` "
+"はリポジトリにチェックインされ、パッケージデータとして wheel に含まれるため、pip ユーザーは Node なしで `gap viz` "
+"を使えます。CI は、wheel に `dist/` が含まれ、`frontend/src/` や `node_modules` "
+"が混入していないことを検証します。[コントリビュート](contributing.md#what-ci-enforces)を参照してください。"
 
 #: ../../source/developers/architecture.md:266
 msgid ""
 "**Pinned submodules** under `third_party/`: robots_realtime, the "
 "Variational-Automation-Benchmark fork, robosuite, and LIBERO-PRO."
 msgstr ""
+"`third_party/` 以下の **固定されたサブモジュール** ：robots_realtime、Variational-"
+"Automation-Benchmark のフォーク、robosuite、LIBERO-PRO。"
 
 #: ../../source/developers/architecture.md:269
 msgid "Where next"
-msgstr ""
+msgstr "次に読むページ"
 
 #: ../../source/developers/architecture.md:271
 msgid ""
 "[Contributing](contributing.md) — dev setup, test markers, what CI "
 "enforces"
-msgstr ""
+msgstr "[コントリビュート](contributing.md) — 開発環境のセットアップ、テストマーカー、CI が強制する内容"
 
 #: ../../source/developers/architecture.md:273
 msgid "[Roadmap](roadmap.md) — the v1 line and the named post-v1 cuts"
-msgstr ""
+msgstr "[ロードマップ](roadmap.md) — v1 の範囲と、v1 以降に回すと明示した項目"
 
 #: ../../source/developers/architecture.md:274
 msgid ""
 "[Workflow schema](../reference/workflow-schema.md) and [executor "
 "semantics](../reference/executor.md) — the normative specs"
 msgstr ""
+"[ワークフロースキーマ](../reference/workflow-"
+"schema.md)と[エグゼキューターの動作仕様](../reference/executor.md) — 正式な仕様"
 
 #: ../../source/developers/architecture.md:276
 msgid ""
 "[Authoring bundles](../skills/authoring-bundles.md) — extending the "
 "skills repo instead of the engine"
-msgstr ""
+msgstr "[バンドルの作成](../skills/authoring-bundles.md) — エンジンではなくスキルのリポジトリを拡張する"
 

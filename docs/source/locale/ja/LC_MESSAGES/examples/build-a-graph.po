@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/build-a-graph.md:1
 msgid "Build a Graph"
-msgstr ""
+msgstr "グラフを構築する"
 
 #: ../../source/examples/build-a-graph.md:3
 msgid ""
@@ -30,6 +30,9 @@ msgid ""
 "4 subgraphs, a ground-truth checkpoint, recovery actions, and an optional"
 " `--execute` that runs it on the LIBERO sim."
 msgstr ""
+"`gap.builder` を使って、完全なピックアンドプレースのワークフローを Python で作成します。4 "
+"つのサブグラフ、正解データによるチェックポイント、リカバリーアクションを備え、任意の `--execute` を付けると LIBERO "
+"のシミュレーターで実行します。"
 
 #: ../../source/examples/build-a-graph.md:8
 msgid ""
@@ -38,6 +41,9 @@ msgid ""
 "[LIBERO quickstart](libero-quickstart.md): `uv sync --extra quickstart`, "
 "a GPU, and a VLM credential."
 msgstr ""
+"要件 構築と検証はシミュレーターなしで実行できます（`uv sync`、約 1 分）。任意の `--execute` ステップの要件は "
+"[LIBERO クイックスタート](libero-quickstart.md) と同じで、`uv sync --extra "
+"quickstart`、GPU、VLM の認証情報が必要です。"
 
 #: ../../source/examples/build-a-graph.md:14
 msgid ""
@@ -49,118 +55,124 @@ msgid ""
 " as agent output, and runs with the same `gap run` / `gap.execute`. "
 "Source: [examples/build_a_graph](gh-engine:examples/build_a_graph)."
 msgstr ""
+"LLM による生成はグラフを作る方法の 1 "
+"つであり、唯一の方法ではありません。このサンプルでは、クイックスタートと同様の完全なピックアンドプレースを手書きで構築します。そして、**builder"
+" は `gap generate` と同じ成果物パイプラインです**。まったく同じワークフローディレクトリ（`workflow.json` + "
+"`scripts/` + `checkpoints/`）を出力し、エージェントの出力と同じパーサーと構造検証を通り、同じ `gap run` / "
+"`gap.execute` で実行できます。ソース：[examples/build_a_graph](gh-"
+"engine:examples/build_a_graph)。"
 
 #: ../../source/examples/build-a-graph.md:22
 msgid "Build it"
-msgstr ""
+msgstr "構築する"
 
 #: ../../source/examples/build-a-graph.md:28
 msgid "This prints the validation report and leaves a runnable artifact:"
-msgstr ""
+msgstr "これにより検証レポートが表示され、実行可能な成果物が残ります。"
 
 #: ../../source/examples/build-a-graph.md:43
 msgid "All flags:"
-msgstr ""
+msgstr "すべてのフラグ："
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "Flag"
-msgstr ""
+msgstr "フラグ"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`--out DIR`"
-msgstr ""
+msgstr "`--out DIR`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`my_graph`"
-msgstr ""
+msgstr "`my_graph`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "Output workflow directory"
-msgstr ""
+msgstr "出力先のワークフローディレクトリ"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`--skills PATH`"
-msgstr ""
+msgstr "`--skills PATH`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "auto-discovered"
-msgstr ""
+msgstr "自動検出"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "open-robot-skills checkout (`$GAP_SKILLS_PATH` or the sibling checkout)"
-msgstr ""
+msgstr "open-robot-skills のチェックアウト（`$GAP_SKILLS_PATH` または隣にあるチェックアウト）"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`--target`"
-msgstr ""
+msgstr "`--target`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`\"blue and yellow alphabet soup can\"`"
-msgstr ""
+msgstr "`\"blue and yellow alphabet soup can\"`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "Perception prompt for the object to pick"
-msgstr ""
+msgstr "把持する物体の認識プロンプト"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`--container`"
-msgstr ""
+msgstr "`--container`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`\"basket\"`"
-msgstr ""
+msgstr "`\"basket\"`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "Perception prompt for the destination container"
-msgstr ""
+msgstr "置き先の容器の認識プロンプト"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`--target-body`"
-msgstr ""
+msgstr "`--target-body`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`\"alphabet soup\"`"
-msgstr ""
+msgstr "`\"alphabet soup\"`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "Sim body name the grasp checkpoint verifies"
-msgstr ""
+msgstr "把持のチェックポイントが検証するシミュレーターのボディ名"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`--execute`"
-msgstr ""
+msgstr "`--execute`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "off"
-msgstr ""
+msgstr "オフ"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "After building, run the graph on the LIBERO sim"
-msgstr ""
+msgstr "構築後に、グラフを LIBERO のシミュレーターで実行する"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`--task SUITE/ID`"
-msgstr ""
+msgstr "`--task SUITE/ID`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "`libero_object_all_variance/0`"
-msgstr ""
+msgstr "`libero_object_all_variance/0`"
 
 #: ../../source/examples/build-a-graph.md:7
 msgid "Sim task for `--execute`"
-msgstr ""
+msgstr "`--execute` で使うシミュレーターのタスク"
 
 #: ../../source/examples/build-a-graph.md:55
 msgid "What gets built"
-msgstr ""
+msgstr "構築されるもの"
 
 #: ../../source/examples/build-a-graph.md:57
 msgid ""
@@ -168,6 +180,8 @@ msgid ""
 "quickstart.md) structure and runs on the same task "
 "(`libero_object_all_variance/0`):"
 msgstr ""
+"このグラフはおもちゃではなく、実用的なものです。[libero_quickstart](libero-quickstart.md) "
+"の構造をそのまま踏襲し、同じタスク（`libero_object_all_variance/0`）で動作します。"
 
 #: ../../source/examples/build-a-graph.md:66
 msgid ""
@@ -176,6 +190,10 @@ msgid ""
 " → `geometry.filter_and_compute_obb`. Outputs (`target_obb`, "
 "`container_obb`, …) bind to downstream subgraph inputs by name."
 msgstr ""
+"**target_sg / container_sg**（`perceiving-"
+"objects`）：`robot.get_observation` → バンドルの標準の DINO + VLM + SAM3 スクリプト → "
+"`geometry.filter_and_compute_obb`。出力（`target_obb`、`container_obb` "
+"など）は、下流のサブグラフの入力に名前で結び付けられます。"
 
 #: ../../source/examples/build-a-graph.md:70
 msgid ""
@@ -185,22 +203,30 @@ msgid ""
 "close. Guarded by a `validate=True` checkpoint (`target_held`) evaluated "
 "against simulator ground truth."
 msgstr ""
+"**grasp_sg**（`grasping-direct-ik`）：開く → "
+"`geometry.top_down_grasp_candidates(obb)` → 高い位置であらかじめ回転 → "
+"直線的に下降（`robot.go_to_pose`、プロセス内 IK、プランナーなし）→ 閉じる。シミュレーターの正解データに対して評価される "
+"`validate=True` のチェックポイント（`target_held`）で保護されています。"
 
 #: ../../source/examples/build-a-graph.md:75
 msgid ""
 "**transport_sg** (`transporting-objects`): drop pose from the container "
 "OBB → lift + lateral waypoint legs → descend, release, retract."
 msgstr ""
+"**transport_sg**（`transporting-objects`）：容器の OBB から置き位置の姿勢を算出 → "
+"持ち上げと水平移動のウェイポイント区間 → 下降、リリース、退避。"
 
 #: ../../source/examples/build-a-graph.md:78
 msgid "The builder API"
-msgstr ""
+msgstr "builder API"
 
 #: ../../source/examples/build-a-graph.md:80
 msgid ""
 "The grasp subgraph, as [build_graph.py](gh-"
 "engine:examples/build_a_graph/build_graph.py) actually writes it:"
 msgstr ""
+"[build_graph.py](gh-engine:examples/build_a_graph/build_graph.py) "
+"が実際に記述している把持サブグラフは次のとおりです。"
 
 #: ../../source/examples/build-a-graph.md:115
 #, python-brace-format
@@ -212,6 +238,11 @@ msgid ""
 "dataflow needs no explicit wiring — a subgraph input named `target_obb` "
 "binds to whichever upstream subgraph output has that name."
 msgstr ""
+"位置合わせと下降を分けることで、グリッパーを閉じる際に物体に対してねじれるのを防ぎます。`Ref(\"node.field.path\")` "
+"はデータフローの基本要素で（JSON の `{\"$ref\": ...}` "
+"形式にシリアライズされます）、`Ref(\"in.<name>\")` "
+"は宣言済みのサブグラフ入力を読み取ります。サブグラフ間のデータフローに明示的な配線は不要です。`target_obb` "
+"という名前のサブグラフ入力は、その名前を持つ上流のサブグラフ出力に結び付けられます。"
 
 #: ../../source/examples/build-a-graph.md:122
 msgid ""
@@ -219,16 +250,21 @@ msgid ""
 "`add_conditional_edges(..., router_field=\"exit\")`, and the failure end "
 "node carries **recovery actions** the executor runs on the way out:"
 msgstr ""
+"最上位では、ワークフローが `add_conditional_edges(..., router_field=\"exit\")` "
+"で各サブグラフの出口の値に応じてルーティングします。また、失敗時の終了ノードには、エグゼキューターが終了時に実行する **リカバリーアクション**"
+" が設定されています。"
 
 #: ../../source/examples/build-a-graph.md:135
 msgid ""
 "See [Builder](../authoring/builder.md) for the full API and the [workflow"
 " schema](../reference/workflow-schema.md) for what it serializes to."
 msgstr ""
+"API の全体は [Builder](../authoring/builder.md) を、シリアライズ後の形式は "
+"[ワークフロースキーマ](../reference/workflow-schema.md) を参照してください。"
 
 #: ../../source/examples/build-a-graph.md:139
 msgid "The checkpoint sidecar"
-msgstr ""
+msgstr "チェックポイントのサイドカー"
 
 #: ../../source/examples/build-a-graph.md:141
 msgid ""
@@ -236,6 +272,8 @@ msgid ""
 "executor evaluates against the sim's ground-truth world snapshot every "
 "time `grasp_sg` exits on its success path:"
 msgstr ""
+"`write_graph` は `checkpoints/grasp_sg.py` を出力します。これは、`grasp_sg` "
+"が成功パスで終了するたびに、エグゼキューターがシミュレーターの正解データであるワールドのスナップショットに対して評価する事後条件です。"
 
 #: ../../source/examples/build-a-graph.md:169
 msgid ""
@@ -243,6 +281,9 @@ msgid ""
 "`world_snapshot`); `gap run` defaults to `--checkpoints warn`. See "
 "[Checkpoints](../running/checkpoints.md)."
 msgstr ""
+"チェックポイントはシミュレーターでのみ評価されます（特権的な `world_snapshot` が必要なためです）。`gap run` "
+"のデフォルトは `--checkpoints warn` です。[チェックポイント](../running/checkpoints.md) "
+"を参照してください。"
 
 #: ../../source/examples/build-a-graph.md:174
 msgid ""
@@ -252,14 +293,17 @@ msgid ""
 "After saving, `build_graph.py` re-validates with the skill registry in "
 "the loop, the same checks as `gap run <dir> --validate-only`."
 msgstr ""
+"スクリプトは `wf.save(...)` の **前に** `<out>/scripts/` へコピーされます。`save` "
+"はワークフローをパースして構造検証を行い、その際にスキーマの調査のために各スクリプトをインポートするため、完全な成果物が揃っている必要があります。保存後、`build_graph.py`"
+" はスキルレジストリを組み込んだ状態で再検証します。これは `gap run <dir> --validate-only` と同じチェックです。"
 
 #: ../../source/examples/build-a-graph.md:181
 msgid "Execute it"
-msgstr ""
+msgstr "実行する"
 
 #: ../../source/examples/build-a-graph.md:190
 msgid "With `--execute`, the script uses the Python execution API directly:"
-msgstr ""
+msgstr "`--execute` を付けると、スクリプトは Python の実行 API を直接使用します。"
 
 #: ../../source/examples/build-a-graph.md:208
 msgid ""
@@ -267,22 +311,29 @@ msgid ""
 "the checkout next to the graph-as-policy checkout); pass `--skills "
 "/path/to/open-robot-skills` to override."
 msgstr ""
+"open-robot-skills のチェックアウトは自動検出されます（`$GAP_SKILLS_PATH`、または graph-as-"
+"policy のチェックアウトの隣にあるチェックアウト）。上書きするには `--skills /path/to/open-robot-"
+"skills` を指定してください。"
 
 #: ../../source/examples/build-a-graph.md:212
 msgid "Where to go next"
-msgstr ""
+msgstr "次に読むもの"
 
 #: ../../source/examples/build-a-graph.md:214
 msgid ""
 "[generate_a_graph](generate-a-graph.md) — let the LLM pipeline author "
 "this same artifact from a one-line instruction."
 msgstr ""
+"[generate_a_graph](generate-a-graph.md) — 1 行の指示から、LLM "
+"パイプラインにこれと同じ成果物を作成させます。"
 
 #: ../../source/examples/build-a-graph.md:216
 msgid ""
 "[libero_quickstart](libero-quickstart.md) — the hand-tuned checked-in "
 "variant of this graph, with measured success rates."
 msgstr ""
+"[libero_quickstart](libero-quickstart.md) — "
+"このグラフを手作業で調整したリポジトリ収録版で、成功率の実測値があります。"
 
 #: ../../source/examples/build-a-graph.md:218
 msgid ""
@@ -290,4 +341,6 @@ msgid ""
 "builder targets; [Executor](../reference/executor.md) — its runtime "
 "semantics."
 msgstr ""
+"[ワークフロースキーマ](../reference/workflow-schema.md) — builder が出力対象とする JSON "
+"スキーマ。[エグゼキューター](../reference/executor.md) — その実行時の動作仕様。"
 

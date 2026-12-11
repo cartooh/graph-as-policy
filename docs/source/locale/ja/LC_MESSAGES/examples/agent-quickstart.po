@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/agent-quickstart.md:1
 msgid "Agent Quickstart"
-msgstr ""
+msgstr "エージェントクイックスタート"
 
 #: ../../source/examples/agent-quickstart.md:4
 msgid ""
@@ -31,6 +31,9 @@ msgid ""
 "Code](https://claude.com/claude-code) (or another coding agent). Budget "
 "about 10 minutes."
 msgstr ""
+"**要件：** [LIBERO クイックスタート](libero-quickstart.md) と同じ（GPU、`quickstart` "
+"extra、LLM の API キー）に加えて、[Claude Code](https://claude.com/claude-"
+"code)（または他のコーディングエージェント）が必要です。所要時間は 10 分ほどです。"
 
 #: ../../source/examples/agent-quickstart.md:10
 msgid ""
@@ -40,10 +43,14 @@ msgid ""
 "output below comes from a real recorded session — **the generated graph "
 "put the cream cheese in the basket in 75 s, on video.**"
 msgstr ""
+"このチュートリアルでは、スキルを 1 つ備えた Claude Code が GaP をエンドツーエンドで操作します。1 "
+"つの文からピックアンドプレースのグラフを生成して検証し、そのグラフを LIBERO "
+"のシミュレーターで実行します。以下のコマンドと出力はすべて、実際に記録したセッションのものです。**生成されたグラフは 75 "
+"秒でクリームチーズをバスケットに入れ、その様子は動画に残っています。**"
 
 #: ../../source/examples/agent-quickstart.md:16
 msgid "Two agent layers are involved — don't conflate them:"
-msgstr ""
+msgstr "ここには 2 つのエージェント層が関わっています。混同しないでください。"
 
 #: ../../source/examples/agent-quickstart.md:28
 msgid ""
@@ -51,10 +58,13 @@ msgid ""
 "robot-skills](gh-skills:.) are consumed by GaP's *internal* codegen agent"
 " as files on disk — they do not need to be installed into Claude Code."
 msgstr ""
+"Claude Code に必要なのは **`gap` スキルだけ** です。[open-robot-skills](gh-skills:.) "
+"のロボット用バンドルは、GaP の *内部* のコード生成エージェントがディスク上のファイルとして利用するもので、Claude Code "
+"にインストールする必要はありません。"
 
 #: ../../source/examples/agent-quickstart.md:32
 msgid "0. Prerequisites (once)"
-msgstr ""
+msgstr "0. 前提条件（初回のみ）"
 
 #: ../../source/examples/agent-quickstart.md:42
 msgid ""
@@ -63,12 +73,15 @@ msgid ""
 "where a bundle defines one. See [Installation](../getting-"
 "started/installation.md) for details."
 msgstr ""
+"モデルの重みは、最初のモデル呼び出し時に HuggingFace からダウンロードされます。`--download` "
+"を付けると、それに加えて、バンドルが任意の `prefetch()` フックを定義している場合にそれを実行します。詳しくは [インストール"
+"](../getting-started/installation.md) を参照してください。"
 
 #: ../../source/examples/agent-quickstart.md:47
 msgid ""
 "Pick an LLM provider for generation and for the VLM perception bundle "
 "(`gap check` tells you what is configured):"
-msgstr ""
+msgstr "生成用と VLM 認識バンドル用の LLM プロバイダーを選びます（何が設定済みかは `gap check` で確認できます）。"
 
 #: ../../source/examples/agent-quickstart.md:58
 msgid ""
@@ -76,10 +89,12 @@ msgid ""
 "generation, [LIBERO Quickstart](libero-quickstart.md#vlm-provider) for "
 "the perception VLM."
 msgstr ""
+"プロバイダーの詳細：生成については [LLM プロバイダー](../authoring/llm-providers.md)、認識用 VLM "
+"については [LIBERO クイックスタート](libero-quickstart.md#vlm-provider) を参照してください。"
 
 #: ../../source/examples/agent-quickstart.md:62
 msgid "1. Install the agent skill (once)"
-msgstr ""
+msgstr "1. エージェントスキルをインストールする（初回のみ）"
 
 #: ../../source/examples/agent-quickstart.md:69
 msgid ""
@@ -91,14 +106,20 @@ msgid ""
 " skill teaches the agent — including its safety gates and troubleshooting"
 " playbook — is in [Claude Code](../agents/claude-code.md)."
 msgstr ""
+"新しい Claude Code セッションで確認します。*「What robot skills are available?」* "
+"と尋ねると、`gap` が一覧に表示されるはずです。スキルの内容はエンジンリポジトリの [agent/skills/gap](gh-"
+"engine:agent/skills/gap) にあり、他のエージェント（Cursor、Codex CLI など）向けのインストール方法は "
+"[agent/INSTALL.md](gh-engine:agent/INSTALL.md) "
+"にあります。安全ゲートやトラブルシューティング手順を含め、このスキルがエージェントに教える内容の全体像は [Claude "
+"Code](../agents/claude-code.md) で説明しています。"
 
 #: ../../source/examples/agent-quickstart.md:77
 msgid "2. Ask Claude Code for a graph"
-msgstr ""
+msgstr "2. Claude Code にグラフを依頼する"
 
 #: ../../source/examples/agent-quickstart.md:79
 msgid "Prompt used in the recorded session:"
-msgstr ""
+msgstr "記録したセッションで使ったプロンプト："
 
 #: ../../source/examples/agent-quickstart.md:81
 msgid ""
@@ -107,22 +128,28 @@ msgid ""
 "outputs/agent_gen_test. Then validate the generated graph without running"
 " any simulator or real robot."
 msgstr ""
+"Using your gap skill: generate a robot task graph for \"pick up the cream"
+" cheese and put it in the basket\" with output directory "
+"outputs/agent_gen_test. Then validate the generated graph without running"
+" any simulator or real robot."
 
 #: ../../source/examples/agent-quickstart.md:86
 msgid ""
 "What the agent does, all taught by the skill — you can run the same three"
 " commands by hand:"
-msgstr ""
+msgstr "エージェントが行うことはすべてスキルが教えたものです。同じ 3 つのコマンドを手動で実行することもできます。"
 
 #: ../../source/examples/agent-quickstart.md:96
 msgid "Expected ending: `OK: 0 errors` and a workflow directory:"
-msgstr ""
+msgstr "期待される結果は、末尾の `OK: 0 errors` とワークフローディレクトリです。"
 
 #: ../../source/examples/agent-quickstart.md:109
 msgid ""
 "Generated output lands in `<out>/task_00/` — point `gap run` at the task "
 "subdirectory, not at `--out` itself."
 msgstr ""
+"生成された出力は `<out>/task_00/` に置かれます。`gap run` には `--out` "
+"そのものではなく、このタスクのサブディレクトリを指定してください。"
 
 #: ../../source/examples/agent-quickstart.md:113
 msgid ""
@@ -131,6 +158,9 @@ msgid ""
 "and retried successfully. That self-repair is the skill's troubleshooting"
 " playbook working as intended."
 msgstr ""
+"記録したセッションでは、エージェントの最初の `gap generate` は vertex SDK "
+"が見つからずに失敗しました。エージェントはエラーを読み、`uv sync --inexact --extra vertex` "
+"を実行して再試行し、成功しました。この自己修復は、スキルのトラブルシューティング手順が意図どおりに機能した結果です。"
 
 #: ../../source/examples/agent-quickstart.md:118
 msgid ""
@@ -138,56 +168,60 @@ msgid ""
 "agents, validation loop) is covered in "
 "[Generation](../authoring/generation.md)."
 msgstr ""
+"生成パイプライン自体の仕組み（コーディネーター、サブグラフごとのエージェント、検証ループ）は "
+"[生成](../authoring/generation.md) で説明しています。"
 
 #: ../../source/examples/agent-quickstart.md:121
 msgid "3. Run it in sim (with video)"
-msgstr ""
+msgstr "3. シミュレーターで実行する（動画付き）"
 
 #: ../../source/examples/agent-quickstart.md:123
 msgid ""
 "The cream-cheese scene is task **1** of the `libero_object_all_variance` "
 "suite (classic LIBERO numbering):"
 msgstr ""
+"クリームチーズのシーンは、`libero_object_all_variance` スイートのタスク **1** です（従来の LIBERO "
+"の番号付け）。"
 
 #: ../../source/examples/agent-quickstart.md:132
 msgid "Recorded result:"
-msgstr ""
+msgstr "記録された結果："
 
 #: ../../source/examples/agent-quickstart.md:142
 msgid "Frames from the recorded run:"
-msgstr ""
+msgstr "記録した実行のフレーム："
 
 #: ../../source/examples/agent-quickstart.md:148
 msgid "Start — perceive the scene"
-msgstr ""
+msgstr "開始 — シーンを認識"
 
 #: ../../source/examples/agent-quickstart.md:149
 msgid "Initial LIBERO scene with cream cheese and basket"
-msgstr ""
+msgstr "クリームチーズとバスケットがある LIBERO の初期シーン"
 
 #: ../../source/examples/agent-quickstart.md:154
 msgid "Grasp — planner trajectory to the cream cheese"
-msgstr ""
+msgstr "把持 — プランナーによるクリームチーズへの軌道"
 
 #: ../../source/examples/agent-quickstart.md:155
 msgid "The arm descending onto the cream cheese"
-msgstr ""
+msgstr "クリームチーズに向かって下降するアーム"
 
 #: ../../source/examples/agent-quickstart.md:160
 msgid "Transport — lift and carry over the basket"
-msgstr ""
+msgstr "搬送 — 持ち上げてバスケットの上へ運ぶ"
 
 #: ../../source/examples/agent-quickstart.md:161
 msgid "The arm carrying the cream cheese toward the basket"
-msgstr ""
+msgstr "クリームチーズをバスケットへ運ぶアーム"
 
 #: ../../source/examples/agent-quickstart.md:166
 msgid "End — released in the basket, success"
-msgstr ""
+msgstr "終了 — バスケット内でリリースし、成功"
 
 #: ../../source/examples/agent-quickstart.md:167
 msgid "The cream cheese placed in the basket"
-msgstr ""
+msgstr "バスケットに置かれたクリームチーズ"
 
 #: ../../source/examples/agent-quickstart.md:173
 msgid ""
@@ -199,10 +233,15 @@ msgid ""
 "truth. Checkpoints run in `warn` mode by default, so the run continues "
 "either way; see [Checkpoints](../running/checkpoints.md)."
 msgstr ""
+"生成された *認識監査* のチェックポイントが `passed=False` "
+"を報告することもあります（例：`target_obb_matches_truth`）。これらはロボット座標系の認識 OBB "
+"をワールド座標系の特権的な姿勢と比較しているためで、生成された述語における座標系の不一致であり、タスクの失敗ではありません。物理的なチェックポイント（`target_held`、`target_in_basket`）が正解データです。チェックポイントはデフォルトで"
+" `warn` モードで動作するため、どちらの場合も実行は継続します。[チェックポイント](../running/checkpoints.md) "
+"を参照してください。"
 
 #: ../../source/examples/agent-quickstart.md:181
 msgid "4. Watch and debug"
-msgstr ""
+msgstr "4. 確認とデバッグ"
 
 #: ../../source/examples/agent-quickstart.md:188
 msgid ""
@@ -214,10 +253,14 @@ msgid ""
 "and diff two runs with `gap trace-diff <a> <b>`. More in "
 "[Traces](../running/traces.md)."
 msgstr ""
+"トレースブラウザーは、グラフのスイムレーン、ノードごとの解決済みの入力と出力、各ノードが生成した画像アセット（カメラフレーム、認識マスク）を表示します。記録された実行を見るには、`outputs/agent_gen_sim/run_video.mp4`"
+" を任意の動画プレーヤーでディスクから開いてください。生の実行記録は `outputs/agent_gen_sim/dag_trace.json`"
+" で読むことができ、2 つの実行の差分は `gap trace-diff <a> <b>` で確認できます。詳しくは "
+"[トレース](../running/traces.md) を参照してください。"
 
 #: ../../source/examples/agent-quickstart.md:196
 msgid "5. Iterate"
-msgstr ""
+msgstr "5. 改善を繰り返す"
 
 #: ../../source/examples/agent-quickstart.md:198
 msgid ""
@@ -226,6 +269,9 @@ msgid ""
 " a Graph](build-a-graph.md) and the [Builder "
 "guide](../authoring/builder.md)."
 msgstr ""
+"エージェントにグラフの修正や拡張を依頼するか（エージェントは `workflow.json` "
+"やスクリプトを編集して再検証します）、`gap.builder` で手書きします。[グラフを構築する](build-a-graph.md) と "
+"[Builder ガイド](../authoring/builder.md) を参照してください。"
 
 #: ../../source/examples/agent-quickstart.md:202
 msgid ""
@@ -236,12 +282,19 @@ msgid ""
 "the public one: `gap registry init` "
 "([Registries](../skills/registries.md))."
 msgstr ""
+"必要な機能が足りない場合は、`gap skills new my-skill --kind skill` で **ユニットテスト付き** "
+"のバンドルのひな形を作成し、`gap skills test my-skill` でそのテストを実行します（[バンドルの作成](../skills"
+"/authoring-bundles.md)、[バンドルのテスト](../skills/testing-"
+"bundles.md)）。独自のレジストリは公開レジストリの上に重ねられます：`gap registry "
+"init`（[レジストリ](../skills/registries.md)）。"
 
 #: ../../source/examples/agent-quickstart.md:208
 msgid ""
 "Claiming success rates needs `gap benchmark <yaml> --gate` "
 "([Benchmark](benchmark.md)), not one green run."
 msgstr ""
+"成功率を主張するには、1 回の成功した実行ではなく、`gap benchmark <yaml> "
+"--gate`（[ベンチマーク](benchmark.md)）が必要です。"
 
 #: ../../source/examples/agent-quickstart.md:212
 msgid ""
@@ -249,4 +302,7 @@ msgid ""
 " --real ...` without your explicit confirmation, sim-first. Read [Safety"
 "](../real-robots/safety.md) before any hardware work."
 msgstr ""
+"このスキルは実機ロボット向けのコマンドを厳格にゲートします。エージェントは、あなたの明示的な確認なしに `gap run --real ...` "
+"を実行することはなく、まずシミュレーターで試します。ハードウェアを扱う作業の前に [安全](../real-robots/safety.md) "
+"を読んでください。"
 

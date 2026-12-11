@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/reference/cli.md:1
 msgid "CLI Reference"
-msgstr ""
+msgstr "CLI リファレンス"
 
 #: ../../source/reference/cli.md:3
 msgid ""
@@ -30,6 +30,9 @@ msgid ""
 "register lazily, so `gap --help` stays fast even though some commands "
 "pull in heavy dependencies (MuJoCo, JAX) when they actually run."
 msgstr ""
+"`gap` "
+"コマンドは、エンジンへの唯一のエントリーポイントです。サブコマンドは遅延登録されるため、一部のコマンドが実行時に重い依存関係（MuJoCo、JAX）を読み込む場合でも、`gap"
+" --help` は高速なままです。"
 
 #: ../../source/reference/cli.md:11
 msgid ""
@@ -37,6 +40,8 @@ msgid ""
 "applies to the command groups `gap skills`, `gap tools`, `gap registry`, "
 "and `gap policy` when called without a sub-subcommand."
 msgstr ""
+"サブコマンドなしで `gap` を実行すると、ヘルプを表示して終了コード 1 で終了します。コマンドグループ `gap skills`、`gap "
+"tools`、`gap registry`、`gap policy` をサブサブコマンドなしで呼び出した場合も同様です。"
 
 #: ../../source/reference/cli.md:16
 msgid ""
@@ -44,108 +49,114 @@ msgid ""
 " is verified against the parser source; if the two ever disagree, trust "
 "`--help`."
 msgstr ""
+"常に正となる情報源は、お手元のチェックアウトでの `gap <command> --help` "
+"です。このページはパーサーのソースと照合して検証していますが、両者が食い違う場合は `--help` を信頼してください。"
 
 #: ../../source/reference/cli.md:21
 msgid "Exit codes"
-msgstr ""
+msgstr "終了コード"
 
 #: ../../source/reference/cli.md:23
 msgid "Every command follows the same convention:"
-msgstr ""
+msgstr "すべてのコマンドは同じ規約に従います："
 
 #: ../../source/reference/cli.md:15
 msgid "Code"
-msgstr ""
+msgstr "コード"
 
 #: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 #: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/reference/cli.md:15
 msgid "`0`"
-msgstr ""
+msgstr "`0`"
 
 #: ../../source/reference/cli.md:15
 msgid "Success"
-msgstr ""
+msgstr "成功"
 
 #: ../../source/reference/cli.md:15
 msgid "`1`"
-msgstr ""
+msgstr "`1`"
 
 #: ../../source/reference/cli.md:15
 msgid ""
 "The operation ran but failed (run failure, validation errors, failed "
 "checks, no matches)"
-msgstr ""
+msgstr "処理は実行されたが失敗した（実行の失敗、検証エラー、チェックの失敗、一致なし）"
 
 #: ../../source/reference/cli.md:15
 msgid "`2`"
-msgstr ""
+msgstr "`2`"
 
 #: ../../source/reference/cli.md:15
 msgid ""
 "Usage or resolution error (bad arguments, unresolvable registries, broken"
 " config)"
-msgstr ""
+msgstr "使い方または解決のエラー（不正な引数、解決できないレジストリ、壊れた設定）"
 
 #: ../../source/reference/cli.md:31
 msgid ""
 "Command-specific meanings (for example, `gap trace-diff` exit 2 = traces "
 "did not align) are documented per command below."
 msgstr ""
+"コマンド固有の意味（たとえば `gap trace-diff` の終了コード 2 "
+"は、トレースを対応付けられなかったことを表します）は、以下の各コマンドの項で説明します。"
 
 #: ../../source/reference/cli.md:34
 msgid "Common options: registries"
-msgstr ""
+msgstr "共通オプション：レジストリ"
 
 #: ../../source/reference/cli.md:36
 msgid ""
 "Most commands accept the same two flags for choosing where skill bundles "
 "come from:"
-msgstr ""
+msgstr "ほとんどのコマンドは、スキルバンドルの取得元を選ぶための同じ2つのフラグを受け付けます："
 
 #: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 #: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
 msgid "Flag"
-msgstr ""
+msgstr "フラグ"
 
 #: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 #: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
 msgid "Type / default"
-msgstr ""
+msgstr "型 / デフォルト"
 
 #: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 msgid "`--skills PATH`"
-msgstr ""
+msgstr "`--skills PATH`"
 
 #: ../../source/reference/cli.md:15
 msgid "string, repeatable; default: resolved registry set"
-msgstr ""
+msgstr "文字列、繰り返し指定可；デフォルト：解決済みのレジストリ一式"
 
 #: ../../source/reference/cli.md:15
 msgid ""
 "Registry checkout root(s), precedence-ordered. A **full override**: "
 "configured and auto-discovered registries are suppressed."
 msgstr ""
+"レジストリのチェックアウトのルート（複数可、優先順位順）。**完全な上書き** "
+"です：設定済みのレジストリと自動検出されたレジストリは無効になります。"
 
 #: ../../source/reference/cli.md:15 ../../source/reference/cli.md:139
 #: ../../source/reference/cli.md:391
 msgid "`--registry NAME`"
-msgstr ""
+msgstr "`--registry NAME`"
 
 #: ../../source/reference/cli.md:15
 msgid "string; default: all active registries"
-msgstr ""
+msgstr "文字列；デフォルト：有効なすべてのレジストリ"
 
 #: ../../source/reference/cli.md:15
 msgid "Restrict the command to one active registry by name."
-msgstr ""
+msgstr "コマンドの対象を、名前で指定した有効なレジストリ1つに限定します。"
 
 #: ../../source/reference/cli.md:44
 msgid ""
@@ -159,10 +170,17 @@ msgid ""
 "for the full resolution rules and [Environment variables](environment-"
 "variables.md) for `GAP_SKILLS_PATH`."
 msgstr ""
+"`--skills` を指定しない場合、レジストリは次の優先順位で解決されます：`$GAP_SKILLS_PATH` → プロジェクトの "
+"`pyproject.toml` の `[tool.gap].registries` → ユーザー設定 "
+"`~/.config/gap/registries.toml` → エンジンのチェックアウトの隣で自動検出された `open-robot-"
+"skills` のチェックアウト。`$GAP_SKILLS_PATH` "
+"も、設定されている場合は同様に完全な上書きになります。プロジェクト、ユーザー設定、自動検出の各層はマージされ、優先順位の高いレジストリにある同名のバンドルが、低いレジストリのものを隠します。解決ルールの全体は"
+" [レジストリ](../skills/registries.md) を、`GAP_SKILLS_PATH` については [環境変数"
+"](environment-variables.md) を参照してください。"
 
 #: ../../source/reference/cli.md:54
 msgid "gap run"
-msgstr ""
+msgstr "gap run"
 
 #: ../../source/reference/cli.md:60
 msgid ""
@@ -175,122 +193,132 @@ msgid ""
 "lifecycle and [Traces](../running/traces.md) for what lands in the trace "
 "directory."
 msgstr ""
+"ワークフローグラフを実行（または検証）します。デフォルトでは、グラフは **ツールのみ** "
+"で実行されます。ロボットもシミュレーターも使わないため、計算ツールだけを呼び出すグラフにはこれで十分です。LIBERO "
+"のシミュレーションに対して実行するには `--sim` を、ハードウェアを動かすには `--real` を指定します。トレースは "
+"**デフォルトで有効** です：無効にしない限り、すべての実行で `outputs/run_<timestamp>` "
+"の下にトレースディレクトリが書き出されます。実行のライフサイクルについては [実行](../running/execution.md) "
+"を、トレースディレクトリに書き出される内容については [トレース](../running/traces.md) を参照してください。"
 
 #: ../../source/reference/cli.md:15
 msgid "`GRAPH`"
-msgstr ""
+msgstr "`GRAPH`"
 
 #: ../../source/reference/cli.md:15 ../../source/reference/cli.md:139
 #: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
 msgid "path, required"
-msgstr ""
+msgstr "パス、必須"
 
 #: ../../source/reference/cli.md:15
 msgid ""
 "Workflow directory or `workflow.json` (a directory gets `workflow.json` "
 "appended)."
-msgstr ""
+msgstr "ワークフローのディレクトリ、または `workflow.json`（ディレクトリの場合は `workflow.json` が付け足されます）。"
 
 #: ../../source/reference/cli.md:15
 msgid "`--sim SUITE/TASK`"
-msgstr ""
+msgstr "`--sim SUITE/TASK`"
 
 #: ../../source/reference/cli.md:15
 msgid "string; default: none (tools-only)"
-msgstr ""
+msgstr "文字列；デフォルト：なし（ツールのみ）"
 
 #: ../../source/reference/cli.md:15
 msgid ""
 "Run against a sim connector, e.g. `libero_object/0`. Only the LIBERO "
 "family is supported; the value is `suite/task_index`."
 msgstr ""
+"シミュレーターのコネクターに対して実行します（例：`libero_object/0`）。サポートされているのは LIBERO "
+"ファミリーのみで、値は `suite/task_index` の形式です。"
 
 #: ../../source/reference/cli.md:15
 #, python-brace-format
 msgid "`--real {franka,ur_zed}`"
-msgstr ""
+msgstr "`--real {franka,ur_zed}`"
 
 #: ../../source/reference/cli.md:15
 msgid "choice; default: none"
-msgstr ""
+msgstr "選択肢；デフォルト：なし"
 
 #: ../../source/reference/cli.md:15
 msgid ""
 "Run against real hardware. `franka` = robots_realtime msgpack bridge; "
 "`ur_zed` = perception-only UR + ZED. Mutually exclusive with `--sim`."
 msgstr ""
+"実機のハードウェアに対して実行します。`franka` = robots_realtime の msgpack ブリッジ、`ur_zed` = "
+"認識専用の UR + ZED。`--sim` とは同時に指定できません。"
 
 #: ../../source/reference/cli.md:15
 msgid "`--rr-config YAML`"
-msgstr ""
+msgstr "`--rr-config YAML`"
 
 #: ../../source/reference/cli.md:15
 msgid "path; default: `configs/franka/franka_robotiq_client.yaml`"
-msgstr ""
+msgstr "パス；デフォルト：`configs/franka/franka_robotiq_client.yaml`"
 
 #: ../../source/reference/cli.md:15
 msgid "franka only: rr-session config, relative to `third_party/robots_realtime`."
-msgstr ""
+msgstr "franka のみ：rr-session の設定。`third_party/robots_realtime` からの相対パスです。"
 
 #: ../../source/reference/cli.md:15
 msgid "`--no-rr-autostart`"
-msgstr ""
+msgstr "`--no-rr-autostart`"
 
 #: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 #: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
 msgid "flag"
-msgstr ""
+msgstr "フラグ"
 
 #: ../../source/reference/cli.md:15
 msgid ""
 "franka only: do not spawn rr-session; run it yourself in a second "
 "terminal."
-msgstr ""
+msgstr "franka のみ：rr-session を起動しません。別のターミナルでご自身で実行してください。"
 
 #: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 msgid "repeatable; default: resolved registries"
-msgstr ""
+msgstr "繰り返し指定可；デフォルト：解決済みのレジストリ"
 
 #: ../../source/reference/cli.md:15 ../../source/reference/cli.md:139
 #: ../../source/reference/cli.md:391
 msgid "See [Common options](#common-options-registries)."
-msgstr ""
+msgstr "[共通オプション](#common-options-registries) を参照してください。"
 
 #: ../../source/reference/cli.md:15
 msgid "`--validate-only`"
-msgstr ""
+msgstr "`--validate-only`"
 
 #: ../../source/reference/cli.md:15
 msgid ""
 "Validate the graph without executing it; prints each issue and an "
 "`OK`/`FAIL` summary."
-msgstr ""
+msgstr "グラフを実行せずに検証します。各問題と、`OK`/`FAIL` の要約を表示します。"
 
 #: ../../source/reference/cli.md:15
 msgid "`--no-trace`"
-msgstr ""
+msgstr "`--no-trace`"
 
 #: ../../source/reference/cli.md:15
 msgid "Disable trace output."
-msgstr ""
+msgstr "トレースの出力を無効にします。"
 
 #: ../../source/reference/cli.md:15
 msgid "`--trace-dir DIR`"
-msgstr ""
+msgstr "`--trace-dir DIR`"
 
 #: ../../source/reference/cli.md:15
 msgid "path; default: `outputs/run_<timestamp>`"
-msgstr ""
+msgstr "パス；デフォルト：`outputs/run_<timestamp>`"
 
 #: ../../source/reference/cli.md:15
 msgid "Trace output directory."
-msgstr ""
+msgstr "トレースの出力ディレクトリ。"
 
 #: ../../source/reference/cli.md:15
 msgid "`--no-video`"
-msgstr ""
+msgstr "`--no-video`"
 
 #: ../../source/reference/cli.md:15
 msgid ""
@@ -300,43 +328,47 @@ msgid ""
 "`--real` / tools-only runs, and skipped (with a `note:` line) when "
 "combined with `--no-trace`."
 msgstr ""
+"シミュレーターのみ：実行動画の録画を無効にします。シミュレーターでの実行では、動画は **デフォルトで有効** です（`<trace-"
+"dir>/run_video.mp4` "
+"に保存され、環境がバッファしている場合はカメラごとの動画も保存されます）。レンダリングを省くにはこのフラグを指定します。`--real` "
+"やツールのみの実行では何も表示せずに無視され、`--no-trace` と併用した場合は（`note:` 行を表示して）スキップされます。"
 
 #: ../../source/reference/cli.md:15
 #, python-brace-format
 msgid "`--checkpoints {off,warn,raise}`"
-msgstr ""
+msgstr "`--checkpoints {off,warn,raise}`"
 
 #: ../../source/reference/cli.md:15
 msgid "choice; default: `warn`"
-msgstr ""
+msgstr "選択肢；デフォルト：`warn`"
 
 #: ../../source/reference/cli.md:15
 msgid "Checkpoint enforcement mode. See [Checkpoints](../running/checkpoints.md)."
-msgstr ""
+msgstr "チェックポイントの強制モード。[チェックポイント](../running/checkpoints.md) を参照してください。"
 
 #: ../../source/reference/cli.md:15
 msgid "`--inputs K=V ...`"
-msgstr ""
+msgstr "`--inputs K=V ...`"
 
 #: ../../source/reference/cli.md:15
 msgid "repeatable `k=v`; default: none"
-msgstr ""
+msgstr "繰り返し指定可の `k=v`；デフォルト：なし"
 
 #: ../../source/reference/cli.md:15
 msgid ""
 "Initial workflow inputs. Values are parsed as JSON when possible, else "
 "kept as strings. An entry without `=` is an error."
-msgstr ""
+msgstr "ワークフローの初期入力。値は可能であれば JSON として解析され、そうでなければ文字列のまま保持されます。`=` のない項目はエラーになります。"
 
 #: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
 #: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
 msgid "`-v, --verbose`"
-msgstr ""
+msgstr "`-v, --verbose`"
 
 #: ../../source/reference/cli.md:15 ../../source/reference/cli.md:96
 #: ../../source/reference/cli.md:521 ../../source/reference/cli.md:560
 msgid "Enable debug logging."
-msgstr ""
+msgstr "デバッグログを有効にします。"
 
 #: ../../source/reference/cli.md:85
 msgid ""
@@ -344,6 +376,9 @@ msgid ""
 "validation found error-severity issues, the workflow failed to load, "
 "`--sim` and `--real` were combined, or an `--inputs` entry was malformed."
 msgstr ""
+"終了コード：`0` 実行が成功した（または検証に合格した）。`1` "
+"実行が失敗した、検証でエラー重大度の問題が見つかった、ワークフローの読み込みに失敗した、`--sim` と `--real` を併用した、または "
+"`--inputs` の項目の形式が不正だった。"
 
 #: ../../source/reference/cli.md:97
 msgid ""
@@ -353,10 +388,15 @@ msgid ""
 "extra plus a manual ZED SDK (`pyzed`) install. Before any `--real` run, "
 "read [Safety](../real-robots/safety.md)."
 msgstr ""
+"`--sim` には `[libero]` エクストラ（MuJoCo は `==3.6.0` に固定されています。MuJoCo "
+"のマイナーバージョンが上がるだけで、把持の成功率が変わるほど接触ダイナミクスがずれるためです）と、認識バンドル用の GPU "
+"が必要です。`--real ur_zed` には `[real]` エクストラに加えて、ZED "
+"SDK（`pyzed`）の手動インストールが必要です。`--real` で実行する前に、必ず [安全性](../real-"
+"robots/safety.md) をお読みください。"
 
 #: ../../source/reference/cli.md:104
 msgid "gap generate"
-msgstr ""
+msgstr "gap generate"
 
 #: ../../source/reference/cli.md:110
 msgid ""
@@ -368,75 +408,82 @@ msgid ""
 " for how the pipeline works and [LLM providers](../authoring/llm-"
 "providers.md) for provider setup."
 msgstr ""
+"有効なスキルレジストリを対象とした LLM "
+"パイプラインを使って、自然言語の指示からワークフローグラフを生成します。成功すると、グラフを出力ディレクトリに書き出し、グラフを色付きのテキストで表示し（出力がパイプされている場合や"
+" `NO_COLOR` が設定されている場合は色を付けません）、実行方法を案内します。パイプラインの仕組みについては "
+"[生成](../authoring/generation.md) を、プロバイダーの設定については [LLM "
+"プロバイダー](../authoring/llm-providers.md) を参照してください。"
 
 #: ../../source/reference/cli.md:96
 msgid "`INSTRUCTION`"
-msgstr ""
+msgstr "`INSTRUCTION`"
 
 #: ../../source/reference/cli.md:96 ../../source/reference/cli.md:139
 #: ../../source/reference/cli.md:391 ../../source/reference/cli.md:560
 msgid "string, required"
-msgstr ""
+msgstr "文字列、必須"
 
 #: ../../source/reference/cli.md:96
 msgid "The task, e.g. `\"pick up the alphabet soup and put it in the basket\"`."
-msgstr ""
+msgstr "タスク（例：`\"pick up the alphabet soup and put it in the basket\"`）。"
 
 #: ../../source/reference/cli.md:96
 msgid ""
 "See [Common options](#common-options-registries). A `skills:` entry in "
 "`--config` also works."
 msgstr ""
+"[共通オプション](#common-options-registries) を参照してください。`--config` 内の `skills:` "
+"項目でも指定できます。"
 
 #: ../../source/reference/cli.md:96
 #, python-brace-format
 msgid "`--provider {openrouter,vertex}`"
-msgstr ""
+msgstr "`--provider {openrouter,vertex}`"
 
 #: ../../source/reference/cli.md:96
 msgid "choice; default: `openrouter`"
-msgstr ""
+msgstr "選択肢；デフォルト：`openrouter`"
 
 #: ../../source/reference/cli.md:96
 msgid "LLM provider override."
-msgstr ""
+msgstr "LLM プロバイダーの上書き。"
 
 #: ../../source/reference/cli.md:96
 msgid "`--model MODEL`"
-msgstr ""
+msgstr "`--model MODEL`"
 
 #: ../../source/reference/cli.md:96
 msgid "string; default: the provider default"
-msgstr ""
+msgstr "文字列；デフォルト：プロバイダーのデフォルト"
 
 #: ../../source/reference/cli.md:96
 msgid "LLM model override."
-msgstr ""
+msgstr "LLM モデルの上書き。"
 
 #: ../../source/reference/cli.md:96
 msgid "`--out DIR`"
-msgstr ""
+msgstr "`--out DIR`"
 
 #: ../../source/reference/cli.md:96
 msgid "path; default: `outputs/generated_<timestamp>`"
-msgstr ""
+msgstr "パス；デフォルト：`outputs/generated_<timestamp>`"
 
 #: ../../source/reference/cli.md:96
 msgid "Output directory."
-msgstr ""
+msgstr "出力ディレクトリ。"
 
 #: ../../source/reference/cli.md:96
 msgid "`--config YAML`"
-msgstr ""
+msgstr "`--config YAML`"
 
 #: ../../source/reference/cli.md:96 ../../source/reference/cli.md:391
 #: ../../source/reference/cli.md:560
 msgid "path; default: none"
-msgstr ""
+msgstr "パス；デフォルト：なし"
 
 #: ../../source/reference/cli.md:96
 msgid "Pipeline config YAML (llm / composition / skills knobs)."
-msgstr ""
+msgstr "パイプライン設定の YAML（llm / composition / skills の設定項目）。"
 
 #: ../../source/reference/cli.md:128
 msgid ""
@@ -444,16 +491,20 @@ msgid ""
 "<error>`); `2` registry resolution failed when no `--skills` or config-"
 "provided registries were given."
 msgstr ""
+"終了コード：`0` グラフを書き出した。`1` 生成に失敗した（`FAIL: <error>` を表示します）。`2` `--skills` "
+"も設定ファイル由来のレジストリも指定されていない状態で、レジストリの解決に失敗した。"
 
 #: ../../source/reference/cli.md:140
 msgid ""
 "Requires an LLM credential: `OPENROUTER_API_KEY` or Vertex application-"
 "default credentials. The `vertex` provider needs the `[vertex]` extra."
 msgstr ""
+"LLM の認証情報が必要です：`OPENROUTER_API_KEY`、または Vertex "
+"のアプリケーションのデフォルト認証情報。`vertex` プロバイダーには `[vertex]` エクストラが必要です。"
 
 #: ../../source/reference/cli.md:145
 msgid "gap check"
-msgstr ""
+msgstr "gap check"
 
 #: ../../source/reference/cli.md:151
 msgid ""
@@ -465,35 +516,39 @@ msgid ""
 " plus fix hints, and rolls blocked skills up to the tools that block "
 "them."
 msgstr ""
+"機能レポートです：このマシンでどのツールバンドルが動作するか、その結果どのスキルが実行可能かを示します。環境（Python と GaP "
+"のバージョン、GPU、両プロバイダーの LLM 認証情報）をプローブし、有効なレジストリを一覧表示し、各バンドルを `READY` / `NOT "
+"READY` / `SHADOWED` "
+"として、依存関係・要件・重みのプローブ結果と修正のヒントとともに報告します。さらに、ブロックされているスキルを、その原因となっているツールごとにまとめます。"
 
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 msgid "string; default: all"
-msgstr ""
+msgstr "文字列；デフォルト：すべて"
 
 #: ../../source/reference/cli.md:139
 msgid "Restrict the report to one active registry."
-msgstr ""
+msgstr "レポートの対象を有効なレジストリ1つに限定します。"
 
 #: ../../source/reference/cli.md:139
 #, python-brace-format
 msgid "`--format {pretty,json}`"
-msgstr ""
+msgstr "`--format {pretty,json}`"
 
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 msgid "choice; default: `pretty`"
-msgstr ""
+msgstr "選択肢；デフォルト：`pretty`"
 
 #: ../../source/reference/cli.md:139
 msgid "`json` emits a stable machine-readable schema."
-msgstr ""
+msgstr "`json` は、安定した機械可読のスキーマで出力します。"
 
 #: ../../source/reference/cli.md:139
 msgid "`--strict`"
-msgstr ""
+msgstr "`--strict`"
 
 #: ../../source/reference/cli.md:139
 msgid "Exit 1 when any non-shadowed bundle is not ready (CI gating)."
-msgstr ""
+msgstr "隠されていないバンドルのいずれかが準備できていない場合、終了コード 1 で終了します（CI のゲート用）。"
 
 #: ../../source/reference/cli.md:166
 msgid ""
@@ -502,26 +557,32 @@ msgid ""
 "`--strict` when any non-shadowed bundle is not ready **or zero registries"
 " resolved**; `2` usage or resolution errors."
 msgstr ""
+"終了コード：`0` レポートが生成されれば常にこの値です。このコマンドは診断用として設計されているため、GPU のないノート PC でも 0 "
+"で終了します。`1` `--strict` "
+"を指定した場合のみで、隠されていないバンドルのいずれかが準備できていない、**または解決されたレジストリが0件** のとき。`2` "
+"使い方または解決のエラー。"
 
 #: ../../source/reference/cli.md:175
 msgid "gap registry"
-msgstr ""
+msgstr "gap registry"
 
 #: ../../source/reference/cli.md:181
 msgid ""
 "Manage skill registries — local bundle checkouts, layered by precedence. "
 "See [Registries](../skills/registries.md) for the underlying model."
 msgstr ""
+"スキルレジストリを管理します。レジストリは、優先順位で階層化されたローカルのバンドルのチェックアウトです。基礎となるモデルについては "
+"[レジストリ](../skills/registries.md) を参照してください。"
 
 #: ../../source/reference/cli.md:184
 msgid ""
 "Registry names must match `^[a-z0-9]+(-[a-z0-9]+)*$` (lowercase letters, "
 "digits, hyphens)."
-msgstr ""
+msgstr "レジストリ名は `^[a-z0-9]+(-[a-z0-9]+)*$`（小文字の英字、数字、ハイフン）に一致する必要があります。"
 
 #: ../../source/reference/cli.md:187
 msgid "gap registry init"
-msgstr ""
+msgstr "gap registry init"
 
 #: ../../source/reference/cli.md:193
 msgid ""
@@ -530,34 +591,38 @@ msgid ""
 "default), `tools/`, `skills/`, a `tests/conftest.py` with session-scoped "
 "registry fixtures, a `README.md`, and a `.gitignore`."
 msgstr ""
+"新しい空のレジストリの雛形を作成します：`pyproject.toml`（`graph-as-policy` に依存し、デフォルトで "
+"`gpu`/`llm` マーカーを除外する pytest "
+"設定を含みます）、`tools/`、`skills/`、セッションスコープのレジストリフィクスチャを備えた "
+"`tests/conftest.py`、`README.md`、`.gitignore`。"
 
 #: ../../source/reference/cli.md:139
 msgid "`PATH`"
-msgstr ""
+msgstr "`PATH`"
 
 #: ../../source/reference/cli.md:139
 msgid "Directory to scaffold the registry into."
-msgstr ""
+msgstr "レジストリの雛形を作成するディレクトリ。"
 
 #: ../../source/reference/cli.md:139
 msgid "`--name NAME`"
-msgstr ""
+msgstr "`--name NAME`"
 
 #: ../../source/reference/cli.md:139
 msgid "string; default: the directory name"
-msgstr ""
+msgstr "文字列；デフォルト：ディレクトリ名"
 
 #: ../../source/reference/cli.md:139
 msgid "Registry/distribution name."
-msgstr ""
+msgstr "レジストリ名 / ディストリビューション名。"
 
 #: ../../source/reference/cli.md:139
 msgid "`--add`"
-msgstr ""
+msgstr "`--add`"
 
 #: ../../source/reference/cli.md:139
 msgid "Also add it to the user config (highest precedence)."
-msgstr ""
+msgstr "ユーザー設定にも追加します（最高の優先順位）。"
 
 #: ../../source/reference/cli.md:204
 msgid ""
@@ -565,10 +630,12 @@ msgid ""
 "`pyproject.toml`, `tools/`, or `skills/` (refuses to overwrite); `2` "
 "invalid name."
 msgstr ""
+"終了コード：`0` 雛形を作成した。`1` ディレクトリにすでに `pyproject.toml`、`tools/`、`skills/` "
+"のいずれかが存在する（上書きを拒否します）。`2` 名前が不正。"
 
 #: ../../source/reference/cli.md:212
 msgid "gap registry list"
-msgstr ""
+msgstr "gap registry list"
 
 #: ../../source/reference/cli.md:218
 msgid ""
@@ -579,18 +646,22 @@ msgid ""
 " printed when a `--skills` or `$GAP_SKILLS_PATH` override is suppressing "
 "your configured registries."
 msgstr ""
+"有効なレジストリを優先順位順に、PRIORITY / NAME / PATH / SOURCE / DIST / TOOLS / SKILLS /"
+" STATUS の列で表示します。入力ミスはここで見つかります：設定されているものの壊れている項目は、`broken (not a "
+"registry checkout)` や `shadowed path` のようなステータスで表示されます。また、`--skills` または "
+"`$GAP_SKILLS_PATH` による上書きで設定済みのレジストリが無効になっている場合は、その旨の注記が表示されます。"
 
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 msgid "Output format."
-msgstr ""
+msgstr "出力形式。"
 
 #: ../../source/reference/cli.md:229
 msgid "Exit code: always `0`."
-msgstr ""
+msgstr "終了コード：常に `0`。"
 
 #: ../../source/reference/cli.md:231
 msgid "gap registry add"
-msgstr ""
+msgstr "gap registry add"
 
 #: ../../source/reference/cli.md:237
 msgid ""
@@ -601,40 +672,43 @@ msgid ""
 "ones). Remote URLs are rejected: clone the registry locally first, then "
 "add the local path."
 msgstr ""
+"ユーザー設定またはプロジェクト設定にレジストリを追加します。新しい項目は **先頭に追加** "
+"され、その設定内で最も優先順位の高い項目になります。つまり、そのバンドルは、後ろの項目や優先順位の低い層にある同名のバンドルを隠します（プロジェクト設定の項目は、引き続きユーザー設定の項目より優先されます）。リモート"
+" URL は受け付けません：まずレジストリをローカルにクローンしてから、そのローカルパスを追加してください。"
 
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 msgid "`NAME`"
-msgstr ""
+msgstr "`NAME`"
 
 #: ../../source/reference/cli.md:139
 msgid "Registry name (lowercase letters / digits / hyphens)."
-msgstr ""
+msgstr "レジストリ名（小文字の英字 / 数字 / ハイフン）。"
 
 #: ../../source/reference/cli.md:139
 msgid ""
 "Registry checkout root (a local directory containing `tools/` or "
 "`skills/`)."
-msgstr ""
+msgstr "レジストリのチェックアウトのルート（`tools/` または `skills/` を含むローカルディレクトリ）。"
 
 #: ../../source/reference/cli.md:139
 msgid "`--user`"
-msgstr ""
+msgstr "`--user`"
 
 #: ../../source/reference/cli.md:139
 msgid "flag (default)"
-msgstr ""
+msgstr "フラグ（デフォルト）"
 
 #: ../../source/reference/cli.md:139
 msgid "Write to `~/.config/gap/registries.toml`."
-msgstr ""
+msgstr "`~/.config/gap/registries.toml` に書き込みます。"
 
 #: ../../source/reference/cli.md:139
 msgid "`--project`"
-msgstr ""
+msgstr "`--project`"
 
 #: ../../source/reference/cli.md:139
 msgid "Write to the nearest `pyproject.toml` `[tool.gap].registries`."
-msgstr ""
+msgstr "最も近い `pyproject.toml` の `[tool.gap].registries` に書き込みます。"
 
 #: ../../source/reference/cli.md:251
 msgid ""
@@ -644,36 +718,40 @@ msgid ""
 "registry checkout, an invalid name, or `--project` with no "
 "`pyproject.toml` found."
 msgstr ""
+"終了コード：`0` 追加した。`1` 名前が重複している、または複数行の `registries = [...]` 配列に対して "
+"`--project` を指定した（自動で編集されるのは1行の配列のみです。手作業で修正してください）。`2` リモート "
+"URL、レジストリのチェックアウトではないディレクトリ、不正な名前、または `--project` を指定したが `pyproject.toml`"
+" が見つからない。"
 
 #: ../../source/reference/cli.md:261
 msgid "gap registry remove"
-msgstr ""
+msgstr "gap registry remove"
 
 #: ../../source/reference/cli.md:267
 msgid "Remove a registry from the user or project config."
-msgstr ""
+msgstr "ユーザー設定またはプロジェクト設定からレジストリを削除します。"
 
 #: ../../source/reference/cli.md:139
 msgid "Registry name to remove."
-msgstr ""
+msgstr "削除するレジストリ名。"
 
 #: ../../source/reference/cli.md:139
 msgid "User config."
-msgstr ""
+msgstr "ユーザー設定。"
 
 #: ../../source/reference/cli.md:139
 msgid "The nearest `pyproject.toml` `[tool.gap].registries`."
-msgstr ""
+msgstr "最も近い `pyproject.toml` の `[tool.gap].registries`。"
 
 #: ../../source/reference/cli.md:275
 msgid ""
 "Exit codes: `0` removed; `1` name not found; `2` `--project` with no "
 "`pyproject.toml`."
-msgstr ""
+msgstr "終了コード：`0` 削除した。`1` 名前が見つからない。`2` `--project` を指定したが `pyproject.toml` がない。"
 
 #: ../../source/reference/cli.md:278
 msgid "gap tools"
-msgstr ""
+msgstr "gap tools"
 
 #: ../../source/reference/cli.md:284
 msgid ""
@@ -683,10 +761,14 @@ msgid ""
 "`SKILL.md` for bundles whose dependencies are not installed. See the "
 "[Tool catalog](../skills/tool-catalog.md)."
 msgstr ""
+"マージされたツールカタログを調べます：コネクターの `robot.*`/`sim.*` ツール（実行時に登録されます）、バンドルの `@tool`"
+" "
+"関数（完全なスキーマとともに実行時にイントロスペクションされます）、コアのコード生成用メタツール、そして依存関係がインストールされていないバンドルについて"
+" `SKILL.md` から解析された静的な行です。[ツールカタログ](../skills/tool-catalog.md) を参照してください。"
 
 #: ../../source/reference/cli.md:290
 msgid "gap tools list"
-msgstr ""
+msgstr "gap tools list"
 
 #: ../../source/reference/cli.md:297
 msgid ""
@@ -694,62 +776,64 @@ msgid ""
 "still appear, as static rows with status `static (deps not installed — "
 "<install hint>)`."
 msgstr ""
+"有効なレジストリ内のすべてのツールを一覧表示します。依存関係が不足しているバンドルも、ステータス `static (deps not "
+"installed — <install hint>)` の静的な行として表示されます。"
 
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 msgid "Restrict to one active registry."
-msgstr ""
+msgstr "対象を有効なレジストリ1つに限定します。"
 
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 #, python-brace-format
 msgid "`--format {pretty,markdown,json}`"
-msgstr ""
+msgstr "`--format {pretty,markdown,json}`"
 
 #: ../../source/reference/cli.md:139
 msgid "Output format. Pretty truncates long summaries."
-msgstr ""
+msgstr "出力形式。pretty では長い要約が切り詰められます。"
 
 #: ../../source/reference/cli.md:139
 msgid "`--tag TAG`"
-msgstr ""
+msgstr "`--tag TAG`"
 
 #: ../../source/reference/cli.md:139
 msgid "string; default: none"
-msgstr ""
+msgstr "文字列；デフォルト：なし"
 
 #: ../../source/reference/cli.md:139
 msgid "Only tools carrying this tag."
-msgstr ""
+msgstr "このタグを持つツールのみ。"
 
 #: ../../source/reference/cli.md:139
 #, python-brace-format
 msgid "`--scope {runtime,codegen}`"
-msgstr ""
+msgstr "`--scope {runtime,codegen}`"
 
 #: ../../source/reference/cli.md:139 ../../source/reference/cli.md:391
 msgid "choice; default: both"
-msgstr ""
+msgstr "選択肢；デフォルト：両方"
 
 #: ../../source/reference/cli.md:139
 msgid "Only tools of this scope (`runtime` = dispatchable from graphs)."
-msgstr ""
+msgstr "このスコープのツールのみ（`runtime` = グラフから呼び出し可能）。"
 
 #: ../../source/reference/cli.md:139
 msgid "`--static`"
-msgstr ""
+msgstr "`--static`"
 
 #: ../../source/reference/cli.md:139
 msgid "Never import bundles — catalog from `SKILL.md` declarations only."
-msgstr ""
+msgstr "バンドルを一切インポートせず、`SKILL.md` の宣言のみからカタログを作成します。"
 
 #: ../../source/reference/cli.md:310
 msgid ""
 "Exit codes: `0` at least one tool listed; `1` **zero tools matched** the "
 "filters; `2` resolution errors."
-msgstr ""
+msgstr "終了コード：`0` 少なくとも1つのツールを一覧表示した。`1` フィルターに **一致するツールが0件** だった。`2` 解決のエラー。"
 
 #: ../../source/reference/cli.md:317
 msgid "gap tools show"
-msgstr ""
+msgstr "gap tools show"
 
 #: ../../source/reference/cli.md:323
 msgid ""
@@ -759,20 +843,24 @@ msgid ""
 "bundle's deps are not installed, the summary degrades to the `SKILL.md` "
 "declaration and the schemas are unavailable."
 msgstr ""
+"1つのツールについて、入出力の完全なスキーマ（型、必須かどうか、デフォルト、説明）と、実行可能かどうかの1行の判定を表示します。判定はたとえば "
+"`ready`、`not-ready — gpu: ...`、`satisfied by the live connector at run "
+"time` のようになります。バンドルの依存関係がインストールされていない場合、要約は `SKILL.md` "
+"の宣言に基づく簡略なものになり、スキーマは利用できません。"
 
 #: ../../source/reference/cli.md:139
 msgid "Tool name, e.g. `geometry.compute_obb`."
-msgstr ""
+msgstr "ツール名（例：`geometry.compute_obb`）。"
 
 #: ../../source/reference/cli.md:336
 msgid ""
 "Exit codes: `0` found; `1` unknown tool (prints `did you mean:` "
 "suggestions); `2` resolution errors."
-msgstr ""
+msgstr "終了コード：`0` 見つかった。`1` 未知のツール（`did you mean:` の候補を表示します）。`2` 解決のエラー。"
 
 #: ../../source/reference/cli.md:339
 msgid "gap skills"
-msgstr ""
+msgstr "gap skills"
 
 #: ../../source/reference/cli.md:345
 msgid ""
@@ -782,10 +870,14 @@ msgid ""
 "[Testing bundles](../skills/testing-bundles.md) for the workflows behind "
 "`new` and `test`."
 msgstr ""
+"スキルバンドルの調査、検証、雛形作成、テストを行います。すべてのサブコマンドは、[共通オプション](#common-options-"
+"registries) のとおり `--skills` と `--registry` を受け付けます。`new` と `test` "
+"の背景にあるワークフローについては、[バンドルの作成](../skills/authoring-bundles.md) と "
+"[バンドルのテスト](../skills/testing-bundles.md) を参照してください。"
 
 #: ../../source/reference/cli.md:352
 msgid "gap skills list"
-msgstr ""
+msgstr "gap skills list"
 
 #: ../../source/reference/cli.md:358
 msgid ""
@@ -793,16 +885,19 @@ msgid ""
 "REGISTRY / DESCRIPTION / TOOLS. Shadowed bundles are marked `(shadowed)`;"
 " bundles with a broken `SKILL.md` show `(SKILL.md rejected)`."
 msgstr ""
+"レジストリ全体から検出されたバンドルを、KIND / NAME / REGISTRY / DESCRIPTION / TOOLS "
+"の列で一覧表示します。隠されているバンドルには `(shadowed)` が付き、`SKILL.md` が壊れているバンドルには "
+"`(SKILL.md rejected)` と表示されます。"
 
 #: ../../source/reference/cli.md:362 ../../source/reference/cli.md:454
 msgid ""
 "Exit codes: `0` bundles listed; `1` no bundles found; `2` resolution "
 "errors."
-msgstr ""
+msgstr "終了コード：`0` バンドルを一覧表示した。`1` バンドルが見つからない。`2` 解決のエラー。"
 
 #: ../../source/reference/cli.md:365
 msgid "gap skills check"
-msgstr ""
+msgstr "gap skills check"
 
 #: ../../source/reference/cli.md:371
 msgid ""
@@ -813,22 +908,31 @@ msgid ""
 "`ImportError`s are mapped to install hints. Prints `[kind] name: "
 "PASS|WARN|FAIL` per bundle, then totals."
 msgstr ""
+"すべてのバンドルを2段階で検証します：静的な形式チェック（種類ごとの `SKILL.md` フロントマター、ディスク上のリソース、解決可能な "
+"`allowed_tools`、型名、pip "
+"エクストラの規約）と、バンドルごとのインポートプローブです。各バンドルは個別に登録されるため、1つの壊れたバンドルがほかのバンドルの問題を覆い隠すことはありません。`ImportError`"
+" はインストールのヒントに対応付けられます。バンドルごとに `[kind] name: PASS|WARN|FAIL` "
+"を表示し、最後に合計を表示します。"
 
 #: ../../source/reference/cli.md:139
 msgid "`--download`"
-msgstr ""
+msgstr "`--download`"
 
 #: ../../source/reference/cli.md:139
 msgid ""
 "After the checks, run each bundle's optional `prefetch()` hook to "
 "download model weights. A prefetch failure counts as a failure."
 msgstr ""
+"チェックの後、各バンドルの任意の `prefetch()` フックを実行してモデルの重みをダウンロードします。prefetch "
+"の失敗は失敗として数えられます。"
 
 #: ../../source/reference/cli.md:384
 msgid ""
 "Exit codes: `0` all bundles pass (warnings allowed); `1` any `FAIL`, any "
 "prefetch failure, or no bundles found; `2` resolution errors."
 msgstr ""
+"終了コード：`0` すべてのバンドルが合格した（警告は許容されます）。`1` いずれかが `FAIL`、いずれかの prefetch "
+"が失敗、またはバンドルが見つからない。`2` 解決のエラー。"
 
 #: ../../source/reference/cli.md:392
 msgid ""
@@ -839,10 +943,14 @@ msgid ""
 "weights (no prefetch())` and their weights download lazily at the first "
 "model call instead."
 msgstr ""
+"`--download` はフックの仕組みです：`prefetch()` を定義しているバンドルに対して、それを呼び出します。[open-"
+"robot-skills](gh-skills:README.md) では、認識バンドル（`sam3`、`grounding-dino`）が "
+"`prefetch()` を定義しているため、これらの重みはここで先行してダウンロードされます。定義していないバンドルは `declares no"
+" weights (no prefetch())` と報告され、その重みは最初のモデル呼び出し時に遅延ダウンロードされます。"
 
 #: ../../source/reference/cli.md:400
 msgid "gap skills install"
-msgstr ""
+msgstr "gap skills install"
 
 #: ../../source/reference/cli.md:407
 msgid ""
@@ -851,38 +959,43 @@ msgid ""
 " skills) inherit gap's own venv and are skipped with a note. To wipe a "
 "venv later, just `rm -rf <bundle>/.venv`."
 msgstr ""
+"`uv sync --project <bundle_dir>` を使って、バンドルごとの仮想環境を同期します。`pyproject.toml` "
+"を持たないバンドル（インプロセスのツール、純粋なスキル）は gap 自身の venv を引き継ぐため、注記を表示してスキップされます。後から "
+"venv を消去するには、`rm -rf <bundle>/.venv` を実行するだけです。"
 
 #: ../../source/reference/cli.md:412
 msgid ""
 "Selection precedence: explicit `BUNDLE` names > `--workflow` discovery > "
 "`--all`."
-msgstr ""
+msgstr "選択の優先順位：明示的な `BUNDLE` 名 > `--workflow` による検出 > `--all`。"
 
 #: ../../source/reference/cli.md:391
 msgid "`BUNDLE ...`"
-msgstr ""
+msgstr "`BUNDLE ...`"
 
 #: ../../source/reference/cli.md:391
 msgid "names; default: none"
-msgstr ""
+msgstr "名前；デフォルト：なし"
 
 #: ../../source/reference/cli.md:391
 msgid "Install exactly these bundles."
-msgstr ""
+msgstr "指定したバンドルだけをインストールします。"
 
 #: ../../source/reference/cli.md:391
 msgid "`--all`"
-msgstr ""
+msgstr "`--all`"
 
 #: ../../source/reference/cli.md:391
 msgid ""
 "Install every bundle with a `pyproject.toml` across active registries — "
 "the full set, including the heavyweight learned-policy bundles."
 msgstr ""
+"有効なレジストリ全体で、`pyproject.toml` "
+"を持つすべてのバンドルをインストールします。重量級の学習済みポリシーのバンドルも含む、全部入りのセットです。"
 
 #: ../../source/reference/cli.md:391
 msgid "`--workflow DIR`"
-msgstr ""
+msgstr "`--workflow DIR`"
 
 #: ../../source/reference/cli.md:391
 msgid ""
@@ -890,6 +1003,8 @@ msgid ""
 "and `ctx.tool(\"<bundle>.…\")` calls inside the graph's scripts. The lean"
 " option when you only run one example."
 msgstr ""
+"ワークフローが参照するバンドルだけをインストールします。`type: tool` ノードと、グラフのスクリプト内の "
+"`ctx.tool(\"<bundle>.…\")` 呼び出しの両方が対象です。サンプルを1つだけ実行する場合の軽量な選択肢です。"
 
 #: ../../source/reference/cli.md:423
 msgid ""
@@ -897,10 +1012,12 @@ msgid ""
 "`1` any `uv sync` failure; `2` resolution errors, unknown bundle names, "
 "or nothing selected."
 msgstr ""
+"終了コード：`0` 選択したすべてのバンドルを同期した（または venv なしとしてスキップした）。`1` いずれかの `uv sync` "
+"が失敗した。`2` 解決のエラー、未知のバンドル名、または何も選択されていない。"
 
 #: ../../source/reference/cli.md:433
 msgid "gap skills table"
-msgstr ""
+msgstr "gap skills table"
 
 #: ../../source/reference/cli.md:440
 msgid ""
@@ -911,19 +1028,25 @@ msgid ""
 "READMEs: bundle names link to `tools/<name>/` or `skills/<name>/`, and "
 "multiple registries emit one `### <registry>` section each."
 msgstr ""
+"検出されたすべてのバンドルのカタログ表を、`SKILL.md` "
+"の静的な解析だけで出力します。インポートを行わないため、バンドルの依存関係が何もインストールされていなくても動作します。列：Bundle / "
+"Kind / Registry / Description / Tools / Extra（`dist[bundle]` の pip "
+"エクストラ）。Markdown 出力は、レジストリの README にそのまま貼り付けられます：バンドル名は `tools/<name>/` "
+"または `skills/<name>/` にリンクされ、レジストリが複数ある場合はそれぞれに `### <registry>` "
+"セクションが1つずつ出力されます。"
 
 #: ../../source/reference/cli.md:391
 #, python-brace-format
 msgid "`--kind {tool,skill}`"
-msgstr ""
+msgstr "`--kind {tool,skill}`"
 
 #: ../../source/reference/cli.md:391
 msgid "Only bundles of this kind; markdown output then drops the Kind column."
-msgstr ""
+msgstr "この種類のバンドルのみ。その場合、Markdown 出力では Kind 列が省かれます。"
 
 #: ../../source/reference/cli.md:457
 msgid "gap skills new"
-msgstr ""
+msgstr "gap skills new"
 
 #: ../../source/reference/cli.md:463
 msgid ""
@@ -937,32 +1060,41 @@ msgid ""
 "already exists) and a `conftest.py` if missing. Prints three next steps: "
 "declare the pip extra, run `gap skills check`, run `gap skills test`."
 msgstr ""
+"新しいバンドルの雛形を、**プライマリ**（最も優先順位の高い）レジストリに作成します。ツールの場合：`SKILL.md` と、`@tool` "
+"でデコレートされた `<name>.run` を含む "
+"`tools.py`。スキルの場合：`SKILL.md`（`allowed_tools`、`exit_conditions`、`produces_outputs`、`required_inputs`、`canonical_scripts`"
+" "
+"を含みます）と、`scripts/example.py`、`prompts/`、`references/`。どちらの種類でも、生成されたユニットテスト（`tests/test_<name>.py`。ハイフンはアンダースコアに置き換えられ、すでに存在する場合はスキップされます）と、なければ"
+" `conftest.py` が作成されます。次の3つのステップを表示します：pip エクストラを宣言する、`gap skills check` "
+"を実行する、`gap skills test` を実行する。"
 
 #: ../../source/reference/cli.md:391
 msgid "Bundle name (== directory name)."
-msgstr ""
+msgstr "バンドル名（== ディレクトリ名）。"
 
 #: ../../source/reference/cli.md:391
 msgid "choice, **required**"
-msgstr ""
+msgstr "選択肢、**必須**"
 
 #: ../../source/reference/cli.md:391
 msgid "Bundle kind: `tools/<name>` or `skills/<name>`."
-msgstr ""
+msgstr "バンドルの種類：`tools/<name>` または `skills/<name>`。"
 
 #: ../../source/reference/cli.md:391
 msgid "string; default: primary registry"
-msgstr ""
+msgstr "文字列；デフォルト：プライマリレジストリ"
 
 #: ../../source/reference/cli.md:481
 msgid ""
 "Exit codes: `0` scaffolded; `1` the bundle directory already exists; `2` "
 "no registry resolved (printed with hints)."
 msgstr ""
+"終了コード：`0` 雛形を作成した。`1` バンドルのディレクトリがすでに存在する。`2` "
+"レジストリが解決されなかった（ヒントとともに表示されます）。"
 
 #: ../../source/reference/cli.md:488
 msgid "gap skills test"
-msgstr ""
+msgstr "gap skills test"
 
 #: ../../source/reference/cli.md:494
 msgid ""
@@ -974,6 +1106,12 @@ msgid ""
 "`tests/test_<name>.py` (hyphens mapped to underscores), falling back to "
 "`-k` on the underscored name."
 msgstr ""
+"バンドルのユニットテストを `pytest` で実行します。pytest は **そのバンドルを持つ各レジストリのルートから** "
+"起動されるため、そのレジストリの `[tool.pytest.ini_options]` が適用されます。デフォルトのレジストリの雛形は "
+"`gpu` と `llm` のマーカーを除外するため、GPU テストには明示的な `-- -m gpu` "
+"が必要です。バンドル名を指定しない場合は、すべてのレジストリのテストスイート全体が実行されます。バンドルごとの対象は "
+"`tests/test_<name>.py`（ハイフンはアンダースコアに置き換えられます）で、なければアンダースコアに置き換えた名前での `-k`"
+" にフォールバックします。"
 
 #: ../../source/reference/cli.md:502
 msgid ""
@@ -981,18 +1119,20 @@ msgid ""
 "`-`-prefixed positional onward is passed through to pytest (use `--` as "
 "the separator)."
 msgstr ""
+"フラグはバンドル名より **前** に置く必要があります。`-` で始まる最初の位置引数以降はすべて、そのまま pytest "
+"に渡されます（区切りには `--` を使います）。"
 
 #: ../../source/reference/cli.md:391
 msgid "`BUNDLES`"
-msgstr ""
+msgstr "`BUNDLES`"
 
 #: ../../source/reference/cli.md:391
 msgid "strings; default: everything"
-msgstr ""
+msgstr "文字列；デフォルト：すべて"
 
 #: ../../source/reference/cli.md:391
 msgid "Bundle names to test."
-msgstr ""
+msgstr "テストするバンドル名。"
 
 #: ../../source/reference/cli.md:512
 msgid ""
@@ -1001,6 +1141,9 @@ msgid ""
 "bundles were named explicitly; `2` unknown bundle name or resolution "
 "errors."
 msgstr ""
+"終了コード：`0` すべての呼び出しが成功した。`1` いずれかの pytest 呼び出しが失敗した。pytest "
+"の「テストが1件も収集されなかった」（rc 5）は、バンドルを明示的に指定した場合にのみ失敗として数えられます。`2` "
+"未知のバンドル名、または解決のエラー。"
 
 #: ../../source/reference/cli.md:522
 msgid ""
@@ -1008,10 +1151,12 @@ msgid ""
 "its own virtual environment should run `uv run pytest` inside that "
 "registry instead."
 msgstr ""
+"テストは **現在の** Python インタープリターで実行されます。独自の仮想環境を持つレジストリでは、代わりにそのレジストリ内で `uv "
+"run pytest` を実行してください。"
 
 #: ../../source/reference/cli.md:527
 msgid "gap benchmark"
-msgstr ""
+msgstr "gap benchmark"
 
 #: ../../source/reference/cli.md:534
 msgid ""
@@ -1023,18 +1168,24 @@ msgid ""
 "[Benchmarking](../benchmarks/benchmarking.md) for the workflow and "
 "[Benchmark config](benchmark-config.md) for the YAML schema."
 msgstr ""
+"ベンチマークのスイープ、または受け入れゲートを実行します。設定 YAML は、`benchmark:` グリッドブロック（ファミリー × "
+"バリエーション × モード）か、`suites:` を持つ通常のパイプライン設定（スイートモード）のいずれかです。`benchmark "
+"complete: S/N trials (success_rate=..., completion_rate=...)` "
+"という行と、マージされた `summary.tsv` へのパスを表示します。ワークフローについては "
+"[ベンチマークの実行](../benchmarks/benchmarking.md) を、YAML のスキーマについては [ベンチマーク設定"
+"](benchmark-config.md) を参照してください。"
 
 #: ../../source/reference/cli.md:521
 msgid "`CONFIG`"
-msgstr ""
+msgstr "`CONFIG`"
 
 #: ../../source/reference/cli.md:521
 msgid "Benchmark YAML (grid or suites mode)."
-msgstr ""
+msgstr "ベンチマークの YAML（グリッドモードまたはスイートモード）。"
 
 #: ../../source/reference/cli.md:521
 msgid "`--gate`"
-msgstr ""
+msgstr "`--gate`"
 
 #: ../../source/reference/cli.md:521
 msgid ""
@@ -1042,48 +1193,51 @@ msgid ""
 "`gate_threshold` (default `0.90`), when any cell errored, or when no "
 "trial ran. Prints `gate PASS` or `gate FAIL`."
 msgstr ""
+"全体の成功率が設定の `gate_threshold`（デフォルト "
+"`0.90`）を下回った場合、いずれかのセルでエラーが発生した場合、または試行が1件も実行されなかった場合に、0 "
+"以外の終了コードで終了します。`gate PASS` または `gate FAIL` を表示します。"
 
 #: ../../source/reference/cli.md:521
 msgid "`--resume`"
-msgstr ""
+msgstr "`--resume`"
 
 #: ../../source/reference/cli.md:521
 msgid ""
 "Reuse the latest run dir, skip cells whose results exist, and rebuild the"
 " merged summary."
-msgstr ""
+msgstr "最新の実行ディレクトリを再利用し、結果がすでにあるセルをスキップして、マージされた要約を再構築します。"
 
 #: ../../source/reference/cli.md:521
 msgid "`--families FAMILY ...`"
-msgstr ""
+msgstr "`--families FAMILY ...`"
 
 #: ../../source/reference/cli.md:521
 msgid "strings; default: all"
-msgstr ""
+msgstr "文字列；デフォルト：すべて"
 
 #: ../../source/reference/cli.md:521
 msgid "Restrict the grid to these families (grid mode only)."
-msgstr ""
+msgstr "グリッドを指定したファミリーに限定します（グリッドモードのみ）。"
 
 #: ../../source/reference/cli.md:521
 msgid "`--modes MODE ...`"
-msgstr ""
+msgstr "`--modes MODE ...`"
 
 #: ../../source/reference/cli.md:521
 msgid "Restrict the grid to these modes (grid mode only)."
-msgstr ""
+msgstr "グリッドを指定したモードに限定します（グリッドモードのみ）。"
 
 #: ../../source/reference/cli.md:521
 msgid "`--output-dir DIR`"
-msgstr ""
+msgstr "`--output-dir DIR`"
 
 #: ../../source/reference/cli.md:521
 msgid "path; default: from config"
-msgstr ""
+msgstr "パス；デフォルト：設定の値"
 
 #: ../../source/reference/cli.md:521
 msgid "Override the config's output directory."
-msgstr ""
+msgstr "設定の出力ディレクトリを上書きします。"
 
 #: ../../source/reference/cli.md:552
 msgid ""
@@ -1092,16 +1246,21 @@ msgid ""
 " load, or `--families`/`--modes` were passed against a suites-mode "
 "config."
 msgstr ""
+"終了コード：`0` ベンチマークが完了した（`--gate` 指定時は `gate PASS` でもある）。`1` 実行中に例外が発生した、または"
+" `--gate` が失敗した。`2` 設定の読み込みに失敗した、またはスイートモードの設定に対して `--families`/`--modes`"
+" を指定した。"
 
 #: ../../source/reference/cli.md:561
 msgid ""
 "Sim benchmarks need the `[libero]` extra and a GPU; install the `[ray]` "
 "extra for parallel workers."
 msgstr ""
+"シミュレーターでのベンチマークには `[libero]` エクストラと GPU が必要です。並列ワーカーを使うには `[ray]` "
+"エクストラをインストールしてください。"
 
 #: ../../source/reference/cli.md:565
 msgid "gap viz"
-msgstr ""
+msgstr "gap viz"
 
 #: ../../source/reference/cli.md:571
 msgid ""
@@ -1112,22 +1271,27 @@ msgid ""
 "`run_video.mp4` files live in the trace directory and are viewed from "
 "disk, not played in the browser. See [Traces](../running/traces.md)."
 msgstr ""
+"Web "
+"ベースの対話的なトレースビジュアライザーを起動します（uvicorn/FastAPI、コアの依存関係のみ）。ルートディレクトリを再帰的に走査して試行を探し、URL、ルート、試行数、最初の10件の試行を表示してから、ブラウザーを開きます。UI"
+" は PNG/JPEG のトレースアセットを描画します。録画された `run_video.mp4` "
+"ファイルはトレースディレクトリにあり、ブラウザーで再生するのではなくディスクから直接視聴します。[トレース](../running/traces.md)"
+" を参照してください。"
 
 #: ../../source/reference/cli.md:560
 msgid "`--root ROOT`"
-msgstr ""
+msgstr "`--root ROOT`"
 
 #: ../../source/reference/cli.md:560
 msgid "path; default: `outputs`"
-msgstr ""
+msgstr "パス；デフォルト：`outputs`"
 
 #: ../../source/reference/cli.md:560
 msgid "Root output directory, scanned recursively for trials."
-msgstr ""
+msgstr "出力のルートディレクトリ。再帰的に走査して試行を探します。"
 
 #: ../../source/reference/cli.md:560
 msgid "`--services PATH`"
-msgstr ""
+msgstr "`--services PATH`"
 
 #: ../../source/reference/cli.md:560
 msgid ""
@@ -1135,48 +1299,51 @@ msgid ""
 "node tooltips with port schemas. (Note: this is `--services`, not "
 "`--skills`.)"
 msgstr ""
+"open-robot-skills "
+"のチェックアウト。そのバンドルが登録するツールは、ノードのツールチップにポートのスキーマを補うために使われます。（注：これは `--skills`"
+" ではなく `--services` です。）"
 
 #: ../../source/reference/cli.md:560
 msgid "`--port PORT`"
-msgstr ""
+msgstr "`--port PORT`"
 
 #: ../../source/reference/cli.md:560
 msgid "int; default: `9432`"
-msgstr ""
+msgstr "int；デフォルト：`9432`"
 
 #: ../../source/reference/cli.md:560
 msgid "Port to serve on."
-msgstr ""
+msgstr "待ち受けるポート。"
 
 #: ../../source/reference/cli.md:560
 msgid "`--host HOST`"
-msgstr ""
+msgstr "`--host HOST`"
 
 #: ../../source/reference/cli.md:560
 msgid "string; default: `127.0.0.1`"
-msgstr ""
+msgstr "文字列；デフォルト：`127.0.0.1`"
 
 #: ../../source/reference/cli.md:560
 msgid "Host to bind to."
-msgstr ""
+msgstr "バインドするホスト。"
 
 #: ../../source/reference/cli.md:560
 msgid "`--no-browser`"
-msgstr ""
+msgstr "`--no-browser`"
 
 #: ../../source/reference/cli.md:560
 msgid "Don't open the browser automatically (otherwise it opens after 1 second)."
-msgstr ""
+msgstr "ブラウザーを自動で開きません（指定しない場合は1秒後に開きます）。"
 
 #: ../../source/reference/cli.md:587
 msgid ""
 "Exit codes: `0` on shutdown; `1` when the root directory does not exist "
 "(message to stderr)."
-msgstr ""
+msgstr "終了コード：`0` シャットダウン時。`1` ルートディレクトリが存在しない場合（メッセージは stderr に出力されます）。"
 
 #: ../../source/reference/cli.md:594
 msgid "gap policy"
-msgstr ""
+msgstr "gap policy"
 
 #: ../../source/reference/cli.md:600
 msgid ""
@@ -1187,56 +1354,61 @@ msgid ""
 "`[policy]` extra (a thin openpi websocket client, no JAX). See "
 "[Policies](../benchmarks/policies.md)."
 msgstr ""
+"学習済みポリシーのサーバーを管理します：名前付きのプリセットからサーバーを起動するか、プリセットを一覧表示します。サーバープロセスは、お手元の "
+"openpi/MolmoAct のチェックアウト（`$GAP_OPENPI_DIR` "
+"で指定し、起動時にシェル展開されます）の中で動作します。GPU を使うのはそちら側です。GaP 側では、学習済みポリシーのグラフノードに "
+"`[policy]` エクストラ（JAX を含まない、軽量な openpi の websocket "
+"クライアント）が必要です。[ポリシー](../benchmarks/policies.md) を参照してください。"
 
 #: ../../source/reference/cli.md:607
 msgid "gap policy serve"
-msgstr ""
+msgstr "gap policy serve"
 
 #: ../../source/reference/cli.md:613
 msgid ""
 "Spawn a policy server from a preset and block until Ctrl-C, then shut it "
 "down."
-msgstr ""
+msgstr "プリセットからポリシーサーバーを起動し、Ctrl-C が押されるまでブロックしてから、サーバーをシャットダウンします。"
 
 #: ../../source/reference/cli.md:560
 msgid "`PRESET`"
-msgstr ""
+msgstr "`PRESET`"
 
 #: ../../source/reference/cli.md:560
 msgid "Preset name (see `gap policy list`), e.g. `pi05-libero`."
-msgstr ""
+msgstr "プリセット名（`gap policy list` を参照）。例：`pi05-libero`。"
 
 #: ../../source/reference/cli.md:560
 msgid "int; default: an OS-allocated free port"
-msgstr ""
+msgstr "int；デフォルト：OS が割り当てる空きポート"
 
 #: ../../source/reference/cli.md:560
 msgid "Serve on this port. Pass it explicitly when you need a stable endpoint."
-msgstr ""
+msgstr "このポートで待ち受けます。固定のエンドポイントが必要な場合は、明示的に指定してください。"
 
 #: ../../source/reference/cli.md:560
 msgid "`--startup-timeout SECS`"
-msgstr ""
+msgstr "`--startup-timeout SECS`"
 
 #: ../../source/reference/cli.md:560
 msgid "float; default: `900.0`"
-msgstr ""
+msgstr "float；デフォルト：`900.0`"
 
 #: ../../source/reference/cli.md:560
 msgid ""
 "How long to wait for the server port to open. The generous default exists"
 " because the first run downloads checkpoints."
-msgstr ""
+msgstr "サーバーのポートが開くまで待つ時間。デフォルトが長めなのは、初回の実行でチェックポイントをダウンロードするためです。"
 
 #: ../../source/reference/cli.md:622
 msgid ""
 "Exit codes: `0` after a clean Ctrl-C shutdown; `1` the server failed to "
 "spawn; `2` unknown preset."
-msgstr ""
+msgstr "終了コード：`0` Ctrl-C による正常なシャットダウンの後。`1` サーバーの起動に失敗した。`2` 未知のプリセット。"
 
 #: ../../source/reference/cli.md:629
 msgid "gap policy list"
-msgstr ""
+msgstr "gap policy list"
 
 #: ../../source/reference/cli.md:635
 msgid ""
@@ -1245,10 +1417,14 @@ msgid ""
 "`molmoact-libero` (`allenai/MolmoAct-7B-D-LIBERO-0812`, a vLLM-style "
 "server speaking the openpi websocket protocol). Exit code: always `0`."
 msgstr ""
+"既知のポリシープリセットを一覧表示します。現在は2つあります：`pi05-libero`（openpi の `pi05_libero` "
+"チェックポイント。openpi の `serve_policy.py` で提供されます）と `molmoact-libero`（`allenai"
+"/MolmoAct-7B-D-LIBERO-0812`。openpi の websocket プロトコルで通信する vLLM "
+"形式のサーバー）です。終了コード：常に `0`。"
 
 #: ../../source/reference/cli.md:640
 msgid "gap trace-diff"
-msgstr ""
+msgstr "gap trace-diff"
 
 #: ../../source/reference/cli.md:646
 msgid ""
@@ -1256,40 +1432,43 @@ msgid ""
 "verdict agreement — built for rehearsal-vs-real comparisons in CI. "
 "Positionals accept trace directories or `dag_trace.json` files directly."
 msgstr ""
+"2つの実行トレースをノード名で対応付け、ノードごとおよび全体での判定の一致度を報告します。CI "
+"でリハーサルと実機を比較するために作られたコマンドです。位置引数には、トレースディレクトリまたは `dag_trace.json` "
+"ファイルを直接指定できます。"
 
 #: ../../source/reference/cli.md:560
 msgid "`TRACE_A`"
-msgstr ""
+msgstr "`TRACE_A`"
 
 #: ../../source/reference/cli.md:560
 msgid ""
 "First trace directory (or its `dag_trace.json`) — e.g. the rehearsal / "
 "reference run."
-msgstr ""
+msgstr "1つ目のトレースディレクトリ（またはその `dag_trace.json`）。たとえば、リハーサル／基準となる実行。"
 
 #: ../../source/reference/cli.md:560
 msgid "`TRACE_B`"
-msgstr ""
+msgstr "`TRACE_B`"
 
 #: ../../source/reference/cli.md:560
 msgid "Second trace directory (or its `dag_trace.json`) — e.g. the real run."
-msgstr ""
+msgstr "2つ目のトレースディレクトリ（またはその `dag_trace.json`）。たとえば、実機での実行。"
 
 #: ../../source/reference/cli.md:560
 msgid "`--out PATH`"
-msgstr ""
+msgstr "`--out PATH`"
 
 #: ../../source/reference/cli.md:560
 msgid "Write the structured diff as JSON to this path (parent dirs created)."
-msgstr ""
+msgstr "構造化された差分を JSON としてこのパスに書き出します（親ディレクトリは作成されます）。"
 
 #: ../../source/reference/cli.md:560
 msgid "`--quiet`"
-msgstr ""
+msgstr "`--quiet`"
 
 #: ../../source/reference/cli.md:560
 msgid "Suppress the human-readable summary; only write `--out` if set."
-msgstr ""
+msgstr "人間が読むための要約を表示しません。`--out` が指定されていれば、その書き出しだけを行います。"
 
 #: ../../source/reference/cli.md:657
 msgid ""
@@ -1298,4 +1477,7 @@ msgid ""
 "1.0); `2` **no alignment** — zero nodes matched by name, a distinct "
 "condition from disagreement."
 msgstr ""
+"終了コード：`0` 少なくとも1つのノードが一致し、**かつ** 判定の一致率がちょうど `1.0` である。`1` "
+"トレースは対応付けられたが、判定が一致しなかった（一致率 < 1.0）。`2` **対応付けなし** — "
+"名前で一致するノードが0件で、不一致とは別の状態です。"
 

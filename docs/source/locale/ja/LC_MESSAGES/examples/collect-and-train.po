@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/collect-and-train.md:1
 msgid "Collect and Train"
-msgstr ""
+msgstr "収集と学習"
 
 #: ../../source/examples/collect-and-train.md:4
 msgid ""
@@ -31,6 +31,8 @@ msgid ""
 "uses one). Training itself happens outside GaP with your framework of "
 "choice."
 msgstr ""
+"要件 `MUJOCO_GL=egl` を設定した CUDA GPU、`quickstart` と `policy` の extra、VLM "
+"の認証情報（収集用グラフの認識で使用します）が必要です。学習そのものは、GaP の外部で任意のフレームワークを使って行います。"
 
 #: ../../source/examples/collect-and-train.md:9
 msgid ""
@@ -42,6 +44,12 @@ msgid ""
 " skills) — steered by the same perception that collected the data "
 "([Steered Policy](steered-policy.md))."
 msgstr ""
+"[examples/collect_and_train](gh-engine:examples/collect_and_train) "
+"はデータのループを閉じます。検証済みの GaP グラフが **スクリプト化されたエキスパート** "
+"として動作し、その実行がデモンストレーションデータセットになり、外部のレシピがそれを使って VLA ポリシーを学習し、学習済みのポリシーは独自の "
+"**ポリシースキル** ノードとして GaP に戻ってきます（同梱の `pi05-libero` / `molmoact-libero` "
+"スキルと同様です）。そのポリシーは、データを収集したのと同じ認識によって誘導されます（[Steered Policy](steered-"
+"policy.md)）。"
 
 #: ../../source/examples/collect-and-train.md:16
 msgid ""
@@ -49,98 +57,101 @@ msgid ""
 "engine:examples/collect_and_train/collect.py), plus the engine's "
 "`gap.connector.collector.DataCollector`."
 msgstr ""
+"このサンプルの全体は、1 つのスクリプト [collect.py](gh-"
+"engine:examples/collect_and_train/collect.py) と、エンジンの "
+"`gap.connector.collector.DataCollector` だけです。"
 
 #: ../../source/examples/collect-and-train.md:20
 msgid "1. Collect demonstrations"
-msgstr ""
+msgstr "1. デモンストレーションを収集する"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "Flag"
-msgstr ""
+msgstr "フラグ"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "`--episodes`"
-msgstr ""
+msgstr "`--episodes`"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "`25`"
-msgstr ""
+msgstr "`25`"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "number of rollouts to record"
-msgstr ""
+msgstr "記録する実行の回数"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "`--out`"
-msgstr ""
+msgstr "`--out`"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "`demos.hdf5`"
-msgstr ""
+msgstr "`demos.hdf5`"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "output HDF5 file"
-msgstr ""
+msgstr "出力する HDF5 ファイル"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "`--graph`"
-msgstr ""
+msgstr "`--graph`"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "`examples/libero_quickstart/graph`"
-msgstr ""
+msgstr "`examples/libero_quickstart/graph`"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "the expert graph to execute"
-msgstr ""
+msgstr "実行するエキスパートグラフ"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "`--skills`"
-msgstr ""
+msgstr "`--skills`"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "auto-discovered"
-msgstr ""
+msgstr "自動検出"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "open-robot-skills checkout path"
-msgstr ""
+msgstr "open-robot-skills のチェックアウトのパス"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "`--suite`"
-msgstr ""
+msgstr "`--suite`"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "`libero_object_all_variance`"
-msgstr ""
+msgstr "`libero_object_all_variance`"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "LIBERO suite"
-msgstr ""
+msgstr "LIBERO のスイート"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "`--task`"
-msgstr ""
+msgstr "`--task`"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "`0`"
-msgstr ""
+msgstr "`0`"
 
 #: ../../source/examples/collect-and-train.md:3
 msgid "task id within the suite"
-msgstr ""
+msgstr "スイート内のタスク ID"
 
 #: ../../source/examples/collect-and-train.md:38
 msgid "The script is short enough to read in full — the core loop is:"
-msgstr ""
+msgstr "スクリプトは全体を読み通せるほど短く、中心となるループは次のとおりです。"
 
 #: ../../source/examples/collect-and-train.md:58
 msgid ""
@@ -152,14 +163,20 @@ msgid ""
 "and tags the episode with the simulator's own success verdict from "
 "`conn.check_success()`."
 msgstr ""
+"`DataCollector` "
+"はコネクターのステップコールバックの接合部にフックするため、エピソードが開いている間、制御ステップごとに同期の取れた行を 1 "
+"つ記録します。グラフにもエグゼキューターにも変更は不要です。各エピソードは、新しい **ベイク済み** "
+"のバリエーションシードにリセットされ（乱数ではなく、決定的な初期状態です）、[チェックポイントの警告](../running/checkpoints.md)"
+" を有効にしてエキスパートグラフを実行し、`conn.check_success()` "
+"から得られるシミュレーター自身の成功判定をエピソードに付与します。"
 
 #: ../../source/examples/collect-and-train.md:65
 msgid "2. The HDF5 dataset"
-msgstr ""
+msgstr "2. HDF5 データセット"
 
 #: ../../source/examples/collect-and-train.md:67
 msgid "`DataCollector` writes a flat, append-only layout:"
-msgstr ""
+msgstr "`DataCollector` は、フラットで追記専用のレイアウトで書き出します。"
 
 #: ../../source/examples/collect-and-train.md:79
 msgid ""
@@ -169,10 +186,14 @@ msgid ""
 "`frame_index` columns are derived by binning row indices with "
 "`/episode_ends`."
 msgstr ""
+"これは LeRobot のデータセットに 1 対 1 で対応します。`/observations/<camera>_rgb` は "
+"`observation.images.<camera>` に、`/observations/state` は "
+"`observation.state` に、`/actions` は `action` になり、`episode_index` / "
+"`frame_index` の列は、行インデックスを `/episode_ends` で区切ることで導出されます。"
 
 #: ../../source/examples/collect-and-train.md:85
 msgid "3. Convert and train (external)"
-msgstr ""
+msgstr "3. 変換と学習（外部）"
 
 #: ../../source/examples/collect-and-train.md:87
 msgid ""
@@ -184,6 +205,12 @@ msgid ""
 "on the trainer: it only needs the result behind a websocket policy "
 "server."
 msgstr ""
+"上記のレイアウトに対する小さなカスタムの LeRobot アダプターで変換し、**`episode_success == True` "
+"のエピソードに絞り込んで** から、任意のレシピで学習します。たとえば "
+"[LeRobot](https://github.com/huggingface/lerobot) の ACT／diffusion "
+"ベースラインや、[openpi](https://github.com/Physical-Intelligence/openpi) "
+"のファインチューニング（`pi05` の設定）があります。GaP は学習に何を使うかを問いません。必要なのは、学習結果が websocket "
+"のポリシーサーバーの背後で提供されていることだけです。"
 
 #: ../../source/examples/collect-and-train.md:95
 msgid ""
@@ -192,10 +219,13 @@ msgid ""
 "episode, filtering to successes is a one-liner at conversion time rather "
 "than a manual review pass."
 msgstr ""
+"収集スクリプトは、実行中に "
+"`kept`（成功したエピソード数）を表示します。エキスパートグラフは検証済みで、シミュレーターがすべてのエピソードを採点するため、成功したものへの絞り込みは、手作業で確認して回る必要はなく、変換時の"
+" 1 行で済みます。"
 
 #: ../../source/examples/collect-and-train.md:101
 msgid "4. Serve and run the trained policy"
-msgstr ""
+msgstr "4. 学習済みポリシーをサービングして実行する"
 
 #: ../../source/examples/collect-and-train.md:103
 msgid ""
@@ -203,6 +233,8 @@ msgid ""
 "referencing `pi05-libero` / `molmoact-libero` needs nothing extra; to run"
 " one server by hand:"
 msgstr ""
+"同梱のポリシースキルはプリセットを自動的に起動するため、`pi05-libero` / `molmoact-libero` "
+"を参照する誘導付きグラフでは、追加の準備は必要ありません。サーバーを 1 つ手動で起動する場合は次のようにします。"
 
 #: ../../source/examples/collect-and-train.md:111
 #, python-brace-format
@@ -213,10 +245,13 @@ msgid ""
 " a name and override that name in the config's `policies:` block with a "
 "`start_cmd` that carries a `{port}` placeholder:"
 msgstr ""
+"独自のチェックポイントを使う場合、最もすっきりした方法は、それを独自のポリシースキルバンドルとしてパッケージ化することです（`gap.runtime.policy_skill.PolicyLoopSkill`"
+" をサブクラス化し、独自のプリセットを持たせます）。手早く一度だけ試す場合は、グラフから任意の名前で参照し、設定の `policies:` "
+"ブロックでその名前を上書きします。上書きには `start_cmd` を使い、その中にプレースホルダー `{port}` を含めます。"
 
 #: ../../source/examples/collect-and-train.md:123
 msgid "Then run it inside a steered graph:"
-msgstr ""
+msgstr "次に、誘導付きグラフの中で実行します。"
 
 #: ../../source/examples/collect-and-train.md:130
 msgid ""
@@ -225,26 +260,30 @@ msgid ""
 "collection script produced, because both use the same OBB perception and "
 "approach."
 msgstr ""
+"誘導付きグラフは、認識した物体の上空でホバリングしてから、あなたのポリシーに制御を引き渡します。どちらも同じ OBB "
+"認識とアプローチを使うため、引き渡し時の姿勢は、この収集スクリプトが生成した分布と一致します。"
 
 #: ../../source/examples/collect-and-train.md:134
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/examples/collect-and-train.md:136
 msgid ""
 "[Steered Policy](steered-policy.md) — the hybrid graphs that run the "
 "trained policy, and their hand-off tuning."
-msgstr ""
+msgstr "[Steered Policy](steered-policy.md) — 学習済みポリシーを実行するハイブリッドグラフと、その引き渡しの調整。"
 
 #: ../../source/examples/collect-and-train.md:138
 msgid ""
 "[Policies](../benchmarks/policies.md) — serving presets, custom servers, "
 "and the policy registry."
-msgstr ""
+msgstr "[ポリシー](../benchmarks/policies.md) — サービングのプリセット、カスタムサーバー、ポリシーレジストリ。"
 
 #: ../../source/examples/collect-and-train.md:140
 msgid ""
 "[Benchmark Grids](benchmark.md) — score the trained policy as the "
 "`policy_only` / `llm_plus_policy` benchmark modes."
 msgstr ""
+"[ベンチマークグリッド](benchmark.md) — 学習済みポリシーを、ベンチマークのモード `policy_only` / "
+"`llm_plus_policy` として評価します。"
 

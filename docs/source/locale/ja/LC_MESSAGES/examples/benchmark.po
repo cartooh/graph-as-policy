@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/benchmark.md:1
 msgid "Benchmark Grids"
-msgstr ""
+msgstr "ベンチマークグリッド"
 
 #: ../../source/examples/benchmark.md:4
 msgid ""
@@ -32,6 +32,10 @@ msgid ""
 "config's `llm:` block). The policy modes additionally need a running "
 "policy server."
 msgstr ""
+"要件 ヘッドレスレンダリング用に `MUJOCO_GL=egl` を設定した CUDA GPU、`grocery` "
+"extra（ベンチマークのファミリーは CuRobo で動作計画を行います）、コード生成用の LLM "
+"認証情報（`OPENROUTER_API_KEY`、または設定の `llm:` ブロックで指定する "
+"Vertex）が必要です。ポリシーモードでは、これらに加えて稼働中のポリシーサーバーが必要です。"
 
 #: ../../source/examples/benchmark.md:10
 msgid ""
@@ -43,6 +47,12 @@ msgid ""
 "execute), and writes `summary.json` / `summary.tsv` plus collated videos "
 "under the config's `output_dir`."
 msgstr ""
+"[examples/benchmark](gh-engine:examples/benchmark) には、1 "
+"セルの動作確認からリリースの受け入れゲートまで、`gap benchmark` "
+"でそのまま実行できる設定がまとめられています。ハーネスは設定をセルのグリッド（`modes × families × "
+"variations`、ポリシーモードではさらにポリシー軸を掛けたもの）に展開し、各セルの `task_ids × seeds` "
+"個の試行（生成、実行、またはその両方）を実行して、設定の `output_dir` 以下に `summary.json` / "
+"`summary.tsv` と、集約した動画を書き出します。"
 
 #: ../../source/examples/benchmark.md:18
 msgid ""
@@ -51,66 +61,75 @@ msgid ""
 "[Benchmark Config](../reference/benchmark-config.md) the key-by-key "
 "reference."
 msgstr ""
+"このページではサンプルの設定を紹介します。詳しいガイドは "
+"[ベンチマークの実行](../benchmarks/benchmarking.md)、キーごとのリファレンスは "
+"[ベンチマーク設定](../reference/benchmark-config.md) を参照してください。"
 
 #: ../../source/examples/benchmark.md:22
 msgid "Run it"
-msgstr ""
+msgstr "実行する"
 
 #: ../../source/examples/benchmark.md:3
 msgid "Config"
-msgstr ""
+msgstr "設定"
 
 #: ../../source/examples/benchmark.md:3
 msgid "What it is"
-msgstr ""
+msgstr "内容"
 
 #: ../../source/examples/benchmark.md:3
 msgid "[smoke.yaml](gh-engine:examples/benchmark/smoke.yaml)"
-msgstr ""
+msgstr "[smoke.yaml](gh-engine:examples/benchmark/smoke.yaml)"
 
 #: ../../source/examples/benchmark.md:3
 msgid "1 family × 1 variation × 1 mode × 1 task × 1 seed sanity check"
-msgstr ""
+msgstr "1 ファミリー × 1 バリエーション × 1 モード × 1 タスク × 1 シードの動作確認"
 
 #: ../../source/examples/benchmark.md:3
 msgid "[posvar.yaml](gh-engine:examples/benchmark/posvar.yaml)"
-msgstr ""
+msgstr "[posvar.yaml](gh-engine:examples/benchmark/posvar.yaml)"
 
 #: ../../source/examples/benchmark.md:3
 msgid "the LIBERO-PosVar variation × mode ablation grid"
-msgstr ""
+msgstr "LIBERO-PosVar のバリエーション × モードのアブレーショングリッド"
 
 #: ../../source/examples/benchmark.md:3
 msgid ""
 "[grocery_acceptance_smoke.yaml](gh-"
 "engine:examples/benchmark/grocery_acceptance_smoke.yaml)"
 msgstr ""
+"[grocery_acceptance_smoke.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance_smoke.yaml)"
 
 #: ../../source/examples/benchmark.md:3
 msgid "the gate's 20-trial smoke (tasks 0–1 × 10 trials)"
-msgstr ""
+msgstr "ゲートの 20 試行スモーク（タスク 0〜1 × 10 試行）"
 
 #: ../../source/examples/benchmark.md:3
 msgid ""
 "[grocery_acceptance.yaml](gh-"
 "engine:examples/benchmark/grocery_acceptance.yaml)"
 msgstr ""
+"[grocery_acceptance.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance.yaml)"
 
 #: ../../source/examples/benchmark.md:3
 msgid ""
 "**the release gate**: the full acceptance grid, gated by the config's "
 "`gate_threshold`"
-msgstr ""
+msgstr "**リリースゲート**：設定の `gate_threshold` で判定する、完全な受け入れグリッド"
 
 #: ../../source/examples/benchmark.md:37
 msgid "Two config shapes"
-msgstr ""
+msgstr "2 種類の設定形式"
 
 #: ../../source/examples/benchmark.md:39
 msgid ""
 "**Grid mode** — a `benchmark:` block declares the axes, and the harness "
 "takes their cross product. `smoke.yaml` is the minimal case:"
 msgstr ""
+"**グリッドモード** — `benchmark:` ブロックで軸を宣言し、ハーネスがその直積を取ります。`smoke.yaml` "
+"はその最小の例です。"
 
 #: ../../source/examples/benchmark.md:62
 msgid ""
@@ -119,6 +138,10 @@ msgid ""
 "`num_workers` bound. The acceptance gate uses this shape — see [Grocery "
 "Fulfillment](grocery-fulfillment.md#config-anatomy) for its anatomy."
 msgstr ""
+"**スイートモード** — `benchmark:` ブロックはなく、最上位の `suites:` の各エントリーが 1 "
+"つのセルになります。すべてのセルは同時に起動され、並列数はスイートごとの `num_workers` "
+"で制限されます。受け入れゲートはこの形式を使います。その構成は [Grocery Fulfillment](grocery-"
+"fulfillment.md#config-anatomy) を参照してください。"
 
 #: ../../source/examples/benchmark.md:67
 msgid ""
@@ -127,10 +150,13 @@ msgid ""
 "checkout next to the GaP repo. Explicit relative paths resolve against "
 "the config file's directory."
 msgstr ""
+"どちらの形式でも、`skills:` は完全に省略できます。ハーネスは `$GAP_SKILLS_PATH`、または GaP "
+"リポジトリの隣にあるチェックアウトから、open-robot-skills "
+"のチェックアウトを自動検出します。相対パスを明示した場合は、設定ファイルのあるディレクトリを基準に解決されます。"
 
 #: ../../source/examples/benchmark.md:72
 msgid "Gate semantics"
-msgstr ""
+msgstr "ゲートの動作"
 
 #: ../../source/examples/benchmark.md:78
 msgid ""
@@ -138,6 +164,9 @@ msgid ""
 "config's `gate_threshold` (default 0.90), when any cell errored, or when "
 "no trial ran — wire it into CI or a release checklist as-is."
 msgstr ""
+"`--gate` は、全体の `success_rate` が設定の `gate_threshold`（デフォルトは "
+"0.90）を下回った場合、いずれかのセルでエラーが発生した場合、または試行が 1 つも実行されなかった場合に、非ゼロで終了します。そのまま CI "
+"やリリースチェックリストに組み込めます。"
 
 #: ../../source/examples/benchmark.md:81
 msgid ""
@@ -145,6 +174,8 @@ msgid ""
 "already exist, and rebuilds the merged summary — a 500-trial run survives"
 " interruptions."
 msgstr ""
+"`--resume` は最新の実行ディレクトリを再利用し、結果がすでに存在するセルをスキップして、統合したサマリーを再構築します。500 "
+"試行の実行が中断されても、続きから再開できます。"
 
 #: ../../source/examples/benchmark.md:84
 msgid ""
@@ -152,6 +183,9 @@ msgid ""
 "line (passing them with a suites-mode config is an error); `--output-dir`"
 " overrides the config's output directory."
 msgstr ""
+"`--families` / `--modes` "
+"は、グリッドモードの設定をコマンドラインから絞り込みます（スイートモードの設定と一緒に指定するとエラーになります）。`--output-dir` "
+"は設定の出力ディレクトリを上書きします。"
 
 #: ../../source/examples/benchmark.md:88
 msgid ""
@@ -160,30 +194,38 @@ msgid ""
 "across the listed devices) and cap concurrency with the config's "
 "`num_workers` keys."
 msgstr ""
+"各セルの試行は、並列のワーカープロセスで実行されます。EGL レンダリングを複数の GPU に分散するには "
+"`GAP_MUJOCO_EGL_DEVICES=0,1,2` "
+"を指定し（ワーカーは列挙されたデバイスにラウンドロビンで割り当てられます）、並列数の上限は設定の `num_workers` キーで指定します。"
 
 #: ../../source/examples/benchmark.md:92
 msgid "Policy modes"
-msgstr ""
+msgstr "ポリシーモード"
 
 #: ../../source/examples/benchmark.md:94
 msgid ""
 "`posvar.yaml` sweeps three modes over the PosVar variations (`pos_var`, "
 "`permutation`, `basket_swap`, `all`), 10 tasks × 50 seeds each:"
 msgstr ""
+"`posvar.yaml` は、PosVar "
+"のバリエーション（`pos_var`、`permutation`、`basket_swap`、`all`）に対して 3 つのモードを、それぞれ "
+"10 タスク × 50 シードで実行します。"
 
 #: ../../source/examples/benchmark.md:97
 msgid "`llm_generation` — generated graphs only."
-msgstr ""
+msgstr "`llm_generation` — 生成されたグラフのみ。"
 
 #: ../../source/examples/benchmark.md:98
 msgid ""
 "`llm_plus_policy` — a steered hybrid graph that hands off to a VLA "
 "([Steered Policy](steered-policy.md))."
 msgstr ""
+"`llm_plus_policy` — VLA に制御を引き渡す、誘導付きのハイブリッドグラフ（[Steered Policy](steered-"
+"policy.md)）。"
 
 #: ../../source/examples/benchmark.md:100
 msgid "`policy_only` — the bare VLA baseline."
-msgstr ""
+msgstr "`policy_only` — VLA 単体のベースライン。"
 
 #: ../../source/examples/benchmark.md:102
 msgid ""
@@ -193,6 +235,10 @@ msgid ""
 "yourself and override the skill's recipe with a `url:`; the harness then "
 "preflights that websocket and never owns its lifecycle:"
 msgstr ""
+"ポリシーモードはポリシー **スキル**（`pi05-libero` または `molmoact-"
+"libero`）を実行し、そのプリセットのサーバーはワーカーが自動的に起動します。そうではなく、1 つの **外部** "
+"サーバーをすべてのワーカーで共有する場合（以下の構成）は、サーバーを自分で起動し、スキルのレシピを `url:` "
+"で上書きします。この場合、ハーネスはその websocket を事前確認するだけで、サーバーのライフサイクルは管理しません。"
 
 #: ../../source/examples/benchmark.md:112
 msgid ""
@@ -200,6 +246,8 @@ msgid ""
 " that external server (the override key must equal the skill name), with "
 "per-mode worker overrides:"
 msgstr ""
+"この設定は、`pi05-libero` "
+"スキルのサービングレシピを上書きしてその外部サーバーを指すようにし（上書きのキーはスキル名と一致している必要があります）、モードごとにワーカー数も上書きします。"
 
 #: ../../source/examples/benchmark.md:136
 msgid ""
@@ -211,16 +259,24 @@ msgid ""
 "`llm_generation` because every worker shares one inference endpoint. See "
 "[Policies](../benchmarks/policies.md) for the full policy-serving guide."
 msgstr ""
+"各モードの `workflow_dir` には、実行したいグラフテンプレートを指定します。たとえば "
+"[examples/steered_policy/graph_loop](gh-"
+"engine:examples/steered_policy/graph_loop) では、ツールのプレースホルダー "
+"`{{policy_id}}.run` "
+"をハーネスがセルごとに実体化します（ポリシースキルの名前に置き換えます）。ポリシーモードでは、すべてのワーカーが 1 "
+"つの推論エンドポイントを共有するため、ワーカー数を `llm_generation` "
+"より少なく絞っています。ポリシーのサービングに関する詳しいガイドは [ポリシー](../benchmarks/policies.md) "
+"を参照してください。"
 
 #: ../../source/examples/benchmark.md:144
 msgid "Reading results"
-msgstr ""
+msgstr "結果の読み方"
 
 #: ../../source/examples/benchmark.md:151
 msgid ""
 "`summary.tsv` is the human-readable table; the path is printed at the end"
 " of every run."
-msgstr ""
+msgstr "`summary.tsv` は人が読むための表で、そのパスは毎回の実行の最後に表示されます。"
 
 #: ../../source/examples/benchmark.md:153
 msgid ""
@@ -228,6 +284,9 @@ msgid ""
 " full per-cell records (with per-task success and completion rates), and "
 "the mode × variation pivot matrix."
 msgstr ""
+"`summary.json` "
+"は同じデータをプログラムから扱える形で保持します。グリッドの内容、セルごとの完全なレコード（タスクごとの成功率と完了率を含みます）、モード × "
+"バリエーションのピボット行列が含まれます。"
 
 #: ../../source/examples/benchmark.md:156
 msgid ""
@@ -235,28 +294,35 @@ msgid ""
 "dir's `videos/` folder; open them from disk. `gap viz` browses traces and"
 " image assets — see [Traces](../running/traces.md)."
 msgstr ""
+"`record_video: true` を指定すると、試行ごとの動画が実行ディレクトリの `videos/` "
+"フォルダーに集約されるので、ディスクから開いてください。`gap viz` "
+"ではトレースと画像アセットを閲覧できます。[トレース](../running/traces.md) を参照してください。"
 
 #: ../../source/examples/benchmark.md:160
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/examples/benchmark.md:162
 msgid ""
 "[Benchmarking](../benchmarks/benchmarking.md) — the full harness guide: "
 "modes, families, variations, and output layout."
 msgstr ""
+"[ベンチマークの実行](../benchmarks/benchmarking.md) — "
+"ハーネスの詳しいガイド：モード、ファミリー、バリエーション、出力レイアウト。"
 
 #: ../../source/examples/benchmark.md:164
 msgid "[Benchmark Config](../reference/benchmark-config.md) — every config key."
-msgstr ""
+msgstr "[ベンチマーク設定](../reference/benchmark-config.md) — すべての設定キー。"
 
 #: ../../source/examples/benchmark.md:165
 msgid ""
 "[Grocery Fulfillment](grocery-fulfillment.md) — what the acceptance "
 "family actually does, with a checked-in generated graph."
 msgstr ""
+"[Grocery Fulfillment](grocery-fulfillment.md) — "
+"受け入れファミリーが実際に何を行うのかを、リポジトリに含まれる生成済みグラフとともに説明します。"
 
 #: ../../source/examples/benchmark.md:167
 msgid "[Policies](../benchmarks/policies.md) — serving VLAs for the policy modes."
-msgstr ""
+msgstr "[ポリシー](../benchmarks/policies.md) — ポリシーモード向けの VLA のサービング。"
 

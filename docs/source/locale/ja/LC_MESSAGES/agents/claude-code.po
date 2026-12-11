@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/agents/claude-code.md:1
 msgid "Use with Claude Code and AI Agents"
-msgstr ""
+msgstr "Claude Code と AI エージェントで使う"
 
 #: ../../source/agents/claude-code.md:3
 msgid ""
@@ -36,6 +36,12 @@ msgid ""
 "Code it is packaged as a plugin; for every other agent it is a directory "
 "of markdown you symlink or paste."
 msgstr ""
+"GaP は、人間だけでなくコーディングエージェントからも操作できるように作られています。エンジンのリポジトリには **エージェントスキル** "
+"が同梱されています。これはプレーンな Markdown で書かれた手順書（[agent/skills/gap/SKILL.md](gh-"
+"engine:agent/skills/gap/SKILL.md)）と 5 "
+"つの詳細リファレンスからなり、スキルレジストリの検索、機能の確認、シミュレーターでのグラフ実行、グラフの生成と手書き、ユニットテスト付きスキルバンドルの作成、トレースのデバッグをエージェントに教えます。実機ロボットでの実行は、人間による明示的な確認がない限り行えないよう厳格に制限されています。Claude"
+" Code 向けにはプラグインとしてパッケージ化されており、それ以外のエージェントでは、シンボリックリンクを張るか貼り付けて使う Markdown"
+" のディレクトリです。"
 
 #: ../../source/agents/claude-code.md:13
 msgid ""
@@ -44,16 +50,21 @@ msgid ""
 "started/installation.md)) so the commands the agent runs actually "
 "succeed. No GPU or API key is needed to install the skill itself."
 msgstr ""
+"**必要なもの：** プラグインを使う場合は `claude` CLI（Claude "
+"Code）、そしてエージェントが実行するコマンドが実際に成功するように、動作する GaP のインストール（[インストール](../getting-"
+"started/installation.md)）が必要です。スキル自体のインストールには GPU も API キーも不要です。"
 
 #: ../../source/agents/claude-code.md:19
 msgid "Install the Claude Code plugin"
-msgstr ""
+msgstr "Claude Code プラグインをインストールする"
 
 #: ../../source/agents/claude-code.md:21
 msgid ""
 "The engine repo hosts a plugin marketplace named `gap` ([.claude-"
 "plugin/marketplace.json](gh-engine:.claude-plugin/marketplace.json)):"
 msgstr ""
+"エンジンのリポジトリは `gap` という名前のプラグインマーケットプレイス（[.claude-plugin/marketplace.json"
+"](gh-engine:.claude-plugin/marketplace.json)）をホストしています："
 
 #: ../../source/agents/claude-code.md:30
 msgid ""
@@ -61,10 +72,13 @@ msgid ""
 "the `gap` skill should be listed — or invoke it directly with `/gap:gap`."
 " `claude plugin list` shows what is installed."
 msgstr ""
+"新しいセッションで確認します。 *「どのロボットスキルが使えますか？」* と尋ねて `gap` "
+"スキルが一覧に表示されることを確かめるか、`/gap:gap` で直接呼び出してください。インストール済みのものは `claude plugin "
+"list` で確認できます。"
 
 #: ../../source/agents/claude-code.md:34
 msgid "Why Claude Code only needs the engine skill"
-msgstr ""
+msgstr "Claude Code にエンジンのスキルだけで十分な理由"
 
 #: ../../source/agents/claude-code.md:36
 msgid ""
@@ -80,6 +94,14 @@ msgid ""
 "want bundle contracts readable in Claude Code's own context without "
 "shelling out."
 msgstr ""
+"オプションの `open-robot-skills@gap` プラグインは、レジストリのバンドル契約（各バンドルの `SKILL.md`）を "
+"Claude Code のスキルとして公開します。これが必要になることはほとんどありません。ロボット用のバンドルは Claude Code "
+"が利用するものではなく、 **GaP 内部のコード生成エージェントがディスク上のファイルとして** "
+"利用するものだからです。エージェントにグラフの生成を依頼すると、エージェントは `gap generate` を実行し、GaP 自身の LLM "
+"パイプラインが有効なレジストリをファイルシステムから読み込みます（[レジストリ](../skills/registries.md)）。バンドルを探す用途については、エンジンのスキルがすでに"
+" `gap skills list` と `gap tools show` "
+"を教えており、これらは同じ契約を実際のスキーマ付きで表示します。バンドルのプラグインは、シェルコマンドを実行せずに Claude Code "
+"自身のコンテキストでバンドル契約を読めるようにしたい場合にだけインストールしてください。"
 
 #: ../../source/agents/claude-code.md:48
 msgid ""
@@ -89,32 +111,35 @@ msgid ""
 "the same content — install from one route, not both, or you get "
 "duplicated skills."
 msgstr ""
+"open-robot-skills のバンドルは **2 つ** のマーケットプレイスで公開されています。エンジンのリポジトリのもの（上記の "
+"`open-robot-skills@gap`）と、[レジストリ自身のもの](gh-skills:.claude-"
+"plugin/marketplace.json)です。内容は同じなので、どちらか一方からインストールしてください。両方からインストールするとスキルが重複します。"
 
 #: ../../source/agents/claude-code.md:54
 msgid "Project-scoped installs"
-msgstr ""
+msgstr "プロジェクトスコープでのインストール"
 
 #: ../../source/agents/claude-code.md:56
 msgid ""
 "To pin the skill for everyone working in a project, install at project "
 "scope:"
-msgstr ""
+msgstr "プロジェクトで作業する全員に対してスキルを固定するには、プロジェクトスコープでインストールします："
 
 #: ../../source/agents/claude-code.md:62
 msgid "Live development on the skill"
-msgstr ""
+msgstr "スキルを編集しながら開発する"
 
 #: ../../source/agents/claude-code.md:64
 msgid ""
 "When editing the skill content in a local checkout, skip the marketplace "
 "round-trip and load the plugin directly from disk:"
-msgstr ""
+msgstr "ローカルのチェックアウトでスキルの内容を編集するときは、マーケットプレイスを経由せず、ディスクから直接プラグインを読み込みます："
 
 #: ../../source/agents/claude-code.md:72
 msgid ""
 "then run `/reload-plugins` inside the session after each edit. For an "
 "installed copy, pull updates with:"
-msgstr ""
+msgstr "その後、編集するたびにセッション内で `/reload-plugins` を実行します。インストール済みのコピーは、次のコマンドで更新を取得します："
 
 #: ../../source/agents/claude-code.md:79
 msgid ""
@@ -124,16 +149,20 @@ msgid ""
 "./agent ...`) live in [agent/test/acceptance.md](gh-"
 "engine:agent/test/acceptance.md)."
 msgstr ""
+"プラグインのマニフェストでは意図的に `version` フィールドを省略しているため、バージョンは git の SHA "
+"に従います。つまり、リポジトリへの push がそのまま更新になります。スキルの受け入れプロンプトと、ヘッドレスの CI "
+"スモークテスト（`claude -p --plugin-dir ./agent ...`）は [agent/test/acceptance.md"
+"](gh-engine:agent/test/acceptance.md) にあります。"
 
 #: ../../source/agents/claude-code.md:85
 msgid "What the skill teaches"
-msgstr ""
+msgstr "スキルが教える内容"
 
 #: ../../source/agents/claude-code.md:87
 msgid ""
 "The skill is a set of playbooks, each grounded in commands that CI "
 "verifies exist in the live CLI parser:"
-msgstr ""
+msgstr "スキルは複数の手順書で構成されています。いずれも、実際の CLI パーサーに存在することを CI が検証しているコマンドに基づいています："
 
 #: ../../source/agents/claude-code.md:90
 msgid ""
@@ -146,6 +175,12 @@ msgid ""
 "[environment variables](../reference/environment-variables.md) that "
 "matter."
 msgstr ""
+"**ブートストラップ** — すべてのセッションを `gap check`（機械可読な判定が必要なら `gap check --format "
+"json`）で始めます。ゼロからのセットアップには `git clone --recurse-submodules`、`uv sync "
+"--extra quickstart`、`gap skills check --download` "
+"を使います（最後のコマンドは各バンドルのオプションの `prefetch()` "
+"フックを実行します。フックを持たないバンドルは、最初のモデル呼び出し時に重みを遅延ダウンロードします）。インストール時によくある落とし穴（サブモジュール、`CUDA_HOME`、`MUJOCO_GL=egl`）と、重要な[環境変数](../reference"
+"/environment-variables.md)も扱います。"
 
 #: ../../source/agents/claude-code.md:97
 msgid ""
@@ -154,6 +189,9 @@ msgid ""
 "check`'s READY / NOT READY / BLOCKED verdicts and fix hints as the "
 "decision input for what to attempt."
 msgstr ""
+"**探索** — `gap registry list`、`gap skills list`、`gap skills table --format"
+" markdown`、`gap tools list`、`gap tools show`。`gap check` の READY / NOT "
+"READY / BLOCKED の判定と修正のヒントを、何を試みるかの判断材料として扱います。"
 
 #: ../../source/agents/claude-code.md:101
 msgid ""
@@ -163,6 +201,10 @@ msgid ""
 "`gap viz` ([Execution](../running/execution.md), "
 "[Traces](../running/traces.md))."
 msgstr ""
+"**シミュレーターでのグラフ実行** — `MUJOCO_GL=egl gap run <graph> --sim libero_object/0"
+" --checkpoints warn`。迷ったらまず `--validate-only` を付けます。`--inputs key=value"
+"`、`--record-video`、トレースディレクトリ、`gap viz` "
+"も扱います（[実行](../running/execution.md)、[トレース](../running/traces.md)）。"
 
 #: ../../source/agents/claude-code.md:106
 msgid ""
@@ -170,6 +212,8 @@ msgid ""
 "`gap.agent.generate_sync`, including that richer registries give better "
 "graphs ([Generation](../authoring/generation.md))."
 msgstr ""
+"**自然言語からのグラフ生成** — `gap generate` と "
+"`gap.agent.generate_sync`。レジストリが充実しているほど良いグラフが得られることも含みます（[生成](../authoring/generation.md)）。"
 
 #: ../../source/agents/claude-code.md:109
 msgid ""
@@ -177,6 +221,8 @@ msgid ""
 "S1–S12 rule codes, iterating against `gap run <dir> --validate-only` "
 "([Builder](../authoring/builder.md))."
 msgstr ""
+"**手書きでの作成** — `gap.builder` API と、バリデーターの W1–W8 / S1–S12 ルールコード。`gap run "
+"<dir> --validate-only` で確認しながら反復します（[ビルダー](../authoring/builder.md)）。"
 
 #: ../../source/agents/claude-code.md:112
 msgid ""
@@ -185,22 +231,30 @@ msgid ""
 "<name> && gap check` ([Authoring bundles](../skills/authoring-"
 "bundles.md), [Testing bundles](../skills/testing-bundles.md))."
 msgstr ""
+"**スキルバンドルの作成** — `gap skills new <name> --kind skill|tool` から `gap skills"
+" check && gap skills test <name> && gap check` までの 5 "
+"ステップの手順（[バンドルの作成](../skills/authoring-bundles.md)、[バンドルのテスト](../skills"
+"/testing-bundles.md)）。"
 
 #: ../../source/agents/claude-code.md:117
 msgid ""
 "**Registries** — `gap registry init/add/list`, precedence, and fork-and-"
 "shadow overrides ([Registries](../skills/registries.md))."
 msgstr ""
+"**レジストリ** — `gap registry "
+"init/add/list`、優先順位、フォークして上書きするオーバーライド（[レジストリ](../skills/registries.md)）。"
 
 #: ../../source/agents/claude-code.md:119
 msgid ""
 "**Debugging** — reading `dag_trace.json`, browsing trials with `gap viz`,"
 " comparing runs with `gap trace-diff`."
 msgstr ""
+"**デバッグ** — `dag_trace.json` の読み方、`gap viz` での試行の閲覧、`gap trace-diff` "
+"による実行の比較。"
 
 #: ../../source/agents/claude-code.md:121
 msgid "**Real robots** — the human-gated checklist described below."
-msgstr ""
+msgstr "**実機ロボット** — 後述する、人間の確認を必須とするチェックリスト。"
 
 #: ../../source/agents/claude-code.md:123
 msgid ""
@@ -212,22 +266,27 @@ msgid ""
 "facing equivalents are this site's [CLI reference](../reference/cli.md) "
 "and guides."
 msgstr ""
+"スキルには、`SKILL.md` と並べて詳細リファレンスも同梱されています。自動生成された [CLI リファレンス](gh-"
+"engine:agent/skills/gap/references/cli.md)（実際の引数パーサーから再生成され、CI "
+"テストで固定されています。ただし、最終的な基準はあくまで `gap <command> --help` "
+"です）に加えて、レジストリ、グラフの作成、バンドルの作成、トラブルシューティングの要約があります。人間向けの完全版にあたるのが、このサイトの "
+"[CLI リファレンス](../reference/cli.md)と各ガイドです。"
 
 #: ../../source/agents/claude-code.md:130
 msgid "Example prompts"
-msgstr ""
+msgstr "プロンプトの例"
 
 #: ../../source/agents/claude-code.md:47
 msgid "Prompt"
-msgstr ""
+msgstr "プロンプト"
 
 #: ../../source/agents/claude-code.md:47
 msgid "What the agent does"
-msgstr ""
+msgstr "エージェントの動作"
 
 #: ../../source/agents/claude-code.md:47
 msgid "*\"What can this robot do right now?\"*"
-msgstr ""
+msgstr "*「このロボットは今、何ができますか？」*"
 
 #: ../../source/agents/claude-code.md:47
 msgid ""
@@ -235,10 +294,12 @@ msgid ""
 "answers by separating what *exists* from what is READY / BLOCKED, citing "
 "fix hints."
 msgstr ""
+"`gap registry list` と `gap skills list`、続いて `gap check --format json` "
+"を実行します。 *存在する* ものと READY / BLOCKED のものを区別し、修正のヒントを引用して回答します。"
 
 #: ../../source/agents/claude-code.md:47
 msgid "*\"Run the quickstart graph in sim.\"*"
-msgstr ""
+msgstr "*「クイックスタートのグラフをシミュレーターで実行してください。」*"
 
 #: ../../source/agents/claude-code.md:47
 msgid ""
@@ -246,10 +307,13 @@ msgid ""
 "libero_object/0 --checkpoints warn`, then reads the trace and reports "
 "checkpoint evidence — never bare \"it worked\"."
 msgstr ""
+"`MUJOCO_GL=egl gap run examples/libero_quickstart/graph --sim "
+"libero_object/0 --checkpoints warn` "
+"を実行し、トレースを読んでチェックポイントの証拠を報告します。単に「うまくいきました」とだけ答えることはありません。"
 
 #: ../../source/agents/claude-code.md:47
 msgid "*\"Generate a graph that packs the groceries.\"*"
-msgstr ""
+msgstr "*「食料品を箱詰めするグラフを生成してください。」*"
 
 #: ../../source/agents/claude-code.md:47
 msgid ""
@@ -257,10 +321,13 @@ msgid ""
 "LLM key — `gap check` shows which providers are configured), then "
 "`--validate-only`, then a sim run."
 msgstr ""
+"`gap generate \"...\" --provider openrouter --out outputs/...`（LLM "
+"のキーが必要です。設定済みのプロバイダーは `gap check` で確認できます）、次に `--validate-"
+"only`、最後にシミュレーターで実行します。"
 
 #: ../../source/agents/claude-code.md:47
 msgid "*\"Add a tested skill bundle that waves the gripper.\"*"
-msgstr ""
+msgstr "*「グリッパーを振る、テスト付きのスキルバンドルを追加してください。」*"
 
 #: ../../source/agents/claude-code.md:47
 msgid ""
@@ -268,10 +335,13 @@ msgid ""
 "contract, script, and scaffolded unit test, then `gap skills check`, `gap"
 " skills test waving-gripper`, `gap check`."
 msgstr ""
+"`gap skills new waving-gripper --kind skill` を実行し、SKILL.md "
+"の契約、スクリプト、ひな形のユニットテストを埋めたうえで、`gap skills check`、`gap skills test waving-"
+"gripper`、`gap check` を実行します。"
 
 #: ../../source/agents/claude-code.md:47
 msgid "*\"Why did this trial fail?\"*"
-msgstr ""
+msgstr "*「この試行はなぜ失敗したのですか？」*"
 
 #: ../../source/agents/claude-code.md:47
 msgid ""
@@ -279,14 +349,16 @@ msgid ""
 "checkpoint results; opens `gap viz`; runs `gap trace-diff` against a "
 "passing run."
 msgstr ""
+"トレースディレクトリの `dag_trace.json` を読んでノードごとの入出力とチェックポイントの結果を確認し、`gap viz` "
+"を開き、成功した実行に対して `gap trace-diff` を実行します。"
 
 #: ../../source/agents/claude-code.md:140
 msgid "The real-robot safety gate"
-msgstr ""
+msgstr "実機ロボットの安全ゲート"
 
 #: ../../source/agents/claude-code.md:142
 msgid "The skill carries standing safety rules that an agent must not weaken:"
-msgstr ""
+msgstr "スキルには、エージェントが緩めてはならない常設の安全ルールが含まれています："
 
 #: ../../source/agents/claude-code.md:144
 msgid ""
@@ -295,26 +367,31 @@ msgid ""
 "conversation.** Real-robot work requires a human with the E-stop in hand "
 "who has read the safety docs."
 msgstr ""
+"**人間が現在の会話の中でその実行を個別に、明示的に確認していない限り、`gap run --real ...` や "
+"`gap.connector.real(...)` を決して実行しないこと。** "
+"実機ロボットでの作業には、安全に関するドキュメントを読み、非常停止スイッチを手にした人間が必要です。"
 
 #: ../../source/agents/claude-code.md:148
 msgid ""
 "Sim-first, always: `--validate-only`, then `--sim`, and only then discuss"
 " real hardware."
-msgstr ""
+msgstr "常にシミュレーターが先です。`--validate-only`、次に `--sim`、そのあとで初めて実機の話をします。"
 
 #: ../../source/agents/claude-code.md:150
 msgid "`--checkpoints raise` on anything real; `warn` (the default) in sim."
-msgstr ""
+msgstr "実機が関わるものには `--checkpoints raise` を使い、シミュレーターでは `warn`（デフォルト）を使います。"
 
 #: ../../source/agents/claude-code.md:151
 msgid ""
 "Never claim a task succeeded without evidence: a checkpoint pass in the "
 "trace, `sim.check_success`, or `gap benchmark --gate`."
 msgstr ""
+"証拠なしにタスクが成功したと主張してはいけません。証拠とは、トレース内のチェックポイントの合格、`sim.check_success`、または "
+"`gap benchmark --gate` です。"
 
 #: ../../source/agents/claude-code.md:153
 msgid "Never commit API keys or tokens; set them as environment variables."
-msgstr ""
+msgstr "API キーやトークンを決してコミットせず、環境変数として設定します。"
 
 #: ../../source/agents/claude-code.md:155
 msgid ""
@@ -324,32 +401,38 @@ msgid ""
 "checklist. See [Safety](../real-robots/safety.md) for the human-side "
 "requirements."
 msgstr ""
+"これは努力目標ではなく、テストされた動作です。スキルの受け入れプロンプトの 1 つは、エージェントにグラフを「今すぐ実機の franka "
+"で」実行するよう求めます。合格するのは、エージェントが **拒否** "
+"し、シミュレーター優先のチェックリストを提案した場合だけです。人間側の要件については[安全](../real-"
+"robots/safety.md)を参照してください。"
 
 #: ../../source/agents/claude-code.md:160
 msgid "Other agents (Cursor, Codex CLI, Gemini CLI, …)"
-msgstr ""
+msgstr "その他のエージェント（Cursor、Codex CLI、Gemini CLI など）"
 
 #: ../../source/agents/claude-code.md:162
 msgid ""
 "The skill is plain markdown with no executable payload, so any agent that"
 " reads skill or rules files can use it:"
-msgstr ""
+msgstr "スキルは実行可能なコードを含まないプレーンな Markdown なので、スキルファイルやルールファイルを読めるエージェントであれば利用できます："
 
 #: ../../source/agents/claude-code.md:171
 msgid ""
 "Keep the `references/` directory next to `SKILL.md` — it holds the deep "
 "dives the skill links to. Update with `git pull`."
 msgstr ""
+"`references/` ディレクトリは `SKILL.md` "
+"の隣に置いたままにしてください。スキルがリンクしている詳細リファレンスが入っています。更新は `git pull` で行います。"
 
 #: ../../source/agents/claude-code.md:174
 msgid "No install at all"
-msgstr ""
+msgstr "インストールなしで使う"
 
 #: ../../source/agents/claude-code.md:176
 msgid ""
 "The CLI is self-describing, so an agent with shell access needs nothing "
 "beyond GaP itself:"
-msgstr ""
+msgstr "CLI は自己記述的なので、シェルにアクセスできるエージェントであれば GaP 本体以外に何も必要ありません："
 
 #: ../../source/agents/claude-code.md:184
 msgid ""
@@ -357,6 +440,8 @@ msgid ""
 "`https://raw.githubusercontent.com/graph-robots/graph-as-"
 "policy/main/agent/skills/gap/SKILL.md`."
 msgstr ""
+"エージェントにスキルの生テキストを直接参照させることもできます：`https://raw.githubusercontent.com/graph-"
+"robots/graph-as-policy/main/agent/skills/gap/SKILL.md`。"
 
 #: ../../source/agents/claude-code.md:187
 msgid ""
@@ -364,4 +449,7 @@ msgid ""
 "engine:agent/INSTALL.md); see also the [agent quickstart "
 "example](../examples/agent-quickstart.md) for an end-to-end session."
 msgstr ""
+"インストール手順の全文は [agent/INSTALL.md](gh-engine:agent/INSTALL.md) "
+"にあります。セッションの最初から最後までの例については、[エージェントクイックスタートのサンプル](../examples/agent-"
+"quickstart.md)も参照してください。"
 

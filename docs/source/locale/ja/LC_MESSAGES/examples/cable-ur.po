@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/cable-ur.md:1
 msgid "Cable UR (Perception-Only)"
-msgstr ""
+msgstr "Cable UR（認識専用）"
 
 #: ../../source/examples/cable-ur.md:3
 msgid ""
@@ -32,6 +32,9 @@ msgid ""
 "the marker's 3D position in the robot base frame — then inspect the whole"
 " result in 3D with a bundled viser viewer."
 msgstr ""
+"UR アームと手首に取り付けた ZED "
+"カメラを使って、ケーブル上の小さな粘着マーカーを見つけます。セグメンテーションと深度を統合してワールド座標系の点群を作り、有向バウンディングボックスと局所平面をフィッティングして、ロボットのベース座標系におけるマーカーの"
+" 3D 位置を報告します。その後、同梱の viser ビューアーで結果全体を 3D で確認します。"
 
 #: ../../source/examples/cable-ur.md:10
 msgid ""
@@ -41,6 +44,10 @@ msgid ""
 "provider credential (`OPENROUTER_API_KEY` or a Vertex setup). The graph "
 "itself validates with no hardware at all."
 msgstr ""
+"要件 ネットワーク経由で到達できる UR アーム、手首に取り付けた ZED カメラ、ZED SDK（手動インストール。`pyzed` は PyPI"
+" にありません）、`grounding-dino` と `sam3` のツールバンドル用の重みを備えた GPU、VLM "
+"プロバイダーの認証情報（`OPENROUTER_API_KEY` または Vertex "
+"の設定）が必要です。グラフ自体の検証にハードウェアは一切必要ありません。"
 
 #: ../../source/examples/cable-ur.md:17
 msgid ""
@@ -48,22 +55,26 @@ msgid ""
 "real sensors into a GaP graph **without any motion stack**. Source: "
 "[examples/cable_ur](gh-engine:examples/cable_ur)."
 msgstr ""
+"これは **スタンドアロンコネクター** の例です。`ur_zed` コネクターは、**動作スタックを一切使わずに**、実際のセンサーを GaP "
+"のグラフに接続します。ソース：[examples/cable_ur](gh-engine:examples/cable_ur)。"
 
 #: ../../source/examples/cable-ur.md:21
 msgid "Why motion is structurally impossible"
-msgstr ""
+msgstr "動作が構造的に不可能である理由"
 
 #: ../../source/examples/cable-ur.md:23
 msgid ""
 "The `ur_zed` connector is perception-only by construction, not by "
 "convention:"
-msgstr ""
+msgstr "`ur_zed` コネクターは、取り決めによってではなく、構造そのものによって認識専用になっています。"
 
 #: ../../source/examples/cable-ur.md:25
 msgid ""
 "The env reads UR joint state over the **read-only RTDE receive "
 "interface** (`rtde_receive`) — there is no command channel wired at all."
 msgstr ""
+"env は UR の関節状態を **読み取り専用の RTDE "
+"受信インターフェース**（`rtde_receive`）経由で読み取ります。コマンド用のチャネルはそもそも接続されていません。"
 
 #: ../../source/examples/cable-ur.md:27
 msgid ""
@@ -73,6 +84,10 @@ msgid ""
 "`robot.get_gripper_pose`). There is no `robot.go_to_pose`, no gripper "
 "tool, no trajectory tool — a graph cannot move the arm even by accident."
 msgstr ""
+"コネクターは `motion_enabled=False` で構築されるため、そのツールレジストリに含まれるのは 5 "
+"つの観測取得ツール（`robot.get_observation`、`robot.get_camera_pose`、`robot.get_ee_pose`、`robot.get_gripper`、`robot.get_gripper_pose`）**だけ**"
+" です。`robot.go_to_pose` "
+"も、グリッパーのツールも、軌道のツールもありません。グラフは誤ってであってもアームを動かすことができません。"
 
 #: ../../source/examples/cable-ur.md:33
 msgid ""
@@ -80,14 +95,17 @@ msgid ""
 "capability model works, and read [Safety](../real-robots/safety.md) "
 "before any hardware session regardless."
 msgstr ""
+"この機能モデルの仕組みについては [実機ロボットコネクター](../real-robots/connectors.md) "
+"を参照してください。また、いずれにしても、ハードウェアを扱うセッションの前には [安全](../real-robots/safety.md) "
+"を読んでください。"
 
 #: ../../source/examples/cable-ur.md:37
 msgid "What is in the example"
-msgstr ""
+msgstr "サンプルの内容"
 
 #: ../../source/examples/cable-ur.md:46
 msgid "Hardware prerequisites"
-msgstr ""
+msgstr "ハードウェアの前提条件"
 
 #: ../../source/examples/cable-ur.md:48
 msgid ""
@@ -97,6 +115,10 @@ msgid ""
 "Everything else comes from `uv sync --extra real` (which provides `ur-"
 "rtde` / `rtde_receive`)."
 msgstr ""
+"**ZED SDK（手動インストール）。** ここでは `pyzed` を pip でインストールできません。ZED SDK とその Python"
+" API を <https://www.stereolabs.com/docs/app-development/python/install> "
+"からインストールしてください。それ以外はすべて `uv sync --extra real` で入ります（`ur-rtde` / "
+"`rtde_receive` が提供されます）。"
 
 #: ../../source/examples/cable-ur.md:53
 msgid ""
@@ -104,6 +126,8 @@ msgid ""
 "`robot_ip=` to the connector). Only the RTDE *receive* interface is used "
 "— the example never commands the arm."
 msgstr ""
+"ネットワーク経由で到達できる UR アーム（デフォルトの IP は `172.22.22.2`。コネクターに `robot_ip=` "
+"を渡して変更できます）。使用するのは RTDE の *受信* インターフェースだけで、このサンプルがアームに指令を送ることはありません。"
 
 #: ../../source/examples/cable-ur.md:56
 msgid ""
@@ -115,12 +139,19 @@ msgid ""
 "setup); the example README covers the frame-convention gotchas when "
 "saving its printed result as `.npy`."
 msgstr ""
+"手首に取り付けた ZED と、`.npy` として保存した 4x4 のカメラ・手首間キャリブレーション行列。`GAP_UR_ZED_CALIB` "
+"でそのファイルを指定します（または `calibration_path=` を渡します）。行列の作成方法は "
+"[TobiasRecker/zed_hand_eye_calibration](https://github.com/TobiasRecker/zed_hand_eye_calibration)"
+" を参照してください（まさにこの UR5e + ZED-Mini の構成向けに、ChArUco と `cv2.calibrateHandEye` "
+"を使います）。出力された結果を `.npy` として保存する際の座標系の規約に関する注意点は、サンプルの README で説明しています。"
 
 #: ../../source/examples/cable-ur.md:63
 msgid ""
 "A UR URDF for forward kinematics: set `GAP_UR_URDF=<path to ur5e.urdf>`, "
 "or leave it unset to use `robot_descriptions`' `ur5e_description`."
 msgstr ""
+"順運動学用の UR の URDF：`GAP_UR_URDF=<path to ur5e.urdf>` を設定するか、未設定のままにして "
+"`robot_descriptions` の `ur5e_description` を使います。"
 
 #: ../../source/examples/cable-ur.md:67
 msgid ""
@@ -129,24 +160,29 @@ msgid ""
 "and every reported 3D position is silently offset by the physical camera "
 "mount. Do not trust positions from an uncalibrated run."
 msgstr ""
+"ハンドアイキャリブレーションがない場合、env "
+"は警告をログに出力し、**単位変換にフォールバックします**。このときカメラの姿勢は手首の姿勢と同じになり、報告されるすべての 3D "
+"位置が、物理的なカメラマウントの分だけ気づかないうちにずれます。キャリブレーションなしの実行で得た位置は信頼しないでください。"
 
 #: ../../source/examples/cable-ur.md:73
 msgid "Run"
-msgstr ""
+msgstr "実行"
 
 #: ../../source/examples/cable-ur.md:84
 msgid "Programmatic, with more knobs:"
-msgstr ""
+msgstr "プログラムから、より多くのパラメーターを指定して実行する場合："
 
 #: ../../source/examples/cable-ur.md:98
 msgid ""
 "The report node prints the marker position in base and camera frames and "
 "writes `/tmp/white_tape_location.json`."
 msgstr ""
+"report ノードは、ベース座標系とカメラ座標系でのマーカー位置を表示し、`/tmp/white_tape_location.json` "
+"を書き出します。"
 
 #: ../../source/examples/cable-ur.md:101
 msgid "How the graph works"
-msgstr ""
+msgstr "グラフの仕組み"
 
 #: ../../source/examples/cable-ur.md:103
 msgid ""
@@ -154,12 +190,15 @@ msgid ""
 "`perceiving-objects`), to a `done` or `abort` end node on its `found` / "
 "`not_found` exit. Inside the subgraph:"
 msgstr ""
+"最上位のグラフは、1 つのサブグラフ `locate_white_tape`（スキル `perceiving-objects`）を、その出口 "
+"`found` / `not_found` に応じて終了ノード `done` または `abort` "
+"へルーティングします。サブグラフの内部は次のとおりです。"
 
 #: ../../source/examples/cable-ur.md:107
 msgid ""
 "`observe` — `robot.get_observation` captures the ZED RGB-D frame plus the"
 " UR joint state."
-msgstr ""
+msgstr "`observe` — `robot.get_observation` が ZED の RGB-D フレームと UR の関節状態を取得します。"
 
 #: ../../source/examples/cable-ur.md:109
 msgid ""
@@ -169,6 +208,11 @@ msgid ""
 "`text_prompts` when DINO finds nothing, and lifts the mask into a world-"
 "frame point cloud using the ZED depth and the calibrated camera pose."
 msgstr ""
+"`perceive` — `scripts/locate_white_tape/perceive_dino_vlm.py` が "
+"`dino_prompt: \"white tape.\"` で Grounding-DINO を実行し、VLM "
+"に正しい検出結果を選ばせます。DINO が何も見つけられなかった場合は、`text_prompts` を使った "
+"`sam3.segment_text` にフォールバックします。その後、ZED "
+"の深度とキャリブレーション済みのカメラ姿勢を使って、マスクをワールド座標系の点群に変換します。"
 
 #: ../../source/examples/cable-ur.md:114
 msgid ""
@@ -176,6 +220,9 @@ msgid ""
 "(DBSCAN, `eps: 0.003`, `min_samples: 10`) and fits the oriented bounding "
 "box in one call."
 msgstr ""
+"`filter_obb` — `geometry.filter_and_compute_obb` "
+"が、深度のスペックルノイズの除去（DBSCAN、`eps: 0.003`、`min_samples: "
+"10`）と有向バウンディングボックスのフィッティングを 1 回の呼び出しで行います。"
 
 #: ../../source/examples/cable-ur.md:117
 msgid ""
@@ -183,6 +230,8 @@ msgid ""
 "prints the base-frame and camera-frame positions, and writes the JSON "
 "result file."
 msgstr ""
+"`report` — `scripts/report_location.py` が RANSAC "
+"で局所平面をフィッティングし、ベース座標系とカメラ座標系での位置を表示して、結果の JSON ファイルを書き出します。"
 
 #: ../../source/examples/cable-ur.md:121
 msgid ""
@@ -190,10 +239,12 @@ msgid ""
 "`on_error: \"not_found\"` exit — the graph aborts cleanly instead of "
 "reporting a garbage pose."
 msgstr ""
+"認識で何らかの失敗が起きると例外が送出され、サブグラフの `on_error: \"not_found\"` "
+"の出口へルーティングされます。グラフはでたらめな姿勢を報告することなく、正常に中断します。"
 
 #: ../../source/examples/cable-ur.md:125
 msgid "Visualize the result"
-msgstr ""
+msgstr "結果を可視化する"
 
 #: ../../source/examples/cable-ur.md:134
 msgid ""
@@ -204,10 +255,15 @@ msgid ""
 " cloud, the OBB wireframe, and the fitted plane. See "
 "[Traces](../running/traces.md) for the trace layout."
 msgstr ""
+"ビューアー（viser、デフォルトは `--port 8080`）は実行のトレースディレクトリを読み込みます。ノードの出力は "
+"`node_data/` から、大きな点群は report ノードの `assets/*_cloud.npz` から取得し、記録された関節構成の "
+"UR、取得した画像付きのカメラ視錐台、認識で得た点群、OBB "
+"のワイヤーフレーム、フィッティングした平面を描画します。トレースのレイアウトについては [トレース](../running/traces.md) "
+"を参照してください。"
 
 #: ../../source/examples/cable-ur.md:141
 msgid "About task.yaml"
-msgstr ""
+msgstr "task.yaml について"
 
 #: ../../source/examples/cable-ur.md:143
 msgid ""
@@ -218,10 +274,15 @@ msgid ""
 "(`$GAP_SKILLS_PATH` or a checkout next to the graph-as-policy repo); pass"
 " `--skills` to override."
 msgstr ""
+"グラフの隣にある `task.yaml` は **ドキュメント用のメタデータにすぎません**。`task:`、`suite:`、`run:` "
+"の各キーは、このサンプルが何であり、どう実行するかを記録していますが、`gap run` "
+"がこのファイルを読むことはなく、グラフのディレクトリを直接指定します。open-robot-skills "
+"のチェックアウトは自動検出されます（`$GAP_SKILLS_PATH`、または graph-as-policy "
+"リポジトリの隣にあるチェックアウト）。上書きするには `--skills` を指定してください。"
 
 #: ../../source/examples/cable-ur.md:150
 msgid "Adapting to your marker"
-msgstr ""
+msgstr "自分のマーカーに合わせる"
 
 #: ../../source/examples/cable-ur.md:152
 msgid ""
@@ -231,10 +292,14 @@ msgid ""
 "marker — they are plain input values on the `perceive` node, so no script"
 " changes are needed for a different object description."
 msgstr ""
+"`graph/workflow.json` のプロンプト（`object_name: \"white tape\"`、`dino_prompt: "
+"\"white tape.\"`、`text_prompts` のリスト、`min_points: "
+"5`）は、黒いケーブルに貼った白いテープ片を対象にしています。自分のマーカーに合わせて編集してください。これらは `perceive` "
+"ノードの単なる入力値なので、物体の記述を変えるためにスクリプトを変更する必要はありません。"
 
 #: ../../source/examples/cable-ur.md:158
 msgid "The full cable project"
-msgstr ""
+msgstr "ケーブルプロジェクトの全体像"
 
 #: ../../source/examples/cable-ur.md:160
 msgid ""
@@ -248,24 +313,32 @@ msgid ""
 " routes the cable itself on a dual-arm ABB YuMi. The example README lists"
 " all the companion repos and the bridging details."
 msgstr ""
+"このサンプルは、より大きなケーブルマニピュレーションプロジェクトの認識段階にあたります。動作側は、同じ共同研究者によるスタンドアロンの ROS 1"
+" "
+"スタックにあります。[TobiasRecker/usb_c_insertion](https://github.com/TobiasRecker/usb_c_insertion)"
+" は、同じ UR5e + ZED のリグ上で、力制御による USB-C 挿入のためにレポートの JSON "
+"を利用します。[TobiasRecker/vertical_cable_routing](https://github.com/TobiasRecker/vertical_cable_routing)"
+" は、双腕の ABB YuMi でケーブルそのものを配線します。関連リポジトリの一覧と連携の詳細は、サンプルの README に記載されています。"
 
 #: ../../source/examples/cable-ur.md:169
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/examples/cable-ur.md:171
 msgid ""
 "[Real-Robot Connectors](../real-robots/connectors.md) — the `ur_zed` and "
 "`franka` connectors in detail, including the calibration env vars."
 msgstr ""
+"[実機ロボットコネクター](../real-robots/connectors.md) — `ur_zed` と `franka` "
+"のコネクターの詳細。キャリブレーション用の環境変数も含みます。"
 
 #: ../../source/examples/cable-ur.md:173
 msgid ""
 "[Real Franka Pick & Place](real-franka-pick-place.md) — the full-motion "
 "real robot example."
-msgstr ""
+msgstr "[Real Franka Pick & Place](real-franka-pick-place.md) — 動作まで行う実機ロボットのサンプル。"
 
 #: ../../source/examples/cable-ur.md:175
 msgid "[Safety](../real-robots/safety.md) — read before any hardware session."
-msgstr ""
+msgstr "[安全](../real-robots/safety.md) — ハードウェアを扱うセッションの前に読んでください。"
 

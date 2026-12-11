@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/index.md:1
 msgid "Examples"
-msgstr ""
+msgstr "サンプル"
 
 #: ../../source/examples/index.md:3
 msgid ""
@@ -34,58 +34,66 @@ msgid ""
 " vision-model loads, and for CuRobo examples a one-time CUDA-kernel JIT "
 "(~40 s) — so expect minutes before the quoted per-trial rate kicks in."
 msgstr ""
+"サンプルは、エンドツーエンドのクイックスタートからリリースゲート、実機ロボットへと進む学習順に並べてあります。インストールは [インストール"
+"](../getting-started/installation.md) に従ってください。**必要なもの** 列には `uv sync "
+"--extra …` で指定する extra と、必要な認証情報やハードウェアを示します。**所要時間** "
+"は定常状態での実時間です。セッションの最初の実行では、これに加えて初回限りのコスト（ビジョンモデルのコールドロード、CuRobo "
+"を使うサンプルでは初回のみの CUDA カーネル JIT（約 40 秒））がかかるため、記載した 1 "
+"試行あたりの時間に落ち着くまで数分かかると考えてください。"
 
 #: ../../source/examples/index.md:12
 msgid ""
 "All examples live under [examples/](gh-engine:examples) in the engine "
 "repo, each with a README and runnable code."
 msgstr ""
+"すべてのサンプルはエンジンリポジトリの [examples/](gh-engine:examples) 以下にあり、それぞれに README "
+"と実行可能なコードが付属しています。"
 
 #: ../../source/examples/index.md:15
 msgid "Start here"
-msgstr ""
+msgstr "ここから始める"
 
 #: ../../source/examples/index.md:17
 msgid "Zero to a verified rollout."
-msgstr ""
+msgstr "ゼロから検証済みの実行まで。"
 
 #: ../../source/examples/index.md
 msgid "Example"
-msgstr ""
+msgstr "サンプル"
 
 #: ../../source/examples/index.md
 msgid "What it shows"
-msgstr ""
+msgstr "内容"
 
 #: ../../source/examples/index.md
 msgid "Needs"
-msgstr ""
+msgstr "必要なもの"
 
 #: ../../source/examples/index.md
 msgid "Time"
-msgstr ""
+msgstr "所要時間"
 
 #: ../../source/examples/index.md
 msgid "[libero_quickstart](libero-quickstart.md)"
-msgstr ""
+msgstr "[libero_quickstart](libero-quickstart.md)"
 
 #: ../../source/examples/index.md
 msgid ""
 "The end-to-end hero: DINO + SAM3 + VLM perception → OBB grasp → "
 "transport, verified against sim ground truth"
-msgstr ""
+msgstr "エンドツーエンドの代表例：DINO + SAM3 + VLM による認識 → OBB 把持 → 搬送を行い、シミュレーターの正解データで検証します"
 
 #: ../../source/examples/index.md
 msgid "`quickstart` + GPU + LLM key"
-msgstr ""
+msgstr "`quickstart` + GPU + LLM キー"
 
 #: ../../source/examples/index.md
 msgid "~25–55 s/trial"
-msgstr ""
+msgstr "約 25〜55 秒／試行"
 
 #: ../../source/examples/index.md
 msgid "[grocery_packing](grocery-packing.md)"
-msgstr ""
+msgstr "[grocery_packing](grocery-packing.md)"
 
 #: ../../source/examples/index.md
 msgid ""
@@ -93,18 +101,20 @@ msgid ""
 "transport, looped until every item is in the basket, with unprivileged "
 "VLM termination"
 msgstr ""
+"本物の **逆向きエッジ** を持つ静的グラフ：認識 → 把持 → "
+"搬送を、すべての商品がバスケットに入るまで繰り返し、終了判定は特権情報を使わない VLM で行います"
 
 #: ../../source/examples/index.md
 msgid "`grocery` (CUDA) + GPU + LLM key"
-msgstr ""
+msgstr "`grocery`（CUDA）+ GPU + LLM キー"
 
 #: ../../source/examples/index.md
 msgid "~min/item"
-msgstr ""
+msgstr "約数分／商品"
 
 #: ../../source/examples/index.md:24
 msgid "Author & generate graphs"
-msgstr ""
+msgstr "グラフの作成と生成"
 
 #: ../../source/examples/index.md:26
 msgid ""
@@ -112,182 +122,186 @@ msgid ""
 "pipeline from one instruction; both pass the same validator and run with "
 "the same `gap run`."
 msgstr ""
+"同じ成果物を作る 2 つの方法です。`gap.builder` による手書きと、1 つの指示から生成する LLM "
+"パイプラインがあり、どちらも同じバリデーターを通過し、同じ `gap run` で実行できます。"
 
 #: ../../source/examples/index.md
 msgid "[build_a_graph](build-a-graph.md)"
-msgstr ""
+msgstr "[build_a_graph](build-a-graph.md)"
 
 #: ../../source/examples/index.md
 msgid ""
 "The full authoring example: 4 subgraphs, a ground-truth checkpoint, "
 "recovery actions, optional `--execute`"
-msgstr ""
+msgstr "作成方法の完全なサンプル：4 つのサブグラフ、正解データによるチェックポイント、リカバリーアクション、任意の `--execute`"
 
 #: ../../source/examples/index.md
 msgid "`uv sync`"
-msgstr ""
+msgstr "`uv sync`"
 
 #: ../../source/examples/index.md
 msgid "~1 min"
-msgstr ""
+msgstr "約 1 分"
 
 #: ../../source/examples/index.md
 msgid "[generate_a_graph](generate-a-graph.md)"
-msgstr ""
+msgstr "[generate_a_graph](generate-a-graph.md)"
 
 #: ../../source/examples/index.md
 msgid "Instruction → validated workflow dir; CLI + Python, all providers"
-msgstr ""
+msgstr "指示 → 検証済みのワークフローディレクトリ。CLI と Python、すべてのプロバイダーに対応"
 
 #: ../../source/examples/index.md
 msgid "`uv sync` + LLM key"
-msgstr ""
+msgstr "`uv sync` + LLM キー"
 
 #: ../../source/examples/index.md
 msgid "minutes"
-msgstr ""
+msgstr "数分"
 
 #: ../../source/examples/index.md
 msgid "[agent_quickstart](agent-quickstart.md)"
-msgstr ""
+msgstr "[agent_quickstart](agent-quickstart.md)"
 
 #: ../../source/examples/index.md
 msgid ""
 "Step-by-step: Claude Code (one skill) generates a graph from a sentence →"
 " validate → sim run → video"
-msgstr ""
+msgstr "ステップごとの手順：Claude Code（スキル 1 つ）が 1 文からグラフを生成 → 検証 → シミュレーター実行 → 動画"
 
 #: ../../source/examples/index.md
 msgid "`quickstart` + GPU + LLM key + Claude Code"
-msgstr ""
+msgstr "`quickstart` + GPU + LLM キー + Claude Code"
 
 #: ../../source/examples/index.md
 msgid "~10 min"
-msgstr ""
+msgstr "約 10 分"
 
 #: ../../source/examples/index.md:36
 msgid "Benchmarks & evaluation"
-msgstr ""
+msgstr "ベンチマークと評価"
 
 #: ../../source/examples/index.md:38
 msgid "The configs that gate releases."
-msgstr ""
+msgstr "リリースの可否を判定する設定ファイルです。"
 
 #: ../../source/examples/index.md
 msgid "[grocery_fulfillment](grocery-fulfillment.md)"
-msgstr ""
+msgstr "[grocery_fulfillment](grocery-fulfillment.md)"
 
 #: ../../source/examples/index.md
 msgid ""
 "The flagship acceptance family: graphs **LLM-generated per task**, "
 "nothing hand-written"
-msgstr ""
+msgstr "主力の受け入れファミリー：グラフは **タスクごとに LLM が生成** し、手書きのものは一切ありません"
 
 #: ../../source/examples/index.md
 msgid "`grocery` (CUDA) + LLM key"
-msgstr ""
+msgstr "`grocery`（CUDA）+ LLM キー"
 
 #: ../../source/examples/index.md
 msgid "minutes (smoke)"
-msgstr ""
+msgstr "数分（スモーク）"
 
 #: ../../source/examples/index.md
 msgid "[benchmark](benchmark.md)"
-msgstr ""
+msgstr "[benchmark](benchmark.md)"
 
 #: ../../source/examples/index.md
 msgid ""
 "Grid harness configs: 1-cell smoke → position-variance (posvar) grid → "
 "the release gate (`--gate` exits non-zero below the config's threshold)"
 msgstr ""
+"グリッドハーネスの設定：1 セルのスモーク → 位置バリエーション（posvar）グリッド → リリースゲート（`--gate` "
+"は設定のしきい値を下回ると非ゼロで終了します）"
 
 #: ../../source/examples/index.md
 msgid "minutes → hours"
-msgstr ""
+msgstr "数分 → 数時間"
 
 #: ../../source/examples/index.md:45
 msgid "Learned policies"
-msgstr ""
+msgstr "学習済みポリシー"
 
 #: ../../source/examples/index.md:47
 msgid ""
 "Graphs and policies are complements: graphs steer, collect for, and "
 "verify learned policies."
-msgstr ""
+msgstr "グラフとポリシーは互いを補い合います。グラフは学習済みポリシーを誘導し、そのためのデータを収集し、結果を検証します。"
 
 #: ../../source/examples/index.md
 msgid "[steered_policy](steered-policy.md)"
-msgstr ""
+msgstr "[steered_policy](steered-policy.md)"
 
 #: ../../source/examples/index.md
 msgid ""
 "Hybrid graphs: perceive + hover above the target, then hand control to a "
 "VLA (vision-language-action) policy"
-msgstr ""
+msgstr "ハイブリッドグラフ：認識して対象の上空でホバリングし、その後 VLA（vision-language-action）ポリシーに制御を引き渡します"
 
 #: ../../source/examples/index.md
 msgid "`quickstart` + `policy` + LLM key"
-msgstr ""
+msgstr "`quickstart` + `policy` + LLM キー"
 
 #: ../../source/examples/index.md
 msgid "~min/trial"
-msgstr ""
+msgstr "約数分／試行"
 
 #: ../../source/examples/index.md
 msgid "[collect_and_train](collect-and-train.md)"
-msgstr ""
+msgstr "[collect_and_train](collect-and-train.md)"
 
 #: ../../source/examples/index.md
 msgid ""
 "Graph as scripted expert → HDF5/LeRobot dataset → train externally → "
 "policy back in a graph"
-msgstr ""
+msgstr "グラフをスクリプト化されたエキスパートとして使用 → HDF5/LeRobot データセット → 外部で学習 → ポリシーをグラフに戻す"
 
 #: ../../source/examples/index.md
 msgid "collection: s/episode"
-msgstr ""
+msgstr "収集：数秒／エピソード"
 
 #: ../../source/examples/index.md:55
 msgid "Real robots"
-msgstr ""
+msgstr "実機ロボット"
 
 #: ../../source/examples/index.md:57
 msgid ""
 "**These move hardware. Read [Safety](../real-robots/safety.md) before "
 "anything else.**"
-msgstr ""
+msgstr "**ここにあるサンプルはハードウェアを動かします。何よりも先に [安全](../real-robots/safety.md) を読んでください。**"
 
 #: ../../source/examples/index.md
 msgid "[cable_ur](cable-ur.md)"
-msgstr ""
+msgstr "[cable_ur](cable-ur.md)"
 
 #: ../../source/examples/index.md
 msgid ""
 "Perception-only UR + ZED connector — motion structurally impossible "
 "(read-only RTDE)"
-msgstr ""
+msgstr "認識専用の UR + ZED コネクター。動作は構造的に不可能です（読み取り専用の RTDE）"
 
 #: ../../source/examples/index.md
 msgid "`real` + ZED SDK + UR arm"
-msgstr ""
+msgstr "`real` + ZED SDK + UR アーム"
 
 #: ../../source/examples/index.md
 msgid "seconds"
-msgstr ""
+msgstr "数秒"
 
 #: ../../source/examples/index.md
 msgid "[real_franka_pick_place](real-franka-pick-place.md)"
-msgstr ""
+msgstr "[real_franka_pick_place](real-franka-pick-place.md)"
 
 #: ../../source/examples/index.md
 msgid "Franka + Robotiq pick-place loop via the robots_realtime bridge"
-msgstr ""
+msgstr "robots_realtime ブリッジを介した Franka + Robotiq のピックアンドプレースループ"
 
 #: ../../source/examples/index.md
 msgid "`real` + Franka/Robotiq/ZED"
-msgstr ""
+msgstr "`real` + Franka/Robotiq/ZED"
 
 #: ../../source/examples/index.md
 msgid "s/cycle"
-msgstr ""
+msgstr "数秒／サイクル"
 

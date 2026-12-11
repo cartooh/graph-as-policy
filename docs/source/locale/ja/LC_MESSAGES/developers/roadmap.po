@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/developers/roadmap.md:1
 msgid "Roadmap"
-msgstr ""
+msgstr "ロードマップ"
 
 #: ../../source/developers/roadmap.md:3
 msgid ""
@@ -31,10 +31,14 @@ msgid ""
 "line is shipped, tested, and gated; everything outside it was cut for "
 "scope — named here, not hidden — and is planned to return after v1."
 msgstr ""
+"GaP v1 は意図的に線を引いています： **自然言語 → LIBERO と実機の Franka/UR "
+"ハードウェア上で検証されたピックアンドプレースのグラフ。** "
+"この線の内側にあるものはすべて、リリース済みで、テストされ、ゲートで守られています。外側にあるものはすべてスコープの都合で削ったものです。隠さずにここに明示しており、v1"
+" 以降に復活させる予定です。"
 
 #: ../../source/developers/roadmap.md:8
 msgid "What v1 is"
-msgstr ""
+msgstr "v1 とは"
 
 #: ../../source/developers/roadmap.md:10
 msgid ""
@@ -42,6 +46,8 @@ msgid ""
 "graphs ([Generating graphs](../authoring/generation.md)), plus the same "
 "artifact authored by hand ([The builder API](../authoring/builder.md))."
 msgstr ""
+"自然言語の指示文を、型付きで検証済みのワークフローグラフにコンパイルします（[グラフの生成](../authoring/generation.md)）。同じ成果物を手書きで作成することもできます（[ビルダー"
+" API](../authoring/builder.md)）。"
 
 #: ../../source/developers/roadmap.md:13
 msgid ""
@@ -49,12 +55,16 @@ msgid ""
 " UR+ZED (perception-only) connectors ([Connectors](../real-"
 "robots/connectors.md))."
 msgstr ""
+"LIBERO シミュレーション、および実機の Franka（フルのマニピュレーション）と "
+"UR+ZED（認識のみ）のコネクターでの実行（[コネクター](../real-robots/connectors.md)）。"
 
 #: ../../source/developers/roadmap.md:16
 msgid ""
 "Verification against simulator ground truth via LLM-authored checkpoints "
 "([Checkpoints](../running/checkpoints.md))."
 msgstr ""
+"LLM "
+"が作成したチェックポイントによる、シミュレーターの正解データに対する検証（[チェックポイント](../running/checkpoints.md)）。"
 
 #: ../../source/developers/roadmap.md:18
 msgid ""
@@ -62,16 +72,18 @@ msgid ""
 "benchmark must clear its configured `gate_threshold` before any release "
 "([Benchmarking](../benchmarks/benchmarking.md))."
 msgstr ""
+"この線を守るリリースゲート：どのリリースの前にも、grocery-fulfillment の受け入れベンチマークが、設定された "
+"`gate_threshold` を上回る必要があります（[ベンチマーク](../benchmarks/benchmarking.md)）。"
 
 #: ../../source/developers/roadmap.md:21
 msgid ""
 "Geometric grasping: oriented-bounding-box top-down candidates executed "
 "via CuRobo planning or direct IK."
-msgstr ""
+msgstr "幾何学的な把持：有向バウンディングボックスに基づくトップダウンの候補を、CuRobo の動作計画または直接の IK で実行します。"
 
 #: ../../source/developers/roadmap.md:24
 msgid "Deliberately after v1"
-msgstr ""
+msgstr "意図的に v1 以降としたもの"
 
 #: ../../source/developers/roadmap.md:26
 msgid ""
@@ -79,6 +91,8 @@ msgid ""
 "the research codebase GaP was ported from and return once the v1 surface "
 "is stable:"
 msgstr ""
+"これらは関心がないからではなく、スコープの都合で削ったものです。いくつかは GaP の移植元である研究用コードベースに存在しており、v1 "
+"のインターフェースが安定したら復活します："
 
 #: ../../source/developers/roadmap.md:30
 msgid ""
@@ -86,6 +100,8 @@ msgid ""
 "*validation* errors at generation time; a refine loop that feeds "
 "*execution* failures back into the agent to repair the graph is post-v1."
 msgstr ""
+"**実行フィードバックによるグラフの修復。** 現在、スクリプト修正ループは生成時に *検証* エラーを修復します。 *実行* "
+"時の失敗をエージェントにフィードバックしてグラフを修復する改善ループは v1 以降です。"
 
 #: ../../source/developers/roadmap.md:33
 msgid ""
@@ -94,6 +110,9 @@ msgid ""
 "with a shipped example; m2t2 and graspnet were implemented) and returns "
 "as tool bundles after v1."
 msgstr ""
+"**学習ベースの把持プランナー（graspgen / m2t2）。** v1 "
+"に含まれるのは幾何学的な把持だけです。学習ベースの把持生成はリリース前に試作されており（graspgen は同梱のサンプルで動作し、m2t2 と "
+"graspnet は実装済みでした）、v1 以降にツールバンドルとして復活します。"
 
 #: ../../source/developers/roadmap.md:37
 msgid ""
@@ -101,12 +120,16 @@ msgid ""
 "the `[ray]` extra lets benchmark workers share model actors, but a first-"
 "class remote serving tier for heavy models on another machine is post-v1."
 msgstr ""
+"**リモートのモデルサービング層。** 設計上、すべてがインプロセスで動作します。`[ray]` extra "
+"を使えばベンチマークのワーカー間でモデルアクターを共有できますが、別のマシン上の重いモデルを扱う本格的なリモートサービング層は v1 以降です。"
 
 #: ../../source/developers/roadmap.md:41
 msgid ""
 "**Bimanual manipulation.** The connector tools already take `arm_id=0` "
 "(multi-arm-ready), but two-arm variants and bimanual skills are cut."
 msgstr ""
+"**双腕マニピュレーション。** コネクターツールはすでに `arm_id=0` "
+"を受け取ります（複数アームに対応可能）が、双腕のバリアントと双腕用のスキルは削られています。"
 
 #: ../../source/developers/roadmap.md:43
 msgid ""
@@ -115,6 +138,9 @@ msgid ""
 "evaluation in the execution sim itself "
 "([Checkpoints](../running/checkpoints.md))."
 msgstr ""
+"**Isaac ベースのリハーサル。** Isaac ベースのリハーサルパイプラインは研究用コードベースに存在していましたが、v1 "
+"からは削られています。v1 "
+"の検証は、実行用シミュレーターそのものの中でのチェックポイント評価です（[チェックポイント](../running/checkpoints.md)）。"
 
 #: ../../source/developers/roadmap.md:47
 msgid ""
@@ -123,6 +149,9 @@ msgid ""
 "tasks were prototyped pre-release and are out of v1; the skill catalog "
 "ships pick-and-place strategies."
 msgstr ""
+"**ピックアンドプレース以外のドメイン。** "
+"関節物体の操作（例：コンロのつまみを回す）、接触の多い挿入（USB）、長期的な多段階タスクはリリース前に試作されましたが、v1 "
+"の対象外です。スキルカタログにはピックアンドプレースの戦略が含まれています。"
 
 #: ../../source/developers/roadmap.md:51
 msgid ""
@@ -131,10 +160,13 @@ msgid ""
 "detection and spatial reasoning is the API-based `gemini-er` bundle. See "
 "the [tool catalog](../skills/tool-catalog.md)."
 msgstr ""
+"**自前でホストするポインティング VLM。** `molmo` ツールバンドル（vLLM "
+"で自前ホスト）はレジストリにありますが、オプションです。検出と空間推論について v1 でサポートされる経路は、API ベースの `gemini-"
+"er` バンドルです。[ツールカタログ](../skills/tool-catalog.md)を参照してください。"
 
 #: ../../source/developers/roadmap.md:56
 msgid "How to influence it"
-msgstr ""
+msgstr "ロードマップに影響を与えるには"
 
 #: ../../source/developers/roadmap.md:58
 msgid ""
@@ -145,4 +177,9 @@ msgid ""
 "[Contributing](contributing.md); if you depend on one of the cuts above, "
 "open an issue so post-v1 priorities reflect real demand."
 msgstr ""
+"GaP を拡張する最も手軽な方法は、たいていエンジンではありません。新しい認識、把持、搬送の戦略はスキルバンドルであり、1 つのディレクトリと"
+"、[open-robot-skills](gh-skills:.) への 1 つの PR で済みます（[バンドルの作成](../skills"
+"/authoring-"
+"bundles.md)）。エンジンの作業については[コントリビュート](contributing.md)を参照してください。上記で削られた項目のいずれかに依存している場合は、v1"
+" 以降の優先順位に実際の需要が反映されるよう、issue を立ててください。"
 

@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/developers/contributing.md:1
 msgid "Contributing"
-msgstr ""
+msgstr "コントリビュート"
 
 #: ../../source/developers/contributing.md:3
 msgid ""
@@ -31,6 +31,9 @@ msgid ""
 "the test suite is organized, what CI enforces, and how to build these "
 "docs."
 msgstr ""
+"ご協力ありがとうございます。このページでは、 **エンジンのリポジトリ** （[graph-as-policy](gh-"
+"engine:.)）へのコントリビュートについて説明します。開発環境のセットアップ方法、テストスイートの構成、CI "
+"が強制する内容、そしてこのドキュメントのビルド方法を扱います。"
 
 #: ../../source/developers/contributing.md:8
 msgid ""
@@ -40,16 +43,21 @@ msgid ""
 "contribution checklist, and [Testing bundles](../skills/testing-"
 "bundles.md) for the scaffolded tests."
 msgstr ""
+"**スキルバンドルとツールバンドル** は、姉妹リポジトリの [open-robot-skills](gh-skills:.) "
+"にコントリビュートします。1 つのディレクトリ、1 つの PR "
+"です。バンドルの形式とコントリビュート用チェックリストについては[バンドルの作成](../skills/authoring-"
+"bundles.md)を、ひな形として生成されるテストについては[バンドルのテスト](../skills/testing-"
+"bundles.md)を参照してください。"
 
 #: ../../source/developers/contributing.md:15
 msgid "Dev setup"
-msgstr ""
+msgstr "開発環境のセットアップ"
 
 #: ../../source/developers/contributing.md:26
 msgid ""
 "The default test suite runs on a **bare install** — no GPU, no sim stack,"
 " no API keys:"
-msgstr ""
+msgstr "デフォルトのテストスイートは **最小構成のインストール** で動作します。GPU も、シミュレーターのスタックも、API キーも不要です："
 
 #: ../../source/developers/contributing.md:33
 msgid ""
@@ -58,10 +66,14 @@ msgid ""
 "install detail (extras, pip path, CUDA notes): [Installation](../getting-"
 "started/installation.md)."
 msgstr ""
+"`--recurse-submodules` を付け忘れた場合は、`git submodule update --init` を実行すると `uv"
+" sync` の \"does not appear to be a Python project\" "
+"エラーが解消します。インストールの詳細（extra、pip を使う方法、CUDA に関する注意）は[インストール](../getting-"
+"started/installation.md)にあります。"
 
 #: ../../source/developers/contributing.md:38
 msgid "Test markers"
-msgstr ""
+msgstr "テストマーカー"
 
 #: ../../source/developers/contributing.md:40
 msgid ""
@@ -70,78 +82,81 @@ msgid ""
 "in. Every test also runs under a 300-second timeout (`timeout = 300`, via"
 " pytest-timeout)."
 msgstr ""
+"`pyproject.toml` で `addopts = \"-m 'not llm and not gpu and not sim and "
+"not real'\"` を設定しているため、重いスイートはデフォルトで除外され、オプトインで実行します。また、すべてのテストは 300 "
+"秒のタイムアウト（`timeout = 300`、pytest-timeout を使用）のもとで実行されます。"
 
 #: ../../source/developers/contributing.md:7
 msgid "Marker"
-msgstr ""
+msgstr "マーカー"
 
 #: ../../source/developers/contributing.md:7
 msgid "Needs"
-msgstr ""
+msgstr "必要なもの"
 
 #: ../../source/developers/contributing.md:7
 msgid "Run with"
-msgstr ""
+msgstr "実行方法"
 
 #: ../../source/developers/contributing.md:7
 msgid "*(none)*"
-msgstr ""
+msgstr "*（なし）*"
 
 #: ../../source/developers/contributing.md:7
 msgid "nothing (CPU, core deps)"
-msgstr ""
+msgstr "なし（CPU、コアの依存関係）"
 
 #: ../../source/developers/contributing.md:7
 msgid "`pytest tests -q` — the PR gate, py3.10/3.11/3.12"
-msgstr ""
+msgstr "`pytest tests -q` — PR ゲート、py3.10/3.11/3.12"
 
 #: ../../source/developers/contributing.md:7
 msgid "`sim`"
-msgstr ""
+msgstr "`sim`"
 
 #: ../../source/developers/contributing.md:7
 msgid "`[libero]` extra (MuJoCo/EGL)"
-msgstr ""
+msgstr "`[libero]` extra（MuJoCo/EGL）"
 
 #: ../../source/developers/contributing.md:7
 msgid "`pytest tests -q -m sim`"
-msgstr ""
+msgstr "`pytest tests -q -m sim`"
 
 #: ../../source/developers/contributing.md:7
 msgid "`gpu`"
-msgstr ""
+msgstr "`gpu`"
 
 #: ../../source/developers/contributing.md:7
 msgid "model weights + NVIDIA GPU"
-msgstr ""
+msgstr "モデルの重み + NVIDIA GPU"
 
 #: ../../source/developers/contributing.md:7
 msgid "`pytest tests -q -m gpu`"
-msgstr ""
+msgstr "`pytest tests -q -m gpu`"
 
 #: ../../source/developers/contributing.md:7
 msgid "`llm`"
-msgstr ""
+msgstr "`llm`"
 
 #: ../../source/developers/contributing.md:7
 msgid "`OPENROUTER_API_KEY` (token budget!)"
-msgstr ""
+msgstr "`OPENROUTER_API_KEY`（トークン予算に注意！）"
 
 #: ../../source/developers/contributing.md:7
 msgid "`pytest tests -q -m llm`"
-msgstr ""
+msgstr "`pytest tests -q -m llm`"
 
 #: ../../source/developers/contributing.md:7
 msgid "`real`"
-msgstr ""
+msgstr "`real`"
 
 #: ../../source/developers/contributing.md:7
 msgid "robot hardware"
-msgstr ""
+msgstr "ロボットのハードウェア"
 
 #: ../../source/developers/contributing.md:7
 msgid "manual release checklist"
-msgstr ""
+msgstr "手動のリリースチェックリスト"
 
 #: ../../source/developers/contributing.md:53
 msgid ""
@@ -151,20 +166,26 @@ msgid ""
 " `llm`-marked tests regenerate those artifacts live and check structural "
 "*equivalence*, not byte-equality."
 msgstr ""
+"この分け方は、1 つの設計ルールに従っています： **LLM との境界には必ず、記録された成果物がある。** "
+"決定的なスイートは、あらかじめ用意した LLM 出力とゴールデングラフを使って、パース、検証、実行、トレース、viz をテストします。`llm` "
+"マーカー付きのテストは、それらの成果物を実際に再生成し、バイト単位の一致ではなく構造的な *同値性* を確認します。"
 
 #: ../../source/developers/contributing.md:59
 msgid "What CI enforces"
-msgstr ""
+msgstr "CI が強制する内容"
 
 #: ../../source/developers/contributing.md:61
 msgid ""
 "CI ([.github/workflows/ci.yml](gh-engine:.github/workflows/ci.yml)) runs "
 "three jobs on every push to `main` and every pull request."
 msgstr ""
+"CI（[.github/workflows/ci.yml](gh-"
+"engine:.github/workflows/ci.yml)）は、`main` への push とプルリクエストのたびに 3 "
+"つのジョブを実行します。"
 
 #: ../../source/developers/contributing.md:64
 msgid "Lint"
-msgstr ""
+msgstr "Lint"
 
 #: ../../source/developers/contributing.md:70
 msgid ""
@@ -172,16 +193,21 @@ msgid ""
 "rules between minors, and the repo is kept clean against exactly this "
 "line. Keep your local ruff on it too:"
 msgstr ""
+"ruff はマイナーバージョンの系列 `>=0.15,<0.16` に固定されています。ruff "
+"はマイナーバージョンの間でルールを追加・廃止するため、リポジトリはこの系列に対してだけクリーンな状態を保っています。ローカルの ruff "
+"も同じ系列に合わせてください："
 
 #: ../../source/developers/contributing.md:78
 msgid "Bare-install test matrix"
-msgstr ""
+msgstr "最小構成インストールでのテストマトリックス"
 
 #: ../../source/developers/contributing.md:80
 msgid ""
 "The default suite must **collect and pass on a bare install**. CI runs "
 "`pip install -e .` with no extras on Python 3.10, 3.11, and 3.12, then:"
 msgstr ""
+"デフォルトのスイートは、 **最小構成のインストールで収集でき、かつ合格する** 必要があります。CI は Python "
+"3.10、3.11、3.12 で extra なしの `pip install -e .` を実行し、続けて次を実行します："
 
 #: ../../source/developers/contributing.md:88
 msgid ""
@@ -192,10 +218,15 @@ msgid ""
 "function or factory, and raise an error with a pip hint when the "
 "dependency is missing."
 msgstr ""
+"collect-only "
+"ゲートは、最もよくあるリグレッション、つまり重い依存関係をモジュールスコープでインポートしてしまう問題を早期に検知するためのものです。実用上のルールは、テストファイルがインポートするモジュールの先頭で"
+" mujoco/torch/transformers/gymnasium/pyzed "
+"を決してインポートしないことです。遅延インポートのパターンを使ってください。関数やファクトリーの中でインポートし、依存関係がない場合は pip "
+"のヒントを添えたエラーを送出します。"
 
 #: ../../source/developers/contributing.md:95
 msgid "Wheel contents"
-msgstr ""
+msgstr "wheel の内容"
 
 #: ../../source/developers/contributing.md:97
 msgid ""
@@ -205,6 +236,11 @@ msgid ""
 "files may leak into the wheel. `dist/` is checked into the repo for the "
 "same reason."
 msgstr ""
+"CI は wheel "
+"をビルドし、小さなスクリプトでその内容を検証します。`gap/viz/frontend/dist/`（`index.html` "
+"を含む）が同梱されていなければなりません。これにより pip ユーザーは Node なしで `gap viz` "
+"を使えます。また、`frontend/src/` や `node_modules` のファイルが wheel "
+"に混入してはいけません。`dist/` がリポジトリにチェックインされているのも同じ理由です。"
 
 #: ../../source/developers/contributing.md:103
 msgid ""
@@ -212,14 +248,16 @@ msgid ""
 "the same PR** — otherwise the wheel ships a stale frontend that no test "
 "notices."
 msgstr ""
+"`gap/viz/frontend/src/` を変更した場合は、`dist/` を再ビルドして **同じ PR で** "
+"コミットしてください。そうしないと、wheel に古いフロントエンドが同梱され、どのテストもそれに気づきません。"
 
 #: ../../source/developers/contributing.md:108
 msgid "Pull request guidelines"
-msgstr ""
+msgstr "プルリクエストのガイドライン"
 
 #: ../../source/developers/contributing.md:110
 msgid "**Keep PRs focused** — one subsystem per PR."
-msgstr ""
+msgstr "**PR は焦点を絞る** — 1 つの PR につき 1 つのサブシステム。"
 
 #: ../../source/developers/contributing.md:111
 msgid ""
@@ -229,6 +267,12 @@ msgid ""
 "log), `make_test_observation` (geometrically consistent synthetic camera "
 "data), `assert_graph_valid` — not live models or API calls."
 msgstr ""
+"**実行時の新しい動作には決定的なテストが必要です。** 実際のモデルや API 呼び出しではなく、公開されている [gap.testing"
+"](gh-engine:gap/testing) "
+"のフィクスチャーを使ってください。`FakeContext`（ツールごとに応答を設定でき、すべての呼び出しログを保持する "
+"`NodeContext` "
+"の代役）、`make_test_observation`（幾何学的に整合した合成カメラデータ）、`assert_graph_valid` "
+"があります。"
 
 #: ../../source/developers/contributing.md:116
 msgid ""
@@ -239,12 +283,14 @@ msgid ""
 "`gap.testing`) are commitments to users. Changes to either need a strong "
 "justification and a migration note."
 msgstr ""
+"**安定性の保証を尊重する。** "
+"ディスク上のトレースのレイアウト（`dag_trace.json`、`node_data/<id>/`。[トレース](../running/traces.md)を参照）と、スキル作成用のインポートインターフェース（`gap.NodeContext`、`gap.types`、`gap.errors`、`gap.skills`、`gap.testing`）は、ユーザーに対する約束です。いずれを変更する場合も、十分な根拠と移行ノートが必要です。"
 
 #: ../../source/developers/contributing.md:121
 msgid ""
 "**Don't bump submodule pins** (`third_party/`) as a side effect of an "
 "unrelated change."
-msgstr ""
+msgstr "無関係な変更のついでに **サブモジュールの固定バージョンを上げない** （`third_party/`）。"
 
 #: ../../source/developers/contributing.md:123
 msgid ""
@@ -252,16 +298,18 @@ msgid ""
 "[Safety](../real-robots/safety.md) first. Safety-relevant bugs get the "
 "`safety` label and priority review."
 msgstr ""
+"**ハードウェアに関わる変更** ：どのロボットで実行したかを明記し、先に[安全](../real-"
+"robots/safety.md)を読んでください。安全に関わるバグには `safety` ラベルが付き、優先的にレビューされます。"
 
 #: ../../source/developers/contributing.md:127
 msgid "Building the docs"
-msgstr ""
+msgstr "ドキュメントのビルド"
 
 #: ../../source/developers/contributing.md:129
 msgid ""
 "The docs live in `docs/` (Sphinx + MyST markdown) with their own "
 "requirements file:"
-msgstr ""
+msgstr "ドキュメントは `docs/` にあり（Sphinx + MyST Markdown）、専用の requirements ファイルを持っています："
 
 #: ../../source/developers/contributing.md:139
 msgid ""
@@ -269,24 +317,27 @@ msgid ""
 "— a broken cross-reference or unbalanced directive fails the build, so "
 "run it locally before pushing docs changes."
 msgstr ""
+"ビルドは **警告をエラーとして** 扱います（`sphinx-build -W --keep-"
+"going`）。相互参照が壊れていたり、ディレクティブの対応が取れていなかったりするとビルドが失敗するため、ドキュメントの変更を push "
+"する前にローカルで実行してください。"
 
 #: ../../source/developers/contributing.md:143
 msgid "Where next"
-msgstr ""
+msgstr "次に読むページ"
 
 #: ../../source/developers/contributing.md:145
 msgid ""
 "[Architecture](architecture.md) — the design rationale behind the modules"
 " you are changing"
-msgstr ""
+msgstr "[アーキテクチャ](architecture.md) — 変更しようとしているモジュールの背後にある設計の根拠"
 
 #: ../../source/developers/contributing.md:147
 msgid "[Roadmap](roadmap.md) — what is deliberately out of scope right now"
-msgstr ""
+msgstr "[ロードマップ](roadmap.md) — 現時点で意図的に対象外としているもの"
 
 #: ../../source/developers/contributing.md:148
 msgid ""
 "[Authoring bundles](../skills/authoring-bundles.md) — contributing skills"
 " instead of engine code"
-msgstr ""
+msgstr "[バンドルの作成](../skills/authoring-bundles.md) — エンジンのコードではなくスキルをコントリビュートする"
 

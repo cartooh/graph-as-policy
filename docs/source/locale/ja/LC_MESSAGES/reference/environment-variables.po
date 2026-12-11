@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/reference/environment-variables.md:1
 msgid "Environment Variables"
-msgstr ""
+msgstr "環境変数"
 
 #: ../../source/reference/environment-variables.md:3
 msgid ""
@@ -31,6 +31,8 @@ msgid ""
 "unless marked required; \"unset\" means the documented in-code default "
 "applies."
 msgstr ""
+"このページでは、GaP エンジンと open-robot-skills "
+"のバンドルが読み取るすべての環境変数を、サブシステムごとにまとめて一覧にします。必須と明記されていない限り、変数は任意です。「未設定」は、コード内で定められた、ここに記載のデフォルトが適用されることを意味します。"
 
 #: ../../source/reference/environment-variables.md:9
 msgid ""
@@ -39,40 +41,42 @@ msgid ""
 "configuration; use config files for anything you want recorded with a "
 "run."
 msgstr ""
+"GaP "
+"全体を通じて、明示的な関数引数と設定ファイルの値は環境変数より優先されます。環境変数はシェルごと、あるいはワーカーごとの設定に使い、実行とともに記録しておきたいものには設定ファイルを使ってください。"
 
 #: ../../source/reference/environment-variables.md:15
 msgid "Engine runtime"
-msgstr ""
+msgstr "エンジンのランタイム"
 
 #: ../../source/reference/environment-variables.md:17
 msgid ""
 "Read by the executor and skill-registry resolution "
 "([Execution](../running/execution.md), [Executor "
 "semantics](executor.md))."
-msgstr ""
+msgstr "エグゼキューターと、スキルレジストリの解決処理が読み取ります（[実行](../running/execution.md)、[エグゼキューターのセマンティクス](executor.md)）。"
 
 #: ../../source/reference/environment-variables.md:8
 #: ../../source/reference/environment-variables.md:83
 msgid "Variable"
-msgstr ""
+msgstr "変数"
 
 #: ../../source/reference/environment-variables.md:8
 #: ../../source/reference/environment-variables.md:83
 msgid "Type / default"
-msgstr ""
+msgstr "型 / デフォルト"
 
 #: ../../source/reference/environment-variables.md:8
 #: ../../source/reference/environment-variables.md:83
 msgid "Effect"
-msgstr ""
+msgstr "効果"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_TRACE_DIR`"
-msgstr ""
+msgstr "`GAP_TRACE_DIR`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "path; default: the workflow directory"
-msgstr ""
+msgstr "パス；デフォルト：ワークフローのディレクトリ"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -81,14 +85,18 @@ msgid ""
 "explicitly (default `outputs/run_<timestamp>`), so this mostly matters "
 "for programmatic runs. See [Traces](../running/traces.md)."
 msgstr ""
+"`gap.execute()` / `WorkflowExecutor` に `trace_dir` "
+"引数を渡さなかった場合のトレース出力ディレクトリ。`gap run` は `--trace-dir` を明示的に渡す（デフォルトは "
+"`outputs/run_<timestamp>`）ため、主にプログラムから実行する場合に意味を持ちます。[トレース](../running/traces.md)"
+" を参照してください。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_ITERATION_CAP`"
-msgstr ""
+msgstr "`GAP_ITERATION_CAP`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "int; default `10000`"
-msgstr ""
+msgstr "int；デフォルト `10000`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -96,28 +104,32 @@ msgid ""
 "`PipelineError` (\"possible runaway loop\"). Overridable per-executor via"
 " `node_visit_cap`."
 msgstr ""
+"1回の実行あたりのスーパーステップ（ノード訪問）数の上限。超えると `PipelineError`（\"possible runaway "
+"loop\"）が送出されます。`node_visit_cap` でエグゼキューターごとに上書きできます。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_PARALLEL_CANCEL_GRACE_S`"
-msgstr ""
+msgstr "`GAP_PARALLEL_CANCEL_GRACE_S`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "float; default `2.0`"
-msgstr ""
+msgstr "float；デフォルト `2.0`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
 "Seconds a streaming node gets to honor its `CancelToken` at scope "
 "teardown before the executor force-cancels its future."
 msgstr ""
+"スコープの終了処理の際に、ストリーミングノードが自身の `CancelToken` "
+"に応じるまでに与えられる秒数。これを過ぎると、エグゼキューターがその future を強制的にキャンセルします。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_OBSERVATION_STREAM_HZ`"
-msgstr ""
+msgstr "`GAP_OBSERVATION_STREAM_HZ`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "float; default `10.0`"
-msgstr ""
+msgstr "float；デフォルト `10.0`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -125,14 +137,16 @@ msgid ""
 "`workflow.meta.observation_stream_hz` > this variable > the executor's "
 "`observation_hz` argument."
 msgstr ""
+"グラフスコープの観測ストリームのポーリングレート。優先順位：`workflow.meta.observation_stream_hz` > "
+"この変数 > エグゼキューターの `observation_hz` 引数。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_TRACE_STREAM_SAMPLE_N`"
-msgstr ""
+msgstr "`GAP_TRACE_STREAM_SAMPLE_N`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "int; default `1`"
-msgstr ""
+msgstr "int；デフォルト `1`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -140,14 +154,16 @@ msgid ""
 "`stream_reads/` records. `0` disables stream-read recording entirely. See"
 " [Traces](../running/traces.md)."
 msgstr ""
+"観測ストリームの読み取りを N 回に1回、トレースの `stream_reads/` レコードに保存します。`0` "
+"にすると、ストリーム読み取りの記録を完全に無効にします。[トレース](../running/traces.md) を参照してください。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_SKILLS_PATH`"
-msgstr ""
+msgstr "`GAP_SKILLS_PATH`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`os.pathsep`-separated paths; default: unset"
-msgstr ""
+msgstr "`os.pathsep` 区切りのパス；デフォルト：未設定"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -157,14 +173,19 @@ msgid ""
 " or `skills/` bundle root) or resolution fails loudly. See "
 "[Registries](../skills/registries.md)."
 msgstr ""
+"スキルレジストリのルート（優先順位順）。**完全な上書き** "
+"です：設定されている場合、プロジェクト／ユーザー設定と、自動検出される隣接チェックアウトはスキップされます。すべての項目は有効なスキルのチェックアウト（`tools/`"
+" または `skills/` "
+"のバンドルルートを持つディレクトリ）でなければならず、そうでない場合、解決は明確なエラーで失敗します。[レジストリ](../skills/registries.md)"
+" を参照してください。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_PARALLEL_INPROC`"
-msgstr ""
+msgstr "`GAP_PARALLEL_INPROC`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`1`; default: unset"
-msgstr ""
+msgstr "`1`；デフォルト：未設定"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -173,10 +194,14 @@ msgid ""
 "spawns, because in-process cells share one GPU, one GIL, and one set of "
 "guard counters. See [Benchmarking](../benchmarks/benchmarking.md)."
 msgstr ""
+"`num_workers <= 1` のとき、ワーカープロセスを起動する代わりに、ベンチマークの試行を **インプロセス** "
+"で実行します。デバッグ／テスト専用のフックです。インプロセスのセルは1つの GPU、1つの "
+"GIL、1組のガードカウンターを共有してしまうため、本番では常にプロセスを起動します。[ベンチマークの実行](../benchmarks/benchmarking.md)"
+" を参照してください。"
 
 #: ../../source/reference/environment-variables.md:31
 msgid "Safety guards"
-msgstr ""
+msgstr "安全ガード"
 
 #: ../../source/reference/environment-variables.md:33
 msgid ""
@@ -188,42 +213,50 @@ msgid ""
 "the start of each `execute()`; a violation raises `GuardLimitExceeded` (a"
 " `BaseException` — not catchable with `except Exception`)."
 msgstr ""
+"ガードタグ付きのツール（`perception`、`planning`、`sim_step`。[コネクターツール](connector-"
+"tools.md#guard-tags) を参照）に対する呼び出し回数の上限です。未設定の場合は **無制限** になります。ワークフローごとの "
+"`gap.tools.guards.set_limits()` による上書きは、環境変数より優先されます。ベンチマークハーネスは、この方法で設定の"
+" `safety_limits:` ブロックを試行ごとに適用します。カウンターは各 `execute()` の開始時にリセットされ、違反すると "
+"`GuardLimitExceeded`（`BaseException` であり、`except Exception` "
+"では捕捉できません）が送出されます。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_MAX_PERCEPTION_CALLS`"
-msgstr ""
+msgstr "`GAP_MAX_PERCEPTION_CALLS`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "int; default: unlimited"
-msgstr ""
+msgstr "int；デフォルト：無制限"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "Cap on `perception`-tagged tool calls per execution."
-msgstr ""
+msgstr "1回の実行あたりの、`perception` タグ付きツールの呼び出し回数の上限。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_MAX_PLANNING_CALLS`"
-msgstr ""
+msgstr "`GAP_MAX_PLANNING_CALLS`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
 "Cap on `planning`-tagged tool calls (e.g. `robot.solve_ik`, curobo "
 "planners)."
-msgstr ""
+msgstr "`planning` タグ付きツール（例：`robot.solve_ik`、curobo のプランナー）の呼び出し回数の上限。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_MAX_SIM_STEPS`"
-msgstr ""
+msgstr "`GAP_MAX_SIM_STEPS`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
 "Cap on `sim_step`-tagged tool calls (all motion tools, `sim.step`, "
 "`sim.apply_policy_action`)."
 msgstr ""
+"`sim_step` "
+"タグ付きツール（すべての動作ツール、`sim.step`、`sim.apply_policy_action`）の呼び出し回数の上限。"
 
 #: ../../source/reference/environment-variables.md:47
 msgid "Generation and LLM providers"
-msgstr ""
+msgstr "生成と LLM プロバイダー"
 
 #: ../../source/reference/environment-variables.md:49
 msgid ""
@@ -231,14 +264,16 @@ msgid ""
 "([Generation](../authoring/generation.md), [LLM providers](../authoring"
 "/llm-providers.md))."
 msgstr ""
+"`gap generate` とエージェントパイプラインが読み取ります（[生成](../authoring/generation.md)、[LLM"
+" プロバイダー](../authoring/llm-providers.md)）。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_LLM_CACHE_DIR`"
-msgstr ""
+msgstr "`GAP_LLM_CACHE_DIR`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "path; default: unset (caching disabled)"
-msgstr ""
+msgstr "パス；デフォルト：未設定（キャッシュ無効）"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -246,27 +281,29 @@ msgid ""
 "model + generation knobs + prompt; only correct for deterministic "
 "(temperature-0) calls."
 msgstr ""
+"生成時の LLM 補完結果のディスクキャッシュ。プロバイダー + モデル + 生成の設定項目 + "
+"プロンプトをキーにします。正しく機能するのは、決定的な（temperature が 0 の）呼び出しに限られます。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_LLM_NO_CACHE`"
-msgstr ""
+msgstr "`GAP_LLM_NO_CACHE`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`1`/`true`/`yes`/`on`; default: unset"
-msgstr ""
+msgstr "`1`/`true`/`yes`/`on`；デフォルト：未設定"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "Bypass the prompt cache even when a cache dir is configured."
-msgstr ""
+msgstr "キャッシュディレクトリが設定されていても、プロンプトキャッシュを使いません。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`OPENROUTER_API_KEY`"
-msgstr ""
+msgstr "`OPENROUTER_API_KEY`"
 
 #: ../../source/reference/environment-variables.md:8
 #: ../../source/reference/environment-variables.md:83
 msgid "string"
-msgstr ""
+msgstr "文字列"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -274,14 +311,17 @@ msgid ""
 "compatible chat-completions API). Custom OpenAI-compatible `endpoint:` "
 "configs (e.g. local vLLM) may not need it. Probed by `gap check`."
 msgstr ""
+"デフォルトの `openrouter` プロバイダー（OpenRouter の OpenAI 互換 chat-completions API）用の"
+" API キー。OpenAI 互換のカスタム `endpoint:` 設定（例：ローカルの vLLM）では不要な場合があります。`gap "
+"check` がプローブします。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_REGION`"
-msgstr ""
+msgstr "`GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_REGION`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "strings"
-msgstr ""
+msgstr "文字列"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -289,29 +329,33 @@ msgid ""
 "spawned workers from the config's `llm.project_id` / `llm.region` so "
 "worker-side SDK clients can authenticate."
 msgstr ""
+"Vertex AI のプロジェクトとリージョン。ベンチマークランチャーは、ワーカー側の SDK クライアントが認証できるように、設定の "
+"`llm.project_id` / `llm.region` の値を、起動したワーカーへエクスポートします。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GOOGLE_APPLICATION_CREDENTIALS`"
-msgstr ""
+msgstr "`GOOGLE_APPLICATION_CREDENTIALS`"
 
 #: ../../source/reference/environment-variables.md:8
 #: ../../source/reference/environment-variables.md:83
 msgid "path"
-msgstr ""
+msgstr "パス"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
 "Explicit Application Default Credentials file for the `vertex` provider; "
 "checked first by the `gap check` credential probe."
 msgstr ""
+"`vertex` プロバイダー用に明示的に指定する、アプリケーションのデフォルト認証情報（ADC）ファイル。`gap check` "
+"の認証情報プローブが最初に確認します。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`CLOUDSDK_CONFIG`"
-msgstr ""
+msgstr "`CLOUDSDK_CONFIG`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "path; default: `~/.config/gcloud`"
-msgstr ""
+msgstr "パス；デフォルト：`~/.config/gcloud`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -319,6 +363,8 @@ msgid ""
 "(`<dir>/application_default_credentials.json`) when "
 "`GOOGLE_APPLICATION_CREDENTIALS` is unset."
 msgstr ""
+"`GOOGLE_APPLICATION_CREDENTIALS` が未設定のときに、`gap check` が gcloud の ADC "
+"ファイル（`<dir>/application_default_credentials.json`）を探す場所。"
 
 #: ../../source/reference/environment-variables.md:62
 msgid ""
@@ -326,10 +372,12 @@ msgid ""
 "`OPENROUTER_API_KEY` variable for spawned benchmark workers, since "
 "config-derived values would not otherwise survive the process spawn."
 msgstr ""
+"ランチャーは、設定ファイルの `llm.api_key` も、起動したベンチマークワーカー向けに `OPENROUTER_API_KEY` "
+"変数へ引き渡します。こうしないと、設定に由来する値がプロセスの起動をまたいで引き継がれないためです。"
 
 #: ../../source/reference/environment-variables.md:66
 msgid "Simulation and environments"
-msgstr ""
+msgstr "シミュレーションと環境"
 
 #: ../../source/reference/environment-variables.md:68
 msgid ""
@@ -337,14 +385,16 @@ msgid ""
 "([Environments](../running/environments.md), [Connectors](../real-"
 "robots/connectors.md))."
 msgstr ""
+"環境レイヤーと、並列ベンチマークのワーカーが読み取ります（[環境](../running/environments.md)、[コネクター"
+"](../real-robots/connectors.md)）。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`MUJOCO_GL`"
-msgstr ""
+msgstr "`MUJOCO_GL`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "string; workers default to `egl`"
-msgstr ""
+msgstr "文字列；ワーカーでのデフォルトは `egl`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -353,14 +403,17 @@ msgid ""
 "`MUJOCO_GL=egl` yourself. See [Installation](../getting-"
 "started/installation.md)."
 msgstr ""
+"MuJoCo のレンダリングバックエンド。起動されたベンチマークワーカーは、これを `setdefault` で `egl`（ヘッドレスの GPU"
+" レンダリング）に設定します。対話的にヘッドレスで実行する場合は、ご自身で `MUJOCO_GL=egl` を設定してください。[インストール"
+"](../getting-started/installation.md) を参照してください。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_MUJOCO_EGL_DEVICES`"
-msgstr ""
+msgstr "`GAP_MUJOCO_EGL_DEVICES`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "comma-separated GPU ids; default: unset"
-msgstr ""
+msgstr "カンマ区切りの GPU ID；デフォルト：未設定"
 
 #: ../../source/reference/environment-variables.md:8
 #, python-format
@@ -369,14 +422,17 @@ msgid ""
 "`devices[(offset + i) % len]`. E.g. `GAP_MUJOCO_EGL_DEVICES=1,2,3` keeps "
 "GPU 0 free for a co-tenant model server."
 msgstr ""
+"ベンチマークワーカーを GPU 間でラウンドロビンに割り当てます：ワーカー *i* には `devices[(offset + i) % "
+"len]` が割り当てられます。たとえば `GAP_MUJOCO_EGL_DEVICES=1,2,3` とすると、GPU 0 "
+"を同居するモデルサーバー用に空けておけます。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_LIBERO_JOINT_MOTION_MODE`"
-msgstr ""
+msgstr "`GAP_LIBERO_JOINT_MOTION_MODE`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`teleport` | `closed_loop`; default `teleport`"
-msgstr ""
+msgstr "`teleport` | `closed_loop`；デフォルト `teleport`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -386,65 +442,72 @@ msgid ""
 "back to `teleport`. Benchmark workers **overwrite** this per process: "
 "`closed_loop` when the run uses policies, else `teleport`."
 msgstr ""
+"LIBERO の関節動作モード：`teleport` は qpos "
+"を直接書き込み、短い整定時間を置きます（高速。グラフのみのワークフロー向け）。`closed_loop` "
+"は物理演算を通じて目標値に追従します（ポリシーとグラフが混在するワークフロー向け）。未知の値を指定すると警告を出し、`teleport` "
+"にフォールバックします。ベンチマークワーカーは、この値をプロセスごとに **上書き** します：実行でポリシーを使う場合は "
+"`closed_loop`、そうでなければ `teleport` です。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_LIBERO_PERTURBED`"
-msgstr ""
+msgstr "`GAP_LIBERO_PERTURBED`"
 
 #: ../../source/reference/environment-variables.md:8
 #: ../../source/reference/environment-variables.md:83
 msgid "`1`/`true`/`yes`; default: unset"
-msgstr ""
+msgstr "`1`/`true`/`yes`；デフォルト：未設定"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
 "Opt into the perturbed LIBERO variant (scripted moving basket) for envs "
 "built without an explicit `perturbed=` kwarg."
 msgstr ""
+"明示的な `perturbed=` キーワード引数なしで構築された環境で、摂動付きの LIBERO "
+"バリアント（スクリプトで動くバスケット）を有効にします。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_VAB_ROOT`"
-msgstr ""
+msgstr "`GAP_VAB_ROOT`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "path; default: `<repo>/third_party/Variational-Automation-Benchmark`"
-msgstr ""
+msgstr "パス；デフォルト：`<repo>/third_party/Variational-Automation-Benchmark`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "Location of the vab LIBERO fork (variance/packing suites)."
-msgstr ""
+msgstr "vab の LIBERO フォーク（variance／packing スイート）の場所。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_LIBERO_PRO_ROOT`"
-msgstr ""
+msgstr "`GAP_LIBERO_PRO_ROOT`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "path; default: `<repo>/third_party/LIBERO-PRO`"
-msgstr ""
+msgstr "パス；デフォルト：`<repo>/third_party/LIBERO-PRO`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "Location of the LIBERO-PRO fork (classic suites)."
-msgstr ""
+msgstr "LIBERO-PRO フォーク（クラシックスイート）の場所。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_UR_URDF`"
-msgstr ""
+msgstr "`GAP_UR_URDF`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "path; default: unset (`ur5e_description`)"
-msgstr ""
+msgstr "パス；デフォルト：未設定（`ur5e_description`）"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "UR URDF used for forward kinematics in the UR+ZED connector."
-msgstr ""
+msgstr "UR+ZED コネクターで順運動学に使う UR の URDF。"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "`GAP_UR_ZED_CALIB`"
-msgstr ""
+msgstr "`GAP_UR_ZED_CALIB`"
 
 #: ../../source/reference/environment-variables.md:8
 msgid "path to a 4×4 camera→wrist `.npy`; default: unset"
-msgstr ""
+msgstr "4×4 のカメラ→手首の `.npy` へのパス；デフォルト：未設定"
 
 #: ../../source/reference/environment-variables.md:8
 msgid ""
@@ -452,10 +515,12 @@ msgid ""
 "degrades **silently to identity** (warning only) — camera poses then "
 "equal the wrist pose."
 msgstr ""
+"UR+ZED コネクター用のハンドアイキャリブレーション。キャリブレーションがない場合は、**何も言わずに単位行列** "
+"にフォールバックします（警告のみ）。その場合、カメラの姿勢は手首の姿勢と等しくなります。"
 
 #: ../../source/reference/environment-variables.md:84
 msgid "Two variables in this area are **set by GaP itself**, not by you:"
-msgstr ""
+msgstr "この領域の2つの変数は、利用者ではなく **GaP 自身が設定** します："
 
 #: ../../source/reference/environment-variables.md:86
 msgid ""
@@ -464,16 +529,22 @@ msgid ""
 "`GAP_MUJOCO_EGL_DEVICES`, pinning the whole stack (torch, curobo, EGL) to"
 " one physical device. Don't set these manually for benchmark runs."
 msgstr ""
+"起動されたベンチマークワーカーは、`GAP_MUJOCO_EGL_DEVICES` から割り当てられた GPU ID を "
+"`CUDA_VISIBLE_DEVICES` と `MUJOCO_EGL_DEVICE_ID` "
+"にエクスポートし、スタック全体（torch、curobo、EGL）を1つの物理デバイスに固定します。ベンチマークの実行では、これらを手動で設定しないでください。"
 
 #: ../../source/reference/environment-variables.md:90
 msgid ""
 "`gap.envs.loader` sets `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` (a "
 "`setdefault`) to keep torch ≥ 2.6 loading the LIBERO init-state pickles."
 msgstr ""
+"`gap.envs.loader` は、torch ≥ 2.6 でも LIBERO の初期状態の pickle "
+"を読み込めるように、`TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1` を設定します（`setdefault` "
+"による設定です）。"
 
 #: ../../source/reference/environment-variables.md:95
 msgid "Fast execution mode (LIBERO sim)"
-msgstr ""
+msgstr "高速実行モード（LIBERO シミュレーター）"
 
 #: ../../source/reference/environment-variables.md:97
 msgid ""
@@ -485,18 +556,24 @@ msgid ""
 " unified default — so you can keep fast mode on and selectively turn one "
 "thing back off, e.g. `GAP_CUROBO_CUDA_GRAPH=0 gap run ...`."
 msgstr ""
+"LIBERO "
+"のコネクター／環境向けの実行速度の最適化です。すべて1か所（`gap/env_config.py`）で解決され、それぞれ、食料品のピックアンドプレースでタスクの成功が保たれることを検証済みです。高速モードは"
+" **デフォルトで有効** です。保守的な（従来の）経路に戻すには、**`GAP_FAST=0`** "
+"を設定してください。環境で明示的に設定された個別のフラグは、引き続きこの統合デフォルトより **優先** "
+"されます。そのため、高速モードを有効にしたまま、特定の1つだけを選んで無効に戻すことができます（例：`GAP_CUROBO_CUDA_GRAPH=0"
+" gap run ...`）。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_FAST`"
-msgstr ""
+msgstr "`GAP_FAST`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "bool; **default on**"
-msgstr ""
+msgstr "bool；**デフォルトでオン**"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -505,18 +582,21 @@ msgid ""
 "is intentionally **excluded** — safe only for free-space legs, so opt in "
 "separately.) The individual flags below override it."
 msgstr ""
+"統合スイッチで、**デフォルトでオン** です：ストリーミング + 動作中のレンダリングなし + cuRobo の CUDA "
+"グラフ。従来の経路に戻すには `GAP_FAST=0` を設定します。（OSC サーボは意図的に **対象外** "
+"としています。安全なのは自由空間の区間に限られるため、別途オプトインしてください。）以下の個別のフラグは、このスイッチより優先されます。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_LIBERO_STREAM`"
-msgstr ""
+msgstr "`GAP_LIBERO_STREAM`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "bool; default **on**"
-msgstr ""
+msgstr "bool；デフォルトは **オン**"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "on"
-msgstr ""
+msgstr "オン"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -524,18 +604,20 @@ msgid ""
 "(no per-waypoint convergence + settle). `0` restores the legacy per-"
 "waypoint tracking."
 msgstr ""
+"計画された関節軌道に、連続的な経路追従サーボで追従します（ウェイポイントごとの収束 + 整定は行いません）。`0` "
+"にすると、従来のウェイポイントごとの追従に戻ります。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_LIBERO_STREAM_MAX_STEP_FRAC`"
-msgstr ""
+msgstr "`GAP_LIBERO_STREAM_MAX_STEP_FRAC`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "float `[0.05, 1.0]`; default `1.0`"
-msgstr ""
+msgstr "float `[0.05, 1.0]`；デフォルト `1.0`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`1.0`"
-msgstr ""
+msgstr "`1.0`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -543,18 +625,20 @@ msgid ""
 "`output_max`. Lower it to be gentler on a carried payload, at some speed "
 "cost."
 msgstr ""
+"ティックごとの関節ステップの上限。関節コントローラーの `output_max` "
+"に対する割合で指定します。値を下げると、速度はいくらか落ちますが、運んでいる積載物への負担が軽くなります。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_LIBERO_SERVO`"
-msgstr ""
+msgstr "`GAP_LIBERO_SERVO`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "bool; default **off**"
-msgstr ""
+msgstr "bool；デフォルトは **オフ**"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "off (opt-in)"
-msgstr ""
+msgstr "オフ（オプトイン）"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -565,14 +649,18 @@ msgid ""
 "restores the pre-servo joint config and falls back to the cuRobo linear "
 "plan."
 msgstr ""
+"`go_to_pose_cartesian` の区間で使う OSC デカルトサーボです。ポリシー自身のアクチュエーターを使います（IK "
+"や計画は行いません）。**`GAP_FAST` "
+"では有効になりません**：自由空間の搬送区間（grocery_fulfillment）では安全ですが、物が密集した把持区間（grocery_packing。物体の近くで停滞します）では性能が低下します。停滞した場合は、サーボ開始前の関節構成に戻し、cuRobo"
+" の直線計画にフォールバックします。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_LIBERO_MOTION_RENDER`"
-msgstr ""
+msgstr "`GAP_LIBERO_MOTION_RENDER`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "off"
-msgstr ""
+msgstr "オフ"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -580,10 +668,12 @@ msgid ""
 "step offscreen render (faster); cameras are restored + refreshed before "
 "the next perception read."
 msgstr ""
+"動作区間の最中にカメラをレンダリングするかどうか。`0` "
+"にすると、ステップごとのオフスクリーンレンダリングを省きます（高速）。カメラは、次の認識の読み取りの前に復元 + 更新されます。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_CUROBO_CUDA_GRAPH`"
-msgstr ""
+msgstr "`GAP_CUROBO_CUDA_GRAPH`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -592,14 +682,17 @@ msgid ""
 "when the collision world is fixed across plans (e.g. the free-space "
 "`world=off` IK path)."
 msgstr ""
+"cuRobo v0.8 の姿勢プランナーを CUDA グラフにキャプチャします。1回のキャプチャの後、ウォーム状態での計画が約 8 "
+"倍高速になります。バッチ規模で最も効果が大きく、衝突ワールドが計画間で固定されている場合（例：自由空間の `world=off` の IK "
+"経路）にのみ有効です。"
 
 #: ../../source/reference/environment-variables.md:114
 msgid "Policies"
-msgstr ""
+msgstr "ポリシー"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_OPENPI_DIR`"
-msgstr ""
+msgstr "`GAP_OPENPI_DIR`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -607,10 +700,13 @@ msgid ""
 "presets (`pi05-libero`, `molmoact-libero`) expand `$GAP_OPENPI_DIR` in "
 "their server start commands. See [Policies](../benchmarks/policies.md)."
 msgstr ""
+"お手元の openpi（または MolmoAct 版の openpi）のチェックアウト。組み込みのポリシープリセット（`pi05-libero"
+"`、`molmoact-libero`）は、サーバーの起動コマンド内で `$GAP_OPENPI_DIR` "
+"を展開します。[ポリシー](../benchmarks/policies.md) を参照してください。"
 
 #: ../../source/reference/environment-variables.md:120
 msgid "Perception bundles (open-robot-skills)"
-msgstr ""
+msgstr "認識バンドル（open-robot-skills）"
 
 #: ../../source/reference/environment-variables.md:122
 msgid ""
@@ -618,44 +714,46 @@ msgid ""
 "declares its requirements, surfaced by `gap check`. See the [Tool "
 "catalog](../skills/tool-catalog.md)."
 msgstr ""
+"バンドルのコードが、インポート時または呼び出し時に読み取ります。各バンドルの `SKILL.md` がその要件を宣言しており、`gap "
+"check` で確認できます。[ツールカタログ](../skills/tool-catalog.md) を参照してください。"
 
 #: ../../source/reference/environment-variables.md:126
 msgid "vlm bundle"
-msgstr ""
+msgstr "vlm バンドル"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_VLM_PROVIDER`"
-msgstr ""
+msgstr "`GAP_VLM_PROVIDER`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`openrouter` | `vertex`; default `openrouter`"
-msgstr ""
+msgstr "`openrouter` | `vertex`；デフォルト `openrouter`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "Which backend `vlm.query` / `vlm.query_yes_no` use."
-msgstr ""
+msgstr "`vlm.query` / `vlm.query_yes_no` が使うバックエンド。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_VLM_MODEL`"
-msgstr ""
+msgstr "`GAP_VLM_MODEL`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "string; default: `gemini-3.1-flash-lite-preview`"
-msgstr ""
+msgstr "文字列；デフォルト：`gemini-3.1-flash-lite-preview`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
 "Model name. OpenRouter accepts Gemini slugs with or without the `google/`"
 " prefix."
-msgstr ""
+msgstr "モデル名。OpenRouter は、Gemini のスラッグを `google/` プレフィックスの有無にかかわらず受け付けます。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_VLM_BASE_URL`"
-msgstr ""
+msgstr "`GAP_VLM_BASE_URL`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "URL; default: `https://openrouter.ai/api/v1`"
-msgstr ""
+msgstr "URL；デフォルト：`https://openrouter.ai/api/v1`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -663,14 +761,16 @@ msgid ""
 "provider; point it at any other such server, e.g. a local vLLM at "
 "`http://localhost:8000/v1`."
 msgstr ""
+"`openrouter` プロバイダー用の、OpenAI 互換 chat-completions "
+"エンドポイント。同種のほかのサーバーを指定することもできます（例：`http://localhost:8000/v1` のローカル vLLM）。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_VLM_API_KEY`"
-msgstr ""
+msgstr "`GAP_VLM_API_KEY`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "string; default: unset"
-msgstr ""
+msgstr "文字列；デフォルト：未設定"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -678,118 +778,122 @@ msgid ""
 "`OPENROUTER_API_KEY`); omitted when unset — local servers usually don't "
 "need it."
 msgstr ""
+"`openrouter` プロバイダー用の API キー（VLM バンドルは `OPENROUTER_API_KEY` "
+"も受け付けます）。未設定の場合は送信されません。ローカルサーバーでは通常不要です。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_VLM_PROJECT_ID`"
-msgstr ""
+msgstr "`GAP_VLM_PROJECT_ID`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "Vertex project for the `vertex` provider."
-msgstr ""
+msgstr "`vertex` プロバイダー用の Vertex プロジェクト。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_VLM_REGION`"
-msgstr ""
+msgstr "`GAP_VLM_REGION`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "string; default `global`"
-msgstr ""
+msgstr "文字列；デフォルト `global`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "Vertex region for the `vertex` provider."
-msgstr ""
+msgstr "`vertex` プロバイダー用の Vertex リージョン。"
 
 #: ../../source/reference/environment-variables.md:137
 msgid "Other perception bundles"
-msgstr ""
+msgstr "その他の認識バンドル"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_SAM3_DEVICE`"
-msgstr ""
+msgstr "`GAP_SAM3_DEVICE`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "torch device; default `cuda`"
-msgstr ""
+msgstr "torch デバイス；デフォルト `cuda`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "Device for the SAM3 image model and video tracker."
-msgstr ""
+msgstr "SAM3 の画像モデルと動画トラッカーに使うデバイス。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_DINO_DEVICE`"
-msgstr ""
+msgstr "`GAP_DINO_DEVICE`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "Device for Grounding DINO."
-msgstr ""
+msgstr "Grounding DINO に使うデバイス。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_DINO_MODEL`"
-msgstr ""
+msgstr "`GAP_DINO_MODEL`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "HF model id; default `IDEA-Research/grounding-dino-base`"
-msgstr ""
+msgstr "HF のモデル ID；デフォルト `IDEA-Research/grounding-dino-base`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "Grounding DINO checkpoint."
-msgstr ""
+msgstr "Grounding DINO のチェックポイント。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_GEMINI_ER_MODEL`"
-msgstr ""
+msgstr "`GAP_GEMINI_ER_MODEL`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "string; default `gemini-robotics-er-1.5-preview`"
-msgstr ""
+msgstr "文字列；デフォルト `gemini-robotics-er-1.5-preview`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "Model for `gemini-er.detect`."
-msgstr ""
+msgstr "`gemini-er.detect` で使うモデル。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GOOGLE_API_KEY` / `GEMINI_API_KEY`"
-msgstr ""
+msgstr "`GOOGLE_API_KEY` / `GEMINI_API_KEY`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
 "API key for the gemini-er bundle, via the google-genai SDK's default "
 "resolution (either works)."
-msgstr ""
+msgstr "gemini-er バンドル用の API キー。google-genai SDK のデフォルトの解決方法に従います（どちらでも動作します）。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_MOLMO_BASE_URL`"
-msgstr ""
+msgstr "`GAP_MOLMO_BASE_URL`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "URL; **required** for the molmo bundle"
-msgstr ""
+msgstr "URL；molmo バンドルでは **必須**"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
 "Molmo has no hosted API — point this at a self-hosted vLLM server's "
 "OpenAI-compatible endpoint, e.g. `http://127.0.0.1:8122/v1`."
 msgstr ""
+"Molmo にはホスト型の API がありません。セルフホストした vLLM サーバーの OpenAI "
+"互換エンドポイント（例：`http://127.0.0.1:8122/v1`）を指定してください。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_MOLMO_MODEL`"
-msgstr ""
+msgstr "`GAP_MOLMO_MODEL`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "string; default `allenai/Molmo2-8B`"
-msgstr ""
+msgstr "文字列；デフォルト `allenai/Molmo2-8B`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "Model name served at `GAP_MOLMO_BASE_URL`."
-msgstr ""
+msgstr "`GAP_MOLMO_BASE_URL` で提供されているモデル名。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_PERCEPTION_CACHE`"
-msgstr ""
+msgstr "`GAP_PERCEPTION_CACHE`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`1` (default) or `0`"
-msgstr ""
+msgstr "`1`（デフォルト）または `0`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -797,22 +901,24 @@ msgid ""
 "frames + args short-circuits the whole DINO + VLM + SAM pipeline. Set `0`"
 " to disable."
 msgstr ""
+"`perceiving-objects` スキルのディスクキャッシュ：同一のカメラフレーム + 引数でヒットすると、DINO + VLM + "
+"SAM のパイプライン全体を省略します。無効にするには `0` を設定します。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_PERCEPTION_CACHE_DIR`"
-msgstr ""
+msgstr "`GAP_PERCEPTION_CACHE_DIR`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "path; default: `<skills checkout>/.llm_cache/perceiving-objects`"
-msgstr ""
+msgstr "パス；デフォルト：`<skills checkout>/.llm_cache/perceiving-objects`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "Where that cache lives — per-checkout by default, easy to wipe."
-msgstr ""
+msgstr "そのキャッシュの保存場所。デフォルトではチェックアウトごとに分かれており、簡単に消去できます。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`GAP_DECIDE_TRUST_ENV`"
-msgstr ""
+msgstr "`GAP_DECIDE_TRUST_ENV`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -822,14 +928,17 @@ msgid ""
 "opt in on benchmarks where the env's task *is* the instruction to skip "
 "the final verification pass."
 msgstr ""
+"`perceiving-next-item` のループルーター用：シミュレーターの `task_completed` "
+"を信頼し、ただちにループの出口とします。デフォルトではオフです。その場合、ループは特権情報を使わない VLM の完了チェック + "
+"進捗なしガードで終了します。環境のタスクが指示 *そのもの* であるベンチマークでは、オプトインすると最後の検証パスを省略できます。"
 
 #: ../../source/reference/environment-variables.md:152
 msgid "Miscellaneous"
-msgstr ""
+msgstr "その他"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`HF_TOKEN`"
-msgstr ""
+msgstr "`HF_TOKEN`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -839,10 +948,14 @@ msgid ""
 "bundle defines one. See [Installation](../getting-"
 "started/installation.md)."
 msgstr ""
+"アクセス制限付きのモデルリポジトリ用の Hugging Face アクセストークン。バンドルの重みを Hub "
+"からダウンロードする際に使われます。重みは最初のモデル呼び出し時に遅延ダウンロードされます。`gap skills check "
+"--download` は、バンドルが定義している場合に、バンドルごとの `prefetch()` フックを実行します。[インストール"
+"](../getting-started/installation.md) を参照してください。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`CUDA_HOME`"
-msgstr ""
+msgstr "`CUDA_HOME`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -850,28 +963,31 @@ msgid ""
 "skills[curobo]\" --no-build-isolation`) — cuRobo JIT-compiles CUDA "
 "kernels against your toolkit."
 msgstr ""
+"curobo エクストラをインストールする際（`pip install -e \"open-robot-skills[curobo]\" "
+"--no-build-isolation`）に必須です。cuRobo は、お使いのツールキットに対して CUDA カーネルを JIT "
+"コンパイルします。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`NO_COLOR`"
-msgstr ""
+msgstr "`NO_COLOR`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "any non-empty value"
-msgstr ""
+msgstr "空でない任意の値"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
 "Disables colored graph rendering in `gap generate` output (color is also "
 "auto-disabled when stdout is not a TTY)."
-msgstr ""
+msgstr "`gap generate` の出力で、グラフの色付き表示を無効にします（stdout が TTY でない場合も、色は自動的に無効になります）。"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "`CC`"
-msgstr ""
+msgstr "`CC`"
 
 #: ../../source/reference/environment-variables.md:83
 msgid "compiler path"
-msgstr ""
+msgstr "コンパイラーのパス"
 
 #: ../../source/reference/environment-variables.md:83
 msgid ""
@@ -879,28 +995,32 @@ msgid ""
 "sam3 bundle repairs a missing or stale `CC` automatically, falling back "
 "to the first existing `gcc`/`clang`."
 msgstr ""
+"Triton が SAM3 動画トラッカーの NMS カーネルを JIT コンパイルする際に使います。sam3 バンドルは、`CC` "
+"が未設定または古い場合に自動で修復し、最初に見つかった `gcc`/`clang` にフォールバックします。"
 
 #: ../../source/reference/environment-variables.md:161
 msgid "Related pages"
-msgstr ""
+msgstr "関連ページ"
 
 #: ../../source/reference/environment-variables.md:163
 msgid "[CLI reference](cli.md) — flags that override these variables per command."
-msgstr ""
+msgstr "[CLI リファレンス](cli.md) — これらの変数をコマンドごとに上書きするフラグ。"
 
 #: ../../source/reference/environment-variables.md:165
 msgid ""
 "[Registries](../skills/registries.md) — full `GAP_SKILLS_PATH` resolution"
 " order."
-msgstr ""
+msgstr "[レジストリ](../skills/registries.md) — `GAP_SKILLS_PATH` の解決順序の全体。"
 
 #: ../../source/reference/environment-variables.md:167
 msgid ""
 "[Benchmark config](benchmark-config.md) — config-file counterparts "
 "(`safety_limits:`, `llm:`, `policies:`)."
 msgstr ""
+"[ベンチマーク設定](benchmark-config.md) — "
+"設定ファイル側の対応項目（`safety_limits:`、`llm:`、`policies:`）。"
 
 #: ../../source/reference/environment-variables.md:169
 msgid "[FAQ](faq.md) — common misconfiguration symptoms."
-msgstr ""
+msgstr "[FAQ](faq.md) — 設定ミスでよく見られる症状。"
 
