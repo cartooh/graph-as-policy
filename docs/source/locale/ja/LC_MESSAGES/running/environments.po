@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/running/environments.md:1
 msgid "Simulators and Environments"
-msgstr ""
+msgstr "シミュレーターと環境"
 
 #: ../../source/running/environments.md:3
 msgid ""
@@ -32,6 +32,8 @@ msgid ""
 "environment registry, the suites, seed semantics, cameras and video, and "
 "the motion-control details that matter when you debug a graph in sim."
 msgstr ""
+"GaP に組み込まれているシミュレーション群は、LIBERO の卓上マニピュレーションです。従来のベンチマークスイート、vab "
+"の変動／箱詰めスイート、そしてターゲットが動く摂動付きのバリアントがあり、すべて1つのプロセスで動作します。このページでは、環境レジストリ、スイート、シードの意味、カメラと動画、そしてシミュレーターでグラフをデバッグする際に重要になる動作制御の詳細を説明します。"
 
 #: ../../source/running/environments.md:10
 msgid ""
@@ -42,10 +44,15 @@ msgid ""
 "minor versions change contact dynamics enough to move grasp/drop success "
 "rates."
 msgstr ""
+"要件：シミュレータースタックには `[libero]` extra（Linux + NVIDIA GPU + "
+"EGL）が必要で、ヘッドレスレンダリングのために `MUJOCO_GL=egl` を export しておく必要があります。[インストール"
+"](../getting-started/installation.md) を参照してください。`mujoco` は厳密に `3.6.0` "
+"に固定されています。受け入れ基準の数値はこのバージョンで計測されたもので、MuJoCo "
+"はマイナーバージョンが変わると、把持や落下の成功率が動くほど接触ダイナミクスが変化するためです。"
 
 #: ../../source/running/environments.md:17
 msgid "The environment registry"
-msgstr ""
+msgstr "環境レジストリ"
 
 #: ../../source/running/environments.md:19
 msgid ""
@@ -54,6 +61,10 @@ msgid ""
 "(a `\"module.path:attr\"` string), so importing the registry never pulls "
 "mujoco — the sim stack loads only when a factory is actually called."
 msgstr ""
+"環境名は [gap/envs/registry.py](gh-engine:gap/envs/registry.py) "
+"を通じて解決されます。各エントリーは名前を *遅延* ファクトリー（`\"module.path:attr\"` "
+"形式の文字列）に対応づけるため、レジストリをインポートしても mujoco "
+"が読み込まれることはありません。シミュレータースタックが読み込まれるのは、ファクトリーが実際に呼び出されたときだけです。"
 
 #: ../../source/running/environments.md:30
 msgid ""
@@ -64,32 +75,39 @@ msgid ""
 "dir format and the LIBERO-PRO benchmark registry. Unknown names raise "
 "`KeyError` listing every registered name."
 msgstr ""
+"解決の規則：名前が完全一致すればそれが優先されます。そうでなければ、登録済みの `prefix=True` "
+"エントリーのうち最も長いものが一致し、完全な名前がスイートキーとしてそのまま渡されます。`\"libero\"` "
+"プレフィックスのエントリーは、`libero*` に該当する **あらゆる** 名前を LIBERO "
+"ファクトリーに振り向けます。ファクトリーはスイートごとに、vab のタスクディレクトリ形式と LIBERO-PRO "
+"のベンチマークレジストリのどちらを使うかを決定します。未知の名前に対しては、登録済みの名前をすべて列挙した `KeyError` が送出されます。"
 
 #: ../../source/running/environments.md:9
 msgid "Name"
-msgstr ""
+msgstr "名前"
 
 #: ../../source/running/environments.md:9
 msgid "Kind"
-msgstr ""
+msgstr "種類"
 
 #: ../../source/running/environments.md:9
 msgid "`libero` (prefix)"
-msgstr ""
+msgstr "`libero`（プレフィックス）"
 
 #: ../../source/running/environments.md:9
 msgid "Routes any `libero*` name to the LIBERO factory"
-msgstr ""
+msgstr "`libero*` に該当するあらゆる名前を LIBERO ファクトリーに振り向けます"
 
 #: ../../source/running/environments.md:9
 msgid ""
 "`libero_object`, `libero_spatial`, `libero_goal`, `libero_90`, "
 "`libero_10`, `libero_object_swap`, `libero_object_basket_swap`"
 msgstr ""
+"`libero_object`, `libero_spatial`, `libero_goal`, `libero_90`, "
+"`libero_10`, `libero_object_swap`, `libero_object_basket_swap`"
 
 #: ../../source/running/environments.md:9
 msgid "Classic LIBERO-PRO suites"
-msgstr ""
+msgstr "従来の LIBERO-PRO スイート"
 
 #: ../../source/running/environments.md:9
 msgid ""
@@ -98,32 +116,38 @@ msgid ""
 "`libero_object_target_basket_swap_variance`, `libero_object_packing`, "
 "`permutation_packing`"
 msgstr ""
+"`libero_object_all_variance`, `libero_object_target_pos_var20x20`, "
+"`libero_object_target_permutation_variance`, "
+"`libero_object_target_basket_swap_variance`, `libero_object_packing`, "
+"`permutation_packing`"
 
 #: ../../source/running/environments.md:9
 msgid "vab suites"
-msgstr ""
+msgstr "vab スイート"
 
 #: ../../source/running/environments.md:9
 msgid ""
 "`libero_grocery_packing_object` → `libero_object_packing`, "
 "`libero_grocery_packing_permutation` → `permutation_packing`"
 msgstr ""
+"`libero_grocery_packing_object` → `libero_object_packing`, "
+"`libero_grocery_packing_permutation` → `permutation_packing`"
 
 #: ../../source/running/environments.md:9
 msgid "Aliases"
-msgstr ""
+msgstr "エイリアス"
 
 #: ../../source/running/environments.md:9
 msgid "`franka_real`, `ur_zed`"
-msgstr ""
+msgstr "`franka_real`, `ur_zed`"
 
 #: ../../source/running/environments.md:9
 msgid "Real hardware — see [Connectors](../real-robots/connectors.md)"
-msgstr ""
+msgstr "実機ハードウェア — [コネクター](../real-robots/connectors.md) を参照してください"
 
 #: ../../source/running/environments.md:44
 msgid "Register your own env with the same factory contract:"
-msgstr ""
+msgstr "独自の環境も、同じファクトリーの規約で登録できます："
 
 #: ../../source/running/environments.md:57
 msgid ""
@@ -131,6 +155,9 @@ msgid ""
 "action mode, control frequency, home joints, TCP offset, default cameras,"
 " and an `is_real` flag that gates motion safety behavior."
 msgstr ""
+"`EnvConfig` "
+"は、コネクターが必要とするロボットの静的なメタデータを保持します。自由度、アクションモード、制御周波数、ホーム関節角、TCP "
+"オフセット、デフォルトのカメラ、そして動作の安全に関する挙動を切り替える `is_real` フラグです。"
 
 #: ../../source/running/environments.md:62
 msgid ""
@@ -139,10 +166,13 @@ msgid ""
 "custom env families are reachable only from Python via "
 "`gap.connector.sim(\"my_sim\", ...)`."
 msgstr ""
+"`gap run --sim SUITE/TASK` は、常に `\"libero\"` エントリーを通じて解決されます。CLI からは "
+"LIBERO 系のすべてのスイート（従来のものと vab）を利用できますが、独自の環境群は Python から "
+"`gap.connector.sim(\"my_sim\", ...)` を使った場合にのみ利用できます。"
 
 #: ../../source/running/environments.md:67
 msgid "LIBERO suites"
-msgstr ""
+msgstr "LIBERO スイート"
 
 #: ../../source/running/environments.md:69
 msgid ""
@@ -151,6 +181,9 @@ msgid ""
 "switches forks, so suites from both load in the same process (live envs "
 "keep references to their own modules and keep working):"
 msgstr ""
+"スイートは、リポジトリに同梱された2つのフォークに支えられており、どちらも `libero` という名前のトップレベル Python "
+"パッケージを含んでいます。ローダーはフォークを切り替えるときに `sys.modules` "
+"のエントリーを入れ替えるため、両方のスイートを同じプロセスで読み込めます（稼働中の環境は自身のモジュールへの参照を保持しており、動作し続けます）："
 
 #: ../../source/running/environments.md:74
 msgid ""
@@ -160,6 +193,10 @@ msgid ""
 "registry — BDDL task files plus pruned-init states — vendored at "
 "`third_party/LIBERO-PRO` (override with `GAP_LIBERO_PRO_ROOT`)."
 msgstr ""
+"**従来のスイート**（`libero_object`、`libero_spatial`、`libero_goal`、`libero_90`、`libero_10`、`libero_object_swap`、`libero_object_basket_swap`）は"
+"、LIBERO-PRO のベンチマークレジストリを通じて読み込まれます。BDDL タスクファイルと pruned-init "
+"の状態で構成され、`third_party/LIBERO-PRO` に同梱されています（`GAP_LIBERO_PRO_ROOT` "
+"で上書きできます）。"
 
 #: ../../source/running/environments.md:79
 msgid ""
@@ -168,16 +205,22 @@ msgid ""
 "Benchmark/tasks/<suite>/` (override with `GAP_VAB_ROOT`). Each YAML bakes"
 " the arena, objects, 50 init-state variations, and a success predicate."
 msgstr ""
+"**vab スイート**（`*_variance` スイートと箱詰めスイート）は、`third_party/Variational-"
+"Automation-Benchmark/tasks/<suite>/` 以下にある自己完結した YAML "
+"タスクディレクトリです（`GAP_VAB_ROOT` で上書きできます）。各 YAML "
+"には、アリーナ、物体、50通りの初期状態のバリエーション、成功判定の述語が埋め込まれています。"
 
 #: ../../source/running/environments.md:85
 msgid "Pick a task as `SUITE/TASK_ID`:"
-msgstr ""
+msgstr "タスクは `SUITE/TASK_ID` の形式で選びます："
 
 #: ../../source/running/environments.md:91
 msgid ""
 "In Python, `task` also accepts a `(suite, id)` tuple, or a bare int when "
 "the env name itself is a suite:"
 msgstr ""
+"Python では、`task` に `(suite, id)` "
+"のタプルも渡せます。環境名そのものがスイートである場合は、整数だけを渡すこともできます："
 
 #: ../../source/running/environments.md:102
 msgid ""
@@ -191,10 +234,16 @@ msgid ""
 "The packing suites use lexicographic order, which is their intended "
 "numbering."
 msgstr ""
+"vab のタスク番号は従来の LIBERO の順序に従います：`libero_object*variance` スイートの番号は、YAML "
+"のアルファベット順では **なく**、従来の `libero_object` のタスクマップに従って付けられています。タスク 0 は "
+"alphabet soup、タスク 1 は cream cheese で、アルファベット順で2番目の bbq sauce（こちらはタスク "
+"3）ではありません。YAML のファイル名でソートすると、10個のタスクのうち8個の番号が黙って変わってしまいます。この番号付けにより、従来の "
+"id でタスクを指定するすべての設定（ベンチマークの "
+"YAML、生成グラフのレシピ）の整合性が保たれます。箱詰めスイートは辞書順を使っており、それが意図された番号付けです。"
 
 #: ../../source/running/environments.md:111
 msgid "Seeds and initial states"
-msgstr ""
+msgstr "シードと初期状態"
 
 #: ../../source/running/environments.md:113
 msgid ""
@@ -203,26 +252,33 @@ msgid ""
 "files) and vab (YAML-baked inits) paths. Seeds 1..N therefore walk the "
 "init variations in order and wrap around."
 msgstr ""
+"シードは、スイートに埋め込まれた初期状態のバリエーションのインデックスになります。対応関係は、従来の経路（pruned-init ファイル）でも "
+"vab の経路（YAML に埋め込まれた初期状態）でも `init_index = (seed - 1) % n_inits` "
+"です。したがって、シード 1..N は初期状態のバリエーションを順にたどり、末尾まで行くと先頭に戻ります。"
 
 #: ../../source/running/environments.md:118
 msgid "Three places take a seed:"
-msgstr ""
+msgstr "シードを受け取る場所は3つあります："
 
 #: ../../source/running/environments.md:120
 msgid ""
 "`gap.connector.sim(..., seed=N)` stashes the seed; the connector's "
 "**first** no-arg `reset()` consumes it (one reset, not two)."
 msgstr ""
+"`gap.connector.sim(..., seed=N)` はシードを保持しておき、コネクターの **最初の** 引数なしの "
+"`reset()` がそれを消費します（リセットは2回ではなく1回です）。"
 
 #: ../../source/running/environments.md:122
 msgid ""
 "The `sim.reset` graph tool takes `seed: int = 0`, where **0 means "
 "unseeded** — pass 1 or higher for a reproducible init."
 msgstr ""
+"`sim.reset` グラフツールは `seed: int = 0` を受け取ります。**0 はシードなし** "
+"を意味するため、再現可能な初期状態にするには 1 以上を渡してください。"
 
 #: ../../source/running/environments.md:124
 msgid "`SimConnector.reset(seed=...)` in Python, with `None` meaning unseeded."
-msgstr ""
+msgstr "Python の `SimConnector.reset(seed=...)`。`None` はシードなしを意味します。"
 
 #: ../../source/running/environments.md:126
 msgid ""
@@ -230,10 +286,13 @@ msgid ""
 "calls `sim.reset` with a seed. Benchmark trials are seeded per cell by "
 "the harness — see [Benchmarking](../benchmarks/benchmarking.md)."
 msgstr ""
+"`gap run --sim` にはシードのフラグがありません。グラフがシード付きで `sim.reset` "
+"を呼び出さない限り、実行はシードなしになります。ベンチマークの試行には、ハーネスがセルごとにシードを設定します。[ベンチマークの実行](../benchmarks/benchmarking.md)"
+" を参照してください。"
 
 #: ../../source/running/environments.md:130
 msgid "Cameras, observations, and video"
-msgstr ""
+msgstr "カメラ、観測、動画"
 
 #: ../../source/running/environments.md:132
 msgid ""
@@ -242,28 +301,31 @@ msgid ""
 "`gap.connector.sim(cameras=[...])`. Frames render offscreen at 800×512. "
 "Per camera, each observation carries:"
 msgstr ""
+"デフォルトのカメラは `agentview` と `robot0_eye_in_hand` "
+"です（`EnvConfig.default_cameras`）。`gap.connector.sim(cameras=[...])` "
+"で上書きできます。フレームは 800×512 でオフスクリーンレンダリングされます。各観測は、カメラごとに次の情報を持ちます："
 
 #: ../../source/running/environments.md:136
 msgid "`rgb` — uint8 image (extracted upright; the env handles MuJoCo's flip),"
-msgstr ""
+msgstr "`rgb` — uint8 の画像（正立した状態で取り出されます。MuJoCo の上下反転は環境が処理します）"
 
 #: ../../source/running/environments.md:137
 msgid "`depth` — metric depth, with EGL's occasional out-of-range pixels clamped,"
-msgstr ""
+msgstr "`depth` — メートル単位の深度。EGL でまれに発生する範囲外のピクセルはクランプされます"
 
 #: ../../source/running/environments.md:138
 msgid "`segmentation` — element-level instance segmentation,"
-msgstr ""
+msgstr "`segmentation` — 要素レベルのインスタンスセグメンテーション"
 
 #: ../../source/running/environments.md:139
 msgid "`pose` / `pose_mat` — the camera pose in the robot base frame,"
-msgstr ""
+msgstr "`pose` / `pose_mat` — ロボットのベース座標系におけるカメラの姿勢"
 
 #: ../../source/running/environments.md:140
 msgid ""
 "`intrinsics` — a 3×3 K matrix computed from the MuJoCo `fovy` at render "
 "size."
-msgstr ""
+msgstr "`intrinsics` — レンダリングサイズでの MuJoCo の `fovy` から計算した 3×3 の K 行列"
 
 #: ../../source/running/environments.md:142
 msgid ""
@@ -271,6 +333,8 @@ msgid ""
 "frame, a policy-training-exact proprio vector, and ground-truth object "
 "poses (`cube_poses`) used by [checkpoints](checkpoints.md)."
 msgstr ""
+"観測にはこのほか、関節状態、ベース座標系でのグリッパーの姿勢、ポリシーの学習時と厳密に一致する固有受容ベクトル、そして "
+"[チェックポイント](checkpoints.md) が使用する物体の正解姿勢（`cube_poses`）が含まれます。"
 
 #: ../../source/running/environments.md:146
 msgid ""
@@ -283,6 +347,13 @@ msgid ""
 "directory and are watched from disk — the `gap viz` UI renders image "
 "assets, not mp4s."
 msgstr ""
+"動画のキャプチャは、シミュレーションの4ステップごとに1フレームをバッファし、20 fps（libx264）でエンコードします。20 Hz "
+"のシミュレーションに対して実時間での再生になります。有効にするには `gap run --record-"
+"video`（[グラフの実行](execution.md#traces-and-video) を参照してください）または "
+"`gap.connector.sim(record_video=True)` を使います。グラフから `sim.enable_video` / "
+"`sim.save_video` ツールで制御することもできます。保存すると、メインの mp4 に加えて、カメラごとに "
+"`<stem>_<camera>.mp4` が書き出されます。動画はトレースディレクトリに保存され、ディスクから直接再生します。`gap viz`"
+" の UI が表示するのは画像アセットで、mp4 ではありません。"
 
 #: ../../source/running/environments.md:154
 msgid ""
@@ -291,10 +362,13 @@ msgid ""
 "command in the docs. Parallel benchmark workers set it automatically if "
 "unset."
 msgstr ""
+"MuJoCo がこれらのフレームをヘッドレスでレンダリングするには、GL バックエンドが必要です。NVIDIA マシンではそれが EGL "
+"であり、ドキュメント内のすべてのシミュレーターコマンドに `MUJOCO_GL=egl` "
+"が前置されているのはそのためです。並列ベンチマークのワーカーは、未設定であれば自動的に設定します。"
 
 #: ../../source/running/environments.md:158
 msgid "How graph motion is executed"
-msgstr ""
+msgstr "グラフの動作が実行される仕組み"
 
 #: ../../source/running/environments.md:160
 msgid ""
@@ -308,12 +382,19 @@ msgid ""
 "`robot.execute_trajectory`, the IK-based `robot.go_to_pose`). See the "
 "[connector tools reference](../reference/connector-tools.md)."
 msgstr ""
+"robosuite の環境は **OSC_POSE** コントローラーで構築されます。これが LIBERO "
+"のポリシーが出力するアクション空間だからです。`sim.apply_policy_action` ツールは、7次元の `[Δx, Δy, Δz, "
+"Δrx, Δry, Δrz, gripper]` アクションをそのまま転送します（グリッパーの値が正 = 閉じる。`pi05_libero` "
+"の規約です）。2つ目の **JOINT_POSITION** "
+"コントローラーはリセットのたびに構築され、グラフノードが関節空間の目標値でアームを動かすとき（`robot.move_to_joints`、`robot.execute_trajectory`、IK"
+" ベースの `robot.go_to_pose`）に、その都度ホットスワップされます。[コネクターツールのリファレンス](../reference"
+"/connector-tools.md) を参照してください。"
 
 #: ../../source/running/environments.md:169
 msgid ""
 "Joint moves run in one of two modes, selected per process via "
 "`GAP_LIBERO_JOINT_MOTION_MODE`:"
-msgstr ""
+msgstr "関節の移動は2つのモードのいずれかで実行され、`GAP_LIBERO_JOINT_MOTION_MODE` でプロセスごとに選択します："
 
 #: ../../source/running/environments.md:172
 msgid ""
@@ -321,6 +402,8 @@ msgid ""
 "up to 10 sim steps (≈0.5 s of physics) so contact forces resolve. Fast; "
 "built for pure graph workflows stepping through planner waypoints."
 msgstr ""
+"`teleport`（デフォルト）— 目標の関節 qpos を直接書き込み、その後、接触力が落ち着くように最大10ステップ（物理時間で約 0.5 "
+"秒）シミュレーションを進めます。高速で、プランナーのウェイポイントを順にたどる純粋なグラフワークフロー向けに作られています。"
 
 #: ../../source/running/environments.md:175
 msgid ""
@@ -329,10 +412,12 @@ msgid ""
 "required when a policy node interleaves OSC actions with joint moves in "
 "the same workflow."
 msgstr ""
+"`closed_loop` — 関節誤差が許容値を下回るまで、物理演算のもとで目標値を追従します。低速ですが、OSC "
+"の補間器をクリーンな状態に保てます。同じワークフロー内でポリシーノードが OSC アクションと関節の移動を交互に行う場合に必要です。"
 
 #: ../../source/running/environments.md:180
 msgid "An unknown value logs a warning and falls back to `teleport`."
-msgstr ""
+msgstr "未知の値が指定されると、警告をログに出力して `teleport` にフォールバックします。"
 
 #: ../../source/running/environments.md:183
 msgid ""
@@ -343,10 +428,15 @@ msgid ""
 "tracking while carrying a payload, and `robot.execute_trajectory` always "
 "forces closed-loop for its duration."
 msgstr ""
+"ペイロードを考慮した teleport "
+"のフォールバック：テレポートが安全なのは、手に何も持っていないときだけです。グリッパーが物体をつかんで閉じた後（グリッパーの開度 < 0.5）に "
+"qpos "
+"を飛ばすと、指の接触がずれ、次の物理ステップで把持物が弾き出されます。そのため環境は、ペイロードを運んでいる間は黙ってクローズドループの追従に切り替えます。また"
+" `robot.execute_trajectory` は、その実行中は常にクローズドループを強制します。"
 
 #: ../../source/running/environments.md:190
 msgid "Perturbed moving-basket env"
-msgstr ""
+msgstr "バスケットが動く摂動付き環境"
 
 #: ../../source/running/environments.md:192
 msgid ""
@@ -356,6 +446,10 @@ msgid ""
 "`GAP_LIBERO_PERTURBED=1` (also accepts `true`/`yes`) or `make_env(..., "
 "perturbed=True)`:"
 msgstr ""
+"動的なターゲットの実験用に、`FrankaLiberoPerturbedEnv` は、シミュレーションのティックごとに `basket_1` "
+"ボディをスクリプト化された軌道に沿ってテレポートさせます（レンダリングの前に行うため、カメラにはその動きが映ります）。プロセスごとに "
+"`GAP_LIBERO_PERTURBED=1`（`true`/`yes` も受け付けます）または `make_env(..., "
+"perturbed=True)` で有効にします："
 
 #: ../../source/running/environments.md:201
 msgid ""
@@ -368,110 +462,116 @@ msgid ""
 "pose is re-resolved after each reset, and its velocity is zeroed on every"
 " teleport."
 msgstr ""
+"デフォルトの動きは円運動（半径 0.05 m、周期 8 秒）で、代わりに直線運動（`velocity` + "
+"`duration_s`）も選べます。軌道はモジュールレベルの定数（[gap/envs/libero_perturbed_env.py](gh-"
+"engine:gap/envs/libero_perturbed_env.py) の "
+"`_BASKET_MOTION`）です。動きを変えるには、この定数を編集してください。設定を受け渡す仕組みは、意図的に用意していません。バスケットの静止姿勢はリセットのたびに解決し直され、速度はテレポートのたびにゼロにされます。"
 
 #: ../../source/running/environments.md:209
 msgid "Environment variables"
-msgstr ""
+msgstr "環境変数"
 
 #: ../../source/running/environments.md:182
 msgid "Variable"
-msgstr ""
+msgstr "変数"
 
 #: ../../source/running/environments.md:182
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../../source/running/environments.md:182
 msgid "Effect"
-msgstr ""
+msgstr "効果"
 
 #: ../../source/running/environments.md:182
 msgid "`MUJOCO_GL`"
-msgstr ""
+msgstr "`MUJOCO_GL`"
 
 #: ../../source/running/environments.md:182
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: ../../source/running/environments.md:182
 msgid "Set to `egl` for headless GPU rendering"
-msgstr ""
+msgstr "ヘッドレス GPU レンダリングには `egl` を設定します"
 
 #: ../../source/running/environments.md:182
 msgid "`GAP_LIBERO_JOINT_MOTION_MODE`"
-msgstr ""
+msgstr "`GAP_LIBERO_JOINT_MOTION_MODE`"
 
 #: ../../source/running/environments.md:182
 msgid "`teleport`"
-msgstr ""
+msgstr "`teleport`"
 
 #: ../../source/running/environments.md:182
 msgid "`teleport` or `closed_loop` joint motion"
-msgstr ""
+msgstr "関節の移動モード：`teleport` または `closed_loop`"
 
 #: ../../source/running/environments.md:182
 msgid "`GAP_LIBERO_PERTURBED`"
-msgstr ""
+msgstr "`GAP_LIBERO_PERTURBED`"
 
 #: ../../source/running/environments.md:182
 msgid "off"
-msgstr ""
+msgstr "オフ"
 
 #: ../../source/running/environments.md:182
 msgid "`1`/`true`/`yes` selects the moving-basket env"
-msgstr ""
+msgstr "`1`/`true`/`yes` でバスケットが動く環境を選択します"
 
 #: ../../source/running/environments.md:182
 msgid "`GAP_VAB_ROOT`"
-msgstr ""
+msgstr "`GAP_VAB_ROOT`"
 
 #: ../../source/running/environments.md:182
 msgid "`third_party/Variational-Automation-Benchmark`"
-msgstr ""
+msgstr "`third_party/Variational-Automation-Benchmark`"
 
 #: ../../source/running/environments.md:182
 msgid "vab fork location"
-msgstr ""
+msgstr "vab フォークの場所"
 
 #: ../../source/running/environments.md:182
 msgid "`GAP_LIBERO_PRO_ROOT`"
-msgstr ""
+msgstr "`GAP_LIBERO_PRO_ROOT`"
 
 #: ../../source/running/environments.md:182
 msgid "`third_party/LIBERO-PRO`"
-msgstr ""
+msgstr "`third_party/LIBERO-PRO`"
 
 #: ../../source/running/environments.md:182
 msgid "LIBERO-PRO fork location"
-msgstr ""
+msgstr "LIBERO-PRO フォークの場所"
 
 #: ../../source/running/environments.md:219
 msgid ""
 "The full surface lives in the [environment-variables "
 "reference](../reference/environment-variables.md)."
-msgstr ""
+msgstr "すべての環境変数は、[環境変数リファレンス](../reference/environment-variables.md) に記載されています。"
 
 #: ../../source/running/environments.md:222
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/running/environments.md:224
 msgid "[Executing Graphs](execution.md) — `gap run --sim` flags, tracing, video"
-msgstr ""
+msgstr "[グラフの実行](execution.md) — `gap run --sim` のフラグ、トレース、動画"
 
 #: ../../source/running/environments.md:225
 msgid "[Benchmarking](../benchmarks/benchmarking.md) — suites × seeds at scale"
-msgstr ""
+msgstr "[ベンチマークの実行](../benchmarks/benchmarking.md) — スイート × シードの大規模実行"
 
 #: ../../source/running/environments.md:226
 msgid ""
 "[Connectors](../real-robots/connectors.md) — the `franka_real` and "
 "`ur_zed` envs"
-msgstr ""
+msgstr "[コネクター](../real-robots/connectors.md) — `franka_real` と `ur_zed` の環境"
 
 #: ../../source/running/environments.md:227
 msgid ""
 "[LIBERO quickstart](../examples/libero-quickstart.md) — a full graph on "
 "`libero_object_all_variance/0`"
 msgstr ""
+"[LIBERO クイックスタート](../examples/libero-quickstart.md) — "
+"`libero_object_all_variance/0` でのグラフ一式"
 

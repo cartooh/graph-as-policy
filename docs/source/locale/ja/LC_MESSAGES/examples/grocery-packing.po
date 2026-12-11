@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/grocery-packing.md:1
 msgid "Grocery Packing"
-msgstr ""
+msgstr "Grocery Packing"
 
 #: ../../source/examples/grocery-packing.md:4
 msgid ""
@@ -31,6 +31,9 @@ msgid ""
 " for perception and the completion check (`GAP_VLM_PROVIDER` / "
 "`GAP_VLM_MODEL` + the provider's credentials)."
 msgstr ""
+"要件：CUDA GPU（MuJoCo の EGL レンダリング、CuRobo による計画、認識用の重み）、依存関係の `grocery` "
+"extra、および認識と完了チェックに使う VLM の認証情報（`GAP_VLM_PROVIDER` / `GAP_VLM_MODEL` "
+"とプロバイダーの認証情報）が必要です。"
 
 #: ../../source/examples/grocery-packing.md:10
 msgid ""
@@ -41,6 +44,10 @@ msgid ""
 "basket. It is the executor's reference example for a graph with a real "
 "**backward edge**."
 msgstr ""
+"[クイックスタート](libero-quickstart.md) が説明文で指定された物体を 1 つ取り上げるのに対し、このサンプルは "
+"**ループ** します。テーブル上の次の物体を認識し、プランナーのレシピで把持し、バスケットへ搬送したあと、認識に **戻って** "
+"繰り返します。これを、すべての食料品がバスケットに入るまで続けます。本物の **逆向きエッジ** "
+"を持つグラフについての、エグゼキューターのリファレンスサンプルです。"
 
 #: ../../source/examples/grocery-packing.md:16
 msgid ""
@@ -49,10 +56,13 @@ msgid ""
 "(`packing_graph/workflow.json` plus the `scripts/` it references). There "
 "is no build step: load and run it like any other graph."
 msgstr ""
+"このサンプルは [examples/grocery_packing](gh-engine:examples/grocery_packing) "
+"にあります。自己完結した静的な v3 グラフ（`packing_graph/workflow.json` と、そこから参照される "
+"`scripts/`）です。ビルド手順はなく、ほかのグラフと同じように読み込んで実行します。"
 
 #: ../../source/examples/grocery-packing.md:28
 msgid "The loop"
-msgstr ""
+msgstr "ループ"
 
 #: ../../source/examples/grocery-packing.md:40
 msgid ""
@@ -66,10 +76,15 @@ msgid ""
 "bounds runaway loops; see [Graph patterns](../authoring/patterns.md) for "
 "the loop (subgraph-revisit) semantics."
 msgstr ""
+"`transport --placed--> perceive_next` "
+"は本物の循環です。エグゼキューターは、すでに完了したノードに解決される条件付きエッジをループとして扱い、ループ本体（`perceive_next`、`grasp`、`transport`）をリセットして再実行します。サブグラフ間のストアは最も新しい生成元を保持するため、各反復では新たに認識された"
+" `target_obb` を把持し、新たに認識された `container_obb` に置きます。ループの先頭は、毎回、次の品物とバスケットの "
+"**両方** の位置を特定し直します。`GAP_ITERATION_CAP` はループの暴走を抑えます。ループ（サブグラフの再訪）の動作については"
+" [グラフパターン](../authoring/patterns.md) を参照してください。"
 
 #: ../../source/examples/grocery-packing.md:50
 msgid "The subgraphs"
-msgstr ""
+msgstr "サブグラフ"
 
 #: ../../source/examples/grocery-packing.md:52
 msgid ""
@@ -80,6 +95,11 @@ msgid ""
 "next item, so the place pose always reflects the current scene. Two "
 "things keep the item pick honest:"
 msgstr ""
+"**perceive_next_sg** は **ループの先頭** であり、**反復のたびに** ピックの *両端* "
+"の位置を特定します：`get_observation → exterior_view → perceive(\"basket\") → "
+"filter_and_compute_obb → perceive(\"grocery item\") → "
+"decide`。バスケットは次の品物とともに毎回認識し直されるため、置く姿勢は常に現在のシーンを反映します。品物の選択を正しく保つ仕組みは 2 "
+"つあります。"
 
 #: ../../source/examples/grocery-packing.md:58
 msgid ""
@@ -88,12 +108,18 @@ msgid ""
 "basket or storage container\"* — so the VLM pairwise tournament prefers a"
 " real item over the basket whenever one is on the table."
 msgstr ""
+"認識ノードは `object_description` として *\"a packaged grocery product such as a "
+"can, box, carton, jar, or bottle; never the wicker basket or storage "
+"container\"* を渡します。これにより、テーブル上に品物が残っているかぎり、VLM "
+"のペアワイズトーナメントはバスケットよりも実際の品物を優先します。"
 
 #: ../../source/examples/grocery-packing.md:62
 msgid ""
 "`decide` (`route_next_object.py`) is the loop's stop signal — a per-pass "
 "**VLM completion check**, not a privileged simulator verdict (see below)."
 msgstr ""
+"`decide`（`route_next_object.py`）はループの停止信号です。これは反復ごとの **VLM による完了チェック** "
+"であり、シミュレーターの特権的な判定ではありません（後述）。"
 
 #: ../../source/examples/grocery-packing.md:64
 msgid ""
@@ -105,6 +131,11 @@ msgid ""
 "`orientation_mode=\"LOCK\"`) — a guaranteed vertical drop, not a curved "
 "IK path."
 msgstr ""
+"**grasp_sg** — `open → top_down_grasp_candidates → grasp_move → observe →"
+" close`。`grasp_move.py` は調整済みのアプローチレシピです。ホバー高さまで上昇し、物体の上まで XY "
+"方向に平行移動したあと、cuRobo の **軸拘束付き** "
+"直線計画（`plan_directed_linear`、`allowed_axes=[\"Z\"]`、`orientation_mode=\"LOCK\"`）で物体へ真っすぐ降下します。曲がった"
+" IK の経路ではなく、垂直な降下が保証されます。"
 
 #: ../../source/examples/grocery-packing.md:70
 msgid ""
@@ -113,16 +144,21 @@ msgid ""
 "straight-Z descend *into* the basket; `place_release.py` opens the "
 "gripper and retracts linearly."
 msgstr ""
+"**transport_sg** — `transport_move → release`。`transport_move.py` "
+"は持ち上げ、バスケットの上まで XY 方向に平行移動したあと、同じく軸を固定した Z 方向の直線降下でバスケットの *中へ* "
+"降ります。`place_release.py` はグリッパーを開き、直線的に退避します。"
 
 #: ../../source/examples/grocery-packing.md:75
 msgid "Termination — unprivileged, VLM-verified"
-msgstr ""
+msgstr "終了判定：特権情報を使わず、VLM で検証"
 
 #: ../../source/examples/grocery-packing.md:77
 msgid ""
 "`route_next_object.py` needs no privileged simulator signal — the same "
 "policy runs unchanged on a real robot. Signals are layered:"
 msgstr ""
+"`route_next_object.py` "
+"はシミュレーターの特権的な信号を必要としません。同じポリシーが実機ロボットでもそのまま動作します。信号は階層的に組み合わされています。"
 
 #: ../../source/examples/grocery-packing.md:80
 msgid ""
@@ -132,12 +168,18 @@ msgid ""
 " forces a STOP — a NO (or an unavailable VLM) never forces the loop to "
 "continue, so the guards below still guarantee termination."
 msgstr ""
+"**VLM による完了チェック（主）。** 反復のたびに外部視点のフレームを VLM に送り、*\"have ALL the grocery "
+"items been placed inside the basket?\"* と尋ねます。確信のある YES なら `none` "
+"となり、完了（成功）です。このチェックが強制するのは停止だけです。NO（または VLM "
+"が利用できない場合）がループの継続を強制することはないため、以下のガードによって終了は引き続き保証されます。"
 
 #: ../../source/examples/grocery-packing.md:85
 msgid ""
 "**Env verdict (secondary, sim-only backstop).** `sim.check_success` is "
 "polled, wrapped so a non-sim connector falls through cleanly."
 msgstr ""
+"**環境の判定（副、シミュレーター専用の安全網）。** `sim.check_success` "
+"をポーリングします。シミュレーター以外のコネクターでは問題なく素通りするようにラップされています。"
 
 #: ../../source/examples/grocery-packing.md:87
 msgid ""
@@ -146,22 +188,25 @@ msgid ""
 "changed nothing → `none`. A pass budget backstops pathological "
 "alternation."
 msgstr ""
+"**進捗なしガード。** *同じ* ターゲット（点群の重心が 3 cm 以内）を 3 "
+"回連続で認識した場合、直前の把持と搬送のサイクルで何も変わらなかったことを意味するため、`none` "
+"になります。反復回数の上限が、病的な交互の繰り返しに対する安全網になります。"
 
 #: ../../source/examples/grocery-packing.md:91
 msgid ""
 "**Perception.** Otherwise: an item was returned → `found` (grasp it); "
 "nothing → `none`."
-msgstr ""
+msgstr "**認識。** それ以外の場合：品物が返されれば `found`（それを把持します）、何もなければ `none` です。"
 
 #: ../../source/examples/grocery-packing.md:94
 msgid ""
 "`none` is a normal exit (not `on_error`), so finishing never looks like a"
 " failure."
-msgstr ""
+msgstr "`none` は通常の出口であり（`on_error` ではありません）、完了が失敗のように見えることはありません。"
 
 #: ../../source/examples/grocery-packing.md:97
 msgid "Run it"
-msgstr ""
+msgstr "実行する"
 
 #: ../../source/examples/grocery-packing.md:110
 msgid ""
@@ -173,10 +218,15 @@ msgid ""
 " the score. On the default arrangement the loop delivers the items one "
 "per pass and exits cleanly the iteration after the last delivery."
 msgstr ""
+"デフォルトのタスクは、variational-automation "
+"のすべてを箱詰めするスイート（`libero_object_packing`）です。物体がバスケットの中に落ち着くと、環境はそれを *配達済み* "
+"としてシーンから取り除くため、次の `perceive_next` の反復では次の物体が見つかります。グラフは純粋なポリシー（認識 / 把持 / "
+"搬送）のままであり、記録の管理とスコアは *ベンチマーク* が担います。デフォルトの配置では、ループは 1 回の反復につき 1 "
+"つずつ品物を届け、最後の配達の次の反復で正常に終了します。"
 
 #: ../../source/examples/grocery-packing.md:118
 msgid "Generate it yourself"
-msgstr ""
+msgstr "自分で生成する"
 
 #: ../../source/examples/grocery-packing.md:120
 msgid ""
@@ -186,10 +236,13 @@ msgid ""
 "example's scripts, so the generated loop matches this one in structure "
 "and behavior:"
 msgstr ""
+"上記の静的グラフは、タスクの文から `gap generate` が生成するものでもあります。`perceiving-next-item` / "
+"`grasping-with-planner` / `transporting-objects` "
+"スキルには、このサンプルのスクリプトと同じ調整済みレシピが含まれているため、生成されるループは構造も動作もこのサンプルと一致します。"
 
 #: ../../source/examples/grocery-packing.md:132
 msgid "Benchmarking note"
-msgstr ""
+msgstr "ベンチマークに関する注意"
 
 #: ../../source/examples/grocery-packing.md:135
 msgid ""
@@ -198,26 +251,31 @@ msgid ""
 "work — raise the limits in the benchmark YAML or the workers kill mid-"
 "loop episodes:"
 msgstr ""
+"`gap benchmark` は、*1 回* のピックを想定した大きさの試行ごとの安全ガード（`max_perception_calls` "
+"など）を適用します。すべてを箱詰めするループはその数倍の処理を行うため、ベンチマーク YAML "
+"で上限を引き上げてください。そうしないと、ワーカーがループ途中のエピソードを強制終了します。"
 
 #: ../../source/examples/grocery-packing.md:144
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/examples/grocery-packing.md:146
 msgid ""
 "[Build a Graph](build-a-graph.md) — the single-object version of this "
 "graph, authored step by step."
-msgstr ""
+msgstr "[グラフを構築する](build-a-graph.md) — このグラフの単一物体版を、ステップごとに作成します。"
 
 #: ../../source/examples/grocery-packing.md:148
 msgid ""
 "[Grocery Fulfillment](grocery-fulfillment.md) — the LLM-generated "
 "acceptance benchmark whose grasp/transport recipes this example mirrors."
 msgstr ""
+"[Grocery Fulfillment](grocery-fulfillment.md) — LLM "
+"が生成する受け入れベンチマーク。このサンプルは、その把持と搬送のレシピを踏襲しています。"
 
 #: ../../source/examples/grocery-packing.md:150
 msgid ""
 "[Graph patterns](../authoring/patterns.md) — the loop (backward-edge) "
 "semantics the executor implements."
-msgstr ""
+msgstr "[グラフパターン](../authoring/patterns.md) — エグゼキューターが実装するループ（逆向きエッジ）の動作。"
 

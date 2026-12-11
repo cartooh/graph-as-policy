@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/skills/registries.md:1
 msgid "Skill Registries"
-msgstr ""
+msgstr "スキルレジストリ"
 
 #: ../../source/skills/registries.md:3
 msgid ""
@@ -32,6 +32,10 @@ msgid ""
 "by pip entry points, so a registry is just a checkout you can clone, "
 "fork, and edit."
 msgstr ""
+"**レジストリ** とは、`tools/` と `skills/` "
+"の両方またはいずれかのルートの下にスキルバンドルを収めた、任意のローカルディレクトリです。`SKILL.md` "
+"を含む直下のサブディレクトリが、それぞれ 1 つのバンドルになります。レジストリは **パスによって** 検出され、pip "
+"のエントリーポイントで検出されることはありません。つまりレジストリは、クローンやフォーク、編集ができる単なるチェックアウトです。"
 
 #: ../../source/skills/registries.md:9
 msgid ""
@@ -46,6 +50,14 @@ msgid ""
 " case. Labs and projects bring their own registries and layer them on "
 "top."
 msgstr ""
+"標準の公開レジストリは **open-robot-skills** です。[tools/](gh-skills:tools) "
+"の下にはモデルを利用したツールバンドル（[sam3](gh-skills:tools/sam3)、[grounding-dino](gh-"
+"skills:tools/grounding-dino)、[curobo](gh-skills:tools/curobo)、…）が、[skills"
+"/](gh-skills:skills) の下にはマニピュレーション用のスキルバンドル（[perceiving-objects](gh-"
+"skills:skills/perceiving-objects)、[grasping-direct-ik](gh-skills:skills"
+"/grasping-direct-ik)、[transporting-objects](gh-skills:skills"
+"/transporting-objects)、…）が同梱されています。GaP はこれを特別扱いせず、あくまで 1 "
+"つの例として扱います。研究室やプロジェクトは独自のレジストリを用意し、その上に重ねて使います。"
 
 #: ../../source/skills/registries.md:35
 msgid ""
@@ -55,6 +67,10 @@ msgid ""
 "](#merging-and-shadowing)). This is how you override one public skill "
 "with a lab fork without forking the whole registry."
 msgstr ""
+"複数のレジストリが、優先順位に従って同時に有効になります。マージされたカタログは、各レジストリのバンドルの和集合です。2 "
+"つのレジストリが同じバンドル名を持つ場合は、優先順位の高いほうが使われます（[マージとシャドーイング](#merging-and-"
+"shadowing) を参照してください）。この仕組みにより、レジストリ全体をフォークしなくても、公開スキルを 1 "
+"つだけ研究室のフォークで上書きできます。"
 
 #: ../../source/skills/registries.md:42
 msgid ""
@@ -64,10 +80,14 @@ msgid ""
 "bundles.md); for the catalogs themselves, see the [skill catalog](skill-"
 "catalog.md) and [tool catalog](tool-catalog.md)."
 msgstr ""
+"このページでは、GaP がレジストリを見つける方法、レジストリのマージ方法、ライフサイクルを管理する `gap registry` "
+"コマンド、そして `gap check` による実行可否レポートを説明します。バンドルの *中身* については [バンドルの作成"
+"](authoring-bundles.md) を、カタログそのものについては [スキルカタログ](skill-catalog.md) と "
+"[ツールカタログ](tool-catalog.md) を参照してください。"
 
 #: ../../source/skills/registries.md:49
 msgid "Resolution precedence"
-msgstr ""
+msgstr "解決の優先順位"
 
 #: ../../source/skills/registries.md:51
 msgid ""
@@ -76,6 +96,9 @@ msgid ""
 "through the same five layers, implemented in [gap/skills/registries.py"
 "](gh-engine:gap/skills/registries.py):"
 msgstr ""
+"スキルに関わるすべてのコマンド（`gap run`、`gap generate`、`gap check`、`gap skills …`、`gap "
+"tools …`）は、同じ 5 つの層を通して有効なレジストリの集合を解決します。実装は [gap/skills/registries.py"
+"](gh-engine:gap/skills/registries.py) にあります："
 
 #: ../../source/skills/registries.md:56
 msgid ""
@@ -84,6 +107,8 @@ msgid ""
 " Paths are taken as-is with no shape validation — problems surface loudly"
 " at load time, which lets hermetic test callers pass fixtures."
 msgstr ""
+"**`--skills PATH` フラグ / `skills=` 引数**（繰り返し指定可能）— **完全な上書き** "
+"です。指定したレジストリだけが使われ、それ以外は何もマージされません。パスは構造の検証なしにそのまま受け取られます。問題があれば読み込み時にはっきりと表面化するので、外部に依存しないテストの呼び出し側がフィクスチャを渡すことができます。"
 
 #: ../../source/skills/registries.md:61
 msgid ""
@@ -94,6 +119,11 @@ msgid ""
 "bundle — or resolution raises `ValueError`. An explicitly set environment"
 " variable must be valid; silently falling through would mask typos."
 msgstr ""
+"**`$GAP_SKILLS_PATH`** — `os.pathsep` で区切ったリストです（Linux では `:`。パスが 1 "
+"つだけの場合は、従来どおり単一のレジストリを意味します）。これも **完全な上書き** "
+"です。すべてのエントリーは有効なレジストリのチェックアウト、つまり `SKILL.md` バンドルを少なくとも 1 つ含む `tools/` "
+"または `skills/` ルートを持つディレクトリでなければならず、そうでない場合は解決時に `ValueError` "
+"が送出されます。明示的に設定された環境変数は有効でなければなりません。黙って次の層に進んでしまうと、タイプミスが隠れてしまうためです。"
 
 #: ../../source/skills/registries.md:68
 msgid ""
@@ -104,6 +134,10 @@ msgid ""
 "config. Paths are resolved relative to that pyproject's directory. "
 "Entries that are not registry directories are skipped with a warning."
 msgstr ""
+"**プロジェクト設定** — カレントディレクトリから上位へたどって最初に見つかる、`[tool.gap].registries` "
+"リストを宣言した `pyproject.toml` です。`[tool.gap]` テーブルの *ない* pyproject "
+"は通り越して探索を続けるので、設定済みのワークスペース内に入れ子になったパッケージからも、ワークスペースの設定が見えます。パスは、その "
+"pyproject のあるディレクトリからの相対パスとして解決されます。レジストリのディレクトリでないエントリーは、警告を出してスキップされます。"
 
 #: ../../source/skills/registries.md:81
 msgid ""
@@ -113,6 +147,10 @@ msgid ""
 "malformed entries are skipped with a warning so one typo does not take "
 "every GaP command down."
 msgstr ""
+"**ユーザー設定** — `~/.config/gap/registries.toml`（`$XDG_CONFIG_HOME` "
+"に従います）で、`gap registry add/remove` "
+"によって管理されます。エントリーの順序が優先順位になります。ファイルが存在しない、または解析できない場合は、空として扱われます。不正なエントリーは警告を出してスキップされるので、タイプミス"
+" 1 つで GaP のすべてのコマンドが動かなくなることはありません。"
 
 #: ../../source/skills/registries.md:97
 msgid ""
@@ -122,6 +160,10 @@ msgid ""
 "side layout from [Installation](../getting-started/installation.md). "
 "Running a command *inside* any registry checkout also counts."
 msgstr ""
+"**隣接ディレクトリの自動検出** — GaP のパッケージディレクトリとカレントディレクトリから上位へたどり、名前が `open-robot-"
+"skills` と完全に一致し、中身のあるバンドルルートを持つ最初のディレクトリです。これは [インストール](../getting-"
+"started/installation.md) で説明している、横並びの配置です。いずれかのレジストリのチェックアウトの *中で* "
+"コマンドを実行した場合も対象になります。"
 
 #: ../../source/skills/registries.md:104
 msgid ""
@@ -132,6 +174,10 @@ msgid ""
 "`[project].name`, falling back to the directory name; a name collision "
 "across layers gets a `-2`, `-3`, … suffix with a warning."
 msgstr ""
+"層 1 と層 2 は、それより下の層とマージ **されません**。層 3〜5 "
+"はマージされます。プロジェクトのエントリー、ユーザーのエントリー、自動検出された隣接レジストリの順に並び、解決後のパスで重複が取り除かれます。レジストリ名は、設定された名前（ユーザー設定）またはレジストリ自身の"
+" `[project].name` から決まり、どちらもなければディレクトリ名が使われます。層をまたいで名前が衝突した場合は、警告とともに "
+"`-2`、`-3`、… という接尾辞が付きます。"
 
 #: ../../source/skills/registries.md:112
 msgid ""
@@ -140,6 +186,9 @@ msgid ""
 "the auto-discovered sibling — are suppressed entirely. `gap registry "
 "list` prints a note when this is happening."
 msgstr ""
+"`--skills` と `$GAP_SKILLS_PATH` "
+"は完全な上書きであり、追加ではありません。どちらかが有効な場合、設定済みのプロジェクトレジストリとユーザーレジストリ、および自動検出された隣接レジストリは、すべて無効になります。この状態のとき、`gap"
+" registry list` は注記を表示します。"
 
 #: ../../source/skills/registries.md:119
 msgid ""
@@ -153,6 +202,12 @@ msgid ""
 "an empty new registry is addable and configurable but never silently "
 "discovered."
 msgstr ""
+"自動検出は意図的に厳格にしてあります。暗黙のうちに拾われるのは、名前が `open-robot-skills` と完全に一致し、`tools/` "
+"または `skills/` "
+"ルートに実際にバンドルが入っているディレクトリか、いま実行している場所である中身のあるレジストリのチェックアウトだけです。それ以外の任意のディレクトリは、`gap"
+" registry init` で作ったばかりのまだ空のレジストリも含めて、フラグか設定で組み込む必要があります。緩い判定（「`tools/` か"
+" `skills/` ディレクトリがある」だけ）は、`gap registry add` "
+"と、設定済みのプロジェクト／ユーザーのエントリーに対して使われます。そのため、空の新しいレジストリは追加も設定もできますが、黙って検出されることはありません。"
 
 #: ../../source/skills/registries.md:130
 msgid ""
@@ -160,16 +215,18 @@ msgid ""
 "generate`), the command fails with a message listing everything that was "
 "tried, in order, plus the ways to fix it."
 msgstr ""
+"何も解決できず、かつレジストリが必須の場合（たとえば `gap "
+"generate`）、コマンドは失敗し、試したものすべてを順番に並べたメッセージと、その修正方法を表示します。"
 
 #: ../../source/skills/registries.md:134
 msgid "Merging and shadowing"
-msgstr ""
+msgstr "マージとシャドーイング"
 
 #: ../../source/skills/registries.md:136
 msgid ""
 "The resolved registry set loads into one merged catalog, in precedence "
 "order:"
-msgstr ""
+msgstr "解決されたレジストリの集合は、優先順位に従って 1 つのマージされたカタログに読み込まれます："
 
 #: ../../source/skills/registries.md:139
 msgid ""
@@ -178,6 +235,10 @@ msgid ""
 "loser is skipped with a loud warning *before* any of its modules import —"
 " so a lab fork of `perceiving-objects` cleanly replaces the public one."
 msgstr ""
+"**レジストリ間では、先のものが優先されます。** 優先順位の高いレジストリがすでに持っているバンドル名は、それより下にある同名のバンドルを "
+"**シャドーイング** します。負けた側は、そのモジュールが 1 つもインポートされない "
+"*うちに*、目立つ警告とともにスキップされます。そのため、研究室でフォークした `perceiving-objects` "
+"が、公開版をきれいに置き換えます。"
 
 #: ../../source/skills/registries.md:144
 msgid ""
@@ -185,6 +246,8 @@ msgid ""
 "the same name in a single registry raise `ValueError` — there is no "
 "sensible winner."
 msgstr ""
+"**1 つのレジストリ内では、重複はハードエラーです。** 1 つのレジストリに同じ名前のバンドルが 2 つあると、`ValueError` "
+"が送出されます。どちらを採用すべきか、妥当な決め方がないためです。"
 
 #: ../../source/skills/registries.md:148
 msgid ""
@@ -192,6 +255,9 @@ msgid ""
 "`(shadowed)` and `gap check` reports them as `SHADOWED by registry "
 "'<name>'`, so an unintentional override is visible rather than silent."
 msgstr ""
+"シャドーイングされたバンドルも、一覧には表示されます。`gap skills list` は `(shadowed)` と表示し、`gap "
+"check` は `SHADOWED by registry '<name>'` "
+"と報告するので、意図しない上書きも見過ごされることなく目に見えます。"
 
 #: ../../source/skills/registries.md:153
 msgid ""
@@ -202,21 +268,21 @@ msgid ""
 "precedence requires a fresh process*. In long-lived processes (notebooks,"
 " test sessions), re-resolving with a different order will not reload "
 "bundles that already imported."
-msgstr ""
+msgstr "バンドルのモジュールは、プロセス全体で共有される合成名前空間（`gap_skills.<tools|skills>.<bundle>`）の下にインポートされます。バンドルのモジュールは、いったんインポートされると、プロセスが終了するまで残ります。負けた側のバンドルは決してインポートされないのでシャドーイングは安全ですが、*レジストリの優先順位を変更するには、新しいプロセスが必要です*。長時間動き続けるプロセス（ノートブック、テストセッション）では、別の順序で解決し直しても、すでにインポートされたバンドルは再読み込みされません。"
 
 #: ../../source/skills/registries.md:162
 msgid "Managing registries: `gap registry`"
-msgstr ""
+msgstr "レジストリの管理：`gap registry`"
 
 #: ../../source/skills/registries.md:164
 msgid "`gap registry list`"
-msgstr ""
+msgstr "`gap registry list`"
 
 #: ../../source/skills/registries.md:166
 msgid ""
 "Shows the active set in precedence order, plus configured-but-broken "
 "entries that resolution skipped — this is the place typos show up."
-msgstr ""
+msgstr "有効な集合を優先順位の順に表示します。加えて、設定されているものの壊れていて、解決時にスキップされたエントリーも表示します。タイプミスはここで見つかります。"
 
 #: ../../source/skills/registries.md:174
 msgid ""
@@ -228,18 +294,24 @@ msgid ""
 "`$GAP_SKILLS_PATH` is in force, a note explains that configured "
 "registries are suppressed. Always exits 0."
 msgstr ""
+"整形された表には `PRIORITY  NAME  PATH  SOURCE  DIST  TOOLS SKILLS  STATUS` "
+"の列があります。有効なレジストリは `status: ok` "
+"となり、ツールバンドルとスキルバンドルの現在の数が表示されます。設定されているのに解決できなかったエントリーは、優先順位なしで表示され、ステータスは"
+" `broken (not a registry checkout)` または `shadowed "
+"path`（同じパスが別の名前ですでに有効になっている）になります。`--skills` または `$GAP_SKILLS_PATH` "
+"が有効な場合は、設定済みのレジストリが無効になっていることを説明する注記が表示されます。常に終了コード 0 で終了します。"
 
 #: ../../source/skills/registries.md:182
 msgid "`gap registry init`"
-msgstr ""
+msgstr "`gap registry init`"
 
 #: ../../source/skills/registries.md:184
 msgid "Scaffolds a brand-new, empty registry ready for `gap skills new`:"
-msgstr ""
+msgstr "`gap skills new` をすぐに使える、まっさらな空のレジストリの雛形を作成します："
 
 #: ../../source/skills/registries.md:191
 msgid "The scaffold writes:"
-msgstr ""
+msgstr "雛形として次のものが書き出されます："
 
 #: ../../source/skills/registries.md:193
 msgid ""
@@ -250,10 +322,15 @@ msgid ""
 "hatchling build that bypasses file selection (the package carries "
 "dependency metadata — bundles load by path)."
 msgstr ""
+"`pyproject.toml` — `graph-as-policy` に依存します。空の `[project.optional-"
+"dependencies]` テーブルがあり、バンドルごとに 1 つの pip extra という規約が記載されています（`gap check` "
+"のインストールのヒントは、ここから得られます）。pytest の設定は、デフォルトで `gpu`/`llm` "
+"マーカーを選択対象から外します。hatchling "
+"のビルドは、ファイルの選択を迂回します（パッケージが運ぶのは依存関係のメタデータであり、バンドルはパスで読み込まれます）。"
 
 #: ../../source/skills/registries.md:199
 msgid "`tools/` and `skills/` bundle roots (with `.gitkeep`)."
-msgstr ""
+msgstr "バンドルルートの `tools/` と `skills/`（`.gitkeep` 付き）。"
 
 #: ../../source/skills/registries.md:200
 msgid ""
@@ -261,10 +338,13 @@ msgid ""
 "`tool_registry` fixtures, used by the tests `gap skills new` generates "
 "(see [Testing bundles](testing-bundles.md))."
 msgstr ""
+"`tests/conftest.py` — セッションスコープの `skills_registry` フィクスチャと "
+"`tool_registry` フィクスチャです。`gap skills new` が生成するテストで使われます（[バンドルのテスト"
+"](testing-bundles.md) を参照してください）。"
 
 #: ../../source/skills/registries.md:203
 msgid "`README.md` and `.gitignore`."
-msgstr ""
+msgstr "`README.md` と `.gitignore`。"
 
 #: ../../source/skills/registries.md:205
 msgid ""
@@ -274,16 +354,22 @@ msgid ""
 "scaffold over an existing `pyproject.toml`, `tools/`, or `skills/` (exit "
 "1)."
 msgstr ""
+"`--add` を付けると、そのまま続けて `gap registry add` "
+"が実行され、新しいレジストリがユーザー設定の先頭に追加されます。名前は `^[a-z0-9]+(?:-[a-z0-9]+)*$` "
+"に一致しなければなりません（不正な名前 → 終了コード 2）。また `init` は、既存の "
+"`pyproject.toml`、`tools/`、`skills/` の上に雛形を作ることを拒否します（終了コード 1）。"
 
 #: ../../source/skills/registries.md:211
 msgid "`gap registry add`"
-msgstr ""
+msgstr "`gap registry add`"
 
 #: ../../source/skills/registries.md:218
 msgid ""
 "The path must be a local directory with a `tools/` or `skills/` root "
 "(exit 2 otherwise, with a pointer to `gap registry init`)."
 msgstr ""
+"パスは、`tools/` または `skills/` ルートを持つローカルディレクトリでなければなりません（そうでない場合は終了コード 2 "
+"で終了し、`gap registry init` を案内します）。"
 
 #: ../../source/skills/registries.md:220
 msgid ""
@@ -292,6 +378,10 @@ msgid ""
 "~/skills/<name>`, install its deps, then `add` the clone). Git-managed "
 "registries are future work."
 msgstr ""
+"**リモート URL は拒否されます**（終了コード "
+"2）。このリリースでは、レジストリはローカルディレクトリです。エラーメッセージには、先にクローンする手順が表示されます（`git clone "
+"<url> ~/skills/<name>` を実行し、依存関係をインストールしてから、そのクローンを `add` します）。Git "
+"で管理されるレジストリは、今後の課題です。"
 
 #: ../../source/skills/registries.md:224
 msgid ""
@@ -300,6 +390,9 @@ msgid ""
 "auto-discovered sibling. A duplicate name in the user config is exit 1 "
 "(`remove` it first)."
 msgstr ""
+"`add` は **先頭に追加** します。新しいエントリーは設定の *いちばん上* "
+"に入るので、そのバンドルは、後ろにあるすべてのエントリーと自動検出された隣接レジストリの同名バンドルをシャドーイングします。ユーザー設定内で名前が重複している場合は、終了コード"
+" 1 になります（先に `remove` してください）。"
 
 #: ../../source/skills/registries.md:228
 msgid ""
@@ -309,10 +402,14 @@ msgid ""
 "line** `registries = [...]` array (it prepends the new entry); a multi-"
 "line array exits 1 and asks you to edit manually."
 msgstr ""
+"`--project` は、最も近い `pyproject.toml` "
+"を編集し、可能であればそこからの相対パスを書き込みます。`[tool.gap]` "
+"テーブルがまだない場合は、追記されます。テーブルがある場合、このコマンドが編集できるのは **1 行で書かれた** `registries = "
+"[...]` 配列だけです（新しいエントリーを先頭に追加します）。複数行の配列の場合は終了コード 1 で終了し、手作業での編集を求めます。"
 
 #: ../../source/skills/registries.md:234
 msgid "`gap registry remove`"
-msgstr ""
+msgstr "`gap registry remove`"
 
 #: ../../source/skills/registries.md:241
 msgid ""
@@ -320,10 +417,13 @@ msgid ""
 "`--project`, no pyproject declaring `[tool.gap].registries` → exit 2, and"
 " the same single-line-array limitation applies."
 msgstr ""
+"未知の名前 → 終了コード 1（メッセージには、実際に設定 *されている* ものが一覧表示されます）。`--project` "
+"を付けた場合、`[tool.gap].registries` を宣言している pyproject がなければ → 終了コード 2 となり、1 "
+"行で書かれた配列に限るという同じ制約が適用されます。"
 
 #: ../../source/skills/registries.md:245
 msgid "Capability report: `gap check`"
-msgstr ""
+msgstr "実行可否レポート：`gap check`"
 
 #: ../../source/skills/registries.md:247
 msgid ""
@@ -332,16 +432,18 @@ msgid ""
 "status, and which skills are therefore runnable, with a fix hint per "
 "failure."
 msgstr ""
+"`gap check` は「*ここで* 何を実行できるか」に答えます。GaP 版の `sky check` "
+"です。環境、有効なすべてのレジストリ、バンドルごとの動作状況、そしてその結果どのスキルが実行可能かを報告し、失敗ごとに修正のヒントを添えます。"
 
 #: ../../source/skills/registries.md:259
 msgid "Every probe is fast and offline:"
-msgstr ""
+msgstr "どのプローブも高速で、オフラインで動作します："
 
 #: ../../source/skills/registries.md:261
 msgid ""
 "**GPU** — one `nvidia-smi` subprocess (5 s timeout, deliberately torch-"
 "free)."
-msgstr ""
+msgstr "**GPU** — `nvidia-smi` のサブプロセスを 1 回実行します（タイムアウト 5 秒。意図的に torch を使いません）。"
 
 #: ../../source/skills/registries.md:263
 msgid ""
@@ -349,18 +451,25 @@ msgid ""
 "OpenAI-compatible endpoints like a local vLLM may not need it), and "
 "Vertex via `$GOOGLE_APPLICATION_CREDENTIALS` or the gcloud ADC file."
 msgstr ""
+"**LLM の認証情報** — 環境変数を確認します：`OPENROUTER_API_KEY`（ローカルの vLLM のような、OpenAI "
+"互換の独自エンドポイントでは不要な場合があります）と、`$GOOGLE_APPLICATION_CREDENTIALS` または gcloud の"
+" ADC ファイルによる Vertex です。"
 
 #: ../../source/skills/registries.md:267
 msgid ""
 "**Bundle deps** — an isolated per-bundle import probe. Bundles lazy-load "
 "their models, so importing never loads weights."
 msgstr ""
+"**バンドルの依存関係** — "
+"バンドルごとに分離したインポートプローブです。バンドルはモデルを遅延読み込みするので、インポートしただけで重みが読み込まれることはありません。"
 
 #: ../../source/skills/registries.md:269
 msgid ""
 "**Declared requirements** — the bundle's `gap.requires` block (`gpu`, "
 "`env`, `env_any`, `weights`) checked statically from `SKILL.md`."
 msgstr ""
+"**宣言された要件** — バンドルの `gap.requires` "
+"ブロック（`gpu`、`env`、`env_any`、`weights`）を、`SKILL.md` から静的に確認します。"
 
 #: ../../source/skills/registries.md:272
 msgid ""
@@ -368,6 +477,8 @@ msgid ""
 "hook in `tools.py`/`skill.py`. A bundle without the hook (or a hook "
 "returning `None`) reports `unknown`, not missing."
 msgstr ""
+"**重み** — `tools.py`/`skill.py` にある、ファイルシステムだけを見る任意の `weights_cached()` "
+"フックです。このフックのないバンドル（またはフックが `None` を返すバンドル）は、不足ではなく `unknown` と報告されます。"
 
 #: ../../source/skills/registries.md:276
 msgid ""
@@ -386,6 +497,17 @@ msgid ""
 "run time, and tools whose prefix matches no bundle are flagged as "
 "unknown). The report ends with a summary line:"
 msgstr ""
+"各バンドルは `READY`、`NOT READY`、`SHADOWED` "
+"のいずれかに集約され、プローブごとの詳細行と修正のヒントが付きます。依存関係の失敗では、レジストリに `uv.lock` があれば `uv run"
+" gap skills install <bundle>` が、なければレジストリ自身の `[project].name` を使った `pip "
+"install '<dist>[<bundle>]'` がヒントとして表示されます。独自の `pyproject.toml` "
+"を持つ（バンドルごとに分離された venv を使う）ツールバンドルとポリシーバンドルは、`uv run gap skills install "
+"<name>`（レジストリ全体なら `--all`）でインストールします。`gap skills check` は各行に `(venv-"
+"ready)` または `(venv missing — run gap skills install <name>)` と注記するので、`gap"
+" check` にたどり着く前に、足りない手順がはっきり分かります。続いて、スキルが準備完了または `BLOCKED` "
+"に集約されます。スキルは、その `gap.allowed_tools` のいずれかを所有するツールバンドルのうち、準備ができていないものが 1 "
+"つでもあればブロックされます（所有関係は名前のプレフィックスで判定します。`robot.*`/`sim.*` "
+"ツールは実行時に稼働中のコネクターによって満たされ、プレフィックスがどのバンドルにも一致しないツールは不明として報告されます）。レポートの最後には、要約の行が表示されます："
 
 #: ../../source/skills/registries.md:296
 msgid ""
@@ -393,22 +515,29 @@ msgid ""
 "level keys `schema_version`, `environment`, `registries`, `bundles`, and "
 "`skills` — suitable for dashboards and CI assertions."
 msgstr ""
+"`--format json` は、最上位のキーとして "
+"`schema_version`、`environment`、`registries`、`bundles`、`skills` "
+"を持つ安定したスキーマ（`schema_version: 1`）を出力します。ダッシュボードや CI でのアサーションに適しています。"
 
 #: ../../source/skills/registries.md:300
 msgid "Exit codes:"
-msgstr ""
+msgstr "終了コード："
 
 #: ../../source/skills/registries.md:302
 msgid ""
 "**0** whenever a report is produced — diagnostic by design; a laptop "
 "without a GPU is not an error, even if every bundle is not ready."
 msgstr ""
+"**0** レポートが生成されたときは常にこの値です。診断を目的とした設計であり、GPU のないノート PC "
+"は、たとえすべてのバンドルが準備できていなくてもエラーではありません。"
 
 #: ../../source/skills/registries.md:304
 msgid ""
 "**1** with `--strict`, when any non-shadowed bundle is `not-ready` **or "
 "zero registries are active**."
 msgstr ""
+"**1** `--strict` を付けた場合で、シャドーイングされていないバンドルのいずれかが `not-ready` "
+"であるか、**有効なレジストリが 1 つもない** とき。"
 
 #: ../../source/skills/registries.md:306
 msgid ""
@@ -417,6 +546,9 @@ msgid ""
 "explicit paths are taken without shape validation, so the report simply "
 "shows that registry with zero bundles."
 msgstr ""
+"**2** 使い方または解決のエラー（未知の `--registry` 名、不正な `$GAP_SKILLS_PATH`）のとき。不正な "
+"`--skills` パスは、ここではエラーに "
+"*なりません*。明示的なパスは構造の検証なしに受け取られるので、レポートにはそのレジストリがバンドル数 0 として表示されるだけです。"
 
 #: ../../source/skills/registries.md:312
 msgid ""
@@ -425,10 +557,13 @@ msgid ""
 " names), use `gap skills check` — see [Testing bundles](testing-"
 "bundles.md)."
 msgstr ""
+"`gap check` は、バンドルが *実行できる* かどうかを検証します。バンドルが *正しい形式である* "
+"かどうか（フロントマター、参照されているファイル、解決可能なツール名）を検証するには、`gap skills check` "
+"を使ってください。[バンドルのテスト](testing-bundles.md) を参照してください。"
 
 #: ../../source/skills/registries.md:318
 msgid "Worked example: shadow a public skill with a lab fork"
-msgstr ""
+msgstr "実例：公開スキルを研究室のフォークでシャドーイングする"
 
 #: ../../source/skills/registries.md:320
 msgid ""
@@ -436,6 +571,9 @@ msgid ""
 "name, different prompt and thresholds — while keeping everything else "
 "from open-robot-skills."
 msgstr ""
+"研究室で、`perceiving-objects` "
+"の独自バージョン（名前は同じで、プロンプトとしきい値が異なるもの）を使いたい一方で、それ以外はすべて open-robot-skills "
+"のものをそのまま使いたいとします。"
 
 #: ../../source/skills/registries.md:337
 msgid ""
@@ -448,12 +586,18 @@ msgid ""
 "fork wherever the bundle name `perceiving-objects` is referenced, and the"
 " rest of the public registry is untouched."
 msgstr ""
+"`gap registry list` では、`lab-skills` が優先順位 1（ソースは `user`）に、`open-robot-"
+"skills` がその下（横並びの隣接レジストリであれば、ソースは `auto`）に表示されます。`gap check` は、フォークを有効な "
+"`perceiving-objects` として、公開版を `SHADOWED by registry 'lab-skills'` "
+"として報告します。読み込み時にはシャドーイングの警告がログに出力されるので、上書きが黙って行われることはありません。これで、`gap "
+"generate`、`gap run`、カタログなど GaP のすべてのコマンドは、バンドル名 `perceiving-objects` "
+"が参照されるあらゆる場所で研究室のフォークを見るようになり、公開レジストリの残りの部分には影響がありません。"
 
 #: ../../source/skills/registries.md:346
 msgid ""
 "To pin this layering for one repo instead of your whole user account, use"
 " the project scope:"
-msgstr ""
+msgstr "この重ね合わせを、ユーザーアカウント全体ではなく 1 つのリポジトリだけに固定するには、プロジェクトスコープを使います："
 
 #: ../../source/skills/registries.md:354
 msgid ""
@@ -461,38 +605,44 @@ msgid ""
 " same registry set from the pyproject; CI can enforce readiness with `gap"
 " check --strict`."
 msgstr ""
+"そして、その結果できた `[tool.gap].registries` エントリーをコミットします。チームメイトは pyproject "
+"から同じレジストリの集合を得られ、CI では `gap check --strict` で準備状態を強制できます。"
 
 #: ../../source/skills/registries.md:358
 msgid "See also"
-msgstr ""
+msgstr "関連項目"
 
 #: ../../source/skills/registries.md:360
 msgid ""
 "[Authoring bundles](authoring-bundles.md) — the `SKILL.md` format and "
 "bundle layout."
-msgstr ""
+msgstr "[バンドルの作成](authoring-bundles.md) — `SKILL.md` の形式とバンドルの構成。"
 
 #: ../../source/skills/registries.md:362
 msgid ""
 "[Testing bundles](testing-bundles.md) — `gap skills check`, `gap skills "
 "test`, and the scaffolded test fixtures."
 msgstr ""
+"[バンドルのテスト](testing-bundles.md) — `gap skills check`、`gap skills "
+"test`、および雛形として生成されるテストフィクスチャ。"
 
 #: ../../source/skills/registries.md:364
 msgid ""
 "[Skill catalog](skill-catalog.md) and [tool catalog](tool-catalog.md) — "
 "what the public registry ships."
 msgstr ""
+"[スキルカタログ](skill-catalog.md) と [ツールカタログ](tool-catalog.md) — "
+"公開レジストリに同梱されているもの。"
 
 #: ../../source/skills/registries.md:366
 msgid ""
 "[CLI reference](../reference/cli.md) — full flag listings for `gap "
 "registry` and `gap check`."
-msgstr ""
+msgstr "[CLI リファレンス](../reference/cli.md) — `gap registry` と `gap check` のフラグの全一覧。"
 
 #: ../../source/skills/registries.md:368
 msgid ""
 "[Environment variables](../reference/environment-variables.md) — "
 "`GAP_SKILLS_PATH` and friends."
-msgstr ""
+msgstr "[環境変数](../reference/environment-variables.md) — `GAP_SKILLS_PATH` とその関連変数。"
 

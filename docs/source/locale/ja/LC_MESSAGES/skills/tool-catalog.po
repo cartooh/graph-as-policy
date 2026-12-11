@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/skills/tool-catalog.md:1
 msgid "Tool Catalog"
-msgstr ""
+msgstr "ツールカタログ"
 
 #: ../../source/skills/tool-catalog.md:3
 msgid ""
@@ -36,12 +36,20 @@ msgid ""
 "`OrientedBoundingBox`, `PointCloud`, ...); failures raise "
 "`gap.errors.ToolError`, `PlanningFailed`, or `PerceptionFailed`."
 msgstr ""
+"[open-robot-skills](gh-skills:.) レジストリは、`tools/` 以下に 7 "
+"個のツールバンドルを同梱しています。各バンドルは、`SKILL.md`（フロントマターでツール一覧と `gap.requires` "
+"ケイパビリティブロックを宣言）と、`@tool` デコレーター付きの関数を収めた `tools.py` "
+"を持つディレクトリです。重いモデルコードはプライベートモジュールに置かれ、遅延インポートされるため、バンドルをインポートしても torch "
+"が読み込まれることはありません。ツールの入出力には、numpy 配列と `gap.types` "
+"の型（`Se3Pose`、`JointState`、`Trajectory`、`WorldConfig`、`Mask`、`BoundingBox2D`、`OrientedBoundingBox`、`PointCloud`"
+" など）を使います。失敗時は `gap.errors.ToolError`、`PlanningFailed`、または "
+"`PerceptionFailed` を送出します。"
 
 #: ../../source/skills/tool-catalog.md:13
 msgid ""
 "Each bundle declares a pip extra named after itself, so installs are one "
 "resolver run:"
-msgstr ""
+msgstr "各バンドルは自身と同じ名前の pip extra を宣言しているため、インストールは依存解決 1 回で済みます。"
 
 #: ../../source/skills/tool-catalog.md:21
 msgid ""
@@ -52,144 +60,150 @@ msgid ""
 "reports which bundles are runnable from each bundle's `gap.requires` "
 "declaration."
 msgstr ""
+"要件：要件はバンドルごとに異なります。`sam3` と `grounding-dino` には CUDA GPU "
+"とダウンロード可能な重みが、`curobo` にはインストール時に CUDA ツールキットが、`gemini-er` と `vlm` には API"
+" キーが、`molmo` にはセルフホストの vLLM エンドポイントが必要で、`geometry` には何も必要ありません。`gap "
+"check` は、各バンドルの `gap.requires` 宣言をもとに、どのバンドルが実行可能かを報告します。"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "Bundle"
-msgstr ""
+msgstr "バンドル"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "Category"
-msgstr ""
+msgstr "カテゴリ"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "Tools"
-msgstr ""
+msgstr "ツール"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`gap.requires`"
-msgstr ""
+msgstr "`gap.requires`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "Env vars (default)"
-msgstr ""
+msgstr "環境変数（デフォルト）"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "[sam3](#sam3)"
-msgstr ""
+msgstr "[sam3](#sam3)"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "perception"
-msgstr ""
+msgstr "認識"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "6"
-msgstr ""
+msgstr "6"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`gpu`, `weights`"
-msgstr ""
+msgstr "`gpu`, `weights`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`GAP_SAM3_DEVICE` (`cuda`)"
-msgstr ""
+msgstr "`GAP_SAM3_DEVICE` (`cuda`)"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "[grounding-dino](#grounding-dino)"
-msgstr ""
+msgstr "[grounding-dino](#grounding-dino)"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "1"
-msgstr ""
+msgstr "1"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid ""
 "`GAP_DINO_DEVICE` (`cuda`), `GAP_DINO_MODEL` (`IDEA-Research/grounding-"
 "dino-base`)"
 msgstr ""
+"`GAP_DINO_DEVICE` (`cuda`), `GAP_DINO_MODEL` (`IDEA-Research/grounding-"
+"dino-base`)"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "[gemini-er](#gemini-er)"
-msgstr ""
+msgstr "[gemini-er](#gemini-er)"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`env_any: [GOOGLE_API_KEY, GEMINI_API_KEY]`"
-msgstr ""
+msgstr "`env_any: [GOOGLE_API_KEY, GEMINI_API_KEY]`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`GAP_GEMINI_ER_MODEL` (`gemini-robotics-er-1.5-preview`)"
-msgstr ""
+msgstr "`GAP_GEMINI_ER_MODEL` (`gemini-robotics-er-1.5-preview`)"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "[molmo](#molmo)"
-msgstr ""
+msgstr "[molmo](#molmo)"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "3"
-msgstr ""
+msgstr "3"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`env: [GAP_MOLMO_BASE_URL]`"
-msgstr ""
+msgstr "`env: [GAP_MOLMO_BASE_URL]`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`GAP_MOLMO_BASE_URL` (required), `GAP_MOLMO_MODEL` (`allenai/Molmo2-8B`)"
-msgstr ""
+msgstr "`GAP_MOLMO_BASE_URL`（必須）、`GAP_MOLMO_MODEL` (`allenai/Molmo2-8B`)"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "[vlm](#vlm)"
-msgstr ""
+msgstr "[vlm](#vlm)"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "2"
-msgstr ""
+msgstr "2"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`env_any: [OPENROUTER_API_KEY, GAP_VLM_API_KEY, GAP_VLM_PROJECT_ID]`"
-msgstr ""
+msgstr "`env_any: [OPENROUTER_API_KEY, GAP_VLM_API_KEY, GAP_VLM_PROJECT_ID]`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`GAP_VLM_*` — see below"
-msgstr ""
+msgstr "`GAP_VLM_*` — 後述"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "[curobo](#curobo)"
-msgstr ""
+msgstr "[curobo](#curobo)"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "planning"
-msgstr ""
+msgstr "計画"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "10"
-msgstr ""
+msgstr "10"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`gpu`"
-msgstr ""
+msgstr "`gpu`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "— (`CUDA_HOME` at install time)"
-msgstr ""
+msgstr "—（インストール時に `CUDA_HOME`）"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "[geometry](#geometry)"
-msgstr ""
+msgstr "[geometry](#geometry)"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "18"
-msgstr ""
+msgstr "18"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "none (CPU, no weights)"
-msgstr ""
+msgstr "なし（CPU、重みなし）"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: ../../source/skills/tool-catalog.md:38
 msgid "sam3"
-msgstr ""
+msgstr "sam3"
 
 #: ../../source/skills/tool-catalog.md:40
 msgid ""
@@ -197,100 +211,105 @@ msgid ""
 " plus a stateful streaming video tracker. Source: [tools/sam3](gh-"
 "skills:tools/sam3)."
 msgstr ""
+"Segment Anything "
+"3：テキスト、点、ボックスをプロンプトとするインスタンスセグメンテーションと、ステートフルなストリーミング動画トラッカーです。ソース：[tools/sam3"
+"](gh-skills:tools/sam3)。"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "Tool"
-msgstr ""
+msgstr "ツール"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "Signature"
-msgstr ""
+msgstr "シグネチャ"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "Returns"
-msgstr ""
+msgstr "戻り値"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`sam3.segment_text`"
-msgstr ""
+msgstr "`sam3.segment_text`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(image, query, max_results=5)`"
-msgstr ""
+msgstr "`(image, query, max_results=5)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid ""
 "`{masks, scores, boxes}` score-sorted best-first; `max_results <= 0` "
 "returns everything"
-msgstr ""
+msgstr "`{masks, scores, boxes}`。スコアの高い順に並びます。`max_results <= 0` ではすべてを返します"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`sam3.segment_point`"
-msgstr ""
+msgstr "`sam3.segment_point`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(image, pixel_x, pixel_y)`"
-msgstr ""
+msgstr "`(image, pixel_x, pixel_y)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{masks, scores}` (multimask, best-first)"
-msgstr ""
+msgstr "`{masks, scores}`（マルチマスク、スコアの高い順）"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`sam3.segment_box`"
-msgstr ""
+msgstr "`sam3.segment_box`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(image, box, pixel_x=0.0, pixel_y=0.0, use_point=False)`"
-msgstr ""
+msgstr "`(image, box, pixel_x=0.0, pixel_y=0.0, use_point=False)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{masks, scores}`; with `use_point=True` the pixel refines the box prompt"
-msgstr ""
+msgstr "`{masks, scores}`。`use_point=True` では、ピクセルがボックスプロンプトを絞り込みます"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`sam3.tracker_init`"
-msgstr ""
+msgstr "`sam3.tracker_init`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid ""
 "`(image, text=\"\", box=None, pixel_x=0.0, pixel_y=0.0, use_point=False, "
 "object_name=\"\")`"
 msgstr ""
+"`(image, text=\"\", box=None, pixel_x=0.0, pixel_y=0.0, use_point=False, "
+"object_name=\"\")`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{tracker_id, initial_mask, initial_box, score, object_present}`"
-msgstr ""
+msgstr "`{tracker_id, initial_mask, initial_box, score, object_present}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`sam3.tracker_update`"
-msgstr ""
+msgstr "`sam3.tracker_update`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(tracker_id, image)`"
-msgstr ""
+msgstr "`(tracker_id, image)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{mask, box, confidence, object_present}`"
-msgstr ""
+msgstr "`{mask, box, confidence, object_present}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`sam3.tracker_close`"
-msgstr ""
+msgstr "`sam3.tracker_close`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(tracker_id)`"
-msgstr ""
+msgstr "`(tracker_id)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{closed}` — idempotent"
-msgstr ""
+msgstr "`{closed}` — 冪等"
 
 #: ../../source/skills/tool-catalog.md:53
 #, python-brace-format
@@ -303,12 +322,18 @@ msgid ""
 "The upstream package's metadata pins `numpy==1.26` — the repo's `uv.lock`"
 " relaxes it, but plain pip may downgrade numpy."
 msgstr ""
+"**要件。** `gap.requires: {gpu, weights}`。extra `sam3` "
+"は、torch、torchvision、`b26a5f3` に固定したアップストリームの `sam3` パッケージ、および `decord2` と"
+" `pycocotools` をインストールします。重みは、最初にモデルを構築するときにダウンロードされます。`GAP_SAM3_DEVICE` "
+"でデバイスを選びます（デフォルト `cuda`）。画像モデルは `cpu` でも（低速ながら）動作しますが、動画トラッカーは実質的に CUDA "
+"専用です。アップストリームパッケージのメタデータは `numpy==1.26` に固定しています。リポジトリの `uv.lock` "
+"ではこれを緩めていますが、素の pip では numpy がダウングレードされることがあります。"
 
 #: ../../source/skills/tool-catalog.md:61
 #: ../../source/skills/tool-catalog.md:311
 #: ../../source/skills/tool-catalog.md:371
 msgid "**Behavior.**"
-msgstr ""
+msgstr "**動作。**"
 
 #: ../../source/skills/tool-catalog.md:63
 #, python-format
@@ -318,6 +343,9 @@ msgid ""
 "`ToolError`; a prompt that finds nothing returns `object_present=False` "
 "with an empty `tracker_id` (no exception)."
 msgstr ""
+"トラッカーのプロンプトの優先順位は **ボックス > 点 > テキスト** です。点プロンプトは小さなボックス（画像の "
+"10%）に変換されます。プロンプトがまったくない場合は `ToolError` を送出します。プロンプトで何も見つからなかった場合は、空の "
+"`tracker_id` とともに `object_present=False` を返します（例外は発生しません）。"
 
 #: ../../source/skills/tool-catalog.md:67
 msgid ""
@@ -325,6 +353,9 @@ msgid ""
 " lazily on the next tracker call; an unknown or evicted `tracker_id` "
 "raises `ToolError`."
 msgstr ""
+"**セッションと TTL**：120 "
+"秒を超えてアイドル状態のトラッカーセッションは、次のトラッカー呼び出し時に遅延的に破棄されます。未知の、または破棄済みの `tracker_id`"
+" を指定すると `ToolError` を送出します。"
 
 #: ../../source/skills/tool-catalog.md:70
 msgid ""
@@ -334,6 +365,10 @@ msgid ""
 "frame\"); after 5 consecutive drift hits `object_present=False` and the "
 "caller should re-init."
 msgstr ""
+"`tracker_update` での **ドリフト処理**：マスク面積が移動中央値の 1.5 倍を超えて跳ね上がった場合、または信頼度が "
+"0.30 未満の場合は、`confidence=0.0` と `object_present=True` で **最後の正常なマスク** "
+"を保持します（「ドリフト中 — このフレームはスキップ」）。ドリフトが 5 回連続すると `object_present=False` "
+"になり、呼び出し側は再初期化する必要があります。"
 
 #: ../../source/skills/tool-catalog.md:75
 msgid ""
@@ -341,10 +376,13 @@ msgid ""
 "the bundle forces `CC` to a real compiler before tracker use (a stale "
 "`CC` otherwise surfaces as `FileNotFoundError` in `tracker_init`)."
 msgstr ""
+"動画トラッカーは、`CC` 環境変数を通じて Triton の NMS カーネルを JIT コンパイルします。バンドルは、トラッカーの使用前に "
+"`CC` を実在するコンパイラーに強制的に設定します（そうしないと、古い `CC` が原因で `tracker_init` で "
+"`FileNotFoundError` が発生します）。"
 
 #: ../../source/skills/tool-catalog.md:80
 msgid "grounding-dino"
-msgstr ""
+msgstr "grounding-dino"
 
 #: ../../source/skills/tool-catalog.md:82
 msgid ""
@@ -352,19 +390,21 @@ msgid ""
 "transformers). Source: [tools/grounding-dino](gh-skills:tools/grounding-"
 "dino)."
 msgstr ""
+"ゼロショットの 2D 検出です（transformers 経由の `IDEA-Research/grounding-dino-"
+"base`）。ソース：[tools/grounding-dino](gh-skills:tools/grounding-dino)。"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`grounding-dino.detect`"
-msgstr ""
+msgstr "`grounding-dino.detect`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(image, query, box_threshold=0.20, text_threshold=0.20)`"
-msgstr ""
+msgstr "`(image, query, box_threshold=0.20, text_threshold=0.20)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{detections: [{box, label, score}]}`"
-msgstr ""
+msgstr "`{detections: [{box, label, score}]}`"
 
 #: ../../source/skills/tool-catalog.md:89
 #, python-brace-format
@@ -376,6 +416,11 @@ msgid ""
 "base`). The module also exposes a `weights_cached()` probe so `gap check`"
 " can report weight presence without downloading."
 msgstr ""
+"**要件。** `gap.requires: {gpu, weights}`。extra `grounding-dino` は "
+"`torch>=2.7` と `transformers>=4.41` をインストールします。重みは、最初の呼び出し時に HuggingFace "
+"からダウンロードされます。環境変数は `GAP_DINO_DEVICE`（デフォルト `cuda`。CPU でも動作しますが低速です）と "
+"`GAP_DINO_MODEL`（デフォルト `IDEA-Research/grounding-dino-base`）です。このモジュールは "
+"`weights_cached()` プローブも公開しているため、`gap check` はダウンロードせずに重みの有無を報告できます。"
 
 #: ../../source/skills/tool-catalog.md:97
 msgid ""
@@ -387,24 +432,31 @@ msgid ""
 "query. Empty `detections` means not-found — don't retry blindly with the "
 "same prompt."
 msgstr ""
+"**動作。** テキストエンコーダーは、ピリオドで終わるフレーズ（`\"red cube. green "
+"cube.\"`）を想定しています。末尾のピリオドがなければ自動的に追加されますが、複数の物体の区切りは自分で入れてください。0.20/0.20 "
+"というデフォルト値は、再現率を優先して意図的に低くしてあります。しきい値がゼロまたは負の場合は、デフォルト値にフォールバックします。`label`"
+" 文字列は、クエリ全体ではなく、マッチしたテキスト範囲です。`detections` "
+"が空の場合は「見つからなかった」ことを意味します。同じプロンプトでやみくもに再試行しないでください。"
 
 #: ../../source/skills/tool-catalog.md:105
 msgid "gemini-er"
-msgstr ""
+msgstr "gemini-er"
 
 #: ../../source/skills/tool-catalog.md:107
 msgid ""
 "Hosted open-vocabulary 2D detection on Gemini Robotics-ER. Zero GPU. "
 "Source: [tools/gemini-er](gh-skills:tools/gemini-er)."
 msgstr ""
+"Gemini Robotics-ER によるホスト型のオープンボキャブラリ 2D 検出です。GPU は不要です。ソース：[tools"
+"/gemini-er](gh-skills:tools/gemini-er)。"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`gemini-er.detect`"
-msgstr ""
+msgstr "`gemini-er.detect`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(image, query, model=None)`"
-msgstr ""
+msgstr "`(image, query, model=None)`"
 
 #: ../../source/skills/tool-catalog.md:114
 #, python-brace-format
@@ -414,6 +466,9 @@ msgid ""
 "`GAP_GEMINI_ER_MODEL` overrides the model (default `gemini-robotics-"
 "er-1.5-preview`)."
 msgstr ""
+"**要件。** `gap.requires: {env_any: [GOOGLE_API_KEY, GEMINI_API_KEY]}`。extra"
+" `gemini-er` は `google-genai` をインストールします。`GAP_GEMINI_ER_MODEL` "
+"でモデルを上書きできます（デフォルト `gemini-robotics-er-1.5-preview`）。"
 
 #: ../../source/skills/tool-catalog.md:119
 #, python-brace-format
@@ -425,10 +480,15 @@ msgid ""
 "list, never an error. This is the hosted, GPU-free alternative to "
 "`grounding-dino.detect` and `molmo.point_prompt`."
 msgstr ""
+"**動作。** モデルは Gemini の `box_2d` 形式（0〜1000 に正規化された `[ymin, xmin, ymax, "
+"xmax]`）で出力します。ツールはこれをピクセル空間の `{x1, y1, x2, y2}` "
+"に変換し、画像の範囲内に収めます。モデルがスコアを報告しない場合、`score` はデフォルトで 1.0 "
+"になります。一致するものがない場合（または出力を解析できない場合）は、エラーではなく必ず空のリストを返します。これは、`grounding-"
+"dino.detect` や `molmo.point_prompt` に代わる、GPU 不要のホスト型の選択肢です。"
 
 #: ../../source/skills/tool-catalog.md:127
 msgid "molmo"
-msgstr ""
+msgstr "molmo"
 
 #: ../../source/skills/tool-catalog.md:129
 msgid ""
@@ -437,43 +497,46 @@ msgid ""
 "but Molmo has no hosted API. Source: [tools/molmo](gh-"
 "skills:tools/molmo)."
 msgstr ""
+"**セルフホスト** の Molmo vLLM エンドポイント（OpenAI 互換）を使った、視覚的なポインティングと質問応答です。バンドル自体は"
+" GPU 不要（httpx クライアントのみ）ですが、Molmo にはホスト型の API がありません。ソース：[tools/molmo](gh-"
+"skills:tools/molmo)。"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`molmo.point_prompt`"
-msgstr ""
+msgstr "`molmo.point_prompt`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(image, query)`"
-msgstr ""
+msgstr "`(image, query)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid ""
 "`{pixel_x, pixel_y, found}` — first detected point; `found=False` with "
 "zeros when unparseable"
-msgstr ""
+msgstr "`{pixel_x, pixel_y, found}` — 最初に検出された点。解析できない場合は、ゼロとともに `found=False`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`molmo.query`"
-msgstr ""
+msgstr "`molmo.query`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(prompt, image=None)`"
-msgstr ""
+msgstr "`(prompt, image=None)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{text}`"
-msgstr ""
+msgstr "`{text}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`molmo.query_yes_no`"
-msgstr ""
+msgstr "`molmo.query_yes_no`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{answer, text}`"
-msgstr ""
+msgstr "`{answer, text}`"
 
 #: ../../source/skills/tool-catalog.md:139
 #, python-brace-format
@@ -482,12 +545,18 @@ msgid ""
 "deps. `GAP_MOLMO_MODEL` selects the served model (default "
 "`allenai/Molmo2-8B`). The `SKILL.md` ships a vLLM hosting recipe:"
 msgstr ""
+"**要件。** `gap.requires: {env: "
+"[GAP_MOLMO_BASE_URL]}`。ローカルの依存関係はありません。`GAP_MOLMO_MODEL` "
+"で、サービングするモデルを選びます（デフォルト `allenai/Molmo2-8B`）。`SKILL.md` には vLLM "
+"でホストするための手順が含まれています。"
 
 #: ../../source/skills/tool-catalog.md:153
 msgid ""
 "On a dedicated GPU, `--gpu-memory-utilization 0.85 --max-num-batched-"
 "tokens 8192` gives roughly 2× perception throughput."
 msgstr ""
+"専用の GPU では、`--gpu-memory-utilization 0.85 --max-num-batched-tokens 8192` "
+"を指定すると、認識のスループットがおよそ 2 倍になります。"
 
 #: ../../source/skills/tool-catalog.md:156
 msgid ""
@@ -499,28 +568,35 @@ msgid ""
 "appears in the lowercased reply. A backend unreachable after 3 retries "
 "(exponential backoff) raises `ToolError`."
 msgstr ""
+"**動作。** `point_prompt` は正規の `\"Point at <query>\"` プロンプトを送信し、Molmo の 4 "
+"種類の点出力形式（Molmo2 の `<points coords=...>`、Molmo1 の `<point x= y=>`、旧形式の "
+"`<points x1= y1=>`、プレーンな `x, y`）をすべて解析して、正規化座標をピクセルに変換します。`query_yes_no` "
+"は、文字どおりの部分文字列ルールで真偽値に変換します。つまり、小文字化した応答に `\"yes\"` が含まれる場合に限り、`answer` "
+"は真になります。3 回の再試行（指数バックオフ）の後もバックエンドに到達できない場合は、`ToolError` を送出します。"
 
 #: ../../source/skills/tool-catalog.md:164
 msgid "vlm"
-msgstr ""
+msgstr "vlm"
 
 #: ../../source/skills/tool-catalog.md:166
 msgid ""
 "Free-form and yes/no visual Q&A against a hosted VLM, behind a two-"
 "provider switch. Zero GPU. Source: [tools/vlm](gh-skills:tools/vlm)."
 msgstr ""
+"ホスト型 VLM を使った自由形式および yes/no 形式の視覚的な質問応答で、2 つのプロバイダーを切り替えて使えます。GPU "
+"は不要です。ソース：[tools/vlm](gh-skills:tools/vlm)。"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`vlm.query`"
-msgstr ""
+msgstr "`vlm.query`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(prompt, image=None, images=None, provider=None, model=None)`"
-msgstr ""
+msgstr "`(prompt, image=None, images=None, provider=None, model=None)`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`vlm.query_yes_no`"
-msgstr ""
+msgstr "`vlm.query_yes_no`"
 
 #: ../../source/skills/tool-catalog.md:174
 #, python-brace-format
@@ -529,84 +605,86 @@ msgid ""
 "GAP_VLM_API_KEY, GAP_VLM_PROJECT_ID]}` — one provider must be configured."
 " Six env vars:"
 msgstr ""
+"**要件。** `gap.requires: {env_any: [OPENROUTER_API_KEY, GAP_VLM_API_KEY, "
+"GAP_VLM_PROJECT_ID]}` — いずれか 1 つのプロバイダーが設定されている必要があります。環境変数は 6 つあります。"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "Env var"
-msgstr ""
+msgstr "環境変数"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`GAP_VLM_PROVIDER`"
-msgstr ""
+msgstr "`GAP_VLM_PROVIDER`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`openrouter` | `vertex`"
-msgstr ""
+msgstr "`openrouter` | `vertex`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`openrouter`"
-msgstr ""
+msgstr "`openrouter`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`GAP_VLM_MODEL`"
-msgstr ""
+msgstr "`GAP_VLM_MODEL`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid ""
 "Model name (OpenRouter accepts Gemini slugs with or without the `google/`"
 " prefix)"
-msgstr ""
+msgstr "モデル名（OpenRouter は、`google/` プレフィックスの有無にかかわらず Gemini のスラッグを受け付けます）"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`gemini-3.1-flash-lite-preview`"
-msgstr ""
+msgstr "`gemini-3.1-flash-lite-preview`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`GAP_VLM_BASE_URL`"
-msgstr ""
+msgstr "`GAP_VLM_BASE_URL`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "OpenAI-compatible endpoint (openrouter provider)"
-msgstr ""
+msgstr "OpenAI 互換のエンドポイント（openrouter プロバイダー）"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`https://openrouter.ai/api/v1`"
-msgstr ""
+msgstr "`https://openrouter.ai/api/v1`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`GAP_VLM_API_KEY`"
-msgstr ""
+msgstr "`GAP_VLM_API_KEY`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "API key for the openrouter provider (or `OPENROUTER_API_KEY`)"
-msgstr ""
+msgstr "openrouter プロバイダー用の API キー（または `OPENROUTER_API_KEY`）"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`GAP_VLM_PROJECT_ID`"
-msgstr ""
+msgstr "`GAP_VLM_PROJECT_ID`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "GCP project (vertex provider)"
-msgstr ""
+msgstr "GCP プロジェクト（vertex プロバイダー）"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`GAP_VLM_REGION`"
-msgstr ""
+msgstr "`GAP_VLM_REGION`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "Vertex region"
-msgstr ""
+msgstr "Vertex のリージョン"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`global`"
-msgstr ""
+msgstr "`global`"
 
 #: ../../source/skills/tool-catalog.md:187
 msgid ""
@@ -618,6 +696,12 @@ msgid ""
 "as-policy[vertex]\"`). An unknown provider name raises `ToolError` "
 "listing the valid choices."
 msgstr ""
+"`openrouter` プロバイダーは、OpenRouter の OpenAI 互換 chat-completions "
+"API（`OPENROUTER_API_KEY` または `GAP_VLM_API_KEY`）と通信します。`GAP_VLM_BASE_URL` "
+"を使えば、ほかの任意の OpenAI 互換サーバー（ローカルの vLLM など）に向けることもできます。`vertex` "
+"プロバイダーは、GEMINI モデルを google-genai 経由でルーティングし、エンジンの vertex extra（`pip "
+"install \"graph-as-policy[vertex]\"`）が必要です。未知のプロバイダー名を指定すると、有効な選択肢を列挙した "
+"`ToolError` を送出します。"
 
 #: ../../source/skills/tool-catalog.md:195
 msgid ""
@@ -631,10 +715,17 @@ msgid ""
 "documented cream-cheese failure mode that `molmo.query_yes_no`, which "
 "keeps the verbatim substring rule, is still subject to)."
 msgstr ""
+"**動作。** すべてのプロバイダーで temperature は 0.0、max_tokens は 1024 "
+"に固定されています。システムプロンプトを調整する手段は、設計上あえて用意していません。`images=` "
+"には、コンテキスト用の画像を複数渡せます。`query_yes_no` は、「Answer with the single word YES or"
+" NO first」という明示的な指示を追加し、最初に現れる独立した単語の "
+"`yes`/`no`（単語境界の正規表現）で真偽値に変換します。それで判定できなければ、従来の部分文字列チェックにフォールバックします。この指示がないと、文字どおりの「yes」を含まない肯定的な文章が、黙って"
+" `False` と誤判定されます（これは文書化されているクリームチーズの失敗モードで、文字どおりの部分文字列ルールを維持している "
+"`molmo.query_yes_no` には、今もこの問題があります）。"
 
 #: ../../source/skills/tool-catalog.md:205
 msgid "curobo"
-msgstr ""
+msgstr "curobo"
 
 #: ../../source/skills/tool-catalog.md:207
 msgid ""
@@ -644,6 +735,10 @@ msgid ""
 "Trajectories in/out are GaP `Trajectory` dicts; worlds are `WorldConfig` "
 "dicts built with `geometry.build_world_config`."
 msgstr ""
+"NVIDIA cuRobo "
+"による動作計画です。衝突のない軌道、物体を取り付けた状態での搬送、拘束付きの直線移動、IK、バッチでの実行可能性判定、軌道の検証を提供します。ソース：[tools/curobo"
+"](gh-skills:tools/curobo)。入出力の軌道は GaP の `Trajectory` 辞書で、ワールドは "
+"`geometry.build_world_config` で構築した `WorldConfig` 辞書です。"
 
 #: ../../source/skills/tool-catalog.md:213
 #, python-brace-format
@@ -652,6 +747,8 @@ msgid ""
 "extensions at install time — build isolation must be off and `CUDA_HOME` "
 "must match your torch build:"
 msgstr ""
+"**要件。** `gap.requires: {gpu: true}`。cuRobo はインストール時に CUDA 拡張を JIT "
+"コンパイルします。ビルド分離を無効にし、`CUDA_HOME` を torch のビルドと一致させる必要があります。"
 
 #: ../../source/skills/tool-catalog.md:222
 msgid ""
@@ -661,12 +758,17 @@ msgid ""
 "planner instances are cached (recreating them per call corrupts CUDA "
 "graph state), and GPU access is serialized by a module lock."
 msgstr ""
+"この extra は、`nvidia-curobo` を NVlabs の SHA `4ea7736`（「cuRoboV2 research "
+"release」）に固定し、加えて `cuda-core[cu12]>=0.7`、`torch>=2.7`、`trimesh` "
+"を指定します。プロセスごとの最初のプランナー呼び出しでは、JIT "
+"とウォームアップによる遅延が発生します。プランナーのインスタンスはキャッシュされ（呼び出しのたびに作り直すと CUDA "
+"グラフの状態が壊れます）、GPU へのアクセスはモジュールロックで直列化されます。"
 
 #: ../../source/skills/tool-catalog.md:228
 msgid ""
 "**Signatures** (planning failure returns `success=False`; infrastructure "
 "errors raise `PlanningFailed`):"
-msgstr ""
+msgstr "**シグネチャ**（計画の失敗は `success=False` を返し、インフラのエラーは `PlanningFailed` を送出します）："
 
 #: ../../source/skills/tool-catalog.md:313
 msgid ""
@@ -679,6 +781,12 @@ msgid ""
 "via the goalset tools instead. The validators use the v0.7 MotionGen "
 "path."
 msgstr ""
+"**バージョンの違い。** "
+"プランナー（`plan_to_grasp_poses`、`plan_with_grasped_object`、`plan_linear`、`plan_directed_linear`、`plan_to_pose`）は"
+" cuRobo **v0.8** の MotionPlanner API を対象としており、`plan_grasp_motion` には v0.8"
+" が必要です。`solve_ik` と `batch_grasp_feasibility` は、v0.8 で削除された **v0.7** の "
+"IKSolver API の上に構築されているため、v0.8 のみのインストールでは `PlanningFailed` "
+"を送出します。その場合は、代わりにゴールセット系のツールで計画してください。検証系のツールは v0.7 の MotionGen の経路を使います。"
 
 #: ../../source/skills/tool-catalog.md:321
 msgid ""
@@ -687,6 +795,9 @@ msgid ""
 "positions are fingertip-pad centers, converted solver-side to the "
 "`panda_hand` frame with the 0.1029 m offset along hand Z."
 msgstr ""
+"**座標系と指先オフセット。** "
+"把持姿勢と目標姿勢は、ロボットベース座標系で表します。`grasp_pose_is_fingertip=True`（デフォルト）の場合、把持位置は指先パッドの中心を表し、ソルバー側でハンドの"
+" Z 方向に 0.1029 m のオフセットを加えて `panda_hand` 座標系に変換されます。"
 
 #: ../../source/skills/tool-catalog.md:325
 msgid ""
@@ -694,6 +805,8 @@ msgid ""
 "`plan_to_grasp_poses` / `batch_grasp_feasibility` — closing on the target"
 " is not a collision."
 msgstr ""
+"`plan_to_grasp_poses` / `batch_grasp_feasibility` では、把持対象のメッシュ名を必ず "
+"`ignore_obstacle_names` に渡してください。ターゲットを挟んで閉じることは衝突ではありません。"
 
 #: ../../source/skills/tool-catalog.md:328
 msgid ""
@@ -701,6 +814,8 @@ msgid ""
 "shrinks the robot collision spheres 1 cm to reduce IK failures against "
 "dense perception meshes."
 msgstr ""
+"`robot_collision_sphere_buffer=-0.01` は意図的に負の値にしています。ロボットの衝突球を 1 cm "
+"縮めることで、密な認識メッシュに対する IK の失敗を減らします。"
 
 #: ../../source/skills/tool-catalog.md:331
 msgid ""
@@ -709,6 +824,9 @@ msgid ""
 "afterward so the attachment cannot leak — expect the next planning call "
 "to re-create the planner."
 msgstr ""
+"検証系のツールでは `use_cuda_graph` を `False` "
+"のままにする必要があります。また、`validate_joint_trajectory_grasped` "
+"は、取り付けた物体の情報が漏れ残らないよう、実行後に必ずプランナーのキャッシュを無効化します。次の計画呼び出しでプランナーが再作成されるものと考えてください。"
 
 #: ../../source/skills/tool-catalog.md:335
 msgid ""
@@ -719,10 +837,15 @@ msgid ""
 "`<debug_out_dir>/data/gap/skills/curobo/`; with no value the fallback is "
 "`./curobo_debug*` in the working directory."
 msgstr ""
+"把持および搬送のプランナーで `debug_out_dir` を設定すると、失敗時にワールドとロボット球の OBJ/PLY "
+"成果物を出力できます。計画の結果（成功と失敗の両方）は、同じ場所の `events.jsonl` "
+"ログに追記されます。この値はトレースディレクトリとして扱われ、成果物は "
+"`<debug_out_dir>/data/gap/skills/curobo/` 以下に置かれます。値を指定しない場合は、作業ディレクトリの "
+"`./curobo_debug*` にフォールバックします。"
 
 #: ../../source/skills/tool-catalog.md:342
 msgid "geometry"
-msgstr ""
+msgstr "geometry"
 
 #: ../../source/skills/tool-catalog.md:344
 msgid ""
@@ -732,143 +855,147 @@ msgid ""
 "installs `open3d>=0.18` and `scikit-learn>=1.3` (cv2/scipy come with GaP "
 "core); the module imports lazily, so light tools work without the extra."
 msgstr ""
+"純粋な数値計算による CPU ジオメトリです。逆投影、座標変換、OBB フィッティング、把持の導出、衝突ワールドの再構築を提供します。GPU "
+"も重みも不要です。ソース：[tools/geometry](gh-skills:tools/geometry)。extra `geometry` "
+"は `open3d>=0.18` と `scikit-learn>=1.3` をインストールします（cv2 と scipy は GaP "
+"のコアに含まれます）。モジュールは遅延インポートされるため、軽量なツールはこの extra がなくても動作します。"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.depth_to_point_cloud`"
-msgstr ""
+msgstr "`geometry.depth_to_point_cloud`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(depth, intrinsics)`"
-msgstr ""
+msgstr "`(depth, intrinsics)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{points}`"
-msgstr ""
+msgstr "`{points}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.mask_to_world_points`"
-msgstr ""
+msgstr "`geometry.mask_to_world_points`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(mask, depth, intrinsics, camera_pose)`"
-msgstr ""
+msgstr "`(mask, depth, intrinsics, camera_pose)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{points}` — keeps depths in [0.015, 20.0] m"
-msgstr ""
+msgstr "`{points}` — 深度が [0.015, 20.0] m の点を残します"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.pixel_to_world_point`"
-msgstr ""
+msgstr "`geometry.pixel_to_world_point`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(pixel_x, pixel_y, depth, intrinsics, camera_pose)`"
-msgstr ""
+msgstr "`(pixel_x, pixel_y, depth, intrinsics, camera_pose)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{point}`; `ToolError` on OOB pixel / invalid depth"
-msgstr ""
+msgstr "`{point}`; `ToolError`（範囲外のピクセルまたは無効な深度の場合）"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.transform_points`"
-msgstr ""
+msgstr "`geometry.transform_points`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(points, transform)`"
-msgstr ""
+msgstr "`(points, transform)`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.exclude_robot_points`"
-msgstr ""
+msgstr "`geometry.exclude_robot_points`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(points, joint_positions, distance_threshold=0.05)`"
-msgstr ""
+msgstr "`(points, joint_positions, distance_threshold=0.05)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{points}` — 7-DOF Franka only; other arms pass through"
-msgstr ""
+msgstr "`{points}` — 7 自由度の Franka のみ対応。ほかのアームではそのまま通過します"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.filter_noise`"
-msgstr ""
+msgstr "`geometry.filter_noise`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(points, eps=0.005, min_samples=10)`"
-msgstr ""
+msgstr "`(points, eps=0.005, min_samples=10)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{points}` — returns the original cloud if DBSCAN labels everything noise"
-msgstr ""
+msgstr "`{points}` — DBSCAN がすべてをノイズと判定した場合は、元の点群を返します"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.compute_obb`"
-msgstr ""
+msgstr "`geometry.compute_obb`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(points)`"
-msgstr ""
+msgstr "`(points)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{obb}`; `PerceptionFailed` on < 4 points"
-msgstr ""
+msgstr "`{obb}`; `PerceptionFailed`（点が 4 個未満の場合）"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.filter_and_compute_obb`"
-msgstr ""
+msgstr "`geometry.filter_and_compute_obb`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{obb}`"
-msgstr ""
+msgstr "`{obb}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.top_down_grasp_from_obb`"
-msgstr ""
+msgstr "`geometry.top_down_grasp_from_obb`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(obb, z_offset=0.0)`"
-msgstr ""
+msgstr "`(obb, z_offset=0.0)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{pose}`"
-msgstr ""
+msgstr "`{pose}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.top_down_grasp_candidates`"
-msgstr ""
+msgstr "`geometry.top_down_grasp_candidates`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(obb, z_offset=-0.04)`"
-msgstr ""
+msgstr "`(obb, z_offset=-0.04)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{candidates: {poses}}`"
-msgstr ""
+msgstr "`{candidates: {poses}}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.select_top_down_grasp`"
-msgstr ""
+msgstr "`geometry.select_top_down_grasp`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(grasp_poses, gripper_position=None)`"
-msgstr ""
+msgstr "`(grasp_poses, gripper_position=None)`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.front_grasp_from_obb`"
-msgstr ""
+msgstr "`geometry.front_grasp_from_obb`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(obb, approach_offset=0.08, approach_hint=None, z_offset=0.0)`"
-msgstr ""
+msgstr "`(obb, approach_offset=0.08, approach_hint=None, z_offset=0.0)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
@@ -876,10 +1003,12 @@ msgid ""
 "`{grasp_pose, pre_grasp_pose, approach_direction, slide_axis}`; "
 "`PlanningFailed` when the approach is near-vertical"
 msgstr ""
+"`{grasp_pose, pre_grasp_pose, approach_direction, "
+"slide_axis}`。アプローチがほぼ垂直の場合は `PlanningFailed`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.build_world_config`"
-msgstr ""
+msgstr "`geometry.build_world_config`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid ""
@@ -888,71 +1017,75 @@ msgid ""
 "robot_joint_state=None, robot_distance_threshold=0.15, "
 "robot_file=\"franka.yml\", target_obb=None, target_obb_name=\"target\")`"
 msgstr ""
+"`(cameras, object_masks=None, voxel_size=0.005, noise_eps=0.01, "
+"noise_min_samples=5, table_z_threshold=0.0, mesh_alpha=0.03, "
+"robot_joint_state=None, robot_distance_threshold=0.15, "
+"robot_file=\"franka.yml\", target_obb=None, target_obb_name=\"target\")`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{config, mesh_names}`"
-msgstr ""
+msgstr "`{config, mesh_names}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.rotate_quat_z90`"
-msgstr ""
+msgstr "`geometry.rotate_quat_z90`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(quat)`"
-msgstr ""
+msgstr "`(quat)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{quat}`"
-msgstr ""
+msgstr "`{quat}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.compute_drop_position`"
-msgstr ""
+msgstr "`geometry.compute_drop_position`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(container_obb, clearance=0.05, object_z_extent=0.0)`"
-msgstr ""
+msgstr "`(container_obb, clearance=0.05, object_z_extent=0.0)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{position}`"
-msgstr ""
+msgstr "`{position}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.compute_xy_distance`"
-msgstr ""
+msgstr "`geometry.compute_xy_distance`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(point_a, point_b)`"
-msgstr ""
+msgstr "`(point_a, point_b)`"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{distance}`"
-msgstr ""
+msgstr "`{distance}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.iou`"
-msgstr ""
+msgstr "`geometry.iou`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(box_a, box_b)` — `[x1, y1, x2, y2]` boxes"
-msgstr ""
+msgstr "`(box_a, box_b)` — `[x1, y1, x2, y2]` 形式のボックス"
 
 #: ../../source/skills/tool-catalog.md:20
 #, python-brace-format
 msgid "`{iou}`"
-msgstr ""
+msgstr "`{iou}`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`geometry.pose_distance`"
-msgstr ""
+msgstr "`geometry.pose_distance`"
 
 #: ../../source/skills/tool-catalog.md:20
 msgid "`(a, b)` — `[x, y, z]` points"
-msgstr ""
+msgstr "`(a, b)` — `[x, y, z]` 形式の点"
 
 #: ../../source/skills/tool-catalog.md:373
 msgid ""
@@ -961,6 +1094,9 @@ msgid ""
 "2nd/98th percentile of points, not strict min/max. Single-camera 2.5D "
 "clouds bias OBB centers a few cm toward the camera."
 msgstr ""
+"**OBB の `extent` は半分の寸法（HALF-extents）を保持します**（gap.types "
+"の規約）。`compute_obb` は直立のみに対応し、回転はワールド Z 軸まわりだけです。また、寸法には厳密な最小値と最大値ではなく、点の "
+"2 パーセンタイルと 98 パーセンタイルを使います。単一カメラの 2.5D 点群では、OBB の中心がカメラ側に数 cm 偏ります。"
 
 #: ../../source/skills/tool-catalog.md:377
 msgid ""
@@ -971,6 +1107,10 @@ msgid ""
 "canonical primary, `poses[1]` its 90°-rotated alternate, followed by the "
 "enriched fan for a planner goalset."
 msgstr ""
+"`top_down_grasp_candidates` のデフォルトは `z_offset=-0.04`（指先が OBB 上面の 4 cm "
+"下）です。`0.0` にすると、指は物体の *上方* で閉じてしまい、何もつかめないままエラーも出ません。把持の Z は −0.05 m "
+"に制限されます（テーブルとのクリアランスの下限。LIBERO のテーブル上面はワールド z = 0 にあります）。`poses[0]` "
+"は正規の第一候補、`poses[1]` はそれを 90° 回転させた代替候補で、その後にプランナーのゴールセット用に拡充したファンが続きます。"
 
 #: ../../source/skills/tool-catalog.md:383
 msgid ""
@@ -978,6 +1118,8 @@ msgid ""
 "may close across the wide axis; use the candidate fan when orientation "
 "matters."
 msgstr ""
+"`top_down_grasp_from_obb` のヨー角は OBB から導出 "
+"**されません**。指が幅の広い軸を挟んで閉じることがあるため、向きが重要な場合は候補ファンを使ってください。"
 
 #: ../../source/skills/tool-catalog.md:386
 msgid ""
@@ -988,6 +1130,11 @@ msgid ""
 "approximation inflated by 2 cm). The excluded target is returned in "
 "`mesh_names` so planners can `ignore_obstacle_names` it."
 msgstr ""
+"`build_world_config`：テーブルの除去は `table_z_threshold != 0`（一般的には "
+"−0.01）の場合にのみ実行されます。ロボット点の除外は Franka 専用で、7 "
+"自由度以外の関節状態ではスキップされます。`target_obb` の投影によるフォールバックよりも、明示的な `object_masks` "
+"を優先してください（投影は、2 cm 膨らませた頂点 AABB による近似です）。除外されたターゲットは `mesh_names` "
+"で返されるため、プランナー側で `ignore_obstacle_names` に指定できます。"
 
 #: ../../source/skills/tool-catalog.md:393
 msgid ""
@@ -996,16 +1143,21 @@ msgid ""
 "never a bare `Ref(\"node\")`. Cloud-consuming tools take `points=`, not "
 "`point_cloud=`."
 msgstr ""
+"出力の辞書はラッパーです。`Ref(\"node.obb\")`、`Ref(\"node.points\")`、`Ref(\"node.pose\")`、`Ref(\"node.position\")`"
+" のようにバインドし、裸の `Ref(\"node\")` は決して使わないでください。点群を受け取るツールの引数は `point_cloud=`"
+" ではなく `points=` です。"
 
 #: ../../source/skills/tool-catalog.md:397
 msgid "The canonical perception-to-grasp chain"
-msgstr ""
+msgstr "認識から把持までの正規チェーン"
 
 #: ../../source/skills/tool-catalog.md:399
 msgid ""
 "The tool bundles compose into one recipe that every grasp workflow in the"
 " [skill catalog](skill-catalog.md) instantiates:"
 msgstr ""
+"ツールバンドルは 1 つのレシピとして組み合わさり、[スキルカタログ](skill-catalog.md) "
+"のすべての把持ワークフローがこれを具体化しています。"
 
 #: ../../source/skills/tool-catalog.md:423
 msgid ""
@@ -1015,36 +1167,42 @@ msgid ""
 "in wherever semantic judgment is needed: target disambiguation among "
 "detections, checkpoint verification, and policy termination."
 msgstr ""
+"プラットフォームに合った検出器を選んでください。`grounding-dino`（ローカル GPU）、`gemini-er`（ホスト型 "
+"API、GPU "
+"不要）、`molmo.point_prompt`（セルフホストのポインティング）のいずれを選んでも、チェーンの残りの部分は同じです。`vlm` "
+"ツールは、意味的な判断が必要な箇所、すなわち検出結果の中からのターゲットの絞り込み、チェックポイントの検証、ポリシーの終了判定に組み込めます。"
 
 #: ../../source/skills/tool-catalog.md:430
 msgid "See also"
-msgstr ""
+msgstr "関連項目"
 
 #: ../../source/skills/tool-catalog.md:432
 msgid ""
 "[Skill catalog](skill-catalog.md) — the skill bundles that orchestrate "
 "these tools into subgraphs."
-msgstr ""
+msgstr "[スキルカタログ](skill-catalog.md) — これらのツールをサブグラフにまとめ上げるスキルバンドル。"
 
 #: ../../source/skills/tool-catalog.md:434
 msgid ""
 "[Skill registries](registries.md) — discovery, `gap check`, and the `gap "
 "tools` commands."
-msgstr ""
+msgstr "[スキルレジストリ](registries.md) — 検出、`gap check`、および `gap tools` コマンド。"
 
 #: ../../source/skills/tool-catalog.md:436
 msgid "[Authoring bundles](authoring-bundles.md) — writing your own tool bundle."
-msgstr ""
+msgstr "[バンドルの作成](authoring-bundles.md) — 独自のツールバンドルの書き方。"
 
 #: ../../source/skills/tool-catalog.md:438
 msgid ""
 "[Connector tools](../reference/connector-tools.md) — the `robot.*` / "
 "`sim.*` tools the connector provides alongside these."
 msgstr ""
+"[コネクターツール](../reference/connector-tools.md) — これらと併せてコネクターが提供する `robot.*`"
+" / `sim.*` ツール。"
 
 #: ../../source/skills/tool-catalog.md:440
 msgid ""
 "[Environment variables](../reference/environment-variables.md) — the full"
 " env var reference."
-msgstr ""
+msgstr "[環境変数](../reference/environment-variables.md) — 環境変数の完全なリファレンス。"
 

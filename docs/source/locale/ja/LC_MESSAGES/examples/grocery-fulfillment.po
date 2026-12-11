@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/grocery-fulfillment.md:1
 msgid "Grocery Fulfillment"
-msgstr ""
+msgstr "Grocery Fulfillment"
 
 #: ../../source/examples/grocery-fulfillment.md:4
 msgid ""
@@ -32,6 +32,9 @@ msgid ""
 "-pro-preview`; the default `openrouter` provider works by switching the "
 "config's `llm:` block."
 msgstr ""
+"要件：CUDA GPU（MuJoCo の EGL レンダリング、CuRobo による計画、認識用の重み）、依存関係の `grocery` "
+"extra、およびグラフ生成用の LLM 認証情報が必要です。設定ファイルは Vertex と `gemini-3.1-pro-preview` "
+"に固定されていますが、設定の `llm:` ブロックを切り替えれば、デフォルトの `openrouter` プロバイダーでも動作します。"
 
 #: ../../source/examples/grocery-fulfillment.md:10
 msgid ""
@@ -44,16 +47,21 @@ msgid ""
 "config doubles as the release gate: `--gate` makes `gap benchmark` exit "
 "non-zero when a cell falls below the config's `gate_threshold`."
 msgstr ""
+"これは GaP の代表的な受け入れテスト群であり、リリースゲートでもあります。タスクは、*説明文で指定された* "
+"食料品（「青と黄色のラベルが付いたアルファベットスープの缶」）を取り上げてバスケットに入れることで、ベンチマークにあらかじめ組み込まれた姿勢、並び替え、バスケット入れ替えのバリエーションのもとで行います。すべてのグラフは"
+" `gap.agent.generate` によって **タスクごとに生成** され（ベンチマークの `llm_generation` "
+"モード）、手書きのものは一切ありません。フル設定はリリースゲートを兼ねており、`--gate` を付けると、いずれかのセルが設定の "
+"`gate_threshold` を下回ったときに `gap benchmark` が非ゼロで終了します。"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "Sampled initial arrangements of the grocery fulfillment benchmark"
-msgstr ""
+msgstr "Grocery Fulfillment ベンチマークでサンプリングされた初期配置"
 
 #: ../../source/examples/grocery-fulfillment.md:23
 msgid ""
 "Each instance re-samples the object arrangement and basket placement — "
 "the generated graph must re-perceive and adapt every episode."
-msgstr ""
+msgstr "インスタンスごとに物体の配置とバスケットの位置がサンプリングし直されるため、生成されたグラフはエピソードのたびに認識をやり直して適応しなければなりません。"
 
 #: ../../source/examples/grocery-fulfillment.md:27
 msgid ""
@@ -62,10 +70,14 @@ msgid ""
 "[examples/benchmark](gh-engine:examples/benchmark) (see [Benchmark "
 "Grids](benchmark.md))."
 msgstr ""
+"このサンプルは [examples/grocery_fulfillment](gh-"
+"engine:examples/grocery_fulfillment) にあり、実行する設定ファイルは [examples/benchmark"
+"](gh-engine:examples/benchmark) にあります（[ベンチマークグリッド](benchmark.md) "
+"を参照してください）。"
 
 #: ../../source/examples/grocery-fulfillment.md:31
 msgid "Run it"
-msgstr ""
+msgstr "実行する"
 
 #: ../../source/examples/grocery-fulfillment.md:44
 msgid ""
@@ -74,10 +86,12 @@ msgid ""
 "model weights download lazily on the first model call instead. Expect the"
 " first trial of a fresh checkout to be slow for that reason."
 msgstr ""
+"`gap skills check --download` "
+"はスキルバンドルを検証し、バンドルごとのプリフェッチフックがあれば実行します。現在のバンドルはフックを定義していないため、モデルの重みは最初のモデル呼び出し時に遅延ダウンロードされます。そのため、新しいチェックアウトでの最初の試行は遅くなります。"
 
 #: ../../source/examples/grocery-fulfillment.md:49
 msgid "Config anatomy"
-msgstr ""
+msgstr "設定ファイルの構成"
 
 #: ../../source/examples/grocery-fulfillment.md:51
 msgid ""
@@ -86,10 +100,14 @@ msgid ""
 "block, so it runs in *suites mode*: each `suites:` entry is one "
 "independent cell, and all cells launch concurrently — one suite per task:"
 msgstr ""
+"[grocery_acceptance.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance.yaml) には `benchmark:` "
+"ブロックがないため、*スイートモード* で実行されます。`suites:` の各エントリが独立した 1 "
+"つのセルになり、すべてのセルが並行して起動します。タスクごとに 1 スイートです。"
 
 #: ../../source/examples/grocery-fulfillment.md:88
 msgid "The parts worth knowing:"
-msgstr ""
+msgstr "押さえておきたい点は次のとおりです。"
 
 #: ../../source/examples/grocery-fulfillment.md:90
 msgid ""
@@ -99,6 +117,9 @@ msgid ""
 " of the LIBERO grocery asset. Drop them and the generated graphs "
 "misidentify look-alike items."
 msgstr ""
+"**`objects:` のヒントは欠かせません。** 各タスクの `target` / `expected_label` / "
+"`shape_hint` ブロックはコード生成プロンプトに追記され、生成される認識スクリプトが LIBERO "
+"の食料品アセットについて曖昧さのない説明を得られるようにします。これを外すと、生成されたグラフは見た目の似た品物を取り違えます。"
 
 #: ../../source/examples/grocery-fulfillment.md:95
 msgid ""
@@ -106,6 +127,8 @@ msgid ""
 "legitimately runs long when the goalset planner falls back to per-pose "
 "iteration — a tight timeout kills trials that are on track to succeed."
 msgstr ""
+"**`task_timeout_secs: 900` より短くしないでください。** "
+"平たい箱の把持計画は、ゴールセットプランナーが姿勢ごとの反復にフォールバックすると、正常な動作として長くかかります。タイムアウトが短すぎると、成功に向かっている試行を打ち切ってしまいます。"
 
 #: ../../source/examples/grocery-fulfillment.md:98
 msgid ""
@@ -113,6 +136,8 @@ msgid ""
 "reuses it across that task's trials; seeds select the suite's baked "
 "initial-state variations."
 msgstr ""
+"**`regenerate_code_per_trial: false`** は、タスクごとにグラフを 1 "
+"つ生成し、そのタスクの試行全体で再利用します。シードは、スイートにあらかじめ組み込まれた初期状態のバリエーションを選択します。"
 
 #: ../../source/examples/grocery-fulfillment.md:101
 msgid ""
@@ -120,6 +145,9 @@ msgid ""
 " checkout (`$GAP_SKILLS_PATH`, or a checkout next to the GaP repo); "
 "explicit relative paths resolve against the config file's directory."
 msgstr ""
+"**`skills:` は省略できます。** 省略すると open-robot-skills "
+"のチェックアウト（`$GAP_SKILLS_PATH`、または GaP "
+"リポジトリの隣にあるチェックアウト）が自動的に検出されます。相対パスを明示した場合は、設定ファイルのディレクトリを基準に解決されます。"
 
 #: ../../source/examples/grocery-fulfillment.md:105
 msgid ""
@@ -128,10 +156,14 @@ msgid ""
 "recipe shrunk to tasks 0–1 × 10 trials — same prompts and `objects:` "
 "blocks, smaller worker budget. Run it before committing to the full gate."
 msgstr ""
+"[grocery_acceptance_smoke.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance_smoke.yaml) は、同じレシピをタスク 0–1 "
+"× 10 試行に縮小したものです。プロンプトと `objects:` "
+"ブロックは同じで、ワーカーの割り当てが小さくなっています。フルのゲートに取りかかる前に実行してください。"
 
 #: ../../source/examples/grocery-fulfillment.md:110
 msgid "What gets generated"
-msgstr ""
+msgstr "生成されるもの"
 
 #: ../../source/examples/grocery-fulfillment.md:112
 msgid ""
@@ -141,66 +173,75 @@ msgid ""
 "alphabet soup can and place it in the basket\"). The coordinator "
 "decomposed the task into four subgraphs:"
 msgstr ""
+"[sample_generated_graph/](gh-"
+"engine:examples/grocery_fulfillment/sample_generated_graph) は、タスク "
+"0（\"Pick the blue and yellow alphabet soup can and place it in the "
+"basket\"）に対する `gap.agent.generate` の出力です。コーディネーターはこのタスクを 4 "
+"つのサブグラフに分解しました。"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "Subgraph"
-msgstr ""
+msgstr "サブグラフ"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "Skill"
-msgstr ""
+msgstr "スキル"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "What it does"
-msgstr ""
+msgstr "処理内容"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "`target_sg`"
-msgstr ""
+msgstr "`target_sg`"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "`perceiving-objects`"
-msgstr ""
+msgstr "`perceiving-objects`"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid ""
 "observe → DINO + VLM-tournament + SAM3 perception script → "
 "`geometry.filter_and_compute_obb` for the soup can"
 msgstr ""
+"観測 → DINO + VLM トーナメント + SAM3 の認識スクリプト → スープ缶に対する "
+"`geometry.filter_and_compute_obb`"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "`container_sg`"
-msgstr ""
+msgstr "`container_sg`"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "same pipeline aimed at the basket"
-msgstr ""
+msgstr "同じパイプラインをバスケットに適用"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "`grasp_sg`"
-msgstr ""
+msgstr "`grasp_sg`"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "`grasping-with-planner`"
-msgstr ""
+msgstr "`grasping-with-planner`"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid ""
 "open gripper → top-down grasp candidates → axis-locked straight-Z descend"
 " (collision-aware planner fallback) → observe → close"
 msgstr ""
+"グリッパーを開く → 真上からの把持候補 → 軸を固定した Z 方向の直線降下（衝突を考慮するプランナーへのフォールバック付き） → 観測 → "
+"閉じる"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "`transport_sg`"
-msgstr ""
+msgstr "`transport_sg`"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "`transporting-objects`"
-msgstr ""
+msgstr "`transporting-objects`"
 
 #: ../../source/examples/grocery-fulfillment.md:19
 msgid "compute drop pose → waypoint move above basket → descend and release"
-msgstr ""
+msgstr "ドロップ姿勢を計算 → ウェイポイント経由でバスケットの上へ移動 → 降下して解放"
 
 #: ../../source/examples/grocery-fulfillment.md:124
 msgid ""
@@ -210,6 +251,10 @@ msgid ""
 "postconditions that [checkpoint enforcement](../running/checkpoints.md) "
 "checks against simulator ground truth at every subgraph exit."
 msgstr ""
+"サブグラフエージェントが、内部のステートマシンと `scripts/` "
+"以下のヘルパースクリプト（認識、把持のための降下、ドロップ姿勢の計算）を作成し、チェックポイントエージェントが `validate=True` "
+"の事後条件を付与しました。この事後条件は、[チェックポイントの強制](../running/checkpoints.md) "
+"によって、サブグラフの出口ごとにシミュレーターの正解データと照合されます。"
 
 #: ../../source/examples/grocery-fulfillment.md:130
 msgid ""
@@ -224,16 +269,22 @@ msgid ""
 "(the cream-cheese box) by simply lowering onto it, and its grip depth is "
 "floored above the object base so the fingers never strike the table."
 msgstr ""
+"把持スクリプト（`scripts/grasp_sg/grasp_descend_linear.py`）は、[Grocery Packing"
+"](grocery-packing.md) の `grasp_move.py` "
+"と同じ調整済みレシピを、単一物体の場合に絞り込んだものです。上昇し、物体の上まで XY "
+"方向に平行移動したあと、`curobo.plan_directed_linear`（`allowed_axes=[\"Z\"]`、`orientation_mode=\"LOCK\"`）によって姿勢を固定したまま純粋に垂直に降下します。直線の解が求まらない場合は、衝突を考慮する"
+" CuRobo プランナーに引き継ぎます。プランナーのゴールセットとは異なり、Z 方向の直線降下による高速パスは、*平たい* "
+"物体（クリームチーズの箱）も単にその上へ降りるだけでつかめます。また、把持の深さには物体の底面より上に下限が設けられているため、指がテーブルにぶつかることはありません。"
 
 #: ../../source/examples/grocery-fulfillment.md:141
 msgid ""
 "Run the sample graph directly — no generation needed (still needs the "
 "perception VLM credential):"
-msgstr ""
+msgstr "サンプルのグラフは直接実行できます。生成は不要です（認識用 VLM の認証情報は引き続き必要です）。"
 
 #: ../../source/examples/grocery-fulfillment.md:156
 msgid "Checkpoint sidecars"
-msgstr ""
+msgstr "チェックポイントのサイドカー"
 
 #: ../../source/examples/grocery-fulfillment.md:158
 msgid ""
@@ -244,10 +295,15 @@ msgid ""
 "[checkpoints/grasp_sg.py](gh-"
 "engine:examples/grocery_fulfillment/sample_generated_graph/checkpoints/grasp_sg.py):"
 msgstr ""
+"各サブグラフには、生成されたサイドカーが `checkpoints/` 以下に用意されます（\"Do not edit\" "
+"と記されています。ハーネスは元のビルダーブロックを再実行し、述語のラムダをクロージャごと取り込みます）。認識サブグラフは、特権的な物体姿勢と照らして"
+" OBB を検証します。[checkpoints/grasp_sg.py](gh-"
+"engine:examples/grocery_fulfillment/sample_generated_graph/checkpoints/grasp_sg.py)"
+" からの抜粋："
 
 #: ../../source/examples/grocery-fulfillment.md:173
 msgid "and from `checkpoints/transport_sg.py`:"
-msgstr ""
+msgstr "`checkpoints/transport_sg.py` からの抜粋："
 
 #: ../../source/examples/grocery-fulfillment.md:181
 msgid ""
@@ -259,38 +315,50 @@ msgid ""
 "sidecars also double as a readable record of the `gap.builder` API the "
 "generator emits — see [Builder](../authoring/builder.md)."
 msgstr ""
+"述語は、特権的なワールドのスナップショット `w`（`w.body(name).position` / `.is_grasped()` / "
+"`.is_in()` / `.interior_lower` / `.interior_upper`）と、必要に応じてサブグラフの束縛済み出力 "
+"`o` を受け取ります。`gap.execute(..., checkpoints=\"warn\")` "
+"は違反をログに記録し、`checkpoints=\"raise\"` は違反を失敗として扱います。サイドカーは、ジェネレーターが出力する "
+"`gap.builder` API の読みやすい記録にもなっています。[ビルダー](../authoring/builder.md) "
+"を参照してください。"
 
 #: ../../source/examples/grocery-fulfillment.md:189
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/examples/grocery-fulfillment.md:191
 msgid ""
 "[Grocery Packing](grocery-packing.md) — the pack-everything loop whose "
 "grasp/transport recipes this family shares."
 msgstr ""
+"[Grocery Packing](grocery-packing.md) — "
+"すべてを箱詰めするループ。このテスト群は、その把持と搬送のレシピを共有しています。"
 
 #: ../../source/examples/grocery-fulfillment.md:193
 msgid ""
 "[Benchmark Grids](benchmark.md) — all benchmark configs, gate semantics, "
 "and resume behavior."
-msgstr ""
+msgstr "[ベンチマークグリッド](benchmark.md) — すべてのベンチマーク設定、ゲートの動作、再開時の挙動。"
 
 #: ../../source/examples/grocery-fulfillment.md:195
 msgid ""
 "[Generate a Graph](generate-a-graph.md) — the generation pipeline this "
 "benchmark drives at grid scale, run once interactively."
 msgstr ""
+"[グラフを生成する](generate-a-graph.md) — このベンチマークがグリッド規模で動かしている生成パイプラインを、対話的に 1 "
+"回だけ実行します。"
 
 #: ../../source/examples/grocery-fulfillment.md:197
 msgid ""
 "[Benchmarking](../benchmarks/benchmarking.md) — the full benchmarking "
 "guide."
-msgstr ""
+msgstr "[ベンチマーク](../benchmarks/benchmarking.md) — ベンチマークの完全なガイド。"
 
 #: ../../source/examples/grocery-fulfillment.md:199
 msgid ""
 "[Checkpoints](../running/checkpoints.md) — how `validate=True` "
 "postconditions are enforced at runtime."
 msgstr ""
+"[チェックポイント](../running/checkpoints.md) — `validate=True` "
+"の事後条件が実行時にどのように強制されるか。"
 

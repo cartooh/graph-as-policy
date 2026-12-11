@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/generate-a-graph.md:1
 msgid "Generate a Graph"
-msgstr ""
+msgstr "グラフを生成する"
 
 #: ../../source/examples/generate-a-graph.md:3
 msgid ""
@@ -32,6 +32,10 @@ msgid ""
 "the **same artifact** [gap.builder](build-a-graph.md) authors by hand and"
 " `gap run` executes."
 msgstr ""
+"自然言語の指示ひとつが LLM エージェントパイプライン（コーディネーター → サブグラフごとのエージェント → チェックポイントエージェント →"
+" 検証とスクリプト修正のループ）を通り、型付けされ検証済みのワークフローディレクトリとして出力されます。これは "
+"[gap.builder](build-a-graph.md) で手書きするものと **同じ成果物** であり、`gap run` "
+"で実行できます。"
 
 #: ../../source/examples/generate-a-graph.md:10
 msgid ""
@@ -43,6 +47,12 @@ msgid ""
 "lite-preview` on the default `openrouter` provider is the fastest path; "
 "Vertex works too — see [Providers](#providers)."
 msgstr ""
+"`gap generate \"<task>\"` と `gap run --sim` "
+"の組み合わせは、公開されているクイックスタートのタスクでエンドツーエンドに動作します。コーディネーターは、プロンプトでヒントを与えなくても、レジストリから"
+" `perceiving-objects`、`grasping-with-planner`、`transporting-objects` "
+"を選びます。その後ランタイムが、生成されたワークフローをシミュレーター上で実行し、LLM "
+"が作成した事後条件チェックポイントと照合します。最も速いのは、デフォルトの `openrouter` プロバイダーで `gemini-3.1"
+"-flash-lite-preview` を使う方法です。Vertex も使えます。[プロバイダー](#providers) を参照してください。"
 
 #: ../../source/examples/generate-a-graph.md:21
 msgid ""
@@ -53,14 +63,19 @@ msgid ""
 "running the result in sim has the usual [quickstart requirements"
 "](../getting-started/quickstart.md)."
 msgstr ""
+"要件：LLM の認証情報（デフォルトでは `OPENROUTER_API_KEY`。[プロバイダー](#providers) "
+"を参照してください）に加えて、エンジンのインストール（`uv sync`）と open-robot-skills "
+"のチェックアウトが必要です。生成はシミュレーターなしで実行でき、必要なのは LLM の認証情報と open-robot-skills "
+"のチェックアウトだけです。生成結果をシミュレーターで実行する場合は、通常の [クイックスタートの要件](../getting-"
+"started/quickstart.md) を満たす必要があります。"
 
 #: ../../source/examples/generate-a-graph.md:29
 msgid "Source: [examples/generate_a_graph](gh-engine:examples/generate_a_graph)."
-msgstr ""
+msgstr "ソース：[examples/generate_a_graph](gh-engine:examples/generate_a_graph)。"
 
 #: ../../source/examples/generate-a-graph.md:31
 msgid "CLI"
-msgstr ""
+msgstr "CLI"
 
 #: ../../source/examples/generate-a-graph.md:39
 msgid ""
@@ -69,100 +84,105 @@ msgid ""
 "/path/to/open-robot-skills` to override (repeatable, precedence-ordered)."
 " Other flags:"
 msgstr ""
+"open-robot-skills のチェックアウトは自動的に検出されます（`$GAP_SKILLS_PATH`、または graph-as-"
+"policy のチェックアウトの隣にあるチェックアウト）。上書きするには `--skills /path/to/open-robot-"
+"skills` を渡します（複数回指定でき、指定順に優先されます）。そのほかのフラグは次のとおりです。"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "Flag"
-msgstr ""
+msgstr "フラグ"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "`--skills PATH`"
-msgstr ""
+msgstr "`--skills PATH`"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "resolved registry set"
-msgstr ""
+msgstr "解決されたレジストリ一式"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "Skill registry root(s); repeatable"
-msgstr ""
+msgstr "スキルレジストリのルート。複数回指定可"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "`--provider`"
-msgstr ""
+msgstr "`--provider`"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "`openrouter`"
-msgstr ""
+msgstr "`openrouter`"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "`openrouter` | `vertex`"
-msgstr ""
+msgstr "`openrouter` | `vertex`"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "`--model`"
-msgstr ""
+msgstr "`--model`"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "provider default"
-msgstr ""
+msgstr "プロバイダーのデフォルト"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "LLM model override"
-msgstr ""
+msgstr "LLM モデルの上書き"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "`--out DIR`"
-msgstr ""
+msgstr "`--out DIR`"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "`outputs/generated_<timestamp>`"
-msgstr ""
+msgstr "`outputs/generated_<timestamp>`"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "Output directory"
-msgstr ""
+msgstr "出力ディレクトリ"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "`--config YAML`"
-msgstr ""
+msgstr "`--config YAML`"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "Pipeline config (llm/composition/skills knobs)"
-msgstr ""
+msgstr "パイプライン設定（llm/composition/skills の調整項目）"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "`-v, --verbose`"
-msgstr ""
+msgstr "`-v, --verbose`"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "off"
-msgstr ""
+msgstr "オフ"
 
 #: ../../source/examples/generate-a-graph.md:20
 msgid "Debug logging"
-msgstr ""
+msgstr "デバッグログ"
 
 #: ../../source/examples/generate-a-graph.md:54
 msgid ""
 "The generated workflow lands in `<out>/task_00/`, not in `--out` itself —"
 " point `gap run` at the task subdirectory (`my_graph/task_00`)."
 msgstr ""
+"生成されたワークフローは `--out` 直下ではなく `<out>/task_00/` に出力されます。`gap run` "
+"にはタスクのサブディレクトリ（`my_graph/task_00`）を指定してください。"
 
 #: ../../source/examples/generate-a-graph.md:58
 msgid "Python"
-msgstr ""
+msgstr "Python"
 
 #: ../../source/examples/generate-a-graph.md:72
 msgid ""
@@ -170,6 +190,10 @@ msgid ""
 " `gap generate` prints. On the checked-in [sample_generated_graph](gh-"
 "engine:examples/grocery_fulfillment/sample_generated_graph):"
 msgstr ""
+"`print(graph)` はワークフローを罫線文字のテキストとして描画します。`gap generate` "
+"が表示するものと同じ出力です。リポジトリに含まれている [sample_generated_graph](gh-"
+"engine:examples/grocery_fulfillment/sample_generated_graph) "
+"の場合は次のようになります。"
 
 #: ../../source/examples/generate-a-graph.md:107
 msgid ""
@@ -177,16 +201,20 @@ msgid ""
 "`gap.viz.to_text(workflow)` renders any workflow dict or directory the "
 "same way."
 msgstr ""
+"`gap.agent.generate` は同じシグネチャを持つ非同期版です。`gap.viz.to_text(workflow)` "
+"は、任意のワークフローの dict やディレクトリを同じ形式で描画します。"
 
 #: ../../source/examples/generate-a-graph.md:111
 msgid ""
 "[generate.py](gh-engine:examples/generate_a_graph/generate.py) wraps this"
 " in a small CLI:"
 msgstr ""
+"[generate.py](gh-engine:examples/generate_a_graph/generate.py) は、これを小さな "
+"CLI にまとめたものです。"
 
 #: ../../source/examples/generate-a-graph.md:118
 msgid "What the output directory contains"
-msgstr ""
+msgstr "出力ディレクトリの内容"
 
 #: ../../source/examples/generate-a-graph.md:134
 msgid ""
@@ -196,10 +224,15 @@ msgid ""
 "`checkpoints/` — the `agent_traces/` and `multi_agent_meta.json` debug "
 "artifacts are not committed)."
 msgstr ""
+"[grocery_fulfillment/sample_generated_graph](gh-"
+"engine:examples/grocery_fulfillment/sample_generated_graph) "
+"は、リポジトリに含まれている未編集の出力例です（`workflow.json`、`scripts/`、`checkpoints/` "
+"が含まれます。デバッグ用の成果物である `agent_traces/` と `multi_agent_meta.json` "
+"はコミットされていません）。"
 
 #: ../../source/examples/generate-a-graph.md:139
 msgid "Validate and run the result"
-msgstr ""
+msgstr "結果を検証して実行する"
 
 #: ../../source/examples/generate-a-graph.md:148
 msgid ""
@@ -207,22 +240,25 @@ msgid ""
 "task=...))`. See [Execution](../running/execution.md) and "
 "[Traces](../running/traces.md)."
 msgstr ""
+"Python の場合は `gap.execute(graph.path, gap.connector.sim(\"libero\", "
+"task=...))` を使います。[実行](../running/execution.md) と "
+"[トレース](../running/traces.md) を参照してください。"
 
 #: ../../source/examples/generate-a-graph.md:152
 msgid "Providers"
-msgstr ""
+msgstr "プロバイダー"
 
 #: ../../source/examples/generate-a-graph.md:53
 msgid "Provider"
-msgstr ""
+msgstr "プロバイダー"
 
 #: ../../source/examples/generate-a-graph.md:53
 msgid "Setup"
-msgstr ""
+msgstr "セットアップ"
 
 #: ../../source/examples/generate-a-graph.md:53
 msgid "`openrouter` (default)"
-msgstr ""
+msgstr "`openrouter`（デフォルト）"
 
 #: ../../source/examples/generate-a-graph.md:53
 #, python-brace-format
@@ -233,10 +269,14 @@ msgid ""
 "vLLM) via a `--config` YAML with `llm: {provider: openrouter, endpoint: "
 "...}`"
 msgstr ""
+"`export OPENROUTER_API_KEY=...`。デフォルトのモデルは `gemini-3.1-flash-lite-"
+"preview` です（OpenRouter は、`google/` プレフィックスの有無にかかわらず Gemini "
+"のスラッグを受け付けます）。そのほかの OpenAI 互換サーバー（ローカルの vLLM など）には、`llm: {provider: "
+"openrouter, endpoint: ...}` を記述した `--config` の YAML で接続します"
 
 #: ../../source/examples/generate-a-graph.md:53
 msgid "`vertex`"
-msgstr ""
+msgstr "`vertex`"
 
 #: ../../source/examples/generate-a-graph.md:53
 #, python-brace-format
@@ -245,6 +285,9 @@ msgid ""
 "`--config` YAML setting `llm: {provider: vertex, project_id: ..., region:"
 " ...}`; GEMINI models only"
 msgstr ""
+"`gcloud auth application-default login`、`vertex` extra、および `llm: "
+"{provider: vertex, project_id: ..., region: ...}` を設定した `--config` の YAML"
+" が必要です。GEMINI モデルのみ対応"
 
 #: ../../source/examples/generate-a-graph.md:159
 #, python-brace-format
@@ -254,6 +297,9 @@ msgid ""
 " config). OpenRouter accepts Gemini slugs with or without the `google/` "
 "prefix."
 msgstr ""
+"どちらのプロバイダーもデフォルトは `gemini-3.1-flash-lite-preview` です。呼び出しごとに上書きするには "
+"`--model gemini-3.1-pro-preview`（または設定ファイルの `llm: {model: "
+"...}`）を使います。OpenRouter は、`google/` プレフィックスの有無にかかわらず Gemini のスラッグを受け付けます。"
 
 #: ../../source/examples/generate-a-graph.md:164
 msgid ""
@@ -261,6 +307,8 @@ msgid ""
 "temperature, max tokens, concurrency, per-agent models) in a config YAML "
 "passed via `--config`:"
 msgstr ""
+"呼び出しごとに `--provider`/`--model` で選ぶことも、`--config` で渡す設定 YAML "
+"ですべて（エンドポイント、temperature、最大トークン数、並行数、エージェントごとのモデル）を固定することもできます。"
 
 #: ../../source/examples/generate-a-graph.md:175
 msgid ""
@@ -268,10 +316,12 @@ msgid ""
 "reference, and [Generation](../authoring/generation.md) for how the "
 "multi-agent pipeline works."
 msgstr ""
+"設定の完全なリファレンスは [LLM プロバイダー](../authoring/llm-providers.md) "
+"を、マルチエージェントパイプラインの仕組みは [生成](../authoring/generation.md) を参照してください。"
 
 #: ../../source/examples/generate-a-graph.md:179
 msgid "Benchmark-scale generation"
-msgstr ""
+msgstr "ベンチマーク規模の生成"
 
 #: ../../source/examples/generate-a-graph.md:181
 msgid ""
@@ -284,4 +334,10 @@ msgid ""
 "green run is not a success-rate claim: gate it with `gap benchmark <yaml>"
 " --gate`."
 msgstr ""
+"グラフを 1 つ生成することが基本単位であり、ベンチマークハーネスは同じパイプラインをタスク × "
+"シードのグリッドに対して実行します。代表的なレシピは [grocery_fulfillment](grocery-fulfillment.md) "
+"を参照してください。姿勢、並び替え、バスケット入れ替えのバリエーションのもとで食料品の指示に対して `gap generate` を実行し、設定の"
+" `gate_threshold` でゲートをかけるものです。ハーネスについては "
+"[ベンチマーク](../benchmarks/benchmarking.md) を参照してください。1 "
+"回の成功だけでは成功率を主張できません。`gap benchmark <yaml> --gate` でゲートをかけてください。"
 

@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/running/checkpoints.md:1
 msgid "Checkpoints and Verification"
-msgstr ""
+msgstr "チェックポイントと検証"
 
 #: ../../source/running/checkpoints.md:3
 msgid ""
@@ -34,6 +34,8 @@ msgid ""
 "checkpoint asks the simulator \"is the can actually touching a finger "
 "link?\""
 msgstr ""
+"グラフが *成功の終了ノードまで実行された* としても、それで証明されるのは制御フローが機能したことだけです。チェックポイントは **物理** "
+"が機能したことを証明します。チェックポイントはサブグラフごとの事後条件の述語で、各サブグラフの出口で、特権的なシミュレーターの正解データに対して評価されます。グラフ自身の認識が報告した内容には一切依存しません。グラフが「グリッパーを閉じました」と言うのに対し、チェックポイントはシミュレーターに「缶は本当に指のリンクに触れていますか？」と尋ねます。"
 
 #: ../../source/running/checkpoints.md:10
 msgid ""
@@ -43,10 +45,13 @@ msgid ""
 "pipeline](../authoring/generation.md)'s checkpoint agent — and all three "
 "produce the same artifact: a sidecar Python module next to the workflow."
 msgstr ""
+"チェックポイントの作成方法は3つあります。手書き、[`gap.builder`](../authoring/builder.md) の "
+"`Subgraph.add_checkpoint(...)`、そして [生成パイプライン](../authoring/generation.md)"
+" のチェックポイントエージェントです。どの方法でも生成される成果物は同じで、ワークフローの隣に置かれるサイドカーの Python モジュールです。"
 
 #: ../../source/running/checkpoints.md:16
 msgid "Sidecar modules"
-msgstr ""
+msgstr "サイドカーモジュール"
 
 #: ../../source/running/checkpoints.md:18
 msgid ""
@@ -57,6 +62,11 @@ msgid ""
 "without restarting anything), and a *missing* sidecar is silently skipped"
 " — subgraphs without checkpoints cost nothing."
 msgstr ""
+"チェックポイントは `workflow.json` "
+"の外、`<workflow_dir>/checkpoints/<subgraph_name>.py` "
+"に置かれます。各サイドカーは、モジュールレベルの `CHECKPOINTS: list[Checkpoint]` "
+"をエクスポートする必要があります。エグゼキューターは評価のたびにファイルを読み込み直すため、何も再起動せずに実行の合間に述語を編集できます。また、サイドカーが"
+" *存在しない* 場合は黙ってスキップされるので、チェックポイントのないサブグラフにコストはかかりません。"
 
 #: ../../source/running/checkpoints.md:25
 msgid ""
@@ -64,110 +74,112 @@ msgid ""
 "([examples/libero_quickstart/graph/checkpoints/grasp_sg.py](gh-"
 "engine:examples/libero_quickstart/graph/checkpoints/grasp_sg.py)):"
 msgstr ""
+"実際の例として、クイックスタートの把持の事後条件を示します（[examples/libero_quickstart/graph/checkpoints/grasp_sg.py"
+"](gh-engine:examples/libero_quickstart/graph/checkpoints/grasp_sg.py)）："
 
 #: ../../source/running/checkpoints.md:68
 msgid "`Checkpoint` is a frozen dataclass with these fields:"
-msgstr ""
+msgstr "`Checkpoint` は、次のフィールドを持つ frozen な dataclass です："
 
 #: ../../source/running/checkpoints.md
 msgid "Field"
-msgstr ""
+msgstr "フィールド"
 
 #: ../../source/running/checkpoints.md
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../../source/running/checkpoints.md
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/running/checkpoints.md
 msgid "`name`"
-msgstr ""
+msgstr "`name`"
 
 #: ../../source/running/checkpoints.md ../../source/running/checkpoints.md:131
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: ../../source/running/checkpoints.md
 msgid "Identifier reported in results and failure messages"
-msgstr ""
+msgstr "結果や失敗メッセージで報告される識別子"
 
 #: ../../source/running/checkpoints.md
 msgid "`subgraph`"
-msgstr ""
+msgstr "`subgraph`"
 
 #: ../../source/running/checkpoints.md
 msgid "Owning subgraph name"
-msgstr ""
+msgstr "所属するサブグラフの名前"
 
 #: ../../source/running/checkpoints.md
 msgid "`predicate`"
-msgstr ""
+msgstr "`predicate`"
 
 #: ../../source/running/checkpoints.md
 msgid "`(world) -> bool` or `(world, outputs) -> bool`"
-msgstr ""
+msgstr "`(world) -> bool` または `(world, outputs) -> bool`"
 
 #: ../../source/running/checkpoints.md
 msgid "`rationale`"
-msgstr ""
+msgstr "`rationale`"
 
 #: ../../source/running/checkpoints.md
 msgid "`\"\"`"
-msgstr ""
+msgstr "`\"\"`"
 
 #: ../../source/running/checkpoints.md
 msgid "Why this postcondition matters (surfaced in feedback)"
-msgstr ""
+msgstr "この事後条件が重要な理由（フィードバックに表示されます）"
 
 #: ../../source/running/checkpoints.md
 msgid "`validate`"
-msgstr ""
+msgstr "`validate`"
 
 #: ../../source/running/checkpoints.md
 msgid "`True`"
-msgstr ""
+msgstr "`True`"
 
 #: ../../source/running/checkpoints.md
 msgid "`True` = hard postcondition, `False` = probe"
-msgstr ""
+msgstr "`True` = ハードな事後条件、`False` = プローブ"
 
 #: ../../source/running/checkpoints.md
 msgid "`weight`"
-msgstr ""
+msgstr "`weight`"
 
 #: ../../source/running/checkpoints.md
 msgid "`1.0`"
-msgstr ""
+msgstr "`1.0`"
 
 #: ../../source/running/checkpoints.md
 msgid "Relative importance for scoring/triage"
-msgstr ""
+msgstr "スコアリングやトリアージでの相対的な重要度"
 
 #: ../../source/running/checkpoints.md
 msgid "`diagnostics_fn`"
-msgstr ""
+msgstr "`diagnostics_fn`"
 
 #: ../../source/running/checkpoints.md
 msgid "`None`"
-msgstr ""
+msgstr "`None`"
 
 #: ../../source/running/checkpoints.md
 msgid "Optional `dict`-returning context collector, same arity rules"
-msgstr ""
+msgstr "`dict` を返す任意のコンテキスト収集関数。引数の数の規則は同じです"
 
 #: ../../source/running/checkpoints.md:80
 msgid "Predicate signatures"
-msgstr ""
+msgstr "述語のシグネチャ"
 
 #: ../../source/running/checkpoints.md:82
 msgid "The evaluator inspects each callable's arity per call:"
-msgstr ""
+msgstr "評価器は、呼び出しのたびに各 callable の引数の数を調べます："
 
 #: ../../source/running/checkpoints.md:84
 msgid "**`predicate(world)`** — the classic privileged-only check."
-msgstr ""
+msgstr "**`predicate(world)`** — 特権情報だけを使う従来型のチェックです。"
 
 #: ../../source/running/checkpoints.md:85
 msgid ""
@@ -176,10 +188,14 @@ msgid ""
 " exit). This lets a predicate compare what the *graph* computed (e.g. a "
 "perception OBB) against what the *simulator* knows is true."
 msgstr ""
+"**`predicate(world, outputs)`** — `outputs` "
+"は、サブグラフの束縛済み出力（`Subgraph.set_outputs(...)` "
+"で宣言され、出口で解決された値）です。これにより述語は、*グラフ* が計算したもの（たとえば認識の OBB）と、*シミュレーター* "
+"が真だと知っているものを比較できます。"
 
 #: ../../source/running/checkpoints.md:90
 msgid "Callables declared with bare `*args` are treated as one-argument."
-msgstr ""
+msgstr "`*args` だけで宣言された callable は、1引数として扱われます。"
 
 #: ../../source/running/checkpoints.md:92
 msgid ""
@@ -188,10 +204,13 @@ msgid ""
 "`diagnostics_fn` that raises is treated as a missing diagnostic "
 "(`diagnostics=None`); the predicate's verdict stays authoritative."
 msgstr ""
+"述語が例外を送出しても、実行がクラッシュすることはありません。`passed=False` として記録され、例外は `eval_error` "
+"に保存されます。`diagnostics_fn` "
+"が例外を送出した場合は、診断情報なし（`diagnostics=None`）として扱われ、述語の判定がそのまま有効です。"
 
 #: ../../source/running/checkpoints.md:97
 msgid "Hard checkpoints vs probes"
-msgstr ""
+msgstr "ハードなチェックポイントとプローブ"
 
 #: ../../source/running/checkpoints.md:99
 msgid ""
@@ -200,10 +219,13 @@ msgid ""
 "they are useful as extra signal during graph generation and triage, but "
 "the executor never enforces them."
 msgstr ""
+"`validate=True` のチェックポイントは **ハードな事後条件** "
+"で、強制の対象になるのはこちらです。`validate=False` のチェックポイントは **プローブ** "
+"です。グラフの生成やトリアージの際の追加シグナルとして役立ちますが、エグゼキューターが強制することはありません。"
 
 #: ../../source/running/checkpoints.md:104
 msgid "Enforcement modes"
-msgstr ""
+msgstr "強制モード"
 
 #: ../../source/running/checkpoints.md:106
 msgid ""
@@ -214,44 +236,51 @@ msgid ""
 "with `name`, `subgraph`, `passed`, `eval_error`, `diagnostics`, "
 "`eval_time_s`)."
 msgstr ""
+"強制は、各サブグラフの **正常な** 出口で実行されます。宣言された失敗の出口は含まれますが、`on_error` の経路は "
+"*含まれません*（サブグラフの本体が例外を送出したのであれば、何かがうまくいかなかったことはすでにわかっています）。すべての結果は "
+"`ExecutionResult.checkpoint_results` "
+"に追加されます（`name`、`subgraph`、`passed`、`eval_error`、`diagnostics`、`eval_time_s`"
+" を持つ `CheckpointResult` のリスト）。"
 
 #: ../../source/running/checkpoints.md
 msgid "Mode"
-msgstr ""
+msgstr "モード"
 
 #: ../../source/running/checkpoints.md
 msgid "Behavior on a failed `validate=True` checkpoint"
-msgstr ""
+msgstr "`validate=True` のチェックポイントが失敗したときの動作"
 
 #: ../../source/running/checkpoints.md
 msgid "`off`"
-msgstr ""
+msgstr "`off`"
 
 #: ../../source/running/checkpoints.md
 msgid "Sidecars are never loaded; nothing is evaluated"
-msgstr ""
+msgstr "サイドカーは読み込まれず、何も評価されません"
 
 #: ../../source/running/checkpoints.md
 msgid "`warn`"
-msgstr ""
+msgstr "`warn`"
 
 #: ../../source/running/checkpoints.md
 msgid "Log a warning and continue"
-msgstr ""
+msgstr "警告をログに出力して続行します"
 
 #: ../../source/running/checkpoints.md
 msgid "`raise`"
-msgstr ""
+msgstr "`raise`"
 
 #: ../../source/running/checkpoints.md
 msgid "Raise `gap.errors.VerificationFailed` naming the failed checkpoints"
-msgstr ""
+msgstr "失敗したチェックポイント名を含む `gap.errors.VerificationFailed` を送出します"
 
 #: ../../source/running/checkpoints.md:118
 msgid ""
 "You select the mode from the CLI or the Python facade (the raw "
 "`WorkflowExecutor` takes the same `checkpoints=` argument):"
 msgstr ""
+"モードは CLI または Python のファサードから選択します（素の `WorkflowExecutor` も同じ "
+"`checkpoints=` 引数を受け取ります）："
 
 #: ../../source/running/checkpoints.md:132
 msgid ""
@@ -261,6 +290,11 @@ msgid ""
 "directly and expect checkpoint evaluation, pass `checkpoints=` "
 "explicitly. An invalid value raises `ValueError` at construction."
 msgstr ""
+"デフォルトは API の層によって異なります。`gap run` と `gap.execute()` ファサードのデフォルトは "
+"`checkpoints=\"warn\"` で、素の `WorkflowExecutor` コンストラクターのデフォルトは "
+"`checkpoints=\"off\"` "
+"です。エグゼキューターを直接操作していてチェックポイントの評価を期待する場合は、`checkpoints=` "
+"を明示的に渡してください。無効な値を渡すと、構築時に `ValueError` が送出されます。"
 
 #: ../../source/running/checkpoints.md:139
 msgid ""
@@ -269,10 +303,14 @@ msgid ""
 "`ExecutionResult.checkpoint_results` (or the run log) rather than "
 "assuming `success=True` implies every postcondition held."
 msgstr ""
+"`warn` "
+"モードでは失敗があっても実行が続くため、「成功した」実行にも失敗したチェックポイントが含まれていることがあります。`success=True` "
+"ならすべての事後条件が満たされたと決めつけず、必ず "
+"`ExecutionResult.checkpoint_results`（または実行ログ）を確認してください。"
 
 #: ../../source/running/checkpoints.md:144
 msgid "Ground truth is sim-only"
-msgstr ""
+msgstr "正解データはシミュレーター専用"
 
 #: ../../source/running/checkpoints.md:146
 msgid ""
@@ -282,6 +320,11 @@ msgid ""
 "[connectors](../real-robots/connectors.md) generally cannot — there is no"
 " oracle for \"is the can really in the basket\" on hardware."
 msgstr ""
+"評価には特権的な `World` スナップショットが必要です。エグゼキューターはこれを、コネクターの `world_snapshot` "
+"メソッド（`world_snapshot_fn` "
+"として接続されます）から取得します。シミュレーターのコネクターはこれを提供しますが、実機ロボットの [コネクター](../real-"
+"robots/connectors.md) "
+"は一般に提供できません。ハードウェア上には、「缶は本当にバスケットに入っているか」に答えてくれるオラクルが存在しないからです。"
 
 #: ../../source/running/checkpoints.md:152
 msgid ""
@@ -294,10 +337,15 @@ msgid ""
 "hardware safety mechanism. See [Safety](../real-robots/safety.md) for "
 "what gates real-robot runs."
 msgstr ""
+"`checkpoints != \"off\"` なのに `world_snapshot_fn` が利用できない場合、強制は **黙って縮退** "
+"します。エグゼキューターは実行全体で警告を *1回* "
+"だけログに出力し、チェックポイントの評価をすべてスキップします。実行はそのまま進み、`checkpoint_results` "
+"は空のままです。これは意図した動作で、同じグラフを編集なしにシミュレーター（検証あり）と実機ロボット（検証なし）の両方で実行できます。ただしこれは、チェックポイントがリハーサル用のツールであって、ハードウェアの安全機構ではないことを意味します。実機ロボットでの実行を制限する仕組みについては、[安全性"
+"](../real-robots/safety.md) を参照してください。"
 
 #: ../../source/running/checkpoints.md:160
 msgid "The predicate vocabulary"
-msgstr ""
+msgstr "述語の語彙"
 
 #: ../../source/running/checkpoints.md:162
 msgid ""
@@ -306,10 +354,13 @@ msgid ""
 "([gap/runtime/verify/world.py](gh-engine:gap/runtime/verify/world.py)). "
 "The harness constructs them; your code only reads them."
 msgstr ""
+"述語は、`gap.runtime.verify` の3つのスナップショット型 `World`、`Body`、`Robot` "
+"に対して記述します（[gap/runtime/verify/world.py](gh-"
+"engine:gap/runtime/verify/world.py)）。これらを構築するのはハーネスで、あなたのコードは読み取るだけです。"
 
 #: ../../source/running/checkpoints.md:167
 msgid "Looking up bodies"
-msgstr ""
+msgstr "ボディの検索"
 
 #: ../../source/running/checkpoints.md:169
 msgid ""
@@ -323,6 +374,13 @@ msgid ""
 "canonical spec ids and body names — useful feedback when an LLM-authored "
 "predicate guesses wrong."
 msgstr ""
+"`world.body(name)` は、4つの段階を経て名前を解決します。完全一致 → スネークケースのスラッグ（`\"alphabet "
+"soup\"` → `\"alphabet_soup\"`）→ トークンの部分集合による一致（`\"small blue and white "
+"cream cheese\"` のような冗長な言い回しは `\"cream_cheese\"` に解決されます）→ "
+"部分文字列トークンによる一意な一致（`\"frying pan\"` → "
+"`\"chefmate_8_frypan\"`）。最後の段階は、該当するボディがちょうど1つのときにだけ解決され、曖昧な場合は解決されません。解決できない名前に対しては、シーンの正規の"
+" spec id とボディ名の一覧を含む `BodyNotFoundError` が送出されます。LLM "
+"が書いた述語の推測が外れたときに役立つフィードバックです。"
 
 #: ../../source/running/checkpoints.md:178
 msgid ""
@@ -330,158 +388,160 @@ msgid ""
 "`world.region(name)` / `world.region_names()` for physics-free drop-"
 "target regions."
 msgstr ""
+"関連するヘルパー：`world.has_body(name)`、`world.body_names()`、および物理を持たないドロップ先領域のための"
+" `world.region(name)` / `world.region_names()`。"
 
 #: ../../source/running/checkpoints.md:182
 msgid "Body predicates"
-msgstr ""
+msgstr "ボディの述語"
 
 #: ../../source/running/checkpoints.md:184
 msgid "All geometry is world-frame; tolerances are meters and radians."
-msgstr ""
+msgstr "ジオメトリはすべてワールド座標系で、許容誤差の単位はメートルとラジアンです。"
 
 #: ../../source/running/checkpoints.md:131
 msgid "Predicate"
-msgstr ""
+msgstr "述語"
 
 #: ../../source/running/checkpoints.md:131
 msgid "Defaults"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../../source/running/checkpoints.md:131
 msgid "Notes"
-msgstr ""
+msgstr "備考"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`is_grasped()`"
-msgstr ""
+msgstr "`is_grasped()`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "link prefixes `(\"robot\", \"panda_\", \"Robotiq\", \"finger_\")`"
-msgstr ""
+msgstr "リンクのプレフィックス `(\"robot\", \"panda_\", \"Robotiq\", \"finger_\")`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "True if any robot link is in the body's contact set"
-msgstr ""
+msgstr "ロボットのリンクのいずれかがボディの接触集合に含まれていれば True"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`is_grasped_by(prefix)`"
-msgstr ""
+msgstr "`is_grasped_by(prefix)`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "Explicit robot prefix"
-msgstr ""
+msgstr "ロボットのプレフィックスを明示的に指定"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`is_on(other)`"
-msgstr ""
+msgstr "`is_on(other)`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`tol_m=0.05`"
-msgstr ""
+msgstr "`tol_m=0.05`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "**Lenient**: AABB overlap, see warning below"
-msgstr ""
+msgstr "**緩い判定**：AABB の重なり。下の警告を参照してください"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`is_on_strict(other)`"
-msgstr ""
+msgstr "`is_on_strict(other)`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`tol_m=0.03, tol_xy_m=0.0, max_penetration_m=0.005`"
-msgstr ""
+msgstr "`tol_m=0.03, tol_xy_m=0.0, max_penetration_m=0.005`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "Asymmetric z check + centroid containment"
-msgstr ""
+msgstr "非対称な z チェック + 重心の包含"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`is_in(container)`"
-msgstr ""
+msgstr "`is_in(container)`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`require_contact=True, tol_xy_m=0.02, tol_z_m=0.02`"
-msgstr ""
+msgstr "`require_contact=True, tol_xy_m=0.02, tol_z_m=0.02`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "Cavity AABB containment; contact check auto-skipped for regions"
-msgstr ""
+msgstr "空洞の AABB への包含。領域に対しては接触チェックを自動的にスキップします"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`contains(other)`"
-msgstr ""
+msgstr "`contains(other)`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "same tolerances"
-msgstr ""
+msgstr "同じ許容誤差"
 
 #: ../../source/running/checkpoints.md:131
 msgid "Inverse of `is_in`, no contact requirement"
-msgstr ""
+msgstr "`is_in` の逆。接触の要件はありません"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`is_above(other)`"
-msgstr ""
+msgstr "`is_above(other)`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`min_clearance_m=0.0, require_xy_overlap=True`"
-msgstr ""
+msgstr "`min_clearance_m=0.0, require_xy_overlap=True`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "Clearance over the other body's top face"
-msgstr ""
+msgstr "相手のボディの上面からのクリアランス"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`is_settled()`"
-msgstr ""
+msgstr "`is_settled()`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`speed_thresh=0.08`"
-msgstr ""
+msgstr "`speed_thresh=0.08`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "Linear velocity norm below threshold"
-msgstr ""
+msgstr "並進速度のノルムがしきい値未満"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`is_axis_aligned()`"
-msgstr ""
+msgstr "`is_axis_aligned()`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`local_axis=\"z\", world_axis=\"z\", tol_rad=0.20`"
-msgstr ""
+msgstr "`local_axis=\"z\", world_axis=\"z\", tol_rad=0.20`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "Orientation check"
-msgstr ""
+msgstr "姿勢のチェック"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`distance_to(other)` / `xy_distance_to(other)`"
-msgstr ""
+msgstr "`distance_to(other)` / `xy_distance_to(other)`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "Center-to-center meters"
-msgstr ""
+msgstr "中心間の距離（メートル）"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`bottom_footprint_xy()` / `xy_coverage_over(other)`"
-msgstr ""
+msgstr "`bottom_footprint_xy()` / `xy_coverage_over(other)`"
 
 #: ../../source/running/checkpoints.md:131
 msgid "`z_slack_m=0.005`"
-msgstr ""
+msgstr "`z_slack_m=0.005`"
 
 #: ../../source/running/checkpoints.md:131
 msgid ""
 "Mesh-projected true footprint (needs trimesh/scipy/shapely; returns "
 "`None`/`0.0` without them)"
-msgstr ""
+msgstr "メッシュを投影した真のフットプリント（trimesh/scipy/shapely が必要です。ない場合は `None`/`0.0` を返します）"
 
 #: ../../source/running/checkpoints.md:200
 msgid ""
 "Plus scalar sugar: `body.x/.y/.z`, `body.top_z/.bottom_z`, "
 "`body.left_x/.right_x`, `body.near_y/.far_y`."
-msgstr ""
+msgstr "加えて、スカラー値の糖衣構文があります：`body.x/.y/.z`、`body.top_z/.bottom_z`、`body.left_x/.right_x`、`body.near_y/.far_y`。"
 
 #: ../../source/running/checkpoints.md:204
 msgid ""
@@ -492,34 +552,42 @@ msgid ""
 "on the support\" — it requires the bottom face within `-5 mm … +3 cm` of "
 "the support's top *and* the centroid inside the support's XY extent."
 msgstr ""
+"`is_on` は AABB の *重なり* を使っており、仕様として緩い判定です。フライパンのような細長い物体は、本体が 2〜3 cm "
+"下のテーブルに載っていても、取っ手がバーナーの上にかかっているだけで合格します。意図している述語が「物体の本体が実際に支持面の上に載っている」である場合は、必ず"
+" `is_on_strict` を使ってください。これは、底面が支持面の上面から `-5 mm … +3 cm` の範囲にあること、*かつ* "
+"重心が支持面の XY 範囲の内側にあることを要求します。"
 
 #: ../../source/running/checkpoints.md:212
 msgid "World-level helpers"
-msgstr ""
+msgstr "ワールドレベルのヘルパー"
 
 #: ../../source/running/checkpoints.md:214
 msgid ""
 "These avoid hard-coding body names, which keeps predicates robust when "
 "perception's naming differs from ground truth:"
-msgstr ""
+msgstr "これらを使うとボディ名のハードコードを避けられるため、認識側の名前付けが正解データと異なる場合でも述語が堅牢になります："
 
 #: ../../source/running/checkpoints.md:217
 msgid ""
 "`world.held_body()` — the body currently grasped (closest to the end-"
 "effector when several qualify), or `None`."
-msgstr ""
+msgstr "`world.held_body()` — 現在把持されているボディ（複数が該当する場合はエンドエフェクターに最も近いもの）、または `None`。"
 
 #: ../../source/running/checkpoints.md:219
 msgid ""
 "`world.bodies_displaced(min_xy_m=0.05)` — non-static bodies that moved "
 "since the rollout's initial snapshot, sorted by displacement."
 msgstr ""
+"`world.bodies_displaced(min_xy_m=0.05)` — "
+"実行の初期スナップショット以降に動いた非静的なボディ。変位の大きさでソートされます。"
 
 #: ../../source/running/checkpoints.md:221
 msgid ""
 "`world.body_over(region)` / `world.body_inside(region)` — which body sits"
 " over / inside a region's cavity."
 msgstr ""
+"`world.body_over(region)` / `world.body_inside(region)` — "
+"領域の空洞の上にある／内側にあるボディ。"
 
 #: ../../source/running/checkpoints.md:223
 msgid ""
@@ -527,10 +595,12 @@ msgid ""
 " above: \"something that moved during the rollout ended up in the "
 "basket\"."
 msgstr ""
+"`world.moved_body_inside(region, min_xy_m=0.05)` — "
+"上の2つを組み合わせたもの：「実行中に動いた何かが、最終的にバスケットに入った」。"
 
 #: ../../source/running/checkpoints.md:226
 msgid "Robot state"
-msgstr ""
+msgstr "ロボットの状態"
 
 #: ../../source/running/checkpoints.md:228
 msgid ""
@@ -539,26 +609,32 @@ msgid ""
 "open), plus `gripper_is_closed(threshold=0.1)` and "
 "`gripper_is_open(threshold=0.9)`."
 msgstr ""
+"`world.robot()` は `Robot` ビューを返します。このビューは "
+"`joint_pos`、`ee_position`、`ee_quaternion_wxyz`、`gripper_open_fraction`（0.0"
+" が閉 → 1.0 が開）に加え、`gripper_is_closed(threshold=0.1)` と "
+"`gripper_is_open(threshold=0.9)` を持ちます。"
 
 #: ../../source/running/checkpoints.md:232
 msgid "Temporal operators"
-msgstr ""
+msgstr "時相演算子"
 
 #: ../../source/running/checkpoints.md:234
 msgid ""
 "A `World` may carry a history of earlier snapshots (`world.history()`, "
 "chronological). Three operators quantify over `history() + [self]`:"
 msgstr ""
+"`World` は、それ以前のスナップショットの履歴を持つことがあります（`world.history()`、時系列順）。3つの演算子が "
+"`history() + [self]` に対して量化を行います："
 
 #: ../../source/running/checkpoints.md:246
 msgid ""
 "`eventually(fn)` (any snapshot), `always(fn)` (every snapshot), and "
 "`at_end(fn)` (current snapshot only — provided for symmetry)."
-msgstr ""
+msgstr "`eventually(fn)`（いずれかのスナップショット）、`always(fn)`（すべてのスナップショット）、`at_end(fn)`（現在のスナップショットのみ。対称性のために用意されています）。"
 
 #: ../../source/running/checkpoints.md:249
 msgid "Dry-running predicates with StubWorld"
-msgstr ""
+msgstr "StubWorld による述語のドライラン"
 
 #: ../../source/running/checkpoints.md:251
 msgid ""
@@ -571,14 +647,20 @@ msgid ""
 "unit tests; see [Testing bundles](../skills/testing-bundles.md) for the "
 "wider testing toolkit."
 msgstr ""
+"`StubWorld(body_names=[...], container_names=[...], region_names=[...])` "
+"は、シミュレーターなしで最小限の `World` を構築します。すべてのボディは原点にある 10 cm の立方体で、コンテナと領域には 8 cm "
+"の内部空洞があり、スタブの7関節ロボットが取り付けられます。バリデーターはこれを使って、存在しないボディを参照する述語を検出します。つまり、`BodyNotFoundError`"
+" "
+"が実行時ではなく作成時に発生します。自分のユニットテストでも便利です。テスト用ツールキットの全体像については、[バンドルのテスト](../skills"
+"/testing-bundles.md) を参照してください。"
 
 #: ../../source/running/checkpoints.md:260
 msgid "Authoring with the builder"
-msgstr ""
+msgstr "ビルダーによる作成"
 
 #: ../../source/running/checkpoints.md:262
 msgid "`gap.builder` keeps checkpoints attached to the subgraph they verify:"
-msgstr ""
+msgstr "`gap.builder` は、チェックポイントを、それが検証するサブグラフに紐づけたまま管理します："
 
 #: ../../source/running/checkpoints.md:273
 msgid ""
@@ -588,6 +670,11 @@ msgid ""
 "kwarg is `diagnostics`, while the dataclass field is `diagnostics_fn`. "
 "See [the builder guide](../authoring/builder.md) for the full surface."
 msgstr ""
+"`Subgraph.add_checkpoint(name, predicate, *, diagnostics=None, "
+"rationale=\"\", validate=True, weight=1.0)` "
+"が宣言を記録し、`dump_checkpoints_module(path)` がサイドカーを書き出します。ビルダーのキーワード引数は "
+"`diagnostics` ですが、dataclass のフィールドは `diagnostics_fn` である点に注意してください。API "
+"の全体像については、[ビルダーガイド](../authoring/builder.md) を参照してください。"
 
 #: ../../source/running/checkpoints.md:279
 msgid ""
@@ -595,10 +682,12 @@ msgid ""
 "that runs after the per-subgraph agents — see [Generating "
 "graphs](../authoring/generation.md)."
 msgstr ""
+"生成されたグラフのサイドカーは、サブグラフごとのエージェントの後に実行される専用のチェックポイントエージェントが作成します。[グラフの生成](../authoring/generation.md)"
+" を参照してください。"
 
 #: ../../source/running/checkpoints.md:283
 msgid "Diagnostics"
-msgstr ""
+msgstr "診断情報"
 
 #: ../../source/running/checkpoints.md:285
 msgid ""
@@ -611,10 +700,16 @@ msgid ""
 "`world.sim_state` (a kitchen-sink dump of joint states, body poses, "
 "action targets, and grasp metrics)."
 msgstr ""
+"`diagnostics_fn` は述語の後に（合否にかかわらず）実行され、返された dict は "
+"`CheckpointResult.diagnostics` と実行ログに記録されます。特権的なスナップショットが手元にあるうちに、*なぜ* "
+"そうなったのかを記録するために使ってください。たとえば接触集合、ボディの高さ、`world.held_body()`、グリッパーの開度などです。`World`"
+" "
+"には、この種の事後分析のためだけに用意されたフィールドが2つあります。`world.raw_contact_diagnostics`（センサーごとの接触力のノルム）と"
+" `world.sim_state`（関節状態、ボディの姿勢、アクションの目標値、把持の指標をまとめてダンプしたもの）です。"
 
 #: ../../source/running/checkpoints.md:293
 msgid "Reading checkpoint failures"
-msgstr ""
+msgstr "チェックポイントの失敗を読み解く"
 
 #: ../../source/running/checkpoints.md:295
 msgid ""
@@ -625,6 +720,10 @@ msgid ""
 "frame while the `World` snapshot is world-frame. A constant-offset "
 "mismatch there is a bug in the generated predicate, not in the rollout."
 msgstr ""
+"`passed=False` がすべてタスクの失敗を意味するわけではありません。生成されたグラフには、*認識の監査* "
+"のためのチェックポイント（たとえば `target_obb_matches_truth`）がよく含まれます。これはグラフの出力に含まれる認識の "
+"OBB を特権的なボディの姿勢と比較するものですが、`World` スナップショットがワールド座標系であるのに対し、OBB "
+"はロボットのベース座標系で表現されていることがあります。そこで一定のオフセットによる不一致が出る場合、それは実行のバグではなく、生成された述語のバグです。"
 
 #: ../../source/running/checkpoints.md:302
 msgid ""
@@ -636,26 +735,33 @@ msgid ""
 "succeeded. See the [agent quickstart](../examples/agent-quickstart.md) "
 "for a worked example of this pattern."
 msgstr ""
+"トリアージの際は、まず **物理的な** チェックポイントを信頼してください。`target_held`（正解データの接触）や、`is_in` /"
+" `moved_body_inside` のような配置のチェックは座標系に依存せず、タスクの進捗を直接測定します。デフォルトの `warn` "
+"モードではどちらの場合も実行が続くため、`target_held` "
+"が合格して認識の監査が失敗している場合、通常はタスクが成功したことを意味します。このパターンの具体例については、[エージェントクイックスタート](../examples"
+"/agent-quickstart.md) を参照してください。"
 
 #: ../../source/running/checkpoints.md:310
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/running/checkpoints.md:312
 msgid ""
 "[Executing graphs](execution.md) — where checkpoints sit in the execution"
 " lifecycle."
-msgstr ""
+msgstr "[グラフの実行](execution.md) — 実行ライフサイクルの中でチェックポイントが位置する場所。"
 
 #: ../../source/running/checkpoints.md:313
 msgid ""
 "[Traces](traces.md) — checkpoint results land in the run log alongside "
 "the recorded trial."
-msgstr ""
+msgstr "[トレース](traces.md) — チェックポイントの結果は、記録された試行とともに実行ログに残ります。"
 
 #: ../../source/running/checkpoints.md:314
 msgid ""
 "[LIBERO quickstart](../examples/libero-quickstart.md) — a measured run "
 "with the `target_held` checkpoint in the loop."
 msgstr ""
+"[LIBERO クイックスタート](../examples/libero-quickstart.md) — `target_held` "
+"チェックポイントを組み込んだ計測付きの実行。"
 

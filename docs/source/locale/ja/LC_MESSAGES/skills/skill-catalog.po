@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/skills/skill-catalog.md:1
 msgid "Skill Catalog"
-msgstr ""
+msgstr "スキルカタログ"
 
 #: ../../source/skills/skill-catalog.md:3
 msgid ""
@@ -34,6 +34,10 @@ msgid ""
 "materialized into the workflow directory. The body of `SKILL.md` is the "
 "guidance the subgraph-authoring agent follows."
 msgstr ""
+"[open-robot-skills](gh-skills:.) レジストリは、`skills/` 以下に 11 "
+"個のスキルバンドルを同梱しています。各バンドルは、生成されたワークフロー内の **サブグラフ** を 1 つ受け持ちます。`SKILL.md` "
+"のフロントマターでは、呼び出してよいツール（`allowed_tools`）、出口条件、隣接するサブグラフとやり取りする型付きの入力と出力、そしてワークフローディレクトリに実体化される正規スクリプトを宣言します。`SKILL.md`"
+" の本文は、サブグラフを作成するエージェントが従うガイダンスです。"
 
 #: ../../source/skills/skill-catalog.md:11
 msgid ""
@@ -43,6 +47,11 @@ msgid ""
 "for discovery and `gap check`, and the [tool catalog](tool-catalog.md) "
 "for the model-backed tools these skills call."
 msgstr ""
+"すべてのバンドルは、自身と同じ名前の pip extra を宣言しています。メタ extra "
+"はよく使う組み合わせをまとめたものです（`quickstart = sam3 + grounding-dino + "
+"geometry`、`grocery = quickstart + curobo`、および `all`）。検出の仕組みと `gap check` "
+"については [スキルレジストリ](registries.md) を、これらのスキルが呼び出すモデルベースのツールについては [ツールカタログ"
+"](tool-catalog.md) を参照してください。"
 
 #: ../../source/skills/skill-catalog.md:19
 msgid ""
@@ -53,166 +62,169 @@ msgid ""
 "bundle (CUDA). Run `gap check` to see which skills are runnable in your "
 "environment."
 msgstr ""
+"要件：スキルバンドル自体はモデルの重みを持たず、その要件は呼び出すツールバンドルに由来します。認識スキルと追跡スキルには、GPU を使う "
+"`sam3`/`grounding-dino` バンドルと、ホスト型 VLM の API キーが必要です。プランナーを使う把持スキルには "
+"`curobo` バンドル（CUDA）が必要です。お使いの環境でどのスキルが実行可能かは、`gap check` で確認できます。"
 
 #: ../../source/skills/skill-catalog.md:26
 msgid "Choosing a perception skill"
-msgstr ""
+msgstr "認識スキルの選び方"
 
 #: ../../source/skills/skill-catalog.md:28
 msgid "Three perception tiers trade latency, robustness, and loop semantics:"
-msgstr ""
+msgstr "3 つの認識ティアは、レイテンシ、頑健性、ループでの挙動の間でトレードオフの関係にあります。"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Skill"
-msgstr ""
+msgstr "スキル"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Cost"
-msgstr ""
+msgstr "コスト"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Method"
-msgstr ""
+msgstr "手法"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "\"Not found\" behavior"
-msgstr ""
+msgstr "「見つからない」場合の動作"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Choose when"
-msgstr ""
+msgstr "選ぶ場面"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "[perceiving-objects](#perceiving-objects)"
-msgstr ""
+msgstr "[perceiving-objects](#perceiving-objects)"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "~2–4 s"
-msgstr ""
+msgstr "約 2〜4 秒"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "DINO + pairwise VLM crop tournament + SAM3"
-msgstr ""
+msgstr "DINO + VLM による切り抜き画像のペア比較トーナメント + SAM3"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "raises → `not_found`"
-msgstr ""
+msgstr "例外を送出 → `not_found`"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Default single-target perception"
-msgstr ""
+msgstr "単一ターゲット認識のデフォルト"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "[perceiving-objects-oneshot](#perceiving-objects-oneshot)"
-msgstr ""
+msgstr "[perceiving-objects-oneshot](#perceiving-objects-oneshot)"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "One VLM call"
-msgstr ""
+msgstr "VLM 呼び出し 1 回"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "DINO + one set-of-marks letter pick + SAM3"
-msgstr ""
+msgstr "DINO + set-of-marks による 1 回の文字選択 + SAM3"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Clean `found: False` (no exception)"
-msgstr ""
+msgstr "例外なしで `found: False` を返す"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Clean-all-items loops needing a terminator"
-msgstr ""
+msgstr "終了条件が必要な「すべて片付ける」ループ"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "[perceiving-object-parts](#perceiving-object-parts)"
-msgstr ""
+msgstr "[perceiving-object-parts](#perceiving-object-parts)"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Two detection passes"
-msgstr ""
+msgstr "検出パス 2 回"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "DINO parent crop → DINO + SAM3 subpart"
-msgstr ""
+msgstr "DINO で親を切り抜き → DINO + SAM3 で部分パーツ"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "The affordance is a subpart (handle, rim)"
-msgstr ""
+msgstr "アフォーダンスが部分パーツ（取っ手、縁）の場合"
 
 #: ../../source/skills/skill-catalog.md:36
 msgid "Choosing a grasp strategy"
-msgstr ""
+msgstr "把持戦略の選び方"
 
 #: ../../source/skills/skill-catalog.md:38
 msgid "Three grasp strategies, by planner availability and target shape:"
-msgstr ""
+msgstr "プランナーの有無とターゲットの形状に応じた 3 つの把持戦略があります。"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Planner"
-msgstr ""
+msgstr "プランナー"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Grasp pose"
-msgstr ""
+msgstr "把持姿勢"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Avoid when"
-msgstr ""
+msgstr "避ける場面"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "[grasping-direct-ik](#grasping-direct-ik)"
-msgstr ""
+msgstr "[grasping-direct-ik](#grasping-direct-ik)"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "None"
-msgstr ""
+msgstr "なし"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Candidate fan, align-then-descend"
-msgstr ""
+msgstr "候補ファン、姿勢を合わせてから降下"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "cuRobo not deployed; uncluttered scene"
-msgstr ""
+msgstr "cuRobo が未導入で、散らかっていないシーン"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Clutter the arm must thread through"
-msgstr ""
+msgstr "アームが障害物の間をすり抜ける必要がある散らかったシーン"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "[grasping-with-planner](#grasping-with-planner)"
-msgstr ""
+msgstr "[grasping-with-planner](#grasping-with-planner)"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "cuRobo"
-msgstr ""
+msgstr "cuRobo"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Sampled candidate fan as a goalset"
-msgstr ""
+msgstr "サンプリングした候補ファンをゴールセットとして使用"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Default whenever cuRobo is deployed"
-msgstr ""
+msgstr "cuRobo が導入されている場合のデフォルト"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Off-centroid affordances (bowl rims, handles)"
-msgstr ""
+msgstr "重心から外れたアフォーダンス（ボウルの縁、取っ手）"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "[grasping-short-axis](#grasping-short-axis)"
-msgstr ""
+msgstr "[grasping-short-axis](#grasping-short-axis)"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "One deterministic short-axis pose"
-msgstr ""
+msgstr "決定的に求めた短軸方向の姿勢 1 つ"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Elongated targets: pan/pot handles, bottles, tools"
-msgstr ""
+msgstr "細長いターゲット：フライパンや鍋の取っ手、ボトル、工具"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "Symmetric objects where any yaw works"
-msgstr ""
+msgstr "どのヨー角でも把持できる対称な物体"
 
 #: ../../source/skills/skill-catalog.md:46
 msgid ""
@@ -221,14 +233,16 @@ msgid ""
 " often holds at close but shears out under the lift; the short-axis pose "
 "grips the bar squarely so it survives lift + transport."
 msgstr ""
+"プランナー系スキルの候補ファンは OBB の XY "
+"中心を基準にしているため、中空の中心では滑り、取っ手は外してしまいます。細長いターゲットでは、サンプリングした姿勢はグリッパーを閉じた時点では保持できても、持ち上げる際にずれて外れることがよくあります。短軸方向の姿勢は棒状の部分を正面からつかむため、持ち上げと搬送に耐えられます。"
 
 #: ../../source/skills/skill-catalog.md:51
 msgid "Perception skills"
-msgstr ""
+msgstr "認識スキル"
 
 #: ../../source/skills/skill-catalog.md:53
 msgid "perceiving-objects"
-msgstr ""
+msgstr "perceiving-objects"
 
 #: ../../source/skills/skill-catalog.md:55
 #, python-format
@@ -239,69 +253,73 @@ msgid ""
 " upscaled crops took object identification from ~30% to 97% on the "
 "LIBERO-PosVar study versus a one-shot set-of-marks pick."
 msgstr ""
+"高速な単一経路の 3D 認識です。Grounding-DINO による広めの検出 → VLM による切り抜き画像のペア比較トーナメント → "
+"SAM3 のボックスセグメンテーション → 深度の逆投影 → `geometry.filter_and_compute_obb` "
+"の順に処理します。拡大した切り抜き画像に対するペア比較の「A か B か？」トーナメントにより、LIBERO-PosVar "
+"の調査では、物体の識別精度が set-of-marks による 1 回の選択での約 30% から 97% に向上しました。"
 
 #: ../../source/skills/skill-catalog.md:18
 #: ../../source/skills/skill-catalog.md:133
 msgid "Bundle"
-msgstr ""
+msgstr "バンドル"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "[skills/perceiving-objects](gh-skills:skills/perceiving-objects)"
-msgstr ""
+msgstr "[skills/perceiving-objects](gh-skills:skills/perceiving-objects)"
 
 #: ../../source/skills/skill-catalog.md:18
 #: ../../source/skills/skill-catalog.md:133
 msgid "States"
-msgstr ""
+msgstr "状態"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "`observe → perceive → filter_obb`"
-msgstr ""
+msgstr "`observe → perceive → filter_obb`"
 
 #: ../../source/skills/skill-catalog.md:18
 #: ../../source/skills/skill-catalog.md:133
 msgid "Exits"
-msgstr ""
+msgstr "出口"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "`found` / `not_found` (via `on_error`)"
-msgstr ""
+msgstr "`found` / `not_found`（`on_error` 経由）"
 
 #: ../../source/skills/skill-catalog.md:18
 #: ../../source/skills/skill-catalog.md:133
 msgid "Inputs"
-msgstr ""
+msgstr "入力"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "none (captures its own observation)"
-msgstr ""
+msgstr "なし（自身で観測を取得）"
 
 #: ../../source/skills/skill-catalog.md:18
 #: ../../source/skills/skill-catalog.md:133
 msgid "Outputs"
-msgstr ""
+msgstr "出力"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "`<name>_obb`, `<name>_mask`, `<name>_cloud` — all three required"
-msgstr ""
+msgstr "`<name>_obb`、`<name>_mask`、`<name>_cloud` — 3 つすべて必須"
 
 #: ../../source/skills/skill-catalog.md:18
 #: ../../source/skills/skill-catalog.md:133
 msgid "Tool bundles"
-msgstr ""
+msgstr "ツールバンドル"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "grounding-dino, vlm, sam3, geometry"
-msgstr ""
+msgstr "grounding-dino, vlm, sam3, geometry"
 
 #: ../../source/skills/skill-catalog.md:18
 #: ../../source/skills/skill-catalog.md:133
 msgid "Install"
-msgstr ""
+msgstr "インストール"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "`quickstart` meta-extra + a VLM API key"
-msgstr ""
+msgstr "`quickstart` メタ extra + VLM の API キー"
 
 #: ../../source/skills/skill-catalog.md:71
 msgid ""
@@ -313,6 +331,11 @@ msgid ""
 "the output geometry, so the OBB recovers the faces a single front view "
 "misses."
 msgstr ""
+"マルチカメラ構成では、検証済みの **手首カメラへのフォールバックゲート** "
+"が働きます。識別はデフォルトで外部カメラの視点を使い、手首カメラの視点を参照するのは、外部視点での選択が自身のクローズアップ検証に失敗し、かつ手首視点での選択が合格した場合だけです。これは、4"
+" "
+"スイートのリグレッション調査において、どのフレームも悪化させずに識別を改善できた唯一の方式でした。手首カメラの点群は引き続き出力ジオメトリに統合されるため、正面からの単一視点では欠ける面も"
+" OBB で復元できます。"
 
 #: ../../source/skills/skill-catalog.md:80
 msgid ""
@@ -320,10 +343,13 @@ msgid ""
 "disable, or `GAP_PERCEPTION_CACHE_DIR` to relocate the cache (default: "
 "`.llm_cache/perceiving-objects/` inside the registry checkout)."
 msgstr ""
+"結果は観測ごとにキャッシュされます。無効にするには `GAP_PERCEPTION_CACHE=0` を、キャッシュの場所を変えるには "
+"`GAP_PERCEPTION_CACHE_DIR` を設定します（デフォルト：レジストリのチェックアウト内の `.llm_cache"
+"/perceiving-objects/`）。"
 
 #: ../../source/skills/skill-catalog.md:84
 msgid "perceiving-objects-oneshot"
-msgstr ""
+msgstr "perceiving-objects-oneshot"
 
 #: ../../source/skills/skill-catalog.md:86
 msgid ""
@@ -333,20 +359,26 @@ msgid ""
 " a clean `found: False` instead of raising — the loop terminator for "
 "clean-all-items tasks (`target.not_found → done`)."
 msgstr ""
+"軽量なワンショット認識です。DINO による広めの検出、ラベル付きボックスに対する VLM の set-of-marks 文字選択を **1 "
+"回**、続いて SAM3 のボックスセグメンテーションを行います。VLM が「none」と答えた場合や DINO "
+"が何も検出しなかった場合、スクリプトは例外を送出せずに `found: False` "
+"を返します。これが「すべて片付ける」タスクのループ終了条件になります（`target.not_found → done`）。"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid ""
 "[skills/perceiving-objects-oneshot](gh-skills:skills/perceiving-objects-"
 "oneshot)"
 msgstr ""
+"[skills/perceiving-objects-oneshot](gh-skills:skills/perceiving-objects-"
+"oneshot)"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "none"
-msgstr ""
+msgstr "なし"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "`<name>_obb`, `<name>_mask`, `<name>_cloud`"
-msgstr ""
+msgstr "`<name>_obb`, `<name>_mask`, `<name>_cloud`"
 
 #: ../../source/skills/skill-catalog.md:102
 msgid ""
@@ -355,10 +387,12 @@ msgid ""
 " the pairwise tournament in `perceiving-objects` is far more reliable in "
 "that regime."
 msgstr ""
+"汎用的なターゲット記述（「残っている次の食料品」など）や複数アイテムのループに選んでください。小さなターゲット（幅 40 px "
+"未満）には避けてください。その領域では `perceiving-objects` のペア比較トーナメントのほうがはるかに信頼できます。"
 
 #: ../../source/skills/skill-catalog.md:107
 msgid "perceiving-object-parts"
-msgstr ""
+msgstr "perceiving-object-parts"
 
 #: ../../source/skills/skill-catalog.md:109
 #, python-format
@@ -370,24 +404,31 @@ msgid ""
 "subpart inside the crop → uncrop → world cloud → `geometry.filter_noise` "
 "+ `geometry.compute_obb` with an unfiltered-cloud fallback."
 msgstr ""
+"部分パーツ向けの階層的なズームイン認識です。フライパンの取っ手は画像のピクセルの約 3% "
+"しかなく、テキストによるセグメンテーションには信号として不十分ですが、先に親物体で切り抜くと、切り抜き画像の約 30% "
+"を占めるようになります。パイプライン：DINO が親を検出 → `padding_px`（デフォルト 30）を付けて切り抜き → 切り抜き内で "
+"DINO + SAM3 が部分パーツをセグメンテーション → 元画像の座標に戻す → ワールド座標の点群 → "
+"`geometry.filter_noise` + `geometry.compute_obb`（フィルターなしの点群へのフォールバック付き）。"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "[skills/perceiving-object-parts](gh-skills:skills/perceiving-object-parts)"
-msgstr ""
+msgstr "[skills/perceiving-object-parts](gh-skills:skills/perceiving-object-parts)"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "`observe → perceive_handle → found` (single canonical script)"
-msgstr ""
+msgstr "`observe → perceive_handle → found`（単一の正規スクリプト）"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid "none (`parent_prompt` / `subpart_prompt` are literal strings on the node)"
-msgstr ""
+msgstr "なし（`parent_prompt` / `subpart_prompt` はノード上のリテラル文字列）"
 
 #: ../../source/skills/skill-catalog.md:18
 msgid ""
 "`<name>_obb`, `<name>_mask`, `<name>_cloud`, plus `<name>_parent_obb`, "
 "`<name>_parent_cloud`"
 msgstr ""
+"`<name>_obb`、`<name>_mask`、`<name>_cloud`、加えて "
+"`<name>_parent_obb`、`<name>_parent_cloud`"
 
 #: ../../source/skills/skill-catalog.md:127
 msgid ""
@@ -397,6 +438,9 @@ msgid ""
 "transport skill's `drop_offset` node so the parent body — not the grasp "
 "point — lands at the drop XY."
 msgstr ""
+"`mask` 出力は **親の** マスクです（下流での衝突の切り分けに使われます）。`obb` と `cloud` "
+"は部分パーツのもので、部分パーツ自身のマスクは `subpart_mask` として併せて渡されます。親の OBB と点群は搬送スキルの "
+"`drop_offset` ノードに渡され、把持点ではなく親の本体がドロップ位置の XY に来るようにします。"
 
 #: ../../source/skills/skill-catalog.md:134
 msgid ""
@@ -405,14 +449,18 @@ msgid ""
 "fallback; re-running DBSCAN on a thin handle shell routinely collapses "
 "the OBB. Bind `target_obb` directly to the script's `obb` output."
 msgstr ""
+"このスキルの後ろに `geometry.filter_and_compute_obb` "
+"ノードを追加しないでください。スクリプトは、フィルターなしの点群へのフォールバック付きで、ノイズ除去済みの OBB "
+"をすでに返しています。薄い取っ手の殻に対して DBSCAN を再実行すると、OBB がつぶれることがよくあります。`target_obb` "
+"はスクリプトの `obb` 出力に直接バインドしてください。"
 
 #: ../../source/skills/skill-catalog.md:140
 msgid "Grasping skills"
-msgstr ""
+msgstr "把持スキル"
 
 #: ../../source/skills/skill-catalog.md:142
 msgid "grasping-direct-ik"
-msgstr ""
+msgstr "grasping-direct-ik"
 
 #: ../../source/skills/skill-catalog.md:144
 msgid ""
@@ -421,34 +469,36 @@ msgid ""
 "then-descend split avoids the corkscrew failure of a single `go_to_pose` "
 "that blends rotation and descent and drags across the target."
 msgstr ""
+"プランナーを使わない把持です。ターゲット上方の安全な高さでグリッパーをあらかじめ把持の向きに回転させ、真下に降下して閉じます。姿勢合わせと降下を分けることで、回転と降下を混ぜた単一の"
+" `go_to_pose` がターゲットを引きずってしまう、らせん状の動きによる失敗を避けられます。"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "[skills/grasping-direct-ik](gh-skills:skills/grasping-direct-ik)"
-msgstr ""
+msgstr "[skills/grasping-direct-ik](gh-skills:skills/grasping-direct-ik)"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`open → compute_grasp → compute_align → rotate_align → descend → close`"
-msgstr ""
+msgstr "`open → compute_grasp → compute_align → rotate_align → descend → close`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`grasped` / `failed` (`on_error` only — never declare a `failed` node)"
-msgstr ""
+msgstr "`grasped` / `failed`（`on_error` のみ。`failed` ノードは決して宣言しないでください）"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`target_obb: OrientedBoundingBox`"
-msgstr ""
+msgstr "`target_obb: OrientedBoundingBox`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "none declared"
-msgstr ""
+msgstr "宣言なし"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "geometry (+ connector `robot.*` tools)"
-msgstr ""
+msgstr "geometry（+ コネクターの `robot.*` ツール）"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`geometry` extra"
-msgstr ""
+msgstr "`geometry` extra"
 
 #: ../../source/skills/skill-catalog.md:160
 msgid ""
@@ -458,10 +508,13 @@ msgid ""
 "exists. Lifting to carry height belongs to the following `transporting-"
 "objects` subgraph."
 msgstr ""
+"姿勢合わせの位置は OBB 上面の 0.15 m 上方です（`compute_align_pose.py`）。把持の成功は、検証ノードではなく "
+"`validate=True` のチェックポイント（`target_held`）で検証します。`verify_gripper_grasp` "
+"というスキルは存在しません。搬送高さまでの持ち上げは、後続の `transporting-objects` サブグラフが担当します。"
 
 #: ../../source/skills/skill-catalog.md:166
 msgid "grasping-with-planner"
-msgstr ""
+msgstr "grasping-with-planner"
 
 #: ../../source/skills/skill-catalog.md:168
 msgid ""
@@ -470,40 +523,48 @@ msgid ""
 "world with the target excluded, plans to one of several candidate top-"
 "down grasps (a goalset), executes, and closes."
 msgstr ""
+"cuRobo による衝突を考慮した把持で、`curobo` "
+"ツールバンドルが導入されている場合のデフォルトです。このサブグラフは、ターゲットを除外した衝突ワールドを観測ごとに構築し、複数ある真上からの把持候補のいずれか（ゴールセット）に向けて計画し、実行して、グリッパーを閉じます。"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "[skills/grasping-with-planner](gh-skills:skills/grasping-with-planner)"
-msgstr ""
+msgstr "[skills/grasping-with-planner](gh-skills:skills/grasping-with-planner)"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
 "`open → compute_grasp → approach → observe → build_world → plan → execute"
 " → close`"
 msgstr ""
+"`open → compute_grasp → approach → observe → build_world → plan → execute"
+" → close`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`grasped` / `failed` (`on_error` only)"
-msgstr ""
+msgstr "`grasped` / `failed`（`on_error` のみ）"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`target_obb`, `target_mask`"
-msgstr ""
+msgstr "`target_obb`, `target_mask`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
 "`ee_pose_at_grasp` (= `Ref(\"observe.arms.0.ee_pose\")`), `grasp_pose` (="
 " `Ref(\"compute_grasp.candidates.poses.0\")`)"
 msgstr ""
+"`ee_pose_at_grasp`（= `Ref(\"observe.arms.0.ee_pose\")`）、`grasp_pose`（= "
+"`Ref(\"compute_grasp.candidates.poses.0\")`）"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "curobo, geometry"
-msgstr ""
+msgstr "curobo, geometry"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
 "`grocery` meta-extra (or `curobo` + `geometry`); CUDA GPU, `CUDA_HOME`, "
 "`--no-build-isolation`"
 msgstr ""
+"`grocery` メタ extra（または `curobo` + `geometry`）、CUDA GPU、`CUDA_HOME`、`--no-"
+"build-isolation`"
 
 #: ../../source/skills/skill-catalog.md:183
 msgid ""
@@ -518,16 +579,26 @@ msgid ""
 "optional `select_short_axis` script state reorders the candidate fan for "
 "elongated targets without changing the poses."
 msgstr ""
+"`ee_pose_at_grasp` は `observe` ステップ時点での実際の TCP 姿勢で、`grasp_pose` "
+"はプランナーが目標とする計算済みの姿勢です。下流の `transporting-objects` は `ee_pose_at_grasp` "
+"を使ってドロップ高さを計算し、`grasp_pose` は出力を基準とするチェックポイント検証器で利用されます。正規の "
+"`plan_grasp.py` は意図的に `use_grasp_approach=False` を設定しています。cuRobo "
+"組み込みのアプローチフラグは Z "
+"の重みを下げるため、オプティマイザーが降下しないままプリグラスプ位置で「完了」してしまいます。そのため、このスキルは独自の `approach` "
+"状態であらかじめ回転を済ませます。オプションの `select_short_axis` "
+"スクリプト状態は、姿勢そのものは変えずに、細長いターゲット向けに候補ファンを並べ替えます。"
 
 #: ../../source/skills/skill-catalog.md:194
 msgid ""
 "Not for off-centroid affordances (bowl rims, mug/pan handles): the "
 "candidates are OBB-XY-centered. Use `grasping-short-axis` for those."
 msgstr ""
+"重心から外れたアフォーダンス（ボウルの縁、マグカップやフライパンの取っ手）には向きません。候補は OBB の XY "
+"中心を基準にしているためです。その場合は `grasping-short-axis` を使ってください。"
 
 #: ../../source/skills/skill-catalog.md:197
 msgid "grasping-short-axis"
-msgstr ""
+msgstr "grasping-short-axis"
 
 #: ../../source/skills/skill-catalog.md:199
 msgid ""
@@ -536,42 +607,53 @@ msgid ""
 "finger-opening axis snapped to the OBB's *shorter* horizontal axis, so "
 "the jaws close across the narrow dimension of the bar."
 msgstr ""
+"細長いターゲット向けの、ジオメトリに固定された決定的な把持です。把持姿勢はサンプリングではなく計算で 1 "
+"つだけ求めます。真下へのアプローチで、指の開閉軸を OBB の水平方向の軸のうち *短いほう* "
+"に合わせるため、ジョーは棒の細い方向を挟んで閉じます。"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "[skills/grasping-short-axis](gh-skills:skills/grasping-short-axis)"
-msgstr ""
+msgstr "[skills/grasping-short-axis](gh-skills:skills/grasping-short-axis)"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
 "`open → compute_grasp → offset_from_base → approach → observe → "
 "build_world → plan → execute → finalize → close`"
 msgstr ""
+"`open → compute_grasp → offset_from_base → approach → observe → "
+"build_world → plan → execute → finalize → close`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
 "`target_obb`, `target_mask`; optional `base_obb` (deliberately not in "
 "`required_inputs` so validation does not force it)"
 msgstr ""
+"`target_obb`、`target_mask`。オプションで `base_obb`（検証で必須扱いにならないよう、意図的に "
+"`required_inputs` には含めていません）"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
 "`ee_pose_at_grasp`, `grasp_pose` (= "
 "`Ref(\"offset_from_base.adjusted_grasp\")`)"
 msgstr ""
+"`ee_pose_at_grasp`、`grasp_pose`（= "
+"`Ref(\"offset_from_base.adjusted_grasp\")`）"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`curobo` + `geometry` extras; CUDA GPU"
-msgstr ""
+msgstr "`curobo` + `geometry` extra、CUDA GPU"
 
 #: ../../source/skills/skill-catalog.md:214
 msgid "Key levers:"
-msgstr ""
+msgstr "主な調整ポイント："
 
 #: ../../source/skills/skill-catalog.md:216
 msgid ""
 "`short_axis_grasp_pose.py` defaults to `z_offset=-0.04` (fingertip 4 cm "
 "into the OBB top), with grasp Z clamped to −0.05 m."
 msgstr ""
+"`short_axis_grasp_pose.py` のデフォルトは `z_offset=-0.04`（指先が OBB 上面から 4 cm "
+"入り込む）で、把持の Z は −0.05 m に制限されます。"
 
 #: ../../source/skills/skill-catalog.md:218
 msgid ""
@@ -579,6 +661,9 @@ msgid ""
 "heavier attached body, when a second perception subgraph supplies "
 "`base_obb`; without `base_obb` it safely no-ops."
 msgstr ""
+"`offset_from_base` は、2 つ目の認識サブグラフが `base_obb` "
+"を供給している場合に、取り付けられた重い本体を避けるよう、把持位置を取っ手に沿って外側へずらします。`base_obb` "
+"がなければ、安全に何もしません。"
 
 #: ../../source/skills/skill-catalog.md:221
 msgid ""
@@ -587,6 +672,9 @@ msgid ""
 "returns, and a `close_gripper` fired mid-motion is silently dropped by "
 "the simulator — fingers never close, no error."
 msgstr ""
+"`execute` と `close` の間の `finalize_trajectory.py` は **必須** "
+"です。`subsample=4` では制御が戻った時点でも PD コントローラーがまだ駆動中で、動作の途中で発行された "
+"`close_gripper` はシミュレーターに黙って破棄されます。指は閉じず、エラーも出ません。"
 
 #: ../../source/skills/skill-catalog.md:225
 msgid ""
@@ -596,6 +684,10 @@ msgid ""
 "(25/3/256) made every grasp-poor attempt grind through up to 75 silent "
 "`plan_to_grasp_poses` calls (~6 min) without improving success."
 msgstr ""
+"正規の `plan_grasp.py` "
+"は、プランナーの設定を意図的に軽くしています（`topk=8`、`retries=1`、`num_ik_seeds=128`）。上位 8 "
+"個の候補を 1 回ずつ試し、だめならすぐに失敗させます。以前の水増しした値（25/3/256）では、把持しにくい試行のたびに最大 75 回もの "
+"`plan_to_grasp_poses` 呼び出し（約 6 分）を黙って繰り返すだけで、成功率は改善しませんでした。"
 
 #: ../../source/skills/skill-catalog.md:230
 msgid ""
@@ -605,24 +697,27 @@ msgid ""
 "and lift trajectories with the gripper close interleaved between the "
 "grasp and lift legs."
 msgstr ""
+"エスカレーション：遠い、低い、または隠れた取っ手に対して標準の計画が「0/N "
+"feasible」を報告した場合、`plan_grasp_motion.py`（cuRobo v0.8 の "
+"`curobo.plan_grasp_motion`）が把持をアプローチ、把持、持ち上げの各軌道に分解し、把持と持ち上げの区間の間にグリッパーを閉じる動作を挟みます。"
 
 #: ../../source/skills/skill-catalog.md:236
 msgid "Transport"
-msgstr ""
+msgstr "搬送"
 
 #: ../../source/skills/skill-catalog.md:238
 msgid "transporting-objects"
-msgstr ""
+msgstr "transporting-objects"
 
 #: ../../source/skills/skill-catalog.md:240
 msgid ""
 "Move the currently held object above a destination container and release."
 " Enters holding; exits with the object placed."
-msgstr ""
+msgstr "現在把持している物体を目的のコンテナの上方へ移動して放します。物体を保持した状態で入り、物体を置いた状態で出ます。"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "[skills/transporting-objects](gh-skills:skills/transporting-objects)"
-msgstr ""
+msgstr "[skills/transporting-objects](gh-skills:skills/transporting-objects)"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
@@ -630,26 +725,31 @@ msgid ""
 "compute_drop → move_above → release` (4); optional `drop_offset` after "
 "`compute_drop`"
 msgstr ""
+"`compute_drop → move_above → release`（3 状態、デフォルト）または `perceive_zone → "
+"compute_drop → move_above → release`（4 状態）。オプションで `compute_drop` の後に "
+"`drop_offset`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`placed` / `blocked`"
-msgstr ""
+msgstr "`placed` / `blocked`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
 "`container_obb`, `container_mask`, `target_obb`, `target_mask`, "
 "`ee_pose_at_grasp`"
 msgstr ""
+"`container_obb`, `container_mask`, `target_obb`, `target_mask`, "
+"`ee_pose_at_grasp`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
 "geometry; optionally curobo, grounding-dino, vlm, sam3 (zone + carve "
 "variants)"
-msgstr ""
+msgstr "geometry。オプションで curobo, grounding-dino, vlm, sam3（ゾーンおよび carve のバリアント）"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`geometry` extra (plus `curobo` for the carve/linear variants)"
-msgstr ""
+msgstr "`geometry` extra（carve / linear のバリアントには加えて `curobo`）"
 
 #: ../../source/skills/skill-catalog.md:253
 msgid ""
@@ -659,6 +759,10 @@ msgid ""
 "lands wrong by the held object's full height. Optional states and "
 "variants:"
 msgstr ""
+"`compute_drop_pose.py` は、把持中の物体を `held_obb` "
+"として受け取ります（デフォルト：`drop_clearance=0.05`、`approach_height=0.20`、panda のハンドから"
+" TCP までのオフセット 0.1029 m）。これを `target_obb` "
+"としてバインドすると黙って破棄され、ドロップ位置が把持中の物体の高さ分だけまるごとずれます。オプションの状態とバリアント："
 
 #: ../../source/skills/skill-catalog.md:259
 msgid ""
@@ -667,6 +771,9 @@ msgid ""
 "(automatic bare-container fallback). No other container re-perception "
 "states are allowed."
 msgstr ""
+"**`perceive_zone`** — VLM "
+"に基づく部分領域の位置特定です（「キャディの左側の仕切り」など）。`placement_zone_obb` または `None` "
+"を返します（後者の場合は自動的にコンテナ全体へフォールバック）。コンテナを再認識する状態は、これ以外には認められていません。"
 
 #: ../../source/skills/skill-catalog.md:263
 msgid ""
@@ -675,6 +782,9 @@ msgid ""
 "*parent* centroid lands at the zone centroid. The single most common "
 "omission in handle-grasp place-on failures."
 msgstr ""
+"**`drop_offset`** — 部分パーツを把持した場合（上流が `perceiving-object-parts` "
+"の場合）は必ず必要です。*親* の重心がゾーンの重心に来るよう、ドロップ位置の XY "
+"をずらします。取っ手をつかんで上に置くタスクの失敗で、最もよくある入れ忘れです。"
 
 #: ../../source/skills/skill-catalog.md:267
 msgid ""
@@ -684,6 +794,11 @@ msgid ""
 "and translates with no planner — tuned for LIBERO tabletops, unsafe under"
 " shelves or overhead obstacles."
 msgstr ""
+"**`waypoint_move_carve`** — `move_above` "
+"の衝突を考慮したバリアントで、`curobo.plan_with_grasped_object` "
+"を経由します。搬送経路上に障害物がある場合に使ってください。デフォルトの `waypoint_move` は 0.45 m "
+"まで持ち上げ、プランナーなしで平行移動します。これは LIBERO "
+"のテーブルトップ向けに調整されたもので、棚の下や頭上に障害物がある環境では安全ではありません。"
 
 #: ../../source/skills/skill-catalog.md:272
 msgid ""
@@ -691,10 +806,13 @@ msgid ""
 "`curobo.plan_linear` with a `robot.go_to_pose` fallback; the cleanest "
 "release dynamics for subpart-grasp place-on tasks."
 msgstr ""
+"**`descend_release_linear`** — `curobo.plan_linear` "
+"による直線のデカルト降下で、`robot.go_to_pose` "
+"へのフォールバックを備えます。部分パーツを把持して上に置くタスクで、最もきれいに放すことができます。"
 
 #: ../../source/skills/skill-catalog.md:276
 msgid "Policy and tracking skills"
-msgstr ""
+msgstr "ポリシースキルと追跡スキル"
 
 #: ../../source/skills/skill-catalog.md:278
 msgid ""
@@ -704,6 +822,10 @@ msgid ""
 "tool** (`pi05-libero.run`, `molmoact-libero.run`, `tracking-"
 "objects.track`) for callers that want a one-shot invocation."
 msgstr ""
+"これらは **クラスベースの長時間実行スキル** です。ワークフローは、複数の状態を持つサブグラフとしてではなく、グラフスコープの "
+"`observation_stream` を入力とする単一のステートフルなノードとして呼び出します。それぞれ、1 "
+"回きりの呼び出しをしたい利用側のために **フラットなツール**（`pi05-libero.run`、`molmoact-libero.run"
+"`、`tracking-objects.track`）としても公開されています。"
 
 #: ../../source/skills/skill-catalog.md:284
 msgid ""
@@ -714,10 +836,15 @@ msgid ""
 "serving preset** — a policy node names the skill's `.run` tool and "
 "carries **no `policy_id`**."
 msgstr ""
+"2 つのポリシースキルは **チェックポイントごとの学習済み VLA ポリシー** "
+"です。学習済みポリシーは汎用のランナーではなく、第一級のスキルとして扱われます。コーディネーターは `SKILL.md` "
+"の説明をもとにどちらかを選び（タスクファミリーは同じで、チェックポイントが異なります）、選ばれたスキルが "
+"**自身のサービングプリセットを持ちます**。ポリシーノードはスキルの `.run` ツールを指定し、**`policy_id` "
+"は持ちません**。"
 
 #: ../../source/skills/skill-catalog.md:291
 msgid "pi05-libero"
-msgstr ""
+msgstr "pi05-libero"
 
 #: ../../source/skills/skill-catalog.md:293
 msgid ""
@@ -727,40 +854,46 @@ msgid ""
 "an action chunk, and forwards the first `replan_every` rows to the robot "
 "via `sim.apply_policy_action`."
 msgstr ""
+"openpi π0.5 の LIBERO "
+"チェックポイント（`pi05_libero`）を、終了シグナルが発生するまで閉ループで実行します。ループはウィンドウごとに "
+"`observation_stream.latest()` を読み取り、スキルのプリセットポリシーサーバーにアクションチャンクを要求し、先頭の "
+"`replan_every` 行を `sim.apply_policy_action` 経由でロボットに送ります。"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "[skills/pi05-libero](gh-skills:skills/pi05-libero)"
-msgstr ""
+msgstr "[skills/pi05-libero](gh-skills:skills/pi05-libero)"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "Form"
-msgstr ""
+msgstr "形態"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "Class-based skill + flat tool `pi05-libero.run`"
-msgstr ""
+msgstr "クラスベースのスキル + フラットなツール `pi05-libero.run`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "Checkpoint"
-msgstr ""
+msgstr "チェックポイント"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "openpi π0.5 LIBERO (`s3://openpi-assets/checkpoints/pi05_libero`)"
-msgstr ""
+msgstr "openpi π0.5 LIBERO（`s3://openpi-assets/checkpoints/pi05_libero`）"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "Task family"
-msgstr ""
+msgstr "タスクファミリー"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
 "LIBERO Franka pick-and-place (robosuite `OSC_POSE` deltas); **not** for "
 "deformables/folding, articulated objects, non-LIBERO embodiments"
 msgstr ""
+"LIBERO Franka のピックアンドプレース（robosuite の `OSC_POSE` "
+"デルタ）。柔軟物や折りたたみ、関節物体、LIBERO 以外の身体（エンボディメント）には **使えません**"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "Key inputs"
-msgstr ""
+msgstr "主な入力"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
@@ -768,10 +901,12 @@ msgid ""
 "`max_windows=20`, `replan_every=5`, `term_period=2`, `arm_id=0`, "
 "`vlm_camera=0`, `settle_steps=10`, `gripper_cycle_termination=False`"
 msgstr ""
+"`observation_stream`、`prompt`。調整項目 "
+"`termination_prompt=\"\"`、`max_windows=20`、`replan_every=5`、`term_period=2`、`arm_id=0`、`vlm_camera=0`、`settle_steps=10`、`gripper_cycle_termination=False`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "Returns"
-msgstr ""
+msgstr "戻り値"
 
 #: ../../source/skills/skill-catalog.md:133
 #, python-brace-format
@@ -779,22 +914,24 @@ msgid ""
 "`{status, num_windows, num_steps}`; success exits `gripper_cycle` | "
 "`completed_by_vlm` | `max_windows`, failure exit `failed`"
 msgstr ""
+"`{status, num_windows, num_steps}`。成功時の出口は `gripper_cycle` | "
+"`completed_by_vlm` | `max_windows`、失敗時の出口は `failed`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`pi05-libero` extra (`openpi-client`)"
-msgstr ""
+msgstr "`pi05-libero` extra（`openpi-client`）"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "Env vars"
-msgstr ""
+msgstr "環境変数"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`GAP_OPENPI_DIR` (used by the shipped preset)"
-msgstr ""
+msgstr "`GAP_OPENPI_DIR`（同梱のプリセットが使用）"
 
 #: ../../source/skills/skill-catalog.md:310
 msgid "molmoact-libero"
-msgstr ""
+msgstr "molmoact-libero"
 
 #: ../../source/skills/skill-catalog.md:312
 msgid ""
@@ -802,39 +939,46 @@ msgid ""
 "the two are the policy A/B axis the benchmark ablates. Identical loop and"
 " capability envelope; it serves the MolmoAct checkpoint instead."
 msgstr ""
+"同じタスクファミリー向けの、**`pi05-libero` に代わる MolmoAct 版** です。この 2 "
+"つが、ベンチマークでアブレーションするポリシーの A/B 軸になります。ループも対応範囲も同一で、代わりに MolmoAct "
+"のチェックポイントをサービングします。"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "[skills/molmoact-libero](gh-skills:skills/molmoact-libero)"
-msgstr ""
+msgstr "[skills/molmoact-libero](gh-skills:skills/molmoact-libero)"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "Class-based skill + flat tool `molmoact-libero.run`"
-msgstr ""
+msgstr "クラスベースのスキル + フラットなツール `molmoact-libero.run`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
 "MolmoAct LIBERO (`allenai/MolmoAct-7B-D-LIBERO-0812`), behind a vLLM-"
 "style openpi-protocol serve script"
 msgstr ""
+"MolmoAct LIBERO（`allenai/MolmoAct-7B-D-LIBERO-0812`）。vLLM 形式の openpi "
+"プロトコル対応サーブスクリプトの背後で動作"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
 "LIBERO Franka pick-and-place (robosuite `OSC_POSE` deltas); same \"not "
 "for\" list as `pi05-libero`"
 msgstr ""
+"LIBERO Franka のピックアンドプレース（robosuite の `OSC_POSE` デルタ）。「使えない」対象は "
+"`pi05-libero` と同じ"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`observation_stream`, `prompt`; same knobs as `pi05-libero.run`"
-msgstr ""
+msgstr "`observation_stream`、`prompt`。調整項目は `pi05-libero.run` と同じ"
 
 #: ../../source/skills/skill-catalog.md:133
 #, python-brace-format
 msgid "`{status, num_windows, num_steps}`; same exits as `pi05-libero`"
-msgstr ""
+msgstr "`{status, num_windows, num_steps}`。出口は `pi05-libero` と同じ"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`molmoact-libero` extra (`openpi-client`)"
-msgstr ""
+msgstr "`molmoact-libero` extra（`openpi-client`）"
 
 #: ../../source/skills/skill-catalog.md:327
 msgid ""
@@ -854,10 +998,21 @@ msgid ""
 "the robot with the wrong action space. See [Benchmark "
 "policies](../benchmarks/policies.md) for the policy-serving workflow."
 msgstr ""
+"どちらのスキルも、併用できる 3 つの終了条件を共有しています。安全弁としての `max_windows`、`term_period` "
+"ウィンドウごとにチェックされる VLM の yes/no 判定 `termination_prompt`、そしてグリッパーサイクルによる終了（開 "
+"→ 閉 → 開の 1 サイクル。閉は 3 "
+"ウィンドウ以上続いた場合に確定）です。最後のものは「すべて片付ける」ループでのアイテムごとの終了条件になります。**タスク** "
+"が成功したかどうかは事後条件のチェックポイントで判定し、出口の値では決して表しません。ワークフローがスキルを参照していれば、ランチャーが対応するプリセットサーバーを自動で起動するため、一般的なケースでは"
+" `policies:` ブロックは不要です。スキル名をキーとするエントリを書くと、サービングの構成を上書きできます（外部の `url:` "
+"など）。`gap policy serve pi05-libero`（または `molmoact-"
+"libero`）で、プリセットを手動で起動できます。WebSocket クライアントは、エグゼキューターの `PolicyExecutor` "
+"を通じてプリセットごとにキャッシュされます。VLA パススルーを持たないコネクターは `sim.apply_policy_action` "
+"を登録しないため、誤ったアクション空間でロボットを動かすことなく、呼び出しが明確に失敗します。ポリシーサービングの手順については "
+"[ベンチマークポリシー](../benchmarks/policies.md) を参照してください。"
 
 #: ../../source/skills/skill-catalog.md:344
 msgid "tracking-objects"
-msgstr ""
+msgstr "tracking-objects"
 
 #: ../../source/skills/skill-catalog.md:346
 #, python-brace-format
@@ -869,14 +1024,19 @@ msgid ""
 "n_updates}` via `ctx.publish` so downstream consumers see live state "
 "while the loop runs."
 msgstr ""
+"レジストリで唯一の `streaming: true` スキルで、観測ストリームに対する SAM3 "
+"トラッカーのループです。最初のフレームでテキストプロンプトを使ってトラッカーを初期化し、その後は `update_hz` でポーリングして "
+"`sam3.tracker_update` で更新を進めます。ティックごとのスナップショット `{mask, box, confidence, "
+"object_present, n_updates}` を `ctx.publish` "
+"で公開するため、ループの実行中も下流の利用側は最新の状態を参照できます。"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "[skills/tracking-objects](gh-skills:skills/tracking-objects)"
-msgstr ""
+msgstr "[skills/tracking-objects](gh-skills:skills/tracking-objects)"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "Class-based streaming skill + flat tool `tracking-objects.track`"
-msgstr ""
+msgstr "クラスベースのストリーミングスキル + フラットなツール `tracking-objects.track`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid ""
@@ -884,19 +1044,21 @@ msgid ""
 "`update_hz=5.0`, `max_updates=200`, `allow_lost_frames=10`, "
 "`close_on_exit=True` (skill form only)"
 msgstr ""
+"`observation_stream`、`target_prompt`。調整項目 "
+"`camera_index=0`、`update_hz=5.0`、`max_updates=200`、`allow_lost_frames=10`、`close_on_exit=True`（スキル形態のみ）"
 
 #: ../../source/skills/skill-catalog.md:133
 #, python-brace-format
 msgid "`{final_mask, final_box, final_confidence, object_present, n_updates}`"
-msgstr ""
+msgstr "`{final_mask, final_box, final_confidence, object_present, n_updates}`"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "sam3"
-msgstr ""
+msgstr "sam3"
 
 #: ../../source/skills/skill-catalog.md:133
 msgid "`sam3` extra; CUDA GPU"
-msgstr ""
+msgstr "`sam3` extra、CUDA GPU"
 
 #: ../../source/skills/skill-catalog.md:362
 msgid ""
@@ -907,28 +1069,34 @@ msgid ""
 "`tracking-objects.track` tool always runs one fresh, self-closing "
 "session. A failed seed returns immediately with `object_present=False`."
 msgstr ""
+"ループはティックごとに `ctx.cancel_token` を確認し（そのため `join_policy` を持つ `parallel` "
+"状態の下に置けます）、`finally` "
+"ブロックでトラッカーセッションを閉じます。同じ状態を繰り返し訪れる際にセッションを再開したい場合は、スキル形態で "
+"`close_on_exit=False` を渡してください。フラットな `tracking-objects.track` "
+"ツールは、常に新しいセッションを 1 つ実行し、自動で閉じます。初期化に失敗した場合は、`object_present=False` "
+"で即座に戻ります。"
 
 #: ../../source/skills/skill-catalog.md:369
 msgid "See also"
-msgstr ""
+msgstr "関連項目"
 
 #: ../../source/skills/skill-catalog.md:371
 msgid ""
 "[Tool catalog](tool-catalog.md) — the model-backed tools these skills "
 "call, with exact signatures."
-msgstr ""
+msgstr "[ツールカタログ](tool-catalog.md) — これらのスキルが呼び出すモデルベースのツールと、その正確なシグネチャ。"
 
 #: ../../source/skills/skill-catalog.md:373
 msgid "[Skill registries](registries.md) — discovery, precedence, `gap check`."
-msgstr ""
+msgstr "[スキルレジストリ](registries.md) — 検出、優先順位、`gap check`。"
 
 #: ../../source/skills/skill-catalog.md:374
 msgid "[Authoring bundles](authoring-bundles.md) — the `SKILL.md` contract."
-msgstr ""
+msgstr "[バンドルの作成](authoring-bundles.md) — `SKILL.md` の規約。"
 
 #: ../../source/skills/skill-catalog.md:375
 msgid ""
 "[Generation](../authoring/generation.md) — how skills become subgraphs in"
 " generated workflows."
-msgstr ""
+msgstr "[生成](../authoring/generation.md) — 生成されたワークフローで、スキルがどのようにサブグラフになるか。"
 

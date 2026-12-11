@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/libero-quickstart.md:1
 msgid "LIBERO Quickstart"
-msgstr ""
+msgstr "LIBERO クイックスタート"
 
 #: ../../source/examples/libero-quickstart.md:4
 msgid ""
@@ -31,6 +31,9 @@ msgid ""
 " Each trial takes ~25–55 s on an A100 once models are warm; the first "
 "trial of a session runs minutes longer while they load cold."
 msgstr ""
+"**要件：** GPU、`quickstart` extra、およびホスト型 VLM の API キー（デフォルトは "
+"OpenRouter。[代替手段は後述](#vlm-provider)）。モデルが温まった状態では、A100 で 1 試行あたり約 25–55 "
+"秒かかります。セッションの最初の試行は、モデルをコールドロードするため数分長くかかります。"
 
 #: ../../source/examples/libero-quickstart.md:10
 msgid ""
@@ -42,12 +45,18 @@ msgid ""
 "the sim's own success predicate and a ground-truth `target_held` "
 "checkpoint."
 msgstr ""
+"これは GaP "
+"のエンドツーエンドの代表的なサンプルです。静的で、すべて手作業で作成されたワークフローグラフが、実際のビジョンモデル（Grounding DINO"
+" + SAM3 + ホスト型 VLM）でターゲット物体と容器を認識し、統合した 3D "
+"の有向バウンディングボックスから真上からの把持を導き出し、位置合わせしてから降下するダイレクト IK "
+"の把持で物体を取り上げ、バスケットに置きます。結果は、シミュレーター自身の成功判定と、正解データによる `target_held` "
+"チェックポイントで検証されます。"
 
 #: ../../source/examples/libero-quickstart.md:17
 msgid ""
 "LIBERO rollout — the arm picks the alphabet soup can and places it in the"
 " basket"
-msgstr ""
+msgstr "LIBERO での実行：アームがアルファベットスープの缶を取り上げ、バスケットに置く"
 
 #: ../../source/examples/libero-quickstart.md:23
 msgid ""
@@ -56,24 +65,29 @@ msgid ""
 "generated at run time: every node, edge, and script is on disk, so you "
 "can read exactly what the robot will do before it does it."
 msgstr ""
+"このグラフは、エンジンリポジトリの [examples/libero_quickstart](gh-"
+"engine:examples/libero_quickstart) "
+"にあります。実行時に生成されるものは何もありません。すべてのノード、エッジ、スクリプトがディスク上にあるため、ロボットが何をするのかを、動く前に正確に読み取れます。"
 
 #: ../../source/examples/libero-quickstart.md:29
 msgid "Run it"
-msgstr ""
+msgstr "実行する"
 
 #: ../../source/examples/libero-quickstart.md:31
 msgid ""
 "From the GaP checkout, with [open-robot-skills](gh-skills:.) cloned next "
 "to it (see [Installation](../getting-started/installation.md)):"
 msgstr ""
+"GaP のチェックアウトから、その隣に [open-robot-skills](gh-skills:.) "
+"をクローンした状態で実行します（[インストール](../getting-started/installation.md) を参照してください）。"
 
 #: ../../source/examples/libero-quickstart.md:44
 msgid "A few things to know:"
-msgstr ""
+msgstr "知っておくべき点がいくつかあります。"
 
 #: ../../source/examples/libero-quickstart.md:46
 msgid "`MUJOCO_GL=egl` is required on every sim run command (headless rendering)."
-msgstr ""
+msgstr "`MUJOCO_GL=egl` は、シミュレーターを実行するすべてのコマンドで必要です（ヘッドレスレンダリング）。"
 
 #: ../../source/examples/libero-quickstart.md:47
 msgid ""
@@ -81,12 +95,15 @@ msgid ""
 "the checkout next to the graph-as-policy checkout. `--skills PATH` "
 "overrides; see [Registries](../skills/registries.md)."
 msgstr ""
+"open-robot-skills のチェックアウトは自動的に検出されます：`$GAP_SKILLS_PATH`、または graph-as-"
+"policy のチェックアウトの隣にあるチェックアウトです。`--skills PATH` "
+"で上書きできます。[レジストリ](../skills/registries.md) を参照してください。"
 
 #: ../../source/examples/libero-quickstart.md:50
 msgid ""
 "`--validate-only` checks the graph against the skill registry without "
 "executing anything."
-msgstr ""
+msgstr "`--validate-only` は、何も実行せずに、グラフをスキルレジストリと照合して検証します。"
 
 #: ../../source/examples/libero-quickstart.md:52
 msgid ""
@@ -96,6 +113,9 @@ msgid ""
 "contacts that the gripper actually holds the can after `close`, not an "
 "empty grip."
 msgstr ""
+"`--checkpoints warn`（デフォルト）は、各サブグラフのあとで `graph/checkpoints/` "
+"にある正解データの事後条件チェックポイントを評価します。シミュレーター専用です。`grasp_sg.target_held` "
+"チェックポイントは、`close` のあとにグリッパーが空ではなく実際に缶を保持していることを、特権的な接触情報によって検証します。"
 
 #: ../../source/examples/libero-quickstart.md:56
 msgid ""
@@ -103,6 +123,8 @@ msgid ""
 "land in `outputs/run_<timestamp>/` — see [Browse the trace](#browse-the-"
 "trace)."
 msgstr ""
+"トレース（ノードごとの入力と出力、すべてのモデル呼び出し、レンダリングされたフレーム）は `outputs/run_<timestamp>/` "
+"に出力されます。[トレースを閲覧する](#browse-the-trace) を参照してください。"
 
 #: ../../source/examples/libero-quickstart.md:60
 msgid ""
@@ -113,20 +135,25 @@ msgid ""
 "git SHA), Grounding DINO (transformers), and the CPU geometry deps — all "
 "pinned by the committed `uv.lock`."
 msgstr ""
+"モデルの重み（`facebook/sam3`、`IDEA-Research/grounding-dino-base`）は、最初のモデル呼び出し時に"
+" HuggingFace からダウンロードされます。`--download` フラグは、任意の `prefetch()` "
+"フックを定義しているバンドルについて、そのフックを実行します。`quickstart` extra は "
+"torch、torchvision、SAM3（git SHA に固定）、Grounding DINO（transformers）、および CPU "
+"用の幾何処理の依存関係を取り込みます。いずれも、コミットされている `uv.lock` で固定されています。"
 
 #: ../../source/examples/libero-quickstart.md:67
 msgid "Graph anatomy"
-msgstr ""
+msgstr "グラフの構成"
 
 #: ../../source/examples/libero-quickstart.md:74
 msgid ""
 "Rendered quickstart workflow graph — four subgraphs routed to done or "
 "abort"
-msgstr ""
+msgstr "描画されたクイックスタートのワークフローグラフ：4 つのサブグラフが done または abort に接続されている"
 
 #: ../../source/examples/libero-quickstart.md:80
 msgid "Four subgraphs, each implementing a skill recipe from open-robot-skills:"
-msgstr ""
+msgstr "サブグラフは 4 つあり、それぞれが open-robot-skills のスキルレシピを実装しています。"
 
 #: ../../source/examples/libero-quickstart.md:82
 msgid ""
@@ -135,12 +162,17 @@ msgid ""
 "perception path on one observation, back-projected to a world-frame "
 "cloud, producing the target's oriented bounding box and mask."
 msgstr ""
+"**target_sg**（[perceiving-objects](gh-skills:skills/perceiving-"
+"objects)）：1 回の観測に対して、DINO による検出、VLM によるクロップのペアワイズトーナメント、SAM3 "
+"からなる単一の認識パスを実行し、ワールド座標系の点群に逆投影して、ターゲットの有向バウンディングボックスとマスクを生成します。"
 
 #: ../../source/examples/libero-quickstart.md:87
 msgid ""
 "**container_sg** (same bundle): DINO+VLM perception of the basket, then "
 "`geometry.filter_and_compute_obb` fits the container OBB."
 msgstr ""
+"**container_sg**（同じバンドル）：DINO+VLM "
+"でバスケットを認識し、`geometry.filter_and_compute_obb` が容器の OBB をフィッティングします。"
 
 #: ../../source/examples/libero-quickstart.md:89
 msgid ""
@@ -150,6 +182,11 @@ msgid ""
 "(rotate to the grasp yaw at altitude) → `robot.go_to_pose` straight down "
 "to `candidates.poses[0]` → `robot.close_gripper`."
 msgstr ""
+"**grasp_sg**（[grasping-direct-ik](gh-skills:skills/grasping-direct-"
+"ik)）：`robot.open_gripper` → `geometry.top_down_grasp_candidates(obb)` → "
+"OBB 上面の 15 cm 上にある位置合わせ姿勢を計算 → `robot.go_to_pose`（高い位置で把持のヨー角まで回転） → "
+"`robot.go_to_pose` で `candidates.poses[0]` まで真っすぐ降下 → "
+"`robot.close_gripper`。"
 
 #: ../../source/examples/libero-quickstart.md:95
 msgid ""
@@ -158,6 +195,9 @@ msgid ""
 "laterally with `robot.go_to_pose` waypoints → descend, open, "
 "`robot.go_home`."
 msgstr ""
+"**transport_sg**（[transporting-objects](gh-skills:skills/transporting-"
+"objects)）：容器の OBB からドロップ姿勢を算出 → 0.45 m まで持ち上げ、`robot.go_to_pose` "
+"のウェイポイントで横方向に移動 → 降下し、開いて、`robot.go_home`。"
 
 #: ../../source/examples/libero-quickstart.md:100
 msgid ""
@@ -169,6 +209,11 @@ msgid ""
 "actions (`robot.open_gripper`, then `robot.go_home`) before exiting with "
 "failure."
 msgstr ""
+"サブグラフ間のデータフローは **名前で** 束縛されます。`grasp_sg` は入力 `target_obb` "
+"を宣言し、エグゼキューターがそれを `target_sg` の同名の上流出力に束縛します。明示的な配線は不要です。各サブグラフは "
+"`on_error` の出口（`not_found`、`failed`、`blocked`）を宣言しているため、例外が発生すると `abort` "
+"終端ノードに送られ、そこで復旧アクション（`robot.open_gripper`、続いて "
+"`robot.go_home`）を実行してから失敗として終了します。"
 
 #: ../../source/examples/libero-quickstart.md:107
 msgid ""
@@ -179,6 +224,11 @@ msgid ""
 "the JSON format and [Patterns](../authoring/patterns.md) for the recipes "
 "used here."
 msgstr ""
+"`graph*/scripts/` 以下のスクリプトは、open-robot-skills "
+"にある正規のバンドルスクリプト（`skills/<bundle>/scripts/`）をワークフローごとにコピーしたものです。サブグラフの "
+"`skill:` フィールドが所有元のバンドルを指定するため、スクリプトはそのパッケージの下でインポートされます。JSON 形式については "
+"[ワークフロースキーマ](../reference/workflow-schema.md) を、ここで使われているレシピについては "
+"[パターン](../authoring/patterns.md) を参照してください。"
 
 #: ../../source/examples/libero-quickstart.md:115
 msgid ""
@@ -186,26 +236,29 @@ msgid ""
 "passes `settle_steps` to the gripper tools (40 on `open`, 60 on `close`) "
 "so physics settles before the next node runs."
 msgstr ""
+"`time.sleep()` では LIBERO シミュレーターの時間は **進みません**。代わりに、グラフはグリッパーのツールに "
+"`settle_steps` を渡し（`open` では 40、`close` では "
+"60）、次のノードが実行される前に物理状態が落ち着くようにしています。"
 
 #: ../../source/examples/libero-quickstart.md:120
 msgid "Two variants"
-msgstr ""
+msgstr "2 つのバリエーション"
 
 #: ../../source/examples/libero-quickstart.md:114
 msgid "Graph"
-msgstr ""
+msgstr "グラフ"
 
 #: ../../source/examples/libero-quickstart.md:114
 msgid "Grasp strategy"
-msgstr ""
+msgstr "把持の方式"
 
 #: ../../source/examples/libero-quickstart.md:114
 msgid "Needs"
-msgstr ""
+msgstr "必要なもの"
 
 #: ../../source/examples/libero-quickstart.md:114
 msgid "`graph/` (**default**)"
-msgstr ""
+msgstr "`graph/`（**デフォルト**）"
 
 #: ../../source/examples/libero-quickstart.md:114
 msgid ""
@@ -213,14 +266,16 @@ msgid ""
 "/grasping-direct-ik)): pre-rotate to the grasp yaw at a safe height above"
 " the OBB, descend straight down, close"
 msgstr ""
+"位置合わせしてから降下するダイレクト IK（[grasping-direct-ik](gh-skills:skills/grasping-"
+"direct-ik)）：OBB の上方の安全な高さで把持のヨー角まであらかじめ回転し、真っすぐ降下して閉じる"
 
 #: ../../source/examples/libero-quickstart.md:114
 msgid "`--extra quickstart`"
-msgstr ""
+msgstr "`--extra quickstart`"
 
 #: ../../source/examples/libero-quickstart.md:114
 msgid "`graph_planner/`"
-msgstr ""
+msgstr "`graph_planner/`"
 
 #: ../../source/examples/libero-quickstart.md:114
 msgid ""
@@ -229,10 +284,12 @@ msgid ""
 "collision world from RGB-D, plan a collision-free joint trajectory to the"
 " best reachable candidate"
 msgstr ""
+"同じ把持候補に対する CuRobo のゴールセット計画（[grasping-with-planner](gh-skills:skills"
+"/grasping-with-planner)）：RGB-D から衝突ワールドを再構築し、到達可能な最良の候補までの衝突のない関節軌道を計画する"
 
 #: ../../source/examples/libero-quickstart.md:114
 msgid "`--extra grocery` (CUDA build, see below)"
-msgstr ""
+msgstr "`--extra grocery`（CUDA ビルド、後述）"
 
 #: ../../source/examples/libero-quickstart.md:127
 msgid ""
@@ -244,28 +301,36 @@ msgid ""
 "`robot.execute_trajectory`. The default `graph/` is deliberately planner-"
 "free so the quickstart needs no CuRobo install."
 msgstr ""
+"2 つのグラフの違いは把持サブグラフ **だけ** で、認識と搬送は同一です。`graph_planner/` "
+"では、把持は次のようになります：ターゲットの上方へアプローチ → 再観測 → "
+"`geometry.build_world_config`（RGB-D から作る衝突シーン。ターゲットは SAM3 のマスクでくり抜かれます） →"
+" 候補一式に対する `curobo.plan_to_grasp_poses` → "
+"`robot.execute_trajectory`。デフォルトの `graph/` は、クイックスタートで CuRobo "
+"のインストールが不要になるよう、あえてプランナーを使わない構成にしています。"
 
 #: ../../source/examples/libero-quickstart.md:135
 msgid ""
 "To run the planner variant, install CuRobo first (CUDA build), then point"
 " `gap run` at it:"
-msgstr ""
+msgstr "プランナー版を実行するには、まず CuRobo（CUDA ビルド）をインストールし、`gap run` でそのグラフを指定します。"
 
 #: ../../source/examples/libero-quickstart.md:144
 msgid "VLM provider"
-msgstr ""
+msgstr "VLM プロバイダー"
 
 #: ../../source/examples/libero-quickstart.md:146
 msgid ""
 "The perception pipeline disambiguates DINO detections with a hosted VLM "
 "(the `vlm.query` tool). The default provider is OpenRouter:"
 msgstr ""
+"認識パイプラインは、ホスト型 VLM（`vlm.query` ツール）を使って DINO "
+"の検出結果の曖昧さを解消します。デフォルトのプロバイダーは OpenRouter です。"
 
 #: ../../source/examples/libero-quickstart.md:154
 msgid ""
 "Alternative — Vertex AI with application-default credentials (what the "
 "measured results below used):"
-msgstr ""
+msgstr "代替手段：アプリケーションのデフォルト認証情報を使う Vertex AI（後述の計測結果で使用したもの）："
 
 #: ../../source/examples/libero-quickstart.md:166
 msgid ""
@@ -273,6 +338,8 @@ msgid ""
 "any other such endpoint (e.g. a local vLLM server) just needs a base-URL "
 "override:"
 msgstr ""
+"デフォルトの `openrouter` プロバイダーは OpenAI 互換のため、同様のほかのエンドポイント（ローカルの vLLM "
+"サーバーなど）を使うには、ベース URL を上書きするだけで済みます。"
 
 #: ../../source/examples/libero-quickstart.md:175
 msgid ""
@@ -281,16 +348,19 @@ msgid ""
 "separate LLM call path) is covered in [LLM providers](../authoring/llm-"
 "providers.md)."
 msgstr ""
+"変数の完全な一覧は [環境変数](../reference/environment-variables.md) にあります。グラフの "
+"*生成*（別の LLM 呼び出し経路）のためのプロバイダー設定は、[LLM プロバイダー](../authoring/llm-"
+"providers.md) で説明しています。"
 
 #: ../../source/examples/libero-quickstart.md:180
 msgid "What can go wrong"
-msgstr ""
+msgstr "起こりうる問題"
 
 #: ../../source/examples/libero-quickstart.md:182
 msgid ""
 "When a trial fails, the trace almost always points at perception, not the"
 " grasp mechanics:"
-msgstr ""
+msgstr "試行が失敗した場合、トレースが示す原因は、ほとんどの場合、把持の機構ではなく認識です。"
 
 #: ../../source/examples/libero-quickstart.md:185
 msgid ""
@@ -298,6 +368,9 @@ msgid ""
 "wrong detection, so the grasp executes cleanly at a wrong-object "
 "location. Shows up as a `target_held` checkpoint failure."
 msgstr ""
+"**ターゲットの誤認識** — DINO + VLM "
+"による曖昧さの解消が誤った検出結果を選び、把持が別の物体の位置で問題なく実行されてしまいます。`target_held` "
+"チェックポイントの失敗として現れます。"
 
 #: ../../source/examples/libero-quickstart.md:188
 msgid ""
@@ -306,6 +379,9 @@ msgid ""
 "basket. The planner variant shares the same perception subgraphs, so "
 "CuRobo does not recover these."
 msgstr ""
+"**容器の認識** — バスケットの OBB "
+"が縮退していたり大きすぎたりするとドロップ姿勢がずれ、保持している物体がバスケットの横（または縁の上）に置かれます。プランナー版も同じ認識サブグラフを使っているため、CuRobo"
+" でもこの問題は回復できません。"
 
 #: ../../source/examples/libero-quickstart.md:193
 msgid ""
@@ -313,10 +389,12 @@ msgid ""
 " trials within one process, so the first trial pays the cold model loads "
 "and can take a few minutes end-to-end."
 msgstr ""
+"実時間は、A100 1 台で 1 試行あたり約 25–55 秒です。モデルは 1 "
+"つのプロセス内で試行をまたいで常駐するため、最初の試行ではモデルのコールドロードが発生し、全体で数分かかることがあります。"
 
 #: ../../source/examples/libero-quickstart.md:197
 msgid "Seed semantics"
-msgstr ""
+msgstr "シードの意味"
 
 #: ../../source/examples/libero-quickstart.md:199
 msgid ""
@@ -326,6 +404,10 @@ msgid ""
 "[benchmark harness](../benchmarks/benchmarking.md) uses for its `n_seeds`"
 " trials. From Python you can pin a seed via the connector:"
 msgstr ""
+"各シードは、タスクにあらかじめ組み込まれた物体の初期レイアウトのうち 1 つを決定的に選択します（スイートの 50 個の初期状態に対する "
+"`(seed - 1) % n_inits`）。そのため、シード 1–10 は 10 通りの異なるシーンに対応します。これは "
+"[ベンチマークハーネス](../benchmarks/benchmarking.md) が `n_seeds` "
+"回の試行で使うのと同じ規約です。Python からは、コネクター経由でシードを固定できます。"
 
 #: ../../source/examples/libero-quickstart.md:210
 msgid ""
@@ -333,22 +415,26 @@ msgid ""
 "`gap benchmark <yaml> --gate`; see "
 "[Benchmarking](../benchmarks/benchmarking.md)."
 msgstr ""
+"1 回成功しても、あるいは 10 回成功しても、成功率を主張することはできません。主張するには `gap benchmark <yaml> "
+"--gate` が必要です。[ベンチマーク](../benchmarks/benchmarking.md) を参照してください。"
 
 #: ../../source/examples/libero-quickstart.md:214
 msgid "Browse the trace"
-msgstr ""
+msgstr "トレースを閲覧する"
 
 #: ../../source/examples/libero-quickstart.md:216
 msgid ""
 "Every run writes a trace directory (default `outputs/run_<timestamp>/`; "
 "override with `--trace-dir`). Inside:"
 msgstr ""
+"実行のたびにトレースディレクトリが書き出されます（デフォルトは `outputs/run_<timestamp>/`。`--trace-dir` "
+"で上書きできます）。中身は次のとおりです。"
 
 #: ../../source/examples/libero-quickstart.md:219
 msgid ""
 "`dag_trace.json` — the full execution record: node order, routing "
 "decisions, timings, checkpoint results."
-msgstr ""
+msgstr "`dag_trace.json` — 完全な実行記録：ノードの順序、ルーティングの判断、所要時間、チェックポイントの結果。"
 
 #: ../../source/examples/libero-quickstart.md:221
 msgid ""
@@ -356,14 +442,17 @@ msgid ""
 "`output.json`, tool `calls/`, and `assets/` (camera frames, perception "
 "masks rendered as PNGs)."
 msgstr ""
+"`node_data/<subgraph>.<node>/` — ノードごとの "
+"`resolved_inputs.json`、`output.json`、ツールの `calls/`、および "
+"`assets/`（カメラフレーム、PNG として描画された認識マスク）。"
 
 #: ../../source/examples/libero-quickstart.md:224
 msgid "`workflow.json` and `scripts/` — a copy of exactly what was executed."
-msgstr ""
+msgstr "`workflow.json` と `scripts/` — 実際に実行されたものの正確なコピー。"
 
 #: ../../source/examples/libero-quickstart.md:226
 msgid "Launch the trace browser:"
-msgstr ""
+msgstr "トレースブラウザーを起動します。"
 
 #: ../../source/examples/libero-quickstart.md:232
 msgid ""
@@ -374,38 +463,45 @@ msgid ""
 "compare two runs node-by-node, use `gap trace-diff <a> <b>`. More in "
 "[Traces](../running/traces.md)."
 msgstr ""
+"トレースブラウザーは `outputs/` "
+"を再帰的に走査して試行を探し、グラフのスイムレーン、ノードごとの入出力、画像アセット（カメラフレーム、マスク）を表示します。実行コマンドに "
+"`--record-video` を追加すると `<trace-dir>/run_video.mp4` "
+"も保存され、任意の動画プレーヤーでディスクから再生できます。2 つの実行をノード単位で比較するには `gap trace-diff <a> "
+"<b>` を使います。詳しくは [トレース](../running/traces.md) を参照してください。"
 
 #: ../../source/examples/libero-quickstart.md:239
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/examples/libero-quickstart.md:241
 msgid ""
 "[Build a Graph](build-a-graph.md) — author this same graph in Python with"
 " `gap.builder`."
-msgstr ""
+msgstr "[グラフを構築する](build-a-graph.md) — 同じグラフを `gap.builder` を使って Python で作成します。"
 
 #: ../../source/examples/libero-quickstart.md:243
 msgid ""
 "[Generate a Graph](generate-a-graph.md) — let the LLM pipeline author it "
 "from one instruction."
-msgstr ""
+msgstr "[グラフを生成する](generate-a-graph.md) — 1 つの指示から LLM パイプラインにグラフを作成させます。"
 
 #: ../../source/examples/libero-quickstart.md:245
 msgid ""
 "[Agent Quickstart](agent-quickstart.md) — have Claude Code drive the "
 "whole loop for you."
-msgstr ""
+msgstr "[エージェントクイックスタート](agent-quickstart.md) — Claude Code にループ全体を任せます。"
 
 #: ../../source/examples/libero-quickstart.md:247
 msgid ""
 "[Grocery Fulfillment](grocery-fulfillment.md) — the generated-graph "
 "acceptance benchmark built on the same skills."
 msgstr ""
+"[Grocery Fulfillment](grocery-fulfillment.md) — "
+"同じスキルの上に構築された、生成グラフによる受け入れベンチマーク。"
 
 #: ../../source/examples/libero-quickstart.md:249
 msgid ""
 "[Checkpoints](../running/checkpoints.md) — how ground-truth postcondition"
 " verification works."
-msgstr ""
+msgstr "[チェックポイント](../running/checkpoints.md) — 正解データによる事後条件の検証の仕組み。"
 

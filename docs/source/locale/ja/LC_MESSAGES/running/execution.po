@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/running/execution.md:1
 msgid "Executing Graphs"
-msgstr ""
+msgstr "グラフの実行"
 
 #: ../../source/running/execution.md:3
 msgid ""
@@ -32,30 +32,38 @@ msgid ""
 "from Python. Both drive the same executor; the CLI is a thin wrapper that"
 " builds a connector, parses inputs, and picks a trace directory for you."
 msgstr ""
+"GaP のグラフは1つのディレクトリです。`workflow.json` に加えて、任意で `scripts/`（スクリプトノードの本体）と "
+"`checkpoints/`（事後条件のサイドカー）を含みます。実行方法は2つあり、シェルから `gap run` を使うか、Python から "
+"`gap.execute()` を使います。どちらも同じエグゼキューターを動かします。CLI "
+"は薄いラッパーで、コネクターの構築、入力のパース、トレースディレクトリの選択を代わりに行います。"
 
 #: ../../source/running/execution.md:20
 msgid "Run with the CLI"
-msgstr ""
+msgstr "CLI で実行する"
 
 #: ../../source/running/execution.md:22
 msgid "The graph argument"
-msgstr ""
+msgstr "graph 引数"
 
 #: ../../source/running/execution.md:24
 msgid ""
 "`gap run GRAPH` accepts either a workflow directory or a direct path to a"
 " `workflow.json`. A directory has `workflow.json` appended automatically:"
 msgstr ""
+"`gap run GRAPH` は、ワークフローディレクトリ、または `workflow.json` "
+"への直接のパスを受け付けます。ディレクトリを渡した場合は、`workflow.json` が自動的に補われます："
 
 #: ../../source/running/execution.md:32
 msgid ""
 "Script-node paths inside the workflow resolve relative to the workflow "
 "directory, so always keep `workflow.json` next to its `scripts/`."
 msgstr ""
+"ワークフロー内のスクリプトノードのパスは、ワークフローディレクトリからの相対パスとして解決されます。そのため、`workflow.json` "
+"は必ずその `scripts/` と同じ場所に置いてください。"
 
 #: ../../source/running/execution.md:35
 msgid "Choosing a connector"
-msgstr ""
+msgstr "コネクターの選択"
 
 #: ../../source/running/execution.md:37
 msgid ""
@@ -64,6 +72,9 @@ msgid ""
 "how you run pure codegen/test graphs like "
 "[build_a_graph](../examples/build-a-graph.md) on any machine."
 msgstr ""
+"デフォルトでは、`gap run` は **ツールのみ** で実行します。ロボットもシミュレーターも使わず、ノードは解決済みのスキルレジストリと "
+"GaP のコアツールに対して実行されます。[build_a_graph](../examples/build-a-graph.md) "
+"のような純粋なコード生成／テスト用のグラフを、どのマシンでも実行できるのはこのためです。"
 
 #: ../../source/running/execution.md:41
 msgid ""
@@ -73,6 +84,10 @@ msgid ""
 "Environments](environments.md) for every suite and the task-numbering "
 "rules."
 msgstr ""
+"`--sim SUITE/TASK` は、LIBERO のシミュレーションコネクターを構築します。たとえば `--sim "
+"libero_object/0` や `--sim libero_object_all_variance/3` "
+"のように指定します。値はスイート名とタスクのインデックスの組み合わせです。すべてのスイートとタスク番号の規則については、[シミュレーターと環境](environments.md)"
+" を参照してください。"
 
 #: ../../source/running/execution.md:47
 msgid ""
@@ -80,11 +95,14 @@ msgid ""
 "EGL) and `MUJOCO_GL=egl` for headless rendering — see [Installation"
 "](../getting-started/installation.md)."
 msgstr ""
+"要件：`--sim` には `[libero]` extra（Linux + NVIDIA GPU + EGL）と、ヘッドレスレンダリングのための"
+" `MUJOCO_GL=egl` が必要です。[インストール](../getting-started/installation.md) "
+"を参照してください。"
 
 #: ../../source/running/execution.md:51
 #, python-brace-format
 msgid "`--real {franka,ur_zed}` builds a real-hardware connector instead:"
-msgstr ""
+msgstr "`--real {franka,ur_zed}` を指定すると、代わりに実機ハードウェアのコネクターを構築します："
 
 #: ../../source/running/execution.md:53
 msgid ""
@@ -94,10 +112,14 @@ msgid ""
 "rr-session config (relative to `third_party/robots_realtime`; default "
 "`configs/franka/franka_robotiq_client.yaml`)."
 msgstr ""
+"`franka` — robots_realtime の msgpack ブリッジを介した完全な動作制御。デフォルトでは GaP 自身が `rr-"
+"session` クライアントを起動します。`--no-rr-autostart` を指定すると、2つのターミナルを使うデバッグ用の手順に戻ります"
+"。`--rr-config YAML` で rr-session の設定を選択できます（`third_party/robots_realtime`"
+" からの相対パス。デフォルトは `configs/franka/franka_robotiq_client.yaml`）。"
 
 #: ../../source/running/execution.md:58
 msgid "`ur_zed` — perception-only UR + ZED. No motion tools are ever registered."
-msgstr ""
+msgstr "`ur_zed` — 認識専用の UR + ZED。動作ツールは一切登録されません。"
 
 #: ../../source/running/execution.md:61
 msgid ""
@@ -105,16 +127,20 @@ msgid ""
 "hardware. `--sim` and `--real` are mutually exclusive — passing both "
 "aborts the command."
 msgstr ""
+"ハードウェアを動かす前に、[安全上の注意](../real-robots/safety.md) を読んでください。`--sim` と "
+"`--real` は同時に指定できません。両方を渡すとコマンドは中断されます。"
 
 #: ../../source/running/execution.md:65
 msgid ""
 "See [Connectors](../real-robots/connectors.md) for the hardware setup "
 "behind both real backends."
 msgstr ""
+"2つの実機バックエンドに必要なハードウェアのセットアップについては、[コネクター](../real-robots/connectors.md) "
+"を参照してください。"
 
 #: ../../source/running/execution.md:68
 msgid "Passing inputs"
-msgstr ""
+msgstr "入力を渡す"
 
 #: ../../source/running/execution.md:70
 #, python-brace-format
@@ -123,6 +149,8 @@ msgid ""
 " values nodes reference as `{\"$ref\": \"in.<name>\"}`). Each value is "
 "parsed as JSON when possible and kept as a plain string otherwise:"
 msgstr ""
+"`--inputs` は `K=V` のペアを受け取り、ワークフローの初期入力（ノードが `{\"$ref\": \"in.<name>\"}` "
+"として参照する値）を設定します。各値は、可能であれば JSON としてパースされ、そうでなければ単なる文字列として保持されます："
 
 #: ../../source/running/execution.md:79
 msgid ""
@@ -131,10 +159,13 @@ msgid ""
 "JSON, so it falls back). An entry without `=` aborts the command with an "
 "error."
 msgstr ""
+"この例では、`max_attempts` は `int`、`use_depth` は `bool`、`offsets` "
+"はリスト、`target_label` は文字列として渡されます（有効な JSON ではないため、文字列にフォールバックします）。`=` "
+"を含まないエントリーがあると、コマンドはエラーで中断されます。"
 
 #: ../../source/running/execution.md:83
 msgid "Checkpoint enforcement"
-msgstr ""
+msgstr "チェックポイントの強制"
 
 #: ../../source/running/execution.md:85
 #, python-brace-format
@@ -143,18 +174,21 @@ msgid ""
 "postcondition checkpoints in `checkpoints/<subgraph>.py` are enforced "
 "after each subgraph:"
 msgstr ""
+"`--checkpoints {off,warn,raise}`（デフォルトは "
+"`warn`）は、`checkpoints/<subgraph>.py` "
+"にある事後条件のチェックポイントを、各サブグラフの後でどのように強制するかを制御します："
 
 #: ../../source/running/execution.md:88
 msgid "`off` — skip evaluation entirely."
-msgstr ""
+msgstr "`off` — 評価を完全にスキップします。"
 
 #: ../../source/running/execution.md:89
 msgid "`warn` — evaluate, log failures, keep running."
-msgstr ""
+msgstr "`warn` — 評価し、失敗をログに出力して、実行を続けます。"
 
 #: ../../source/running/execution.md:90
 msgid "`raise` — abort the run at the first failed `validate=True` checkpoint."
-msgstr ""
+msgstr "`raise` — `validate=True` のチェックポイントが最初に失敗した時点で実行を中断します。"
 
 #: ../../source/running/execution.md:92
 msgid ""
@@ -163,10 +197,12 @@ msgid ""
 "warning and the run proceeds. See [Checkpoints and "
 "Verification](checkpoints.md)."
 msgstr ""
+"チェックポイントには正解データとなるワールドのスナップショットが必要で、これを提供するのはシミュレーターのコネクターだけです。ツールのみの実行と実機での実行では、強制は1回限りの警告に縮退し、実行はそのまま進みます。[チェックポイントと検証](checkpoints.md)"
+" を参照してください。"
 
 #: ../../source/running/execution.md:96
 msgid "Traces and video"
-msgstr ""
+msgstr "トレースと動画"
 
 #: ../../source/running/execution.md:98
 msgid ""
@@ -176,6 +212,11 @@ msgid ""
 "trace` turns the timestamped directory off. Browse recorded runs with "
 "`gap viz` — see [Traces and the Trial Browser](traces.md)."
 msgstr ""
+"トレースは **デフォルトで有効** です。すべての実行で、ノードごとの入出力、モデル呼び出し、レンダリングされたフレームが "
+"`./outputs/run_<timestamp>`（例：`outputs/run_20260612_153000`）に書き出されます"
+"。`--trace-dir DIR` で出力先を変更でき、`--no-trace` "
+"でタイムスタンプ付きディレクトリの作成を無効にできます。記録された実行は `gap viz` "
+"で閲覧できます。[トレースと試行ブラウザー](traces.md) を参照してください。"
 
 #: ../../source/running/execution.md:105
 msgid ""
@@ -184,6 +225,9 @@ msgid ""
 " trace artifacts land next to your `workflow.json` rather than "
 "disappearing."
 msgstr ""
+"エグゼキューターは常にトレースを記録します。`--no-trace` を指定した場合、`$GAP_TRACE_DIR` "
+"が設定されていればそこに、設定されていなければワークフローディレクトリ自体にフォールバックします。つまり、トレースの成果物は消えるのではなく、`workflow.json`"
+" の隣に置かれます。"
 
 #: ../../source/running/execution.md:110
 msgid ""
@@ -195,10 +239,16 @@ msgid ""
 "watched from disk; the `gap viz` UI renders the trace's image assets, not"
 " the mp4."
 msgstr ""
+"`--record-video`（シミュレーター専用）は、実行を `<trace-dir>/run_video.mp4` "
+"として保存します。環境がカメラごとのフレームをバッファしている場合は、カメラごとに `run_video_<camera>.mp4` "
+"も保存します。これにはシミュレーターのコネクターとトレースの両方が必要です。`--sim` なしで `--record-video` "
+"を指定した場合や、`--no-trace` と組み合わせた場合は、終了コード 2 で終了します。成功すると、コマンドは `video: "
+"<path> (<n> frames)` を出力します。動画はディスクから直接再生します。`gap viz` の UI "
+"が表示するのはトレースの画像アセットで、mp4 ではありません。"
 
 #: ../../source/running/execution.md:117
 msgid "Skill registries"
-msgstr ""
+msgstr "スキルレジストリ"
 
 #: ../../source/running/execution.md:119
 msgid ""
@@ -208,218 +258,226 @@ msgid ""
 " an `open-robot-skills` checkout next to the GaP checkout — see "
 "[Registries](../skills/registries.md)."
 msgstr ""
+"`--skills PATH`（複数回指定可能、優先順位順）は、解決済みのレジストリの集合を完全に上書きします。指定しない場合、GaP は "
+"`$GAP_SKILLS_PATH`、プロジェクトの `[tool.gap]` テーブル、ユーザー設定、または GaP のチェックアウトの隣にある"
+" `open-robot-skills` "
+"のチェックアウトからレジストリを解決します。[レジストリ](../skills/registries.md) を参照してください。"
 
 #: ../../source/running/execution.md:124
 msgid "Flag reference"
-msgstr ""
+msgstr "フラグのリファレンス"
 
 #: ../../source/running/execution.md:104
 msgid "Flag"
-msgstr ""
+msgstr "フラグ"
 
 #: ../../source/running/execution.md:104
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../../source/running/execution.md:104
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/running/execution.md:104
 msgid "`GRAPH` (positional)"
-msgstr ""
+msgstr "`GRAPH`（位置引数）"
 
 #: ../../source/running/execution.md:104
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: ../../source/running/execution.md:104
 msgid "Workflow directory or `workflow.json` path"
-msgstr ""
+msgstr "ワークフローディレクトリ、または `workflow.json` のパス"
 
 #: ../../source/running/execution.md:104
 msgid "`--sim SUITE/TASK`"
-msgstr ""
+msgstr "`--sim SUITE/TASK`"
 
 #: ../../source/running/execution.md:104
 msgid "off (tools-only)"
-msgstr ""
+msgstr "オフ（ツールのみ）"
 
 #: ../../source/running/execution.md:104
 msgid "LIBERO sim connector, e.g. `libero_object/0`"
-msgstr ""
+msgstr "LIBERO のシミュレーションコネクター。例：`libero_object/0`"
 
 #: ../../source/running/execution.md:104
 #, python-brace-format
 msgid "`--real {franka,ur_zed}`"
-msgstr ""
+msgstr "`--real {franka,ur_zed}`"
 
 #: ../../source/running/execution.md:104
 msgid "off"
-msgstr ""
+msgstr "オフ"
 
 #: ../../source/running/execution.md:104
 msgid "Real-hardware connector"
-msgstr ""
+msgstr "実機ハードウェアのコネクター"
 
 #: ../../source/running/execution.md:104
 msgid "`--rr-config YAML`"
-msgstr ""
+msgstr "`--rr-config YAML`"
 
 #: ../../source/running/execution.md:104
 msgid "`configs/franka/franka_robotiq_client.yaml`"
-msgstr ""
+msgstr "`configs/franka/franka_robotiq_client.yaml`"
 
 #: ../../source/running/execution.md:104
 msgid "franka only: rr-session config, relative to `third_party/robots_realtime`"
-msgstr ""
+msgstr "franka のみ：rr-session の設定。`third_party/robots_realtime` からの相対パス"
 
 #: ../../source/running/execution.md:104
 msgid "`--no-rr-autostart`"
-msgstr ""
+msgstr "`--no-rr-autostart`"
 
 #: ../../source/running/execution.md:104
 msgid "autostart"
-msgstr ""
+msgstr "自動起動"
 
 #: ../../source/running/execution.md:104
 msgid "franka only: don't spawn rr-session; run it yourself"
-msgstr ""
+msgstr "franka のみ：rr-session を起動しません。自分で実行してください"
 
 #: ../../source/running/execution.md:104
 msgid "`--skills PATH`"
-msgstr ""
+msgstr "`--skills PATH`"
 
 #: ../../source/running/execution.md:104
 msgid "resolved registry set"
-msgstr ""
+msgstr "解決済みのレジストリの集合"
 
 #: ../../source/running/execution.md:104
 msgid "Skill registry root(s); repeatable, full override"
-msgstr ""
+msgstr "スキルレジストリのルート。複数回指定可能で、完全に上書きします"
 
 #: ../../source/running/execution.md:104
 msgid "`--validate-only`"
-msgstr ""
+msgstr "`--validate-only`"
 
 #: ../../source/running/execution.md:104
 msgid "Validate the graph without executing"
-msgstr ""
+msgstr "グラフを実行せずに検証します"
 
 #: ../../source/running/execution.md:104
 msgid "`--no-trace`"
-msgstr ""
+msgstr "`--no-trace`"
 
 #: ../../source/running/execution.md:104
 msgid "tracing on"
-msgstr ""
+msgstr "トレース有効"
 
 #: ../../source/running/execution.md:104
 msgid "Don't create the timestamped trace directory"
-msgstr ""
+msgstr "タイムスタンプ付きのトレースディレクトリを作成しません"
 
 #: ../../source/running/execution.md:104
 msgid "`--trace-dir DIR`"
-msgstr ""
+msgstr "`--trace-dir DIR`"
 
 #: ../../source/running/execution.md:104
 msgid "`outputs/run_<timestamp>`"
-msgstr ""
+msgstr "`outputs/run_<timestamp>`"
 
 #: ../../source/running/execution.md:104
 msgid "Trace output directory"
-msgstr ""
+msgstr "トレースの出力ディレクトリ"
 
 #: ../../source/running/execution.md:104
 msgid "`--record-video`"
-msgstr ""
+msgstr "`--record-video`"
 
 #: ../../source/running/execution.md:104
 msgid "Sim only: save `<trace-dir>/run_video.mp4`"
-msgstr ""
+msgstr "シミュレーター専用：`<trace-dir>/run_video.mp4` を保存します"
 
 #: ../../source/running/execution.md:104
 #, python-brace-format
 msgid "`--checkpoints {off,warn,raise}`"
-msgstr ""
+msgstr "`--checkpoints {off,warn,raise}`"
 
 #: ../../source/running/execution.md:104
 msgid "`warn`"
-msgstr ""
+msgstr "`warn`"
 
 #: ../../source/running/execution.md:104
 msgid "Checkpoint enforcement mode"
-msgstr ""
+msgstr "チェックポイントの強制モード"
 
 #: ../../source/running/execution.md:104
 msgid "`--inputs K=V ...`"
-msgstr ""
+msgstr "`--inputs K=V ...`"
 
 #: ../../source/running/execution.md:104
 msgid "none"
-msgstr ""
+msgstr "なし"
 
 #: ../../source/running/execution.md:104
 msgid "Initial workflow inputs, JSON-typed"
-msgstr ""
+msgstr "ワークフローの初期入力。JSON として型付けされます"
 
 #: ../../source/running/execution.md:104
 msgid "`-v, --verbose`"
-msgstr ""
+msgstr "`-v, --verbose`"
 
 #: ../../source/running/execution.md:104
 msgid "Debug logging"
-msgstr ""
+msgstr "デバッグログ"
 
 #: ../../source/running/execution.md:142
 msgid "Output and exit codes"
-msgstr ""
+msgstr "出力と終了コード"
 
 #: ../../source/running/execution.md:144
 msgid ""
 "A run prints a status line, the trace path, one line per checkpoint "
 "result, and the error when the workflow failed:"
-msgstr ""
+msgstr "実行すると、ステータス行、トレースのパス、チェックポイントの結果ごとに1行、そしてワークフローが失敗した場合はそのエラーが出力されます："
 
 #: ../../source/running/execution.md:104
 msgid "Exit code"
-msgstr ""
+msgstr "終了コード"
 
 #: ../../source/running/execution.md:104
 msgid "`0`"
-msgstr ""
+msgstr "`0`"
 
 #: ../../source/running/execution.md:104
 msgid "Run succeeded (or `--validate-only` found no errors)"
-msgstr ""
+msgstr "実行が成功した（または `--validate-only` でエラーが見つからなかった）"
 
 #: ../../source/running/execution.md:104
 msgid "`1`"
-msgstr ""
+msgstr "`1`"
 
 #: ../../source/running/execution.md:104
 msgid ""
 "Run failed, validation found error-severity issues, or bad usage (`--sim`"
 " with `--real`, malformed `--inputs`)"
 msgstr ""
+"実行が失敗した、検証でエラー重大度の問題が見つかった、または使い方の誤り（`--sim` と `--real` の併用、不正な形式の "
+"`--inputs`）"
 
 #: ../../source/running/execution.md:104
 msgid "`2`"
-msgstr ""
+msgstr "`2`"
 
 #: ../../source/running/execution.md:104
 msgid "`--record-video` without `--sim`, or with `--no-trace`"
-msgstr ""
+msgstr "`--sim` なしでの `--record-video`、または `--no-trace` との併用"
 
 #: ../../source/running/execution.md:160
 msgid ""
 "This matches the CLI-wide convention (0 success, 1 operation failed, 2 "
 "usage error) documented in the [CLI reference](../reference/cli.md)."
 msgstr ""
+"これは、[CLI リファレンス](../reference/cli.md) に記載されている CLI 全体の規約（0 は成功、1 は操作の失敗、2"
+" は使い方の誤り）に沿っています。"
 
 #: ../../source/running/execution.md:163
 msgid "Validate without executing"
-msgstr ""
+msgstr "実行せずに検証する"
 
 #: ../../source/running/execution.md:165
 msgid ""
@@ -427,6 +485,8 @@ msgid ""
 "registries, and runs the structural validator — no connector, no "
 "execution, no trace:"
 msgstr ""
+"`--validate-only` "
+"は、ワークフローを読み込み、有効なスキルレジストリを解決して、構造バリデーターを実行します。コネクターも、実行も、トレースもありません："
 
 #: ../../source/running/execution.md:173
 msgid ""
@@ -438,6 +498,11 @@ msgid ""
 " listed in the [workflow schema reference](../reference/workflow-"
 "schema.md)."
 msgstr ""
+"問題は1件ごとに1行で出力されます。コマンドは、エラー重大度の問題がなければ 0 で、それ以外（`workflow.json` "
+"の読み込みに失敗した場合を含む）は 1 で終了します。解決済みのどのレジストリにも存在しないツールは、警告に格下げされます。コネクターの "
+"`robot.*`/`sim.*` "
+"ツールは実行時にしか存在しないため、それらを使うグラフは警告付きで検証を通過します。検証ルールの一覧は、[ワークフロースキーマのリファレンス](../reference"
+"/workflow-schema.md) にあります。"
 
 #: ../../source/running/execution.md:180
 msgid ""
@@ -445,44 +510,48 @@ msgid ""
 "dangling edges, unreachable nodes, bad `$ref` targets, and type "
 "mismatches before you spend sim time."
 msgstr ""
+"手で編集するたびに、そして CI でも `--validate-only` を実行してください。宙に浮いたエッジ、到達不能なノード、不正な "
+"`$ref` の参照先、型の不一致を、シミュレーションに時間を費やす前に検出できます。"
 
 #: ../../source/running/execution.md:184
 msgid "Run from Python"
-msgstr ""
+msgstr "Python から実行する"
 
 #: ../../source/running/execution.md:186
 msgid "`gap.execute()` is the one-call facade behind `gap run`:"
-msgstr ""
+msgstr "`gap.execute()` は、`gap run` の背後にある、1回の呼び出しで済むファサードです："
 
 #: ../../source/running/execution.md:205
 msgid "The full signature:"
-msgstr ""
+msgstr "完全なシグネチャ："
 
 #: ../../source/running/execution.md:220
 msgid "Accepted graph forms"
-msgstr ""
+msgstr "受け付けるグラフの形式"
 
 #: ../../source/running/execution.md:222
 msgid "`graph` accepts four forms:"
-msgstr ""
+msgstr "`graph` は4つの形式を受け付けます："
 
 #: ../../source/running/execution.md:224
 msgid "a `str`/`Path` to a workflow **directory**,"
-msgstr ""
+msgstr "ワークフローの **ディレクトリ** を指す `str`/`Path`"
 
 #: ../../source/running/execution.md:225
 msgid "a `str`/`Path` to a **`workflow.json`** file,"
-msgstr ""
+msgstr "**`workflow.json`** ファイルを指す `str`/`Path`"
 
 #: ../../source/running/execution.md:226
 msgid "a materialized workflow **dict**,"
-msgstr ""
+msgstr "実体化されたワークフローの **dict**"
 
 #: ../../source/running/execution.md:227
 msgid ""
 "any object with a `to_dict()` method — i.e. a "
 "[`gap.builder.Workflow`](../authoring/builder.md)."
 msgstr ""
+"`to_dict()` メソッドを持つ任意のオブジェクト。つまり "
+"[`gap.builder.Workflow`](../authoring/builder.md)"
 
 #: ../../source/running/execution.md:230
 msgid ""
@@ -491,10 +560,13 @@ msgid ""
 "containing **script nodes must be passed as a directory path** (or saved "
 "with `Workflow.save()` first) so their `scripts/` resolve."
 msgstr ""
+"dict とビルダーオブジェクトは、実行前に一時ディレクトリに書き出されます。そこに実体化されるのは `workflow.json` "
+"だけなので、**スクリプトノードを含むグラフは、ディレクトリのパスとして渡す** 必要があります（または、先に `Workflow.save()`"
+" で保存してください）。そうすることで `scripts/` が解決されます。"
 
 #: ../../source/running/execution.md:235
 msgid "Connector, skills, and tracing"
-msgstr ""
+msgstr "コネクター、スキル、トレース"
 
 #: ../../source/running/execution.md:237
 msgid ""
@@ -504,6 +576,11 @@ msgid ""
 "`tool_registry`, `get_observation`, and optionally "
 "`world_snapshot`/`capabilities` works."
 msgstr ""
+"`connector=None` は、デフォルトの `@tool` "
+"レジストリに対してツールのみで実行します。テストやドライランに便利です（[バンドルのテスト](../skills/testing-"
+"bundles.md) を参照してください）。connector 引数はダックタイピングで扱われ、`tool_registry` と "
+"`get_observation`、および任意で `world_snapshot`/`capabilities` "
+"を公開しているものであれば何でも使えます。"
 
 #: ../../source/running/execution.md:242
 msgid ""
@@ -513,6 +590,9 @@ msgid ""
 "robot-skills` checkout); when nothing resolves, execution proceeds "
 "without a skill registry."
 msgstr ""
+"`skills` は、1つのパス、または優先順位順に並べたレジストリルートのシーケンスを受け取ります。省略した場合は、CLI "
+"と同じ解決チェーンが適用されます（`$GAP_SKILLS_PATH` → プロジェクトの `[tool.gap]` → ユーザー設定 → "
+"隣にある `open-robot-skills` のチェックアウト）。何も解決されなかった場合、実行はスキルレジストリなしで進みます。"
 
 #: ../../source/running/execution.md:247
 msgid ""
@@ -521,109 +601,113 @@ msgid ""
 "the workflow directory itself (for dict/builder graphs, that is the temp "
 "dir). Pass `trace_dir=` when you want the CLI-style layout."
 msgstr ""
+"CLI とは異なり、`gap.execute()` はタイムスタンプ付きのディレクトリを勝手に作ることは "
+"**ありません**。`trace_dir=None` の場合、トレースは `$GAP_TRACE_DIR` "
+"またはワークフローディレクトリ自体に書き出されます（dict やビルダーのグラフでは、一時ディレクトリになります）。CLI "
+"と同じレイアウトにしたい場合は、`trace_dir=` を渡してください。"
 
 #: ../../source/running/execution.md:252
 msgid "ExecutionResult"
-msgstr ""
+msgstr "ExecutionResult"
 
 #: ../../source/running/execution.md:254
 msgid ""
 "`gap.execute()` **never raises on workflow failure** — exceptions are "
 "caught and returned in the result:"
-msgstr ""
+msgstr "`gap.execute()` は、**ワークフローが失敗しても例外を送出しません**。例外は捕捉され、結果に入れて返されます："
 
 #: ../../source/running/execution.md:104
 msgid "Field"
-msgstr ""
+msgstr "フィールド"
 
 #: ../../source/running/execution.md:104
 msgid "Type"
-msgstr ""
+msgstr "型"
 
 #: ../../source/running/execution.md:104
 msgid "`success`"
-msgstr ""
+msgstr "`success`"
 
 #: ../../source/running/execution.md:104
 msgid "`bool`"
-msgstr ""
+msgstr "`bool`"
 
 #: ../../source/running/execution.md:104
 msgid "True iff no exception and the run reached a `success` end node"
-msgstr ""
+msgstr "例外がなく、かつ実行が `success` の終了ノードに到達した場合に限り True"
 
 #: ../../source/running/execution.md:104
 msgid "`exit_status`"
-msgstr ""
+msgstr "`exit_status`"
 
 #: ../../source/running/execution.md:104
 msgid "`str | None`"
-msgstr ""
+msgstr "`str | None`"
 
 #: ../../source/running/execution.md:104
 msgid "`\"success\"`, `\"failure\"`, or `None` when no end node was reached"
-msgstr ""
+msgstr "`\"success\"`、`\"failure\"`、または終了ノードに到達しなかった場合は `None`"
 
 #: ../../source/running/execution.md:104
 msgid "`outputs`"
-msgstr ""
+msgstr "`outputs`"
 
 #: ../../source/running/execution.md:104
 msgid "`dict`"
-msgstr ""
+msgstr "`dict`"
 
 #: ../../source/running/execution.md:104
 #, python-brace-format
 msgid "`{subgraph_name: bound outputs}`"
-msgstr ""
+msgstr "`{subgraph_name: bound outputs}`"
 
 #: ../../source/running/execution.md:104
 msgid "`trace_path`"
-msgstr ""
+msgstr "`trace_path`"
 
 #: ../../source/running/execution.md:104
 msgid "`Path | None`"
-msgstr ""
+msgstr "`Path | None`"
 
 #: ../../source/running/execution.md:104
 msgid "Directory the trace was written to"
-msgstr ""
+msgstr "トレースが書き出されたディレクトリ"
 
 #: ../../source/running/execution.md:104
 msgid "`checkpoint_results`"
-msgstr ""
+msgstr "`checkpoint_results`"
 
 #: ../../source/running/execution.md:104
 msgid "`list`"
-msgstr ""
+msgstr "`list`"
 
 #: ../../source/running/execution.md:104
 msgid "`CheckpointResult` per evaluated checkpoint"
-msgstr ""
+msgstr "評価されたチェックポイントごとの `CheckpointResult`"
 
 #: ../../source/running/execution.md:104
 msgid "`error`"
-msgstr ""
+msgstr "`error`"
 
 #: ../../source/running/execution.md:104
 msgid "`Exception | None`"
-msgstr ""
+msgstr "`Exception | None`"
 
 #: ../../source/running/execution.md:104
 msgid "The exception when the workflow crashed"
-msgstr ""
+msgstr "ワークフローがクラッシュした場合の例外"
 
 #: ../../source/running/execution.md:104
 msgid "`duration_s`"
-msgstr ""
+msgstr "`duration_s`"
 
 #: ../../source/running/execution.md:104
 msgid "`float`"
-msgstr ""
+msgstr "`float`"
 
 #: ../../source/running/execution.md:104
 msgid "Wall-clock execution time"
-msgstr ""
+msgstr "実行にかかった実時間"
 
 #: ../../source/running/execution.md:267
 msgid ""
@@ -634,36 +718,42 @@ msgid ""
 "`BaseException` and propagates out of `gap.execute()` so nothing can "
 "swallow it."
 msgstr ""
+"`checkpoints=\"raise\"` の場合、`validate=True` のチェックポイントが失敗すると、実行の *内部* で "
+"`VerificationFailed` が送出されます。これはワークフローを中断し、ほかの失敗と同じように `result.error` "
+"に格納されます。「例外を送出しない」の唯一の例外が安全ガードです。`GuardLimitExceeded` は `BaseException` "
+"を継承しており、何にも握りつぶされないように `gap.execute()` の外へ伝播します。"
 
 #: ../../source/running/execution.md:273
 msgid ""
 "See the [executor reference](../reference/executor.md) for what happens "
 "between START and END."
 msgstr ""
+"START から END までの間に何が起こるかについては、[エグゼキューターのリファレンス](../reference/executor.md)"
+" を参照してください。"
 
 #: ../../source/running/execution.md:276
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/running/execution.md:278
 msgid ""
 "[Simulators and Environments](environments.md) — suites, seeds, cameras, "
 "video"
-msgstr ""
+msgstr "[シミュレーターと環境](environments.md) — スイート、シード、カメラ、動画"
 
 #: ../../source/running/execution.md:279
 msgid "[Traces and the Trial Browser](traces.md) — what lands in the trace dir"
-msgstr ""
+msgstr "[トレースと試行ブラウザー](traces.md) — トレースディレクトリに保存される内容"
 
 #: ../../source/running/execution.md:280
 msgid ""
 "[Checkpoints and Verification](checkpoints.md) — writing postcondition "
 "sidecars"
-msgstr ""
+msgstr "[チェックポイントと検証](checkpoints.md) — 事後条件のサイドカーの書き方"
 
 #: ../../source/running/execution.md:281
 msgid ""
 "[Build a graph in Python](../authoring/builder.md) — author what you just"
 " ran"
-msgstr ""
+msgstr "[Python でグラフを構築する](../authoring/builder.md) — いま実行したものを自分で作成する"
 

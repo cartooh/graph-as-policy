@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/skills/authoring-bundles.md:1
 msgid "Authoring Skill Bundles"
-msgstr ""
+msgstr "スキルバンドルの作成"
 
 #: ../../source/skills/authoring-bundles.md:3
 msgid ""
@@ -35,6 +35,13 @@ msgid ""
 "Registries](registries.md); for testing your bundle, see [Testing Skill "
 "Bundles](testing-bundles.md)."
 msgstr ""
+"このガイドでは、スキルレジストリ向けのバンドルを作成してパッケージ化する方法を説明します。標準の公開レジストリは [open-robot-"
+"skills](gh-skills:README.md) です。バンドルは [Anthropic Agent "
+"Skills](https://agentskills.io/specification) のディレクトリ形式（`SKILL.md` + "
+"リソース）を使い、**パスによって** 検出されます。pip "
+"のエントリーポイントで検出されることはありません。レジストリの解決と重ね合わせの仕組みについては "
+"[スキルレジストリ](registries.md) を、バンドルのテストについては [スキルバンドルのテスト](testing-"
+"bundles.md) を参照してください。"
 
 #: ../../source/skills/authoring-bundles.md:13
 msgid ""
@@ -47,10 +54,18 @@ msgid ""
 "distribution. Your bundle's `pyproject.toml` should depend on `graph-as-"
 "policy-core` only."
 msgstr ""
+"**`gap_core` とは？** `gap-core` / `gap-runtime` "
+"へのワークスペース分割以降、バンドルの作成者が依存するのは **`graph-as-policy-core`**（約 150 "
+"MB）だけです。これは fastapi、JAX、MuJoCo "
+"を含まない軽量なパッケージです。安定した作成用インターフェース（`@tool`、型、エラー、`Skill`/`SkillMeta`/`Param`/`Serving`）は"
+" `gap_core.*` "
+"の下にあり、重いランタイム（`gap.execute`、`gap.connector`、`gap.agent`）は完全版の `graph-as-"
+"policy` ディストリビューションに残っています。バンドルの `pyproject.toml` は `graph-as-policy-"
+"core` だけに依存するようにしてください。"
 
 #: ../../source/skills/authoring-bundles.md:23
 msgid "Tools vs skills — the two bundle kinds"
-msgstr ""
+msgstr "ツールとスキル：2 種類のバンドル"
 
 #: ../../source/skills/authoring-bundles.md:25
 msgid ""
@@ -58,54 +73,60 @@ msgid ""
 "kind is never declared in frontmatter); both use the same `SKILL.md` "
 "format."
 msgstr ""
+"バンドルの種類は、それが置かれているフォルダーで決まります（`tools/` か `skills/` "
+"か。種類をフロントマターで宣言することはありません）。どちらも同じ `SKILL.md` 形式を使います。"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`tools/<bundle>/`"
-msgstr ""
+msgstr "`tools/<bundle>/`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`skills/<bundle>/`"
-msgstr ""
+msgstr "`skills/<bundle>/`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "**What it is**"
-msgstr ""
+msgstr "**何であるか**"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "*what the robot can compute*: model-backed callables with no task strategy"
-msgstr ""
+msgstr "*ロボットが計算できること*：タスク戦略を持たない、モデルを利用した呼び出し可能オブジェクト"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "*what the robot can do*: a manipulation strategy that owns subgraphs in "
 "generated graphs"
-msgstr ""
+msgstr "*ロボットが実行できること*：生成されたグラフ内でサブグラフを受け持つマニピュレーション戦略"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "**Naming**"
-msgstr ""
+msgstr "**命名**"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "named after the **model** (`sam3`, `grounding-dino`, `gemini-er`, "
 "`molmo`, `vlm`, `curobo`, `geometry`)"
 msgstr ""
+"**モデル** にちなんだ名前（`sam3`、`grounding-dino`、`gemini-"
+"er`、`molmo`、`vlm`、`curobo`、`geometry`）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "named after the **capability** (`perceiving-objects`, `grasping-direct-"
 "ik`, `transporting-objects`, …)"
 msgstr ""
+"**能力** にちなんだ名前（`perceiving-objects`、`grasping-direct-ik`、`transporting-"
+"objects`、…）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "**Exposes**"
-msgstr ""
+msgstr "**公開するもの**"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "typed functions via `@tool` in `tools.py` (`sam3.segment_box`, "
 "`curobo.plan_to_pose`)"
-msgstr ""
+msgstr "`tools.py` 内で `@tool` を付けた型付き関数（`sam3.segment_box`、`curobo.plan_to_pose`）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
@@ -113,32 +134,37 @@ msgid ""
 "also expose a callable via `tools.py`/`skill.py` when invocable as a "
 "single unit (`pi05-libero`, `molmoact-libero`, `tracking-objects`)"
 msgstr ""
+"LLM 向けのガイダンス（SKILL.md の本文）と `scripts/` "
+"以下の標準スクリプト。単一の単位として呼び出せる場合は、`tools.py`/`skill.py` で呼び出し可能オブジェクトを公開することも "
+"*できます*（`pi05-libero`、`molmoact-libero`、`tracking-objects`）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "**Appears in graphs as**"
-msgstr ""
+msgstr "**グラフ内での現れ方**"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`type: tool` nodes (and `ctx.tool(...)` calls inside scripts)"
-msgstr ""
+msgstr "`type: tool` ノード（およびスクリプト内の `ctx.tool(...)` 呼び出し）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "the `skill:` field of a subgraph; its scripts as `type: script` nodes"
-msgstr ""
+msgstr "サブグラフの `skill:` フィールド。スクリプトは `type: script` ノードとして現れます"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "**LLM context**"
-msgstr ""
+msgstr "**LLM コンテキスト**"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "flat tool catalog (name + summary + typed schema)"
-msgstr ""
+msgstr "フラットなツールカタログ（名前 + 概要 + 型付きスキーマ）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "the coordinator sees name + description; the subgraph agent gets the full"
 " SKILL.md plus the schemas of its `gap.allowed_tools`"
 msgstr ""
+"コーディネーターには名前と説明が見え、サブグラフエージェントには SKILL.md の全文と、その `gap.allowed_tools` "
+"のスキーマが渡されます"
 
 #: ../../source/skills/authoring-bundles.md:37
 msgid ""
@@ -150,10 +176,15 @@ msgid ""
 "distinction. Browse what already exists in the [skill catalog](skill-"
 "catalog.md) and [tool catalog](tool-catalog.md)."
 msgstr ""
+"ツール名の出どころは、**コネクターツール**（`robot.*` / `sim.*`。GaP "
+"コアに同梱されています。これらのプレフィックスは予約済みで、`@tool` はこれらを拒否します。[コネクターツール](../reference"
+"/connector-tools.md) を参照してください）と **バンドルツール**（`<bundle>.<func>`）のちょうど 2 "
+"つです。ローダーは名前の衝突を拒否します。スキルはすべてフラットで、アトミック／コンポジットといった区別はありません。すでにあるものは "
+"[スキルカタログ](skill-catalog.md) と [ツールカタログ](tool-catalog.md) で確認できます。"
 
 #: ../../source/skills/authoring-bundles.md:45
 msgid "Repo layout"
-msgstr ""
+msgstr "リポジトリの構成"
 
 #: ../../source/skills/authoring-bundles.md:66
 msgid ""
@@ -161,10 +192,12 @@ msgid ""
 "without a `SKILL.md` and underscore-prefixed directories are skipped by "
 "discovery."
 msgstr ""
+"1 つのバンドル = 1 つのディレクトリ = pyproject の 1 つの extra = 1 つの PR です。`SKILL.md` "
+"のないディレクトリと、アンダースコアで始まるディレクトリは、検出時にスキップされます。"
 
 #: ../../source/skills/authoring-bundles.md:70
 msgid "SKILL.md format"
-msgstr ""
+msgstr "SKILL.md の形式"
 
 #: ../../source/skills/authoring-bundles.md:72
 msgid ""
@@ -175,40 +208,46 @@ msgid ""
 "extensions nested under one `gap:` key** so spec fields are never "
 "overloaded."
 msgstr ""
+"フロントマターは `---` の区切りに挟まれた YAML です。閉じの `---` より後ろはすべて **本文** "
+"で、（スキルの場合は）そのままサブグラフエージェントに渡され、（ツールバンドルの場合は）ドキュメントとして表示されます。フロントマターの最上位は "
+"Agent Skills 仕様に従い、**GaP の拡張はすべて 1 つの `gap:` キーの下にまとめる** "
+"ことで、仕様のフィールドに別の意味を持たせないようにしています。"
 
 #: ../../source/skills/authoring-bundles.md:78
 msgid "Spec-core fields (top level)"
-msgstr ""
+msgstr "仕様のコアフィールド（最上位）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "Field"
-msgstr ""
+msgstr "フィールド"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "Required"
-msgstr ""
+msgstr "必須"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "Constraint (enforced by the loader)"
-msgstr ""
+msgstr "制約（ローダーが強制）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`name`"
-msgstr ""
+msgstr "`name`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "yes"
-msgstr ""
+msgstr "はい"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "must equal the bundle directory name; ≤64 chars; lowercase letters/digits"
 " with single hyphens (`^[a-z0-9]+(?:-[a-z0-9]+)*$`)"
 msgstr ""
+"バンドルのディレクトリ名と一致すること。64 文字以内。小文字の英字・数字を 1 "
+"つずつのハイフンでつないだもの（`^[a-z0-9]+(?:-[a-z0-9]+)*$`）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`description`"
-msgstr ""
+msgstr "`description`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
@@ -217,38 +256,43 @@ msgid ""
 "validation warning engine-side (the bundle reports WARN in `gap skills "
 "check`)"
 msgstr ""
+"1024 文字以内。三人称で書き、「Use when "
+"…」の文を含めます。コーディネーターから見えるバンドルの情報はこれがすべてです。使いどころを示す記述がない場合は、エンジン側で検証の警告になります（`gap"
+" skills check` でバンドルが WARN と報告されます）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`license`"
-msgstr ""
+msgstr "`license`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "no"
-msgstr ""
+msgstr "いいえ"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "SPDX-ish string"
-msgstr ""
+msgstr "SPDX 風の文字列"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`compatibility`"
-msgstr ""
+msgstr "`compatibility`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "e.g. `requires gap>=0.1`; the loader warns (never errors) when the "
 "installed GaP doesn't satisfy it"
-msgstr ""
+msgstr "例：`requires gap>=0.1`。インストールされている GaP がこれを満たさない場合、ローダーは警告を出します（エラーにはしません）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`metadata`"
-msgstr ""
+msgstr "`metadata`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "free-form mapping; the loader reads `metadata.category` and "
 "`metadata.tags` for catalog grouping"
 msgstr ""
+"自由形式のマッピング。ローダーはカタログのグループ分けのために `metadata.category` と `metadata.tags` "
+"を読み取ります"
 
 #: ../../source/skills/authoring-bundles.md:88
 msgid ""
@@ -258,40 +302,44 @@ msgid ""
 "`category`/`tags` move under `metadata:`), and any GaP-extension key "
 "found at the top level instead of under `gap:` is rejected."
 msgstr ""
+"旧形式のキーは、移行のヒント付きのハードエラーになります。最上位の "
+"`runtime`、`shape`、`composes`、`category`、`tags`、`contract` "
+"は廃止されました（`shape` はツールとスキルのフォルダー分割に置き換えられ、`category`/`tags` は `metadata:` "
+"の下に移動しました）。また、GaP 拡張のキーが `gap:` の下ではなく最上位にある場合も拒否されます。"
 
 #: ../../source/skills/authoring-bundles.md:94
 msgid "The `gap:` extension block — every field the loader consumes"
-msgstr ""
+msgstr "`gap:` 拡張ブロック：ローダーが読み取るすべてのフィールド"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "Used by"
-msgstr ""
+msgstr "利用元"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`allowed_tools`"
-msgstr ""
+msgstr "`allowed_tools`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "prompt assembler"
-msgstr ""
+msgstr "プロンプトアセンブラー"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "list of flat tool names this skill's scripts may call; the subgraph agent"
 " receives exactly these schemas"
-msgstr ""
+msgstr "このスキルのスクリプトが呼び出せるフラットなツール名のリスト。サブグラフエージェントには、ちょうどこれらのスキーマが渡されます"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`exit_conditions`"
-msgstr ""
+msgstr "`exit_conditions`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "coordinator + validator"
-msgstr ""
+msgstr "コーディネーター + バリデーター"
 
 #: ../../source/skills/authoring-bundles.md:12
 #, python-brace-format
@@ -299,14 +347,16 @@ msgid ""
 "`{exit_name: meaning}`; the coordinator wires conditional edges against "
 "these, and generated subgraphs must declare exactly this set"
 msgstr ""
+"`{exit_name: "
+"meaning}`。コーディネーターはこれらに対して条件付きエッジを配線し、生成されるサブグラフはちょうどこの集合を宣言しなければなりません"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`produces_outputs`"
-msgstr ""
+msgstr "`produces_outputs`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "coordinator"
-msgstr ""
+msgstr "コーディネーター"
 
 #: ../../source/skills/authoring-bundles.md:12
 #, python-brace-format
@@ -315,116 +365,124 @@ msgid ""
 "contain `<name>` for substitution (e.g. `\"<name>_obb\": "
 "OrientedBoundingBox`)"
 msgstr ""
+"呼び出し側がバインドすることをスキルが想定する `{output_name: type_name}`。名前には置換用の `<name>` "
+"を含められます（例：`\"<name>_obb\": OrientedBoundingBox`）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`required_inputs`"
-msgstr ""
+msgstr "`required_inputs`"
 
 #: ../../source/skills/authoring-bundles.md:12
 #, python-brace-format
 msgid "`{input_name: type_name}` the subgraph must declare and bind from upstream"
-msgstr ""
+msgstr "サブグラフが宣言し、上流からバインドしなければならない `{input_name: type_name}`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`canonical_scripts`"
-msgstr ""
+msgstr "`canonical_scripts`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "subgraph agent + registry"
-msgstr ""
+msgstr "サブグラフエージェント + レジストリ"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "list of `- logical_name: scripts/file.py`; discovered with full typed "
 "schemas so the agent can emit them as `type: script` states"
 msgstr ""
+"`- logical_name: scripts/file.py` のリスト。完全な型付きスキーマとともに検出されるので、エージェントはこれらを "
+"`type: script` のステートとして出力できます"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`prompts`"
-msgstr ""
+msgstr "`prompts`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`load_prompt`"
-msgstr ""
+msgstr "`load_prompt`"
 
 #: ../../source/skills/authoring-bundles.md:12
 #, python-brace-format
 msgid "`{logical_name: prompts/file.md}` templates loaded at script runtime"
-msgstr ""
+msgstr "スクリプトの実行時に読み込まれるテンプレート `{logical_name: prompts/file.md}`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`references`"
-msgstr ""
+msgstr "`references`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "codegen agent"
-msgstr ""
+msgstr "コード生成エージェント"
 
 #: ../../source/skills/authoring-bundles.md:12
 #, python-brace-format
 msgid ""
 "list of `{title, path}` entries (or bare path strings) — long-form docs, "
 "lazy-loaded on demand"
-msgstr ""
+msgstr "`{title, path}` エントリー（またはパス文字列のみ）のリスト。長文のドキュメントで、必要になったときに遅延読み込みされます"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`examples`"
-msgstr ""
+msgstr "`examples`"
 
 #: ../../source/skills/authoring-bundles.md:12
 #, python-brace-format
 msgid ""
 "list of `{title, path}` entries (or bare path strings) — example "
 "invocations/subgraphs"
-msgstr ""
+msgstr "`{title, path}` エントリー（またはパス文字列のみ）のリスト。呼び出し例やサブグラフの例です"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`errors`"
-msgstr ""
+msgstr "`errors`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "list of error strings the skill can raise (e.g. `\"NOT_FOUND: …\"`)"
-msgstr ""
+msgstr "スキルが送出しうるエラー文字列のリスト（例：`\"NOT_FOUND: …\"`）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`tips`"
-msgstr ""
+msgstr "`tips`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "free-form authoring tips"
-msgstr ""
+msgstr "自由形式の作成上のヒント"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`hard_rules`"
-msgstr ""
+msgstr "`hard_rules`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "inline rules or anchored refs into the bundle's own `references/` (e.g. "
 "`perception_pipeline_invariants.md#emit-both-obb-and-mask`)"
 msgstr ""
+"インラインのルール、またはバンドル自身の `references/` "
+"内へのアンカー付き参照（例：`perception_pipeline_invariants.md#emit-both-obb-and-mask`）"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`streaming`"
-msgstr ""
+msgstr "`streaming`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "validator"
-msgstr ""
+msgstr "バリデーター"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
 "`true` iff the bundle's callable streams via `ctx.publish`; checked "
 "against `streaming: true` nodes in graphs"
 msgstr ""
+"バンドルの呼び出し可能オブジェクトが `ctx.publish` でストリーミングする場合に限り `true`。グラフ内の `streaming:"
+" true` ノードと照合されます"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`tools`"
-msgstr ""
+msgstr "`tools`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "catalog docs"
-msgstr ""
+msgstr "カタログドキュメント"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid ""
@@ -432,14 +490,17 @@ msgid ""
 "`tools.py` (documentation; authoritative schemas come from the registry)."
 " Names must be namespaced `<bundle>.<func>`"
 msgstr ""
+"**ツールバンドル**：`tools.py` 内の各 `@tool` について `- name: one-line summary` "
+"を並べたリスト（ドキュメント用であり、正式なスキーマはレジストリから得られます）。名前は `<bundle>.<func>` "
+"の形で名前空間を付ける必要があります"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`requires`"
-msgstr ""
+msgstr "`requires`"
 
 #: ../../source/skills/authoring-bundles.md:12
 msgid "`gap check`"
-msgstr ""
+msgstr "`gap check`"
 
 #: ../../source/skills/authoring-bundles.md:12
 #, python-brace-format
@@ -449,12 +510,18 @@ msgid ""
 " rejected (a typo would silently disable probes). `requires: {}` = "
 "explicitly nothing"
 msgstr ""
+"動作要件：`{gpu: true, env: [VARS…], env_any: [A, B], weights: "
+"true}`。キーはちょうどこの 4 "
+"つで、すべて省略可能です。未知のキーは拒否されます（タイプミスがあると、プローブが黙って無効になってしまうためです）。`requires: {}`"
+" は「何も必要としない」ことの明示です"
 
 #: ../../source/skills/authoring-bundles.md:113
 msgid ""
 "`params`/`outputs` are **not** frontmatter — they come from Python "
 "introspection of the bundle's callables and scripts."
 msgstr ""
+"`params`/`outputs` はフロントマターでは **ありません**。これらは、バンドルの呼び出し可能オブジェクトとスクリプトを "
+"Python でイントロスペクションして得られます。"
 
 #: ../../source/skills/authoring-bundles.md:117
 #, python-brace-format
@@ -466,26 +533,35 @@ msgid ""
 "[test suite](gh-skills:tests/test_requires_declared.py) rejects that, and"
 " also requires gpu-tagged bundles to declare `requires: {gpu: true}`."
 msgstr ""
+"open-robot-skills では、`gap.requires` は **すべてのツールバンドルで必須** "
+"です。バンドルが本当に何も必要としない場合は `requires: {}` と宣言してください。このブロックのないツールバンドルは "
+"`meta.requires is None` となり、`gap check` では無条件に準備完了として黙って報告されてしまいます。レジストリの"
+" [テストスイート](gh-skills:tests/test_requires_declared.py) はこれを拒否し、さらに gpu "
+"タグの付いたバンドルには `requires: {gpu: true}` の宣言を求めます。"
 
 #: ../../source/skills/authoring-bundles.md:125
 msgid "Example (skill bundle)"
-msgstr ""
+msgstr "例（スキルバンドル）"
 
 #: ../../source/skills/authoring-bundles.md:127
 msgid ""
 "Abridged from the real [skills/perceiving-objects](gh-skills:skills"
 "/perceiving-objects):"
 msgstr ""
+"実際の [skills/perceiving-objects](gh-skills:skills/perceiving-objects) "
+"からの抜粋です："
 
 #: ../../source/skills/authoring-bundles.md:165
 msgid ""
 "Tool bundles use the same shape with `gap.tools:` instead of "
 "`exit_conditions`/`canonical_scripts`."
 msgstr ""
+"ツールバンドルも同じ形で、`exit_conditions`/`canonical_scripts` の代わりに `gap.tools:` "
+"を使います。"
 
 #: ../../source/skills/authoring-bundles.md:168
 msgid "Authoring a policy bundle"
-msgstr ""
+msgstr "ポリシーバンドルの作成"
 
 #: ../../source/skills/authoring-bundles.md:170
 msgid ""
@@ -495,6 +571,10 @@ msgid ""
 " than scripts or `@tool` callables. The SKILL.md uses the usual shape "
 "with a `gap.serving:` block declaring how to launch the server:"
 msgstr ""
+"3 つ目の種類のバンドルは `<registry>/policies/<name>/` "
+"の下に置かれ、学習済みポリシーのサーバー（VLA、拡散、IL）をコネクターの背後にラップします。成果物がスクリプトや `@tool` "
+"の呼び出し可能オブジェクトではなく、*重みとサービング用エントリーポイント* である場合は、この種類を選んでください。SKILL.md "
+"は通常の形で、サーバーの起動方法を宣言する `gap.serving:` ブロックを持ちます："
 
 #: ../../source/skills/authoring-bundles.md:186
 msgid ""
@@ -504,10 +584,13 @@ msgid ""
 "skills:policies/molmoact-libero) in open-robot-skills for working "
 "examples."
 msgstr ""
+"`gap.execute` がコマンドを起動し、プロトコルで接続し、観測とアクションをコネクター経由でやり取りします。動作する例として、open-"
+"robot-skills の [policies/pi05-libero](gh-skills:policies/pi05-libero) と "
+"[policies/molmoact-libero](gh-skills:policies/molmoact-libero) を参照してください。"
 
 #: ../../source/skills/authoring-bundles.md:192
 msgid "The authoring contract (stable import surface)"
-msgstr ""
+msgstr "作成上の契約（安定したインポート対象）"
 
 #: ../../source/skills/authoring-bundles.md:194
 msgid ""
@@ -515,6 +598,9 @@ msgid ""
 "is internal and may change without notice (see the [API "
 "reference](../reference/api.md)):"
 msgstr ""
+"バンドルのコードは、次のモジュール **だけ** からインポートします。GaP "
+"内のそれ以外はすべて内部用であり、予告なく変更されることがあります（[API リファレンス](../reference/api.md) "
+"を参照してください）："
 
 #: ../../source/skills/authoring-bundles.md:208
 msgid ""
@@ -523,6 +609,9 @@ msgid ""
 "`ctx.tool(name, **kwargs)` and raise `PipelineError` subclasses on "
 "failure."
 msgstr ""
+"**スクリプト** は、完全な型アノテーションを付けた `run(ctx: NodeContext, ...) -> Output` "
+"を定義します（`Output` は TypedDict）。ツールの呼び出しは必ず `ctx.tool(name, **kwargs)` "
+"を通して行い、失敗時には `PipelineError` のサブクラスを送出します。"
 
 #: ../../source/skills/authoring-bundles.md:212
 msgid ""
@@ -534,6 +623,11 @@ msgid ""
 "`GAP_MAX_SIM_STEPS` budget (see [Environment Variables](../reference"
 "/environment-variables.md))."
 msgstr ""
+"**ツール関数** は、`@tool(name=\"<bundle>.<func>\", summary=\"...\", "
+"tags=(...))` でデコレートした、ごく普通の型付き関数です。タグは呼び出し回数ガードの上限を決めます。`perception` / "
+"`planning` / `sim_step` タグを付けたツールには、対応する `GAP_MAX_PERCEPTION_CALLS` / "
+"`GAP_MAX_PLANNING_CALLS` / `GAP_MAX_SIM_STEPS` "
+"の予算が適用されます（[環境変数](../reference/environment-variables.md) を参照してください）。"
 
 #: ../../source/skills/authoring-bundles.md:218
 msgid ""
@@ -545,6 +639,12 @@ msgid ""
 "(replan caches, trackers accumulating evidence). At most one `Skill` "
 "subclass per module — two is a `ValueError`."
 msgstr ""
+"**状態を持つ呼び出し可能スキル** は、`gap_core.skills.Skill` をサブクラス化して `run(self, ctx, "
+"...)` を定義します。ランタイムは、ワークフローの実行 1 回につきスキルごとに 1 "
+"つのインスタンスを保持します。インスタンス属性は、そのステートを再び訪れても保持され、実行が終わると破棄されます。関数形式の `run(ctx, "
+"...)` "
+"はそのまま使えます。サブクラス化するのは、本当に状態が必要な場合（再計画のキャッシュ、証拠を蓄積するトラッカーなど）だけにしてください。`Skill`"
+" のサブクラスは 1 モジュールにつき 1 つまでで、2 つあると `ValueError` になります。"
 
 #: ../../source/skills/authoring-bundles.md:225
 #, python-brace-format, python-format
@@ -558,6 +658,13 @@ msgid ""
 "to `SKILL.md`). Ad-hoc LLM-emitted scripts have no bundle and cannot use "
 "it — by design."
 msgstr ""
+"**プロンプト**：`load_prompt(__package__, \"vlm_pairwise\", n=3, labels=...)` "
+"は、`{{ var }}` の置換と、入れ子にできない `{% if var %}…{% endif %}` ブロックを使って "
+"`prompts/vlm_pairwise.md` をレンダリングします（単純な正規表現による置換であり、jinja "
+"への依存はありません。未定義の `{{ var }}` は `KeyError` "
+"を送出します）。これが機能するのは、レジストリが標準スクリプトを、バンドルのディレクトリをルートとする合成パッケージの下に読み込むからです（ローダーは"
+" `SKILL.md` が見つかるまで上位へたどります）。LLM "
+"がその場で出力したスクリプトにはバンドルがないため、これを使えません。これは意図した設計です。"
 
 #: ../../source/skills/authoring-bundles.md:233
 msgid ""
@@ -565,10 +672,12 @@ msgid ""
 "`ctx.publish(snapshot)` per iteration, and check "
 "`ctx.cancel_token.raise_if_set()` so teardown drains promptly."
 msgstr ""
+"**ストリーミングスキル** は `gap.streaming: true` を宣言し、反復ごとに `ctx.publish(snapshot)`"
+" を呼びながらループし、終了処理がすみやかに完了するように `ctx.cancel_token.raise_if_set()` を確認します。"
 
 #: ../../source/skills/authoring-bundles.md:237
 msgid "Lazy model loading (mandatory for tool bundles)"
-msgstr ""
+msgstr "モデルの遅延読み込み（ツールバンドルでは必須）"
 
 #: ../../source/skills/authoring-bundles.md:239
 msgid ""
@@ -579,16 +688,22 @@ msgid ""
 "none of `torch`, `transformers`, `curobo`, `sam3` is in `sys.modules`. "
 "The pattern, used by every shipped bundle:"
 msgstr ""
+"バンドルの `tools.py` をインポートしたときに、torch / transformers / CUDA が読み込まれることが "
+"**決して** あってはなりません。検出時にはすべてのバンドルがインポートされ、`gap check` はインポートが軽いことを前提にしています"
+"。open-robot-skills のスイートは、すべての `tools.py` "
+"を読み込んだ後で、`torch`、`transformers`、`curobo`、`sam3` のいずれも `sys.modules` "
+"に含まれていないことを [アサートします](gh-"
+"skills:tests/test_bundles_load.py)。同梱されているすべてのバンドルが使っているパターンは次のとおりです："
 
 #: ../../source/skills/authoring-bundles.md:265
 msgid ""
 "Per-bundle device/model knobs are environment variables with a `GAP_` "
 "prefix, documented in the SKILL.md body."
-msgstr ""
+msgstr "バンドルごとのデバイスやモデルの設定項目は、`GAP_` プレフィックス付きの環境変数とし、SKILL.md の本文に記載します。"
 
 #: ../../source/skills/authoring-bundles.md:268
 msgid "Dependencies: one pip extra per bundle"
-msgstr ""
+msgstr "依存関係：バンドルごとに 1 つの pip extra"
 
 #: ../../source/skills/authoring-bundles.md:270
 msgid ""
@@ -598,6 +713,10 @@ msgid ""
 " name equals the bundle name (an empty list `[]` when it has none), so "
 "one resolver run surfaces cross-bundle conflicts:"
 msgstr ""
+"open-robot-skills は単一のディストリビューションで、その wheel "
+"にはコードが含まれません。バンドルはチェックアウトからパスで読み込まれます。pyproject があるのは **依存関係の仕組み** "
+"のためです。各バンドルは、バンドル名と同じ名前の extra として依存関係を宣言します（依存がない場合は空のリスト "
+"`[]`）。こうすることで、リゾルバーを 1 回実行するだけで、バンドル間の競合が明らかになります："
 
 #: ../../source/skills/authoring-bundles.md:286
 msgid ""
@@ -607,16 +726,22 @@ msgid ""
 " is a warning in `gap skills check` and a hard test failure in open-"
 "robot-skills."
 msgstr ""
+"extra を編集した後は `uv lock` を実行し、コミットされているロックファイルを同期した状態に保ってください。メタ extra "
+"はバンドルを組み合わせたものです：`[quickstart]`（sam3 + grounding-dino + "
+"geometry）、`[grocery]`（quickstart + curobo）、`[all]`。extra がない場合、`gap "
+"skills check` では警告になり、open-robot-skills ではテストが失敗します。"
 
 #: ../../source/skills/authoring-bundles.md:292
 msgid ""
 "**uv/pip own code installs; `gap skills check` only verifies.** Nothing "
 "ever installs behind the user's back."
 msgstr ""
+"**コードのインストールは uv/pip の役割であり、`gap skills check` は検証するだけです。** "
+"ユーザーの知らないところで何かがインストールされることはありません。"
 
 #: ../../source/skills/authoring-bundles.md:295
 msgid "Weights: `weights_cached()` and `prefetch()` hooks"
-msgstr ""
+msgstr "重み：`weights_cached()` フックと `prefetch()` フック"
 
 #: ../../source/skills/authoring-bundles.md:297
 #, python-brace-format
@@ -625,6 +750,8 @@ msgid ""
 "and may define two optional module-level hooks in `tools.py` (or "
 "`skill.py`):"
 msgstr ""
+"モデルの重みをダウンロードするバンドルは `requires: {weights: true}` を宣言します。また、`tools.py`（または"
+" `skill.py`）に、任意でモジュールレベルのフックを 2 つ定義できます："
 
 #: ../../source/skills/authoring-bundles.md:301
 msgid ""
@@ -635,6 +762,12 @@ msgid ""
 "dino/tools.py](gh-skills:tools/grounding-dino/tools.py) for a real one "
 "(checks the Hugging Face cache for the model's `config.json`)."
 msgstr ""
+"`weights_cached() -> bool | None`：`gap check` が呼び出す、**ファイルシステムだけを見る** "
+"プローブです。何もダウンロードせず、torch "
+"もインポートせずに、キャッシュの状態を報告します。`True`/`False`、または「不明」を表す `None` "
+"を返します。フックがない場合も「不明」になります。実例は [tools/grounding-dino/tools.py](gh-"
+"skills:tools/grounding-dino/tools.py) を参照してください（Hugging Face のキャッシュにモデルの "
+"`config.json` があるかを確認します）。"
 
 #: ../../source/skills/authoring-bundles.md:308
 msgid ""
@@ -643,6 +776,9 @@ msgid ""
 "the hook are reported as `declares no weights (no prefetch())`, and a "
 "hook that raises marks the run failed."
 msgstr ""
+"`prefetch()`：明示的なダウンロードステップです。`gap skills check --download` "
+"は、形式チェックの後に各バンドルの `prefetch()` を実行します。このフックのないバンドルは `declares no weights "
+"(no prefetch())` と報告され、フックが例外を送出した場合、その実行は失敗として扱われます。"
 
 #: ../../source/skills/authoring-bundles.md:314
 msgid ""
@@ -652,10 +788,15 @@ msgid ""
 "is an informational line and the bundle stays READY. Set `HF_TOKEN` "
 "before the first call for gated Hugging Face repos."
 msgstr ""
+"現在 open-robot-skills に同梱されているバンドルで `prefetch()` "
+"を定義しているものはありません。そのため現状では、重みは `--download` "
+"の実行中ではなく、モデルを最初に呼び出したときに遅延ダウンロードされます。重みがなくても `gap check` "
+"が失敗することはありません。キャッシュの状態は参考情報として 1 行表示されるだけで、バンドルは READY のままです。アクセス制限付きの "
+"Hugging Face リポジトリを使う場合は、最初の呼び出しの前に `HF_TOKEN` を設定してください。"
 
 #: ../../source/skills/authoring-bundles.md:321
 msgid "Scaffolding a new bundle"
-msgstr ""
+msgstr "新しいバンドルの雛形を作る"
 
 #: ../../source/skills/authoring-bundles.md:328
 msgid ""
@@ -669,6 +810,13 @@ msgid ""
 "declare the pip extra, then `gap skills check`, then `gap skills test "
 "<name>`."
 msgstr ""
+"これにより、バンドルのディレクトリが作成されます。中身は、TODO コメント付きの `SKILL.md` と、`tools.py` "
+"のスタブ（ツールの場合）または `scripts/example.py` + `prompts/` + "
+"`references/`（スキルの場合）です。**加えて、ユニットテストの雛形** "
+"`tests/test_<name_with_underscores>.py` "
+"が、そのバンドルを所有するレジストリに作成されます（標準のセッションフィクスチャを備えた `tests/conftest.py` "
+"は、存在しない場合に作成されます。既存のテストファイルが上書きされることはありません）。既存のバンドルディレクトリを上書きすることは拒否します。また、次の手順を表示します：pip"
+" extra を宣言し、続いて `gap skills check`、その次に `gap skills test <name>` を実行します。"
 
 #: ../../source/skills/authoring-bundles.md:338
 msgid ""
@@ -676,10 +824,13 @@ msgid ""
 " first with `gap registry init <path> --add`, or pass a target with "
 "`--skills <path>` (see [Skill Registries](registries.md))."
 msgstr ""
+"レジストリが設定されていない場合、`gap skills new` は手順を表示して終了します。先に `gap registry init "
+"<path> --add` でレジストリを作成するか、`--skills <path>` "
+"で対象を指定してください（[スキルレジストリ](registries.md) を参照してください）。"
 
 #: ../../source/skills/authoring-bundles.md:342
 msgid "Verifying"
-msgstr ""
+msgstr "検証"
 
 #: ../../source/skills/authoring-bundles.md:351
 msgid ""
@@ -697,6 +848,18 @@ msgid ""
 "install line — `uv sync --extra <bundle>` or `pip install "
 "\"<dist>[<bundle>]\"`)."
 msgstr ""
+"`gap skills check` は、バンドルごとに 2 層のチェックを実行します。1 つは **形式の検証** です（ルールはエンジン側の "
+"[gap/skills/validate.py](gh-engine:gap/skills/validate.py) "
+"にあるため、サードパーティーのレジストリにも、open-robot-skills "
+"のテストスイートが強制しているものと同じチェッカーが適用されます。種類ごとのフロントマターの形、参照されている "
+"`canonical_scripts`/`prompts`/`references`/`examples` "
+"のパスがすべて存在すること、`gap.allowed_tools` "
+"がコネクターツールと宣言済みのすべてのバンドルツールに対して解決できること、`produces_outputs`/`required_inputs`"
+" の型名、バンドルごとに 1 つの pip extra という規約、`gap.requires` の整合性を確認します）。もう 1 つは "
+"**インポートプローブ** です（壊れたバンドルが 1 "
+"つあっても残りが隠れてしまわないように、各バンドルを個別に登録します。ImportError "
+"は、そのバンドルを所有するレジストリのインストールコマンド、つまり `uv sync --extra <bundle>` または `pip "
+"install \"<dist>[<bundle>]\"` に対応付けられます）。"
 
 #: ../../source/skills/authoring-bundles.md:364
 msgid ""
@@ -709,14 +872,21 @@ msgid ""
 "reference](../reference/cli.md) for all flags, and [Testing Skill Bundles"
 "](testing-bundles.md) for `gap skills test`."
 msgstr ""
+"`gap check` は *運用上の* 問いに答えます。依存関係がインポートできるか、宣言された `gap.requires` "
+"が満たされているか（nvidia-smi による GPU "
+"の確認、環境変数）、重みがキャッシュされているかを確認し、その結果をスキルごとに集約します（スキルをブロックするのは、その "
+"`allowed_tools` を所有するバンドルのうち準備ができていないものだけです。`robot.*`/`sim.*` "
+"はコネクターによって満たされます）。まとめると、`gap skills check` は「バンドルが正しい形式か」を、`gap check` "
+"は「ここで実行できるか」を確認します。すべてのフラグについては [CLI リファレンス](../reference/cli.md) を、`gap "
+"skills test` については [スキルバンドルのテスト](testing-bundles.md) を参照してください。"
 
 #: ../../source/skills/authoring-bundles.md:373
 msgid "Contribution checklist"
-msgstr ""
+msgstr "コントリビューションのチェックリスト"
 
 #: ../../source/skills/authoring-bundles.md:375
 msgid "Before opening the PR (one bundle = one directory = one PR):"
-msgstr ""
+msgstr "PR を開く前に確認してください（1 つのバンドル = 1 つのディレクトリ = 1 つの PR）："
 
 #: ../../source/skills/authoring-bundles.md:377
 msgid ""
@@ -724,6 +894,8 @@ msgid ""
 "     description ≤1024 chars with a \"Use when …\" sentence, GaP     "
 "extensions under `gap:`."
 msgstr ""
+"[ ] `SKILL.md` のフロントマターがローダーを通ること：`name` == ディレクトリ名、description は 1024 "
+"文字以内で「Use when …」の文を含む、GaP の拡張は `gap:` の下にある。"
 
 #: ../../source/skills/authoring-bundles.md:380
 msgid ""
@@ -731,6 +903,9 @@ msgid ""
 "`required_inputs` as applicable); tool bundles declare `gap.tools`     "
 "with one line per exposed function."
 msgstr ""
+"[ ] スキルは `gap.exit_conditions`（該当する場合は `produces_outputs` / "
+"`required_inputs` も）を宣言している。ツールバンドルは `gap.tools` を宣言し、公開する関数ごとに 1 "
+"行ずつ記載している。"
 
 #: ../../source/skills/authoring-bundles.md:383
 #, python-brace-format
@@ -740,12 +915,17 @@ msgid ""
 "consider a `weights_cached()` hook. `gap check` shows the bundle     "
 "READY (or honestly NOT READY with the right hints)."
 msgstr ""
+"[ ] `gap.requires` を宣言している（バンドルが何も必要としない場合は `{}`）。gpu タグの付いたバンドルは `gpu: "
+"true` を指定している。重みをダウンロードするバンドルは `weights_cached()` フックを検討している。`gap check` "
+"でバンドルが READY と表示される（または、適切なヒントとともに正直に NOT READY と表示される）。"
 
 #: ../../source/skills/authoring-bundles.md:387
 msgid ""
 "[ ] Every path referenced in frontmatter     "
 "(`canonical_scripts`/`prompts`/`references`/`examples`) exists."
 msgstr ""
+"[ ] "
+"フロントマターで参照しているすべてのパス（`canonical_scripts`/`prompts`/`references`/`examples`）が存在する。"
 
 #: ../../source/skills/authoring-bundles.md:389
 msgid ""
@@ -753,6 +933,8 @@ msgid ""
 "`sys.modules` (lazy loading); model/device knobs are `GAP_*` env     vars"
 " documented in the body."
 msgstr ""
+"[ ] `tools.py` が、`sys.modules` に torch/transformers "
+"を持ち込まずにインポートできる（遅延読み込み）。モデルやデバイスの設定項目は `GAP_*` 環境変数で、本文に記載されている。"
 
 #: ../../source/skills/authoring-bundles.md:392
 msgid ""
@@ -760,12 +942,15 @@ msgid ""
 "bundle name); the SKILL.md body shows the     `uv sync --extra <bundle>` "
 "install line; `uv lock` is updated and     `[all]` still resolves."
 msgstr ""
+"[ ] 依存関係が `pyproject.toml` の 1 つの extra になっている（extra 名 == バンドル名）。SKILL.md"
+" の本文に `uv sync --extra <bundle>` のインストールコマンドが載っている。`uv lock` "
+"が更新済みで、`[all]` が引き続き解決できる。"
 
 #: ../../source/skills/authoring-bundles.md:396
 msgid ""
 "[ ] Tool names are `<bundle>.<func>` — the `robot.*`/`sim.*` prefixes"
 "     are reserved and will be rejected."
-msgstr ""
+msgstr "[ ] ツール名が `<bundle>.<func>` になっている。`robot.*`/`sim.*` プレフィックスは予約済みで、拒否されます。"
 
 #: ../../source/skills/authoring-bundles.md:398
 msgid ""
@@ -773,10 +958,15 @@ msgid ""
 "     path and at least one failure exit; GPU/LLM paths are marked (see"
 "     [Testing Skill Bundles](testing-bundles.md))."
 msgstr ""
+"[ ] `FakeContext`/`make_test_observation` を使ったユニットテストが、正常系と、少なくとも 1 "
+"つの失敗の出口をカバーしている。GPU/LLM を使う経路にはマーカーが付いている（[スキルバンドルのテスト](testing-"
+"bundles.md) を参照してください）。"
 
 #: ../../source/skills/authoring-bundles.md:401
 msgid ""
 "[ ] `gap skills check`, `gap skills test <bundle>`, and the registry's"
 "     full `pytest tests -q` pass; `ruff check` is clean."
 msgstr ""
+"[ ] `gap skills check`、`gap skills test <bundle>`、およびレジストリ全体の `pytest "
+"tests -q` が通る。`ruff check` で問題が出ない。"
 

@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/real-franka-pick-place.md:1
 msgid "Real Franka Pick & Place"
-msgstr ""
+msgstr "実機 Franka によるピック＆プレース"
 
 #: ../../source/examples/real-franka-pick-place.md:3
 msgid ""
@@ -34,6 +34,13 @@ msgid ""
 "[examples/real_franka_pick_place](gh-"
 "engine:examples/real_franka_pick_place)."
 msgstr ""
+"テーブル上の Jello "
+"ゼラチンの箱をすべて取り上げて白いバケツに入れます。認識サブグラフがテーブルは片付いたと報告するまで、`perceive_target → "
+"grasp → transport` をループします。Robotiq グリッパーと ZED カメラを備えた Franka Panda "
+"上で動作し、リポジトリに同梱された [robots_realtime](gh-"
+"engine:third_party/robots_realtime) "
+"ブリッジを介して駆動されます。ソース：[examples/real_franka_pick_place](gh-"
+"engine:examples/real_franka_pick_place)。"
 
 #: ../../source/examples/real-franka-pick-place.md:11
 msgid ""
@@ -43,25 +50,31 @@ msgid ""
 "`sam3` tool bundles, and a VLM provider credential (`OPENROUTER_API_KEY` "
 "or a Vertex setup). The graph validates with no hardware at all."
 msgstr ""
+"要件：Robotiq グリッパー付きの Franka Panda、ZED カメラ、`third_party/robots_realtime` "
+"サブモジュール（独自のプロセスと環境で動作し、GaP がインポートすることはありません）、`grounding-dino` と `sam3` "
+"のツールバンドル用の重みを備えた GPU、および VLM プロバイダーの認証情報（`OPENROUTER_API_KEY` または Vertex "
+"の設定）が必要です。グラフの検証は、ハードウェアが一切なくても行えます。"
 
 #: ../../source/examples/real-franka-pick-place.md:19
 msgid ""
 "This example moves a real robot arm. Read [Safety](../real-"
 "robots/safety.md) in full before running it. In particular:"
 msgstr ""
+"このサンプルは実機のロボットアームを動かします。実行する前に [安全](../real-robots/safety.md) "
+"を最後まで読んでください。特に次の点に注意してください。"
 
 #: ../../source/examples/real-franka-pick-place.md:22
 msgid ""
 "Keep the **E-stop within reach** at all times, and test it before the "
 "first run."
-msgstr ""
+msgstr "**非常停止ボタンを常に手の届く範囲** に置き、最初の実行の前に動作を確認してください。"
 
 #: ../../source/examples/real-franka-pick-place.md:24
 msgid ""
 "**Clear the workspace**: nobody inside the arm's reach envelope; no "
 "fragile objects besides the task items; cables and the camera tripod "
 "outside the sweep volume."
-msgstr ""
+msgstr "**作業空間を片付けてください**：アームの到達範囲内に人がいないこと、タスクで使う品物以外に壊れやすい物がないこと、ケーブルとカメラの三脚がアームの掃引範囲の外にあることを確認します。"
 
 #: ../../source/examples/real-franka-pick-place.md:27
 msgid ""
@@ -69,14 +82,16 @@ msgid ""
 "for a specific table height. **Re-check them against your setup before "
 "the first descent.**"
 msgstr ""
+"`graph/workflow.json` "
+"のアプローチ高さとドロップのクリアランスは、特定のテーブル高さに合わせて調整されています。**最初の降下の前に、ご自身のセットアップに照らして確認し直してください。**"
 
 #: ../../source/examples/real-franka-pick-place.md:32
 msgid "What is in the example"
-msgstr ""
+msgstr "サンプルの内容"
 
 #: ../../source/examples/real-franka-pick-place.md:40
 msgid "Hardware setup (rr-session)"
-msgstr ""
+msgstr "ハードウェアのセットアップ（rr-session）"
 
 #: ../../source/examples/real-franka-pick-place.md:42
 msgid ""
@@ -84,6 +99,8 @@ msgid ""
 "its **own** process and environment — GaP talks to it over a TCP socket "
 "and never imports it:"
 msgstr ""
+"robots_realtime スタックは、バージョンを固定したサブモジュールとして同梱されており、**独自の** "
+"プロセスと環境で動作します。GaP は TCP ソケット経由で通信し、インポートすることはありません。"
 
 #: ../../source/examples/real-franka-pick-place.md:51
 msgid ""
@@ -94,6 +111,12 @@ msgid ""
 "msgpack server on `127.0.0.1:9000`. Adjust the camera `device_id`, "
 "extrinsics file, and robot config for your cell."
 msgstr ""
+"セッションの設定は "
+"`third_party/robots_realtime/configs/franka/franka_robotiq_client.yaml` "
+"です。`RobotNode`（Franka + Robotiq）、ZED の `CameraNode`、および `127.0.0.1:9000` "
+"にある GaP の msgpack サーバーへ接続し返す `FrankaOscClientCartesianAgent` "
+"クライアントで構成されています。カメラの "
+"`device_id`、外部パラメーターのファイル、ロボットの設定は、ご自身のセルに合わせて調整してください。"
 
 #: ../../source/examples/real-franka-pick-place.md:58
 #, python-brace-format
@@ -105,20 +128,25 @@ msgid ""
 "gripper}}`, which GaP republishes at 50 Hz. The details live in [Real-"
 "Robot Connectors](../real-robots/connectors.md#the-franka-connector)."
 msgstr ""
+"通信はどちらの方向も、4 バイトのビッグエンディアンの長さと、numpy に対応した msgpack "
+"ペイロードでフレーム化されます。クライアントは観測 `{left: {joint_pos[8]}, <camera>: {images, "
+"depth_data, intrinsics, pose_mat}}` を送信し、アクション `{timestamp, left: "
+"{joint_pos[7], gripper}}` を受信します。GaP はこのアクションを 50 Hz で再配信します。詳細は "
+"[実機ロボットコネクター](../real-robots/connectors.md#the-franka-connector) にあります。"
 
 #: ../../source/examples/real-franka-pick-place.md:65
 msgid "Run"
-msgstr ""
+msgstr "実行"
 
 #: ../../source/examples/real-franka-pick-place.md:76
 msgid ""
 "Two-terminal debug flow, when you want to watch the realtime client's own"
 " logs:"
-msgstr ""
+msgstr "リアルタイムクライアント自身のログを見たい場合は、ターミナルを 2 つ使うデバッグ手順を使います。"
 
 #: ../../source/examples/real-franka-pick-place.md:88
 msgid "Programmatic:"
-msgstr ""
+msgstr "プログラムから実行する場合："
 
 #: ../../source/examples/real-franka-pick-place.md:98
 msgid ""
@@ -126,14 +154,16 @@ msgid ""
 " stage (no client connected / camera node not publishing / RGB key "
 "missing) and points at the rr-session log."
 msgstr ""
+"起動が `wait_ready` で止まった場合、タイムアウトエラーには応答のない通信段階（クライアントが接続されていない / "
+"カメラノードが配信していない / RGB キーがない）が示され、rr-session のログを確認するよう案内されます。"
 
 #: ../../source/examples/real-franka-pick-place.md:102
 msgid "How the graph works"
-msgstr ""
+msgstr "グラフの仕組み"
 
 #: ../../source/examples/real-franka-pick-place.md:104
 msgid "The top level chains four subgraphs through conditional edges:"
-msgstr ""
+msgstr "最上位では、4 つのサブグラフが条件付きエッジでつながっています。"
 
 #: ../../source/examples/real-franka-pick-place.md:115
 msgid ""
@@ -141,6 +171,9 @@ msgid ""
 "skill: `robot.get_observation` → a DINO+VLM perception script → "
 "`geometry.filter_and_compute_obb`."
 msgstr ""
+"`perceive_container` と `perceive_target` は `perceiving-objects` "
+"スキルを使います：`robot.get_observation` → DINO+VLM の認識スクリプト → "
+"`geometry.filter_and_compute_obb`。"
 
 #: ../../source/examples/real-franka-pick-place.md:118
 msgid ""
@@ -151,6 +184,11 @@ msgid ""
 "never rotate during the descent) → `robot.close_gripper` (`settle_steps: "
 "60`)."
 msgstr ""
+"`grasp`（`grasping-direct-ik`、動作計画なし）：グリッパーを開く → "
+"`geometry.top_down_grasp_candidates`（`z_offset: -0.04`） → "
+"ターゲットの上方へアプローチ（`approach_height: 0.35`） → 位置合わせ姿勢を計算 → `robot.go_to_pose`"
+" による 2 回の移動（**高い位置で回転し、そのあと真っすぐ降下** — 降下中は決して回転しません） → "
+"`robot.close_gripper`（`settle_steps: 60`）。"
 
 #: ../../source/examples/real-franka-pick-place.md:124
 msgid ""
@@ -159,10 +197,13 @@ msgid ""
 "`extent` values are **half-extents**), approaches, descends, releases, "
 "and retracts."
 msgstr ""
+"`transport` は容器を再観測し、ドロップ姿勢を計算し（`approach_height: 0.2`、`drop_clearance: "
+"0.15`。GaP の OBB の `extent` の値は **半分の寸法（half-extent）** "
+"であることに注意してください）、アプローチし、降下し、解放して、退避します。"
 
 #: ../../source/examples/real-franka-pick-place.md:129
 msgid "Two structural points are worth copying into your own real-robot graphs:"
-msgstr ""
+msgstr "構造上の 2 つのポイントは、ご自身の実機ロボット用グラフにも取り入れる価値があります。"
 
 #: ../../source/examples/real-franka-pick-place.md:131
 msgid ""
@@ -173,6 +214,10 @@ msgid ""
 " with no letter\"), the perception failure path *is* the loop's success "
 "exit."
 msgstr ""
+"**`on_error` は意味のある結果を表現します。** v3 での失敗は例外であり、サブグラフごとに 1 "
+"つの出口シンボルへ送られます。ここでは `perceive_target_sg` が `on_error: \"table_clean\"` "
+"を設定しています。Jello の箱が残っていないと VLM が答えた場合（調整済みの `object_description` "
+"プロンプトが「どの文字も答えない」よう指示しています）、認識の失敗経路 *そのもの* がループの成功の出口になります。"
 
 #: ../../source/examples/real-franka-pick-place.md:136
 msgid ""
@@ -182,6 +227,9 @@ msgid ""
 " recovery effectively only opens the gripper. Nothing implicit moves the "
 "arm after an abort."
 msgstr ""
+"**`abort` 終端ノードは復旧用のツールを明示的に宣言しています**（`robot.open_gripper`、続いて "
+"`robot.go_home`）。実機ロボットでは `robot.go_home` "
+"は無効化されており、警告をログに記録するだけで何もしません。そのため、復旧で実質的に行われるのはグリッパーを開くことだけです。中断のあとに暗黙にアームが動くことはありません。"
 
 #: ../../source/examples/real-franka-pick-place.md:142
 msgid ""
@@ -191,10 +239,13 @@ msgid ""
 "not wired into the graph. Real connectors have no scripted success check,"
 " so you judge placement yourself or wire the verify node in."
 msgstr ""
+"**成功の自動チェックはありません**。`scripts/verify/check_placement.py` は存在しますが（ターゲットと容器の"
+" XY 距離が `max_distance=0.06` "
+"を超えると例外を送出します）、意図的にグラフには組み込まれていません。実機用のコネクターにはスクリプトによる成功チェックがないため、配置の成否は自分で判断するか、検証ノードを組み込んでください。"
 
 #: ../../source/examples/real-franka-pick-place.md:148
 msgid "About task.yaml"
-msgstr ""
+msgstr "task.yaml について"
 
 #: ../../source/examples/real-franka-pick-place.md:150
 msgid ""
@@ -202,6 +253,8 @@ msgid ""
 "directory. The file's `task:` / `suite:` / `run:` keys are documentation "
 "metadata for this example. Two of its details still matter:"
 msgstr ""
+"`gap run` が `task.yaml` を読むことはありません。グラフのディレクトリを直接指定します。このファイルの `task:` / "
+"`suite:` / `run:` キーは、このサンプルのドキュメント用メタデータです。それでも、次の 2 点は重要です。"
 
 #: ../../source/examples/real-franka-pick-place.md:154
 msgid ""
@@ -209,6 +262,9 @@ msgid ""
 " the `CameraNode` published by your rr-session config. The env auto-"
 "discovers the wire-level camera key; this is just GaP's name for it."
 msgstr ""
+"`environment.cameras` の下にあるカメラ名 `robot0_robotview` は、rr-session の設定で配信される"
+" `CameraNode` と一致していなければなりません。通信レベルのカメラキーは環境が自動的に検出します。これは GaP "
+"側での呼び名にすぎません。"
 
 #: ../../source/examples/real-franka-pick-place.md:157
 msgid ""
@@ -218,10 +274,14 @@ msgid ""
 "[Collect & Train](collect-and-train.md). This example's graph uses no "
 "policies, so the file carries none."
 msgstr ""
+"この形式のタスク設定がコード生成 / ベンチマークのパイプライン（`gap generate`、`gap "
+"benchmark`）で使われる場合、その `policies:` ブロックは PolicyManager "
+"によって読み込まれ、学習済みポリシーのサーバーを起動または特定するために使われます。[収集と学習](collect-and-train.md) "
+"を参照してください。このサンプルのグラフはポリシーを使わないため、ファイルには何も記述されていません。"
 
 #: ../../source/examples/real-franka-pick-place.md:163
 msgid "v2 → v3 migration notes"
-msgstr ""
+msgstr "v2 → v3 の移行メモ"
 
 #: ../../source/examples/real-franka-pick-place.md:165
 msgid ""
@@ -229,28 +289,35 @@ msgid ""
 "state `on_success`/`on_failure`). The mapping applied here, useful if you"
 " are porting your own v2 graphs:"
 msgstr ""
+"開発ツリーにあった元のグラフはスキーマ v2（`states`/`transitions`、ステートごとの "
+"`on_success`/`on_failure`）を使っていました。ここで適用した対応関係は次のとおりで、ご自身の v2 "
+"グラフを移植する際に役立ちます。"
 
 #: ../../source/examples/real-franka-pick-place.md:169
 msgid ""
 "each v2 subgraph state → a v3 node; the linear `on_success` chain → "
 "`edges`;"
-msgstr ""
+msgstr "v2 のサブグラフの各ステート → v3 のノード。直線的な `on_success` の連鎖 → `edges`"
 
 #: ../../source/examples/real-franka-pick-place.md:170
 msgid ""
 "all `on_failure` targets inside a subgraph collapsed into the single "
 "`on_error` exit symbol (v3 failures are exceptions, not edges);"
 msgstr ""
+"サブグラフ内のすべての `on_failure` の遷移先は、単一の `on_error` 出口シンボルにまとめられます（v3 "
+"での失敗はエッジではなく例外です）"
 
 #: ../../source/examples/real-franka-pick-place.md:172
 msgid "v2 terminal states → a `noop` node listed in `exit.success_values`;"
-msgstr ""
+msgstr "v2 の終端ステート → `exit.success_values` に列挙された `noop` ノード"
 
 #: ../../source/examples/real-franka-pick-place.md:173
 msgid ""
 "v2 `transitions` → the top-level `conditional_edges` mapping (including "
 "the `transport → perceive_target` loop);"
 msgstr ""
+"v2 の `transitions` → 最上位の `conditional_edges` マッピング（`transport → "
+"perceive_target` のループを含みます）"
 
 #: ../../source/examples/real-franka-pick-place.md:175
 msgid ""
@@ -259,30 +326,39 @@ msgid ""
 "`top_down_grasp_poses_from_obb` → `geometry.top_down_grasp_candidates`, "
 "`filter_and_obb` → `geometry.filter_and_compute_obb`)."
 msgstr ""
+"サービス / スキルのステート → `type: tool` ノード（`gripper.Open` → "
+"`robot.open_gripper`、`RobotControl.GoToPose` → "
+"`robot.go_to_pose`、`top_down_grasp_poses_from_obb` → "
+"`geometry.top_down_grasp_candidates`、`filter_and_obb` → "
+"`geometry.filter_and_compute_obb`）。"
 
 #: ../../source/examples/real-franka-pick-place.md:180
 msgid ""
 "See the [workflow schema reference](../reference/workflow-schema.md) for "
 "the full v3 format."
 msgstr ""
+"v3 形式の全体については [ワークフロースキーマのリファレンス](../reference/workflow-schema.md) "
+"を参照してください。"
 
 #: ../../source/examples/real-franka-pick-place.md:183
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/examples/real-franka-pick-place.md:185
 msgid ""
 "[Safety](../real-robots/safety.md) — the full pre-session checklist and "
 "what GaP does and does not enforce."
-msgstr ""
+msgstr "[安全](../real-robots/safety.md) — セッション前の完全なチェックリストと、GaP が強制すること・しないこと。"
 
 #: ../../source/examples/real-franka-pick-place.md:187
 msgid ""
 "[Real-Robot Connectors](../real-robots/connectors.md) — startup ordering,"
 " heartbeat diagnostics, and the msgpack bridge in detail."
 msgstr ""
+"[実機ロボットコネクター](../real-robots/connectors.md) — 起動順序、ハートビートの診断、msgpack "
+"ブリッジの詳細。"
 
 #: ../../source/examples/real-franka-pick-place.md:189
 msgid "[Cable UR](cable-ur.md) — the perception-only counterpart of this example."
-msgstr ""
+msgstr "[Cable UR](cable-ur.md) — このサンプルに対応する、認識のみの版。"
 

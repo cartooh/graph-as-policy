@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/skills/testing-bundles.md:1
 msgid "Testing Skill Bundles"
-msgstr ""
+msgstr "スキルバンドルのテスト"
 
 #: ../../source/skills/testing-bundles.md:3
 msgid ""
@@ -33,46 +33,54 @@ msgid ""
 "page covers both, plus the marker conventions that keep heavy tests opt-"
 "in."
 msgstr ""
+"レジストリ内のすべてのバンドルには、CPU だけのマシンで動くユニットテストが付属します。ロボットも、GPU も、LLM "
+"のキーも必要ありません。これを現実的にしているのが、エンジンが自身のテスト用フェイクを公開モジュール `gap.testing` "
+"としてエクスポートしていることと、CLI にレジストリを認識するテストランナー `gap skills test` "
+"を用意していることです。このページではその両方と、重いテストをオプトインに保つためのマーカーの規約を説明します。"
 
 #: ../../source/skills/testing-bundles.md:9
 msgid ""
 "If you haven't written a bundle yet, start with [Authoring Skill Bundles"
 "](authoring-bundles.md)."
-msgstr ""
+msgstr "まだバンドルを書いたことがない場合は、[スキルバンドルの作成](authoring-bundles.md) から始めてください。"
 
 #: ../../source/skills/testing-bundles.md:12
 msgid "The gap.testing surface"
-msgstr ""
+msgstr "gap.testing のインターフェース"
 
 #: ../../source/skills/testing-bundles.md:14
 msgid "`gap.testing` exports exactly four names:"
-msgstr ""
+msgstr "`gap.testing` がエクスポートする名前は、ちょうど 4 つです："
 
 #: ../../source/skills/testing-bundles.md:25
 msgid ""
 "These are the same fakes GaP's own suite uses; anything else under "
 "`gap.testing` is internal."
-msgstr ""
+msgstr "これらは GaP 自身のテストスイートが使っているのと同じフェイクです。`gap.testing` の下にあるそれ以外のものは内部用です。"
 
 #: ../../source/skills/testing-bundles.md:28
 msgid "FakeContext"
-msgstr ""
+msgstr "FakeContext"
 
 #: ../../source/skills/testing-bundles.md:34
 msgid ""
 "A `NodeContext` stand-in with scripted per-tool responses. "
 "`tool_responses` maps a tool name to one of **three forms**:"
 msgstr ""
+"ツールごとに応答をあらかじめ設定しておける、`NodeContext` の代役です。`tool_responses` は、ツール名を次の **3 "
+"つの形式** のいずれかに対応付けます："
 
 #: ../../source/skills/testing-bundles.md:45
 msgid "**Plain value** — returned on every call."
-msgstr ""
+msgstr "**単純な値** — 呼び出しのたびに、その値が返されます。"
 
 #: ../../source/skills/testing-bundles.md:46
 msgid ""
 "**Callable** — invoked with the call's kwargs; its return value is "
 "returned. Raise inside it to exercise error paths."
 msgstr ""
+"**呼び出し可能オブジェクト** — 呼び出し時の kwargs "
+"を渡して実行され、その戻り値が返されます。エラー経路をテストするには、この中で例外を送出します。"
 
 #: ../../source/skills/testing-bundles.md:48
 msgid ""
@@ -80,12 +88,16 @@ msgid ""
 "exhausted, the next call raises `ToolError` with detail `\"FakeContext: "
 "scripted responses exhausted\"`."
 msgstr ""
+"**リスト** — 呼び出し 1 回につき 1 つずつ、先頭から順に値が取り出されます。リストを使い切ると、次の呼び出しは詳細 "
+"`\"FakeContext: scripted responses exhausted\"` を持つ `ToolError` を送出します。"
 
 #: ../../source/skills/testing-bundles.md:52
 msgid ""
 "Calling a tool with **no scripted response** also raises `ToolError` "
 "(listing the scripted names), so tests fail loudly on unexpected calls."
 msgstr ""
+"**応答が設定されていない** ツールを呼び出した場合も `ToolError` "
+"が送出される（設定済みの名前が一覧表示されます）ので、想定外の呼び出しがあるとテストははっきりと失敗します。"
 
 #: ../../source/skills/testing-bundles.md:56
 msgid ""
@@ -93,84 +105,88 @@ msgid ""
 "list *value* on every call, wrap it in a callable: `\"my.tool\": lambda "
 "**kw: [1, 2, 3]`."
 msgstr ""
+"リストは、常に呼び出しの並びとして解釈されます。ツールに毎回リストの *値* "
+"を返させたい場合は、呼び出し可能オブジェクトで包んでください：`\"my.tool\": lambda **kw: [1, 2, 3]`。"
 
 #: ../../source/skills/testing-bundles.md:61
 msgid "The context surface matches what scripts use at runtime:"
-msgstr ""
+msgstr "コンテキストのインターフェースは、スクリプトが実行時に使うものと一致しています："
 
 #: ../../source/skills/testing-bundles.md:55
 msgid "Attribute"
-msgstr ""
+msgstr "属性"
 
 #: ../../source/skills/testing-bundles.md:55
 msgid "Behavior"
-msgstr ""
+msgstr "動作"
 
 #: ../../source/skills/testing-bundles.md:55
 msgid "`ctx.tool(name, **kwargs)`"
-msgstr ""
+msgstr "`ctx.tool(name, **kwargs)`"
 
 #: ../../source/skills/testing-bundles.md:55
 msgid "dispatches a scripted response; thread-safe; records every call"
-msgstr ""
+msgstr "設定済みの応答を返します。スレッドセーフで、すべての呼び出しを記録します"
 
 #: ../../source/skills/testing-bundles.md:55
 msgid "`ctx.publish(value)`"
-msgstr ""
+msgstr "`ctx.publish(value)`"
 
 #: ../../source/skills/testing-bundles.md:55
 msgid "appends to `ctx.published` (for streaming skills)"
-msgstr ""
+msgstr "`ctx.published` に追加します（ストリーミングスキル用）"
 
 #: ../../source/skills/testing-bundles.md:55
 msgid "`ctx.cancel_token`"
-msgstr ""
+msgstr "`ctx.cancel_token`"
 
 #: ../../source/skills/testing-bundles.md:55
 msgid "a real `gap.runtime.context.CancelToken`"
-msgstr ""
+msgstr "本物の `gap.runtime.context.CancelToken`"
 
 #: ../../source/skills/testing-bundles.md:55
 msgid "`ctx.policy_executor`"
-msgstr ""
+msgstr "`ctx.policy_executor`"
 
 #: ../../source/skills/testing-bundles.md:55
 msgid "`None`"
-msgstr ""
+msgstr "`None`"
 
 #: ../../source/skills/testing-bundles.md:70
 msgid "Assertion helpers:"
-msgstr ""
+msgstr "アサーション用のヘルパー："
 
 #: ../../source/skills/testing-bundles.md:72
 msgid "`ctx.calls` — the full call log, a list of `ToolCallRecord`."
-msgstr ""
+msgstr "`ctx.calls` — 完全な呼び出しログで、`ToolCallRecord` のリストです。"
 
 #: ../../source/skills/testing-bundles.md:73
 msgid "`ctx.calls_to(tool)` — records for one tool name."
-msgstr ""
+msgstr "`ctx.calls_to(tool)` — 1 つのツール名に対する記録。"
 
 #: ../../source/skills/testing-bundles.md:74
 msgid "`ctx.call_count(tool)` — number of calls to one tool name."
-msgstr ""
+msgstr "`ctx.call_count(tool)` — 1 つのツール名に対する呼び出し回数。"
 
 #: ../../source/skills/testing-bundles.md:75
 msgid "`ctx.published` — everything passed to `ctx.publish`."
-msgstr ""
+msgstr "`ctx.published` — `ctx.publish` に渡されたすべての値。"
 
 #: ../../source/skills/testing-bundles.md:77
 msgid "ToolCallRecord"
-msgstr ""
+msgstr "ToolCallRecord"
 
 #: ../../source/skills/testing-bundles.md:79
 msgid ""
 "A two-field dataclass: `ToolCallRecord(tool: str, kwargs: dict)`. Useful "
 "for asserting not just *that* a tool was called but *with what*:"
 msgstr ""
+"2 つのフィールドを持つデータクラス `ToolCallRecord(tool: str, kwargs: dict)` です。ツールが呼ばれた "
+"*こと* だけでなく、*何を渡して* 呼ばれたかまでアサートするのに役立ちます："
 
 #: ../../source/skills/testing-bundles.md:87
 msgid "make_test_observation"
-msgstr ""
+msgstr "make_test_observation"
 
 #: ../../source/skills/testing-bundles.md:103
 msgid ""
@@ -180,6 +196,9 @@ msgid ""
 "reproject exactly onto the box surfaces, so perception math (mask → "
 "points → OBB) is tested against true numerics, not mocks."
 msgstr ""
+"合成したテーブル上のシーン（本物のピンホールカメラモデルから見た、色付きの軸平行な箱）を GaP の `Observation` "
+"としてレンダリングします。重要なのは **幾何学的な整合性** です。`depth`、`intrinsics`、カメラの `pose` "
+"は箱の表面に正確に再投影されるので、認識の計算（マスク → 点群 → OBB）を、モックではなく正しい数値に対してテストできます。"
 
 #: ../../source/skills/testing-bundles.md:109
 msgid ""
@@ -187,6 +206,8 @@ msgid ""
 "extents, meters). The default scene is one 6 cm cube at the origin, "
 "sitting on the table."
 msgstr ""
+"`objects` は、`(name, center_xyz, size_xyz)` "
+"の箱のリストです（全体の寸法、メートル単位）。デフォルトのシーンは、原点にあってテーブルの上に載っている 6 cm の立方体 1 つです。"
 
 #: ../../source/skills/testing-bundles.md:112
 #, python-brace-format
@@ -196,6 +217,10 @@ msgid ""
 "boolean pixel *ownership* after occlusion — plus a top-level "
 "`\"camera_pose_mat\"` (4×4 camera-to-world matrix)."
 msgstr ""
+"`(observation, ground_truth)` を返します。`ground_truth` は、各オブジェクト名を "
+"`{\"center\", \"size\", \"color\", \"mask\"}` に対応付けます（mask "
+"は、オクルージョンを考慮した後のピクセルの *帰属* を表すブール値です）。加えて、最上位に "
+"`\"camera_pose_mat\"`（カメラ座標からワールド座標への 4×4 行列）を持ちます。"
 
 #: ../../source/skills/testing-bundles.md:116
 msgid ""
@@ -203,6 +228,8 @@ msgid ""
 "arm at gripper fraction 1.0. Sky pixels get depth `0.0` (invalid), "
 "matching sim conventions — not `inf`."
 msgstr ""
+"観測には、カメラフレーム 1 つ（float32 の深度）と、グリッパーの開度が 1.0 のスタブの 7 "
+"自由度アームが含まれます。空のピクセルの深度は、シミュレーターの慣例に合わせて `0.0`（無効）になります。`inf` ではありません。"
 
 #: ../../source/skills/testing-bundles.md:121
 msgid ""
@@ -210,10 +237,12 @@ msgid ""
 " scipy is a base dependency of the GaP engine, so it is already present "
 "wherever GaP is installed — your bundle's extra does not need it."
 msgstr ""
+"`make_test_observation` には scipy が必要です（カメラの look-at 回転に使います）。scipy は GaP "
+"エンジンの基本的な依存関係なので、GaP がインストールされていれば必ず入っています。バンドルの extra に含める必要はありません。"
 
 #: ../../source/skills/testing-bundles.md:126
 msgid "assert_graph_valid"
-msgstr ""
+msgstr "assert_graph_valid"
 
 #: ../../source/skills/testing-bundles.md:132
 msgid ""
@@ -225,10 +254,15 @@ msgid ""
 "deeper schema checks. Use it to keep a bundle's `examples/` subgraphs "
 "loadable:"
 msgstr ""
+"ワークフローグラフを読み込んで構造を検証し、重大度が **error** の指摘が 1 つでもあれば、問題の全一覧を付けて "
+"`AssertionError` を送出します（警告は通ります）。`graph` には、dict（一時的な `workflow.json` "
+"に書き出されます）、ファイルパス、またはディレクトリ（その場合は中の `workflow.json` "
+"が読み込まれます）を指定できます。レジストリを渡すと、より深いスキーマチェックが有効になります。バンドルの `examples/` "
+"にあるサブグラフを読み込み可能な状態に保つために使ってください："
 
 #: ../../source/skills/testing-bundles.md:146
 msgid "Test layout and fixtures"
-msgstr ""
+msgstr "テストの構成とフィクスチャ"
 
 #: ../../source/skills/testing-bundles.md:148
 msgid ""
@@ -237,6 +271,10 @@ msgid ""
 "init` and `gap skills new` scaffold a `tests/conftest.py` with two "
 "session-scoped fixtures:"
 msgstr ""
+"レジストリのテストは `<registry>/tests/` にまとめて置き、バンドルまたはグループごとに 1 ファイル、名前は "
+"`test_<bundle_with_underscores>.py` とします。`gap registry init` と `gap "
+"skills new` はどちらも、セッションスコープのフィクスチャを 2 つ備えた `tests/conftest.py` "
+"を雛形として作成します："
 
 #: ../../source/skills/testing-bundles.md:169
 msgid ""
@@ -247,10 +285,16 @@ msgid ""
 "`tests/test_<name_with_underscores>.py` for the bundle (and never "
 "overwrites an existing one)."
 msgstr ""
+"`load_skills` は各バンドルの `tools.py` をインポートし（その `@tool` "
+"デコレーターが実行され、保留キューに積まれます）、`discover_pending()` がそれらを `ToolRegistry` "
+"に取り込みます。そのため `tool_registry` "
+"には、すべてのバンドルツールが、イントロスペクションで得られたスキーマとともに入っています。`gap skills new` "
+"は、そのバンドル用の最初のテスト `tests/test_<name_with_underscores>.py` "
+"も書き出します（既存のファイルを上書きすることはありません）。"
 
 #: ../../source/skills/testing-bundles.md:176
 msgid "Writing the tests"
-msgstr ""
+msgstr "テストを書く"
 
 #: ../../source/skills/testing-bundles.md:178
 msgid ""
@@ -261,6 +305,10 @@ msgid ""
 "([tests/test_skills_perception.py](gh-"
 "skills:tests/test_skills_perception.py)):"
 msgstr ""
+"標準的なパターンは次のとおりです。*モデルを利用した* ツールは `FakeContext` で固定の応答に置き換え、CPU "
+"だけで動くツール（`geometry.*` など）は **本物の** 実装に委譲し、結果を `make_test_observation` "
+"の正解データと照合します。open-robot-skills のスイート（[tests/test_skills_perception.py"
+"](gh-skills:tests/test_skills_perception.py)）からの例です："
 
 #: ../../source/skills/testing-bundles.md:222
 msgid ""
@@ -268,20 +316,24 @@ msgid ""
 "bundles, the scaffolded test asserts registration and a clean typed "
 "schema:"
 msgstr ""
+"スキルごとに、正常系と、少なくとも 1 "
+"つの失敗の出口をカバーしてください。ツールバンドルについては、雛形のテストが、登録されていることと、型付きスキーマに問題がないことをアサートします："
 
 #: ../../source/skills/testing-bundles.md:234
 msgid ""
 "Anything that loads model weights gets `@pytest.mark.gpu`; anything that "
 "hits a live LLM API gets `@pytest.mark.llm`."
 msgstr ""
+"モデルの重みを読み込むものにはすべて `@pytest.mark.gpu` を、稼働中の LLM API にアクセスするものにはすべて "
+"`@pytest.mark.llm` を付けます。"
 
 #: ../../source/skills/testing-bundles.md:237
 msgid "Running tests: gap skills test"
-msgstr ""
+msgstr "テストの実行：gap skills test"
 
 #: ../../source/skills/testing-bundles.md:246
 msgid "Mechanics worth knowing:"
-msgstr ""
+msgstr "知っておくとよい仕組み："
 
 #: ../../source/skills/testing-bundles.md:248
 msgid ""
@@ -292,6 +344,11 @@ msgid ""
 "own separate venv should be tested with `uv run pytest` in that registry "
 "instead."
 msgstr ""
+"**現在のインタープリターで実行されます**：`sys.executable -m pytest` "
+"を、作業ディレクトリを各所有レジストリのルートに設定して実行します。そのため、レジストリ自身の "
+"`[tool.pytest.ini_options]`（マーカーによる除外、testpaths）が適用され、そこで手作業で pytest "
+"を実行するのとまったく同じになります。独自の venv を別に持つレジストリは、代わりにそのレジストリ内で `uv run pytest` "
+"を使ってテストしてください。"
 
 #: ../../source/skills/testing-bundles.md:254
 msgid ""
@@ -301,6 +358,9 @@ msgid ""
 " the positional list, so flags placed after it would be swallowed as "
 "pytest args."
 msgstr ""
+"**pytest への引数の受け渡し**：ダッシュで始まる最初の位置引数トークン以降は、すべて pytest に転送されます。`gap` "
+"のフラグ（`--skills`、`--registry`）は `--` より *前* に置いてください。argparse は `--` "
+"より後ろのトークンを位置引数のリストにまとめてしまうので、その後ろに置いたフラグは pytest の引数として扱われてしまいます。"
 
 #: ../../source/skills/testing-bundles.md:259
 msgid ""
@@ -309,6 +369,9 @@ msgid ""
 "falls back to `pytest tests -k <name_with_underscores>` and prints a "
 "note."
 msgstr ""
+"**バンドル単位の指定**：ランナーは `tests/test_<name_with_underscores>.py` "
+"を優先します。そのファイルがない場合は `pytest tests -k <name_with_underscores>` "
+"にフォールバックし、注記を表示します。"
 
 #: ../../source/skills/testing-bundles.md:263
 msgid ""
@@ -317,20 +380,24 @@ msgid ""
 "bundles but only a note for full-suite runs; the command exits 1 if any "
 "group failed, else 0."
 msgstr ""
+"**終了コード**：未知のバンドル名の場合は、既知の名前を一覧表示して終了コード 2 で終了します。pytest の終了コード 5（「no "
+"tests "
+"collected」）は、明示的に名前を指定したバンドルではエラーですが、スイート全体の実行では注記にとどまります。いずれかのグループが失敗した場合、コマンドは終了コード"
+" 1 で終了し、そうでなければ 0 で終了します。"
 
 #: ../../source/skills/testing-bundles.md:267
 msgid ""
 "Bundles are grouped per owning registry in precedence order; the first "
 "registry claiming a name owns it."
-msgstr ""
+msgstr "バンドルは、所有するレジストリごとに優先順位の順でグループ化されます。ある名前を最初に持つレジストリが、その名前を所有します。"
 
 #: ../../source/skills/testing-bundles.md:270
 msgid "Markers: keeping the default run CPU-only"
-msgstr ""
+msgstr "マーカー：デフォルトの実行を CPU だけに保つ"
 
 #: ../../source/skills/testing-bundles.md:272
 msgid "The open-robot-skills pytest config deselects heavy tests by default:"
-msgstr ""
+msgstr "open-robot-skills の pytest 設定は、デフォルトで重いテストを選択対象から外します："
 
 #: ../../source/skills/testing-bundles.md:284
 msgid ""
@@ -339,10 +406,13 @@ msgid ""
 "extra markers, `sim` (MuJoCo/EGL) and `real` (robot hardware), and a "
 "300-second per-test timeout."
 msgstr ""
+"そのため、`gap skills test`（および素の `pytest tests -q`）は、CPU "
+"だけのマシンで常に通る状態でなければなりません。GaP エンジンのリポジトリも同じ規約を使っており、さらに 2 つのマーカー "
+"`sim`（MuJoCo/EGL）と `real`（ロボットのハードウェア）、そしてテスト 1 件あたり 300 秒のタイムアウトがあります。"
 
 #: ../../source/skills/testing-bundles.md:289
 msgid "Run the deselected smokes explicitly when you have the hardware:"
-msgstr ""
+msgstr "ハードウェアがあるときは、選択対象から外されたスモークテストを明示的に実行してください："
 
 #: ../../source/skills/testing-bundles.md:297
 msgid ""
@@ -350,18 +420,22 @@ msgid ""
 "locally does not mean the GPU path works. Run `-- -m gpu` on a GPU "
 "machine before claiming a model-backed bundle is done."
 msgstr ""
+"素の `pytest tests` は、`gpu`/`llm` のテストをすべて黙ってスキップします。ローカルで通ったからといって、GPU "
+"の経路が動くとは限りません。モデルを利用したバンドルが完成したと言う前に、GPU マシンで `-- -m gpu` を実行してください。"
 
 #: ../../source/skills/testing-bundles.md:302
 msgid "Pre-PR gate"
-msgstr ""
+msgstr "PR 前のゲート"
 
 #: ../../source/skills/testing-bundles.md:304
 msgid "From the registry root:"
-msgstr ""
+msgstr "レジストリのルートで実行します："
 
 #: ../../source/skills/testing-bundles.md:312
 msgid ""
 "See the [contribution checklist](authoring-bundles.md#contribution-"
 "checklist) for everything else reviewers look for."
 msgstr ""
+"レビュアーが確認するそのほかの項目については、[コントリビューションのチェックリスト](authoring-bundles.md"
+"#contribution-checklist) を参照してください。"
 
