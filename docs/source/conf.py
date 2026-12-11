@@ -130,3 +130,24 @@ copybutton_prompt_is_regexp = True
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
 }
+
+# -- Per-language overrides ---------------------------------------------------
+# Strings that live in conf.py cannot be translated through the .po catalogs,
+# so swap them once the language (`-D language=ja`) is known.
+
+_ANNOUNCEMENT_JA = (
+    "🧪 <strong>GaP ベータ版コード公開（2026年7月1日）</strong> — 現在活発に開発中で、"
+    "ベータテストの段階です。ご意見・ご提案は "
+    '<a href="mailto:kych@berkeley.edu">kych@berkeley.edu</a> までお寄せください。'
+    "2026年8月1日までに更新版を公開する予定です。"
+)
+
+
+def _localize_config(app, config):
+    if config.language == "ja":
+        config.html_theme_options["announcement"] = _ANNOUNCEMENT_JA
+        config.html_title = "graph-as-policy ドキュメント"
+
+
+def setup(app):
+    app.connect("config-inited", _localize_config)
