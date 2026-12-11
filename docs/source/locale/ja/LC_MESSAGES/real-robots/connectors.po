@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/real-robots/connectors.md:1
 msgid "Real-Robot Connectors"
-msgstr ""
+msgstr "実機ロボットコネクター"
 
 #: ../../source/real-robots/connectors.md:4
 msgid ""
@@ -30,6 +30,8 @@ msgid ""
 "perception-derived poses. Read [Safety](safety.md) before connecting a "
 "robot, and keep the E-stop in hand for the entire session."
 msgstr ""
+"実機ロボットでの実行では、LLM が生成したグラフと認識から得たポーズに基づいてハードウェアが動く可能性があります。ロボットを接続する前に "
+"[安全性](safety.md) を読み、セッション中は常に E-stop を手元に置いてください。"
 
 #: ../../source/real-robots/connectors.md:9
 msgid ""
@@ -38,6 +40,10 @@ msgid ""
 "instance, exposes a tool registry of `robot.*` tools, and plugs straight "
 "into `gap.execute(graph, conn)`. Two robots are supported:"
 msgstr ""
+"`gap.connector.real()` は、`gap.connector.sim()` "
+"がシミュレーター上のコネクターを構築するのと同じ方法で、実機ハードウェア上のコネクターを構築します。1 つの env "
+"インスタンスを所有し、`robot.*` ツールのツールレジストリを公開し、そのまま `gap.execute(graph, conn)` "
+"に渡せます。2 種類のロボットに対応しています。"
 
 #: ../../source/real-robots/connectors.md:14
 msgid ""
@@ -45,6 +51,9 @@ msgid ""
 "[robots_realtime](gh-engine:third_party/robots_realtime) bridge. Full "
 "motion: the standard `robot.*` motion, gripper, and trajectory tools."
 msgstr ""
+"**`franka`** — 同梱の [robots_realtime](gh-"
+"engine:third_party/robots_realtime) ブリッジを通じて駆動する Franka "
+"Panda。フルモーション対応で、標準の `robot.*` のモーション、グリッパー、軌道ツールを利用できます。"
 
 #: ../../source/real-robots/connectors.md:17
 msgid ""
@@ -52,66 +61,72 @@ msgid ""
 "connector registers observation tools exclusively, so a graph cannot move"
 " the arm."
 msgstr ""
+"**`ur_zed`** — UR アーム + 手首の ZED カメラ。**認識専用** "
+"です。コネクターは観測ツールだけを登録するため、グラフがアームを動かすことはできません。"
 
 #: ../../source/real-robots/connectors.md:21
 msgid "The factory"
-msgstr ""
+msgstr "ファクトリー"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "Argument"
-msgstr ""
+msgstr "引数"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "Applies to"
-msgstr ""
+msgstr "適用対象"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`robot`"
-msgstr ""
+msgstr "`robot`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`\"franka\"` or `\"ur_zed\"`; anything else raises `ValueError`."
-msgstr ""
+msgstr "`\"franka\"` または `\"ur_zed\"`。それ以外は `ValueError` を送出します。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`cameras`"
-msgstr ""
+msgstr "`cameras`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "both"
-msgstr ""
+msgstr "両方"
 
 #: ../../source/real-robots/connectors.md:3
 msgid ""
 "Camera-name override (default: the env's `default_cameras` — "
 "`robot0_robotview` for franka, `zed_left` for ur_zed)."
 msgstr ""
+"カメラ名のオーバーライド（デフォルト：env の `default_cameras`。franka は "
+"`robot0_robotview`、ur_zed は `zed_left`）。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`rr_config`"
-msgstr ""
+msgstr "`rr_config`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "franka"
-msgstr ""
+msgstr "franka"
 
 #: ../../source/real-robots/connectors.md:3
 msgid ""
 "rr-session YAML, resolved relative to the `third_party/robots_realtime` "
 "checkout. Default `configs/franka/franka_robotiq_client.yaml`."
 msgstr ""
+"rr-session の YAML。`third_party/robots_realtime` "
+"チェックアウトからの相対パスで解決されます。デフォルトは `configs/franka/franka_robotiq_client.yaml`。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`rr_autostart`"
-msgstr ""
+msgstr "`rr_autostart`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid ""
@@ -119,34 +134,36 @@ msgid ""
 " two-terminal debug flow; the connector still blocks in `wait_ready` "
 "until your client connects."
 msgstr ""
+"rr-session クライアントを自動的に起動します（デフォルト）。`False` にすると 2 "
+"ターミナルでのデバッグ手順に戻ります。その場合も、コネクターはクライアントが接続するまで `wait_ready` でブロックします。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`rr_log_path`"
-msgstr ""
+msgstr "`rr_log_path`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "rr-session log tee destination (default `/tmp/gap_rr_session_<pid>.log`)."
-msgstr ""
+msgstr "rr-session のログの tee 出力先（デフォルトは `/tmp/gap_rr_session_<pid>.log`）。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`port`"
-msgstr ""
+msgstr "`port`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "msgpack server port (default 9000)."
-msgstr ""
+msgstr "msgpack サーバーのポート（デフォルトは 9000）。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`wait_timeout_s`"
-msgstr ""
+msgstr "`wait_timeout_s`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "Seconds `wait_ready` blocks for the first RGB observation before raising."
-msgstr ""
+msgstr "`wait_ready` が最初の RGB 観測を待ってブロックする秒数。超過すると例外を送出します。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`**env_kwargs`"
-msgstr ""
+msgstr "`**env_kwargs`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid ""
@@ -154,6 +171,9 @@ msgid ""
 "`robot_ip=` (default `172.22.22.2`), `calibration_path=`, `resolution=` "
 "(default `\"720p\"`), `fps=` (default 15) for ur_zed."
 msgstr ""
+"env ファクトリーへの追加 kwargs：franka では `host=`（デフォルト `127.0.0.1`）。ur_zed では "
+"`robot_ip=`（デフォルト `172.22.22.2`）、`calibration_path=`、`resolution=`（デフォルト "
+"`\"720p\"`）、`fps=`（デフォルト 15）。"
 
 #: ../../source/real-robots/connectors.md:48
 msgid ""
@@ -162,20 +182,26 @@ msgid ""
 "`wait_ready(timeout_s=wait_timeout_s)` and close the connector before re-"
 "raising if the first observation never arrives."
 msgstr ""
+"`robot=\"ur_zed\"` で `rr_config` または `port` を渡すと `ValueError` "
+"が送出されます。この経路には rr-session がないためです。どちらの分岐も "
+"`wait_ready(timeout_s=wait_timeout_s)` "
+"でブロックし、最初の観測が届かなかった場合は、コネクターを閉じてから例外を再送出します。"
 
 #: ../../source/real-robots/connectors.md:61
 msgid ""
 "Or from the CLI: `gap run <graph> --real franka` / `--real ur_zed` (plus "
 "`--rr-config` and `--no-rr-autostart` for franka)."
 msgstr ""
+"CLI からは：`gap run <graph> --real franka` / `--real ur_zed`（franka ではさらに "
+"`--rr-config` と `--no-rr-autostart`）。"
 
 #: ../../source/real-robots/connectors.md:64
 msgid "The capabilities model"
-msgstr ""
+msgstr "ケイパビリティモデル"
 
 #: ../../source/real-robots/connectors.md:66
 msgid "Harness code asks a connector what it can do instead of checking types:"
-msgstr ""
+msgstr "ハーネスのコードは、型を調べる代わりに、何ができるかをコネクターに問い合わせます。"
 
 #: ../../source/real-robots/connectors.md:73
 msgid ""
@@ -186,10 +212,14 @@ msgid ""
 "world state. Code that branches on `capabilities` degrades gracefully on "
 "hardware; code that assumes sim behavior does not."
 msgstr ""
+"実機コネクターでは **4 つのフラグすべてが False** です。env クラスはインターフェースをそろえるために `reset` "
+"の形をしたシムを公開していますが、それでも False "
+"です。ハードウェアでは「reset」は「観測を待つ」ことしか意味せず、スクリプトによる成功判定も、管理された動画キャプチャーも、特権的な正解データとしてのワールド状態もありません。`capabilities`"
+" で分岐するコードはハードウェア上でも穏当に機能を縮退させますが、シミュレーターの挙動を前提にしたコードはそうはなりません。"
 
 #: ../../source/real-robots/connectors.md:80
 msgid "What differs from sim"
-msgstr ""
+msgstr "シミュレーターとの違い"
 
 #: ../../source/real-robots/connectors.md:82
 msgid ""
@@ -199,6 +229,10 @@ msgid ""
 " pose is a collision generator; command explicit `robot.move_to_joints` "
 "if you genuinely need to re-home, with eyes on the arm."
 msgstr ""
+"**`robot.go_home` は何もしません。** `config.is_real` が設定されていると（両方の実機 env "
+"が設定します）、`go_home` は `\"go_home skipped on real robot suite (safety)\"` "
+"をログに出力し、動かずに戻ります。未知のポーズからやみくもにホームへ移動すると、衝突を招きます。どうしてもホームに戻す必要がある場合は、アームから目を離さずに、明示的な"
+" `robot.move_to_joints` を指令してください。"
 
 #: ../../source/real-robots/connectors.md:87
 msgid ""
@@ -207,6 +241,9 @@ msgid ""
 "`SimConnector`. Graphs that call them fail validation or execution on a "
 "real connector."
 msgstr ""
+"**`sim.*` ツールは一切ありません。** "
+"`sim.reset`、`sim.step`、`sim.check_success`、`sim.apply_policy_action`、および動画ツールは、`SimConnector`"
+" だけが登録します。これらを呼び出すグラフは、実機コネクターでは検証または実行に失敗します。"
 
 #: ../../source/real-robots/connectors.md:91
 msgid ""
@@ -217,20 +254,27 @@ msgid ""
 " postconditions are simply not checked on hardware. See "
 "[Checkpoints](../running/checkpoints.md)."
 msgstr ""
+"**チェックポイントはスキップされます。** `gap.execute(..., checkpoints=...)` "
+"は、`validate=True` のチェックポイントをコネクターの `world_snapshot()` "
+"の正解データと照合して強制します。実機コネクターは正解データを公開しないため、強制は **1 回限りの警告ログ** "
+"に縮退し、実行はそのまま続行されます。つまり、グラフの事後条件はハードウェア上では単にチェックされません。[チェックポイント](../running/checkpoints.md)"
+" を参照してください。"
 
 #: ../../source/real-robots/connectors.md:97
 msgid ""
 "**No seeded resets or success rates.** Benchmark-style flows "
 "(`conn.reset(seed=...)`, `conn.check_success()`) are sim-only."
 msgstr ""
+"**シード付きのリセットも成功率もありません。** "
+"ベンチマーク形式のフロー（`conn.reset(seed=...)`、`conn.check_success()`）はシミュレーター専用です。"
 
 #: ../../source/real-robots/connectors.md:100
 msgid "The Franka connector"
-msgstr ""
+msgstr "Franka コネクター"
 
 #: ../../source/real-robots/connectors.md:102
 msgid "Startup ordering (load-bearing)"
-msgstr ""
+msgstr "起動順序（不可欠）"
 
 #: ../../source/real-robots/connectors.md:104
 msgid ""
@@ -242,10 +286,15 @@ msgid ""
 "commanded anything. The factory encodes this ordering; if the arm moves "
 "at session start, stop and check the rr-session config."
 msgstr ""
+"env のコンストラクターは msgpack サーバーをバインドし、**rr-session "
+"クライアントを起動する前に、ホーム保持コマンドをアクションスロットにあらかじめ設定します**。クライアントはサーバーが立ち上がるまでリトライしますが、その最初のアクション要求には有効な保持コマンドが返らなければなりません。応答が空だと、クライアントは自身の"
+" Viser IK "
+"ギズモにフォールバックし、ワークフローが何も指令していないうちにアームを急に動かしてしまいます。ファクトリーにはこの順序が組み込まれています。セッション開始時にアームが動いた場合は、停止して"
+" rr-session の設定を確認してください。"
 
 #: ../../source/real-robots/connectors.md:112
 msgid "rr-session lifecycle"
-msgstr ""
+msgstr "rr-session のライフサイクル"
 
 #: ../../source/real-robots/connectors.md:114
 msgid ""
@@ -257,16 +306,24 @@ msgid ""
 "session forks node subprocesses, and killing only the direct child would "
 "leave the realtime robot loop running headless."
 msgstr ""
+"`rr_autostart=True`（デフォルト）の場合、コネクターは `uv run --directory "
+"third_party/robots_realtime rr-session <config> --no-tui` "
+"を専用のプロセスグループで起動します。チェックアウトがない場合は、`git submodule update --init` を実行するよう促す "
+"`FileNotFoundError` が送出されます。`conn.close()` では、プロセスグループ全体に SIGTERM を送り、その後"
+" **必ず SIGKILL** を送ります。rr-session は node "
+"のサブプロセスをフォークするため、直接の子プロセスだけを終了させると、リアルタイムのロボットループがヘッドレスのまま動き続けてしまうからです。"
 
 #: ../../source/real-robots/connectors.md:122
 msgid ""
 "`rr_autostart=False` (or `gap run --no-rr-autostart`) restores the two-"
 "terminal flow: run rr-session yourself and watch its logs directly."
 msgstr ""
+"`rr_autostart=False`（または `gap run --no-rr-autostart`）にすると 2 "
+"ターミナルでの手順に戻ります。rr-session を自分で起動し、そのログを直接確認してください。"
 
 #: ../../source/real-robots/connectors.md:125
 msgid "The msgpack bridge"
-msgstr ""
+msgstr "msgpack ブリッジ"
 
 #: ../../source/real-robots/connectors.md:127
 msgid ""
@@ -275,6 +332,9 @@ msgid ""
 "latest action out. Frames are a 4-byte big-endian length plus a msgpack "
 "payload with numpy support:"
 msgstr ""
+"GaP は TCP サーバー（デフォルトは `127.0.0.1:9000`）を実行し、robots_realtime "
+"クライアントがそこに接続します。1 回のやり取りでは、フレーム化された観測を 1 つ受け取り、最新のアクションを返します。フレームは、4 "
+"バイトのビッグエンディアンの長さと、numpy に対応した msgpack ペイロードで構成されます。"
 
 #: ../../source/real-robots/connectors.md:138
 msgid ""
@@ -285,106 +345,113 @@ msgid ""
 " forward kinematics (`panda_description`) with the Robotiq TCP offset "
 "(−0.157 m along panda_hand Z, π/4 Z rotation)."
 msgstr ""
+"制御は **絶対関節目標** で行います。バックグラウンドのリパブリッシャーが現在の目標を **50 Hz** "
+"で再スタンプし、これがアクションスロットへの唯一の書き込み元です。カメラフレームはクライアント側でレート制限されるため、env "
+"は更新の合間、最後のフレームを保持します。エンドエフェクターのポーズは、URDF の順運動学（`panda_description`）に "
+"Robotiq の TCP オフセット（panda_hand の Z 方向に −0.157 m、Z 軸まわりに π/4 "
+"回転）を加えて計算されます。"
 
 #: ../../source/real-robots/connectors.md:145
 msgid "Heartbeat diagnostics"
-msgstr ""
+msgstr "ハートビート診断"
 
 #: ../../source/real-robots/connectors.md:147
 msgid ""
 "A heartbeat thread logs one line per second and tells you exactly which "
 "side of the link stopped:"
-msgstr ""
+msgstr "ハートビートスレッドは 1 秒に 1 行のログを出力し、リンクのどちら側が止まったのかを正確に示します。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "Field"
-msgstr ""
+msgstr "フィールド"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "Healthy"
-msgstr ""
+msgstr "正常時"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "Diagnosis when off"
-msgstr ""
+msgstr "異常時の診断"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`republish_hz`"
-msgstr ""
+msgstr "`republish_hz`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "~50"
-msgstr ""
+msgstr "~50"
 
 #: ../../source/real-robots/connectors.md:3
 msgid ""
 "Drops toward 0 → the GaP-side republisher died. Anything below ~30 Hz is "
 "a problem."
-msgstr ""
+msgstr "0 に向かって低下 → GaP 側のリパブリッシャーが停止しています。約 30 Hz を下回る場合は問題です。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`obs_age`"
-msgstr ""
+msgstr "`obs_age`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "small (ms)"
-msgstr ""
+msgstr "小さい（ms）"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "Keeps growing → the realtime side hung or the client disconnected."
-msgstr ""
+msgstr "増え続ける → リアルタイム側がハングしたか、クライアントが切断されました。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`joint_max_diff`"
-msgstr ""
+msgstr "`joint_max_diff`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "nonzero while moving"
-msgstr ""
+msgstr "動作中は 0 以外"
 
 #: ../../source/real-robots/connectors.md:3
 msgid ""
 "≈0 with fresh observations while commanding → the robot is physically "
 "stuck."
-msgstr ""
+msgstr "指令中に新しい観測が届いているのに ≈0 → ロボットが物理的に動けなくなっています。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`target_age`"
-msgstr ""
+msgstr "`target_age`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "small while commanding"
-msgstr ""
+msgstr "指令中は小さい"
 
 #: ../../source/real-robots/connectors.md:3
 msgid ""
 "Grows large → GaP stopped issuing new targets (`move_to_joints` not being"
 " called)."
-msgstr ""
+msgstr "大きくなる → GaP が新しい目標の発行を止めています（`move_to_joints` が呼ばれていません）。"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "`cmd_vs_obs`"
-msgstr ""
+msgstr "`cmd_vs_obs`"
 
 #: ../../source/real-robots/connectors.md:3
 msgid "small"
-msgstr ""
+msgstr "小さい"
 
 #: ../../source/real-robots/connectors.md:3
 msgid ""
 "Persistent gap between commanded and observed joints → the arm is not "
 "tracking."
-msgstr ""
+msgstr "指令した関節値と観測した関節値の差が解消しない → アームが追従していません。"
 
 #: ../../source/real-robots/connectors.md:158
 msgid ""
 "`env.obs_stale` flips to `True` (and the heartbeat logs at warning level)"
 " when no fresh wire observation has arrived for 2 s."
 msgstr ""
+"ワイヤー経由の新しい観測が 2 秒間届かないと、`env.obs_stale` が `True` に切り替わります（ハートビートも warning"
+" レベルでログを出力します）。"
 
 #: ../../source/real-robots/connectors.md:161
 msgid "wait_ready"
-msgstr ""
+msgstr "wait_ready"
 
 #: ../../source/real-robots/connectors.md:163
 msgid ""
@@ -394,10 +461,14 @@ msgid ""
 "the rr-session exit code and log path. Do not work around a missing RGB "
 "stream by skipping `wait_ready`."
 msgstr ""
+"`conn.wait_ready(timeout_s=60.0)` は、最初の RGB "
+"観測が届くまでブロックします。タイムアウト時のエラーには、ワイヤーのどの段階が応答していないのか（クライアントが接続していない、カメラノードがパブリッシュしていない、RGB"
+" キーがない）が示され、rr-session の終了コードとログのパスも含まれます。RGB ストリームがないからといって、`wait_ready`"
+" をスキップして回避しないでください。"
 
 #: ../../source/real-robots/connectors.md:169
 msgid "The UR + ZED connector"
-msgstr ""
+msgstr "UR + ZED コネクター"
 
 #: ../../source/real-robots/connectors.md:171
 msgid ""
@@ -407,6 +478,10 @@ msgid ""
 " **read-only RTDE receive interface** (`rtde_receive`, from `uv sync "
 "--extra real` / `pip install 'graph-as-policy[real]'`)."
 msgstr ""
+"`ur_zed` は、**pyzed SDK**（ZED SDK の配布物から手動でインストールします。PyPI "
+"にはなく、入手先はインポートエラーに表示されます）を通じて ZED から RGB-D を直接取得し、**読み取り専用の RTDE receive "
+"インターフェース**（`rtde_receive`。`uv sync --extra real` / `pip install 'graph-"
+"as-policy[real]'` で入ります）経由で UR の関節状態を読み取ります。"
 
 #: ../../source/real-robots/connectors.md:177
 msgid ""
@@ -417,6 +492,9 @@ msgid ""
 "no gripper), and `robot.get_gripper_pose`. Accidental motion is "
 "structurally impossible."
 msgstr ""
+"指令チャネルがないため、コネクターは `motion_enabled=False` で構築され、5 つの観測ゲッター **だけ** "
+"を登録します。`robot.get_observation`、`robot.get_camera_pose`、`robot.get_ee_pose`、`robot.get_gripper`（グリッパーがないため、常に"
+" 1.0 を返します）、`robot.get_gripper_pose` です。意図しない動作は構造的に起こり得ません。"
 
 #: ../../source/real-robots/connectors.md:183
 msgid ""
@@ -424,10 +502,13 @@ msgid ""
 "image and depth rotated 180° for the upside-down wrist mount, depth "
 "NaN/inf mapped to 0 (\"no depth\")."
 msgstr ""
+"デフォルト：`robot_ip=\"172.22.22.2\"`、720p・15 fps、NEURAL "
+"深度モード。手首に上下逆さまに取り付けられているため画像と深度は 180° 回転され、深度の NaN/inf は "
+"0（「深度なし」）にマッピングされます。"
 
 #: ../../source/real-robots/connectors.md:187
 msgid "Hand-eye calibration"
-msgstr ""
+msgstr "ハンドアイキャリブレーション"
 
 #: ../../source/real-robots/connectors.md:189
 msgid ""
@@ -437,6 +518,9 @@ msgid ""
 "`.npy` via the `calibration_path=` kwarg or the `GAP_UR_ZED_CALIB` env "
 "var."
 msgstr ""
+"カメラのポーズは、UR コントローラーの TCP ポーズからではなく、`wrist_3_link` までの URDF "
+"順運動学にハンドアイキャリブレーションの逆変換を合成して計算されます。キャリブレーションは、カメラから手首への 4x4 の `.npy` "
+"として、`calibration_path=` kwarg または環境変数 `GAP_UR_ZED_CALIB` で指定してください。"
 
 #: ../../source/real-robots/connectors.md:195
 msgid ""
@@ -445,84 +529,92 @@ msgid ""
 "and every world-frame point your graph computes is offset by the physical"
 " camera mount. The run does not fail — check the log."
 msgstr ""
+"キャリブレーションが見つからない場合、env "
+"は警告をログに出力し、**何も言わずに恒等変換にフォールバックします**。このときカメラのポーズは手首のポーズと等しくなり、グラフが計算するワールド座標系の点はすべて、物理的なカメラの取り付け位置の分だけずれます。実行は失敗しないので、ログを確認してください。"
 
 #: ../../source/real-robots/connectors.md:201
 msgid ""
 "The URDF used for FK resolves from `GAP_UR_URDF` (a path to a `.urdf` "
 "file), falling back to `robot_descriptions`' `ur5e_description`."
 msgstr ""
+"FK に使う URDF は `GAP_UR_URDF`（`.urdf` ファイルへのパス）から解決され、なければ "
+"`robot_descriptions` の `ur5e_description` にフォールバックします。"
 
 #: ../../source/real-robots/connectors.md:204
 msgid "Environment variables"
-msgstr ""
+msgstr "環境変数"
 
 #: ../../source/real-robots/connectors.md:194
 msgid "Variable"
-msgstr ""
+msgstr "変数"
 
 #: ../../source/real-robots/connectors.md:194
 msgid "Effect"
-msgstr ""
+msgstr "効果"
 
 #: ../../source/real-robots/connectors.md:194
 msgid "`GAP_UR_ZED_CALIB`"
-msgstr ""
+msgstr "`GAP_UR_ZED_CALIB`"
 
 #: ../../source/real-robots/connectors.md:194
 msgid ""
 "Path to the 4x4 camera-to-wrist calibration `.npy` (ur_zed). Missing → "
 "identity fallback with a warning."
-msgstr ""
+msgstr "カメラから手首への 4x4 キャリブレーション `.npy` へのパス（ur_zed）。ない場合 → 警告を出して恒等変換にフォールバック。"
 
 #: ../../source/real-robots/connectors.md:194
 msgid "`GAP_UR_URDF`"
-msgstr ""
+msgstr "`GAP_UR_URDF`"
 
 #: ../../source/real-robots/connectors.md:194
 msgid "UR URDF path for forward kinematics (ur_zed). Unset → `ur5e_description`."
-msgstr ""
+msgstr "順運動学に使う UR の URDF のパス（ur_zed）。未設定の場合 → `ur5e_description`。"
 
 #: ../../source/real-robots/connectors.md:194
 msgid ""
 "`GAP_MAX_PERCEPTION_CALLS` / `GAP_MAX_PLANNING_CALLS` / "
 "`GAP_MAX_SIM_STEPS`"
 msgstr ""
+"`GAP_MAX_PERCEPTION_CALLS` / `GAP_MAX_PLANNING_CALLS` / "
+"`GAP_MAX_SIM_STEPS`"
 
 #: ../../source/real-robots/connectors.md:194
 msgid ""
 "Call-count guard limits on tagged tools — see [Safety](safety.md#call-"
 "count-guards)."
-msgstr ""
+msgstr "タグ付きツールに対する呼び出し回数ガードの上限 — [安全性](safety.md#call-count-guards) を参照してください。"
 
 #: ../../source/real-robots/connectors.md:212
 msgid ""
 "The full list lives in [Environment variables](../reference/environment-"
 "variables.md)."
-msgstr ""
+msgstr "全一覧は [環境変数](../reference/environment-variables.md) にあります。"
 
 #: ../../source/real-robots/connectors.md:215
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/real-robots/connectors.md:217
 msgid ""
 "[Safety](safety.md) — pre-session checklist, what GaP enforces, what it "
 "does not."
-msgstr ""
+msgstr "[安全性](safety.md) — セッション前のチェックリスト、GaP が強制すること、強制しないこと。"
 
 #: ../../source/real-robots/connectors.md:219
 msgid ""
 "[Real Franka Pick & Place](../examples/real-franka-pick-place.md) — the "
 "full-motion example on this connector."
 msgstr ""
+"[Real Franka Pick & Place](../examples/real-franka-pick-place.md) — "
+"このコネクターを使ったフルモーションのサンプル。"
 
 #: ../../source/real-robots/connectors.md:221
 msgid "[Cable UR](../examples/cable-ur.md) — the perception-only example."
-msgstr ""
+msgstr "[Cable UR](../examples/cable-ur.md) — 認識専用のサンプル。"
 
 #: ../../source/real-robots/connectors.md:222
 msgid ""
 "[Connector tools](../reference/connector-tools.md) — the complete "
 "`robot.*` tool reference."
-msgstr ""
+msgstr "[コネクターツール](../reference/connector-tools.md) — `robot.*` ツールの完全なリファレンス。"
 

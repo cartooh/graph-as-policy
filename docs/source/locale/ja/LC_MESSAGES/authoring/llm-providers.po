@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/authoring/llm-providers.md:1
 msgid "LLM Providers"
-msgstr ""
+msgstr "LLM プロバイダー"
 
 #: ../../source/authoring/llm-providers.md:3
 msgid ""
@@ -34,50 +34,57 @@ msgid ""
 "— in a config YAML passed via `--config` (or "
 "`gap.agent.generate(config=...)`)."
 msgstr ""
+"コード生成パイプラインが行うすべての LLM 呼び出しは、1 つのプロバイダー層（`gap.agent.LlmConfig` と "
+"`complete` / `complete_with_tools` 呼び出し、[gap/agent/llm.py](gh-"
+"engine:gap/agent/llm.py)）が担います。プロバイダーは `gap generate --provider/--model` "
+"で呼び出しごとに選ぶか、`--config`（または `gap.agent.generate(config=...)`）で渡す設定 YAML "
+"で、エンドポイント、認証情報、temperature、ロールごとのモデルをすべて固定します。"
 
 #: ../../source/authoring/llm-providers.md:10
 msgid "There are **two separate provider surfaces**:"
-msgstr ""
+msgstr "**2 つの別々のプロバイダー設定面** があります："
 
 #: ../../source/authoring/llm-providers.md
 msgid "Surface"
-msgstr ""
+msgstr "設定面"
 
 #: ../../source/authoring/llm-providers.md
 msgid "Configured by"
-msgstr ""
+msgstr "設定方法"
 
 #: ../../source/authoring/llm-providers.md
 msgid "Governs"
-msgstr ""
+msgstr "対象"
 
 #: ../../source/authoring/llm-providers.md
 msgid "Codegen LLM"
-msgstr ""
+msgstr "コード生成 LLM"
 
 #: ../../source/authoring/llm-providers.md
 msgid "`--provider/--model`, `llm:` in the config YAML"
-msgstr ""
+msgstr "`--provider/--model`、設定 YAML の `llm:`"
 
 #: ../../source/authoring/llm-providers.md
 msgid ""
 "Generation-time calls: coordinator, subgraph agents, checkpoint agent, "
 "validation-fix loop ([Generating graphs](generation.md))."
-msgstr ""
+msgstr "生成時の呼び出し：コーディネーター、サブグラフエージェント、チェックポイントエージェント、検証・修正ループ（[グラフの生成](generation.md)）。"
 
 #: ../../source/authoring/llm-providers.md
 msgid "Runtime VLM"
-msgstr ""
+msgstr "ランタイム VLM"
 
 #: ../../source/authoring/llm-providers.md
 msgid "`GAP_VLM_*` environment variables"
-msgstr ""
+msgstr "`GAP_VLM_*` 環境変数"
 
 #: ../../source/authoring/llm-providers.md
 msgid ""
 "Execution-time perception: the `vlm.query` / `vlm.query_yes_no` tools "
 "used by perception skills ([Tool catalog](../skills/tool-catalog.md))."
 msgstr ""
+"実行時の認識：認識スキルが使う `vlm.query` / `vlm.query_yes_no` ツール（[ツールカタログ](../skills"
+"/tool-catalog.md)）。"
 
 #: ../../source/authoring/llm-providers.md:17
 msgid ""
@@ -85,54 +92,56 @@ msgid ""
 "generated graph runs perception against the default OpenRouter VLM even "
 "though codegen was pointed at a local vLLM."
 msgstr ""
+"一方を設定しても、もう一方は設定されません。コード生成をローカルの vLLM に向けたのに、生成されたグラフがデフォルトの OpenRouter "
+"の VLM で認識を実行する、というのはよくある驚きです。"
 
 #: ../../source/authoring/llm-providers.md:21
 msgid "Provider matrix"
-msgstr ""
+msgstr "プロバイダー一覧"
 
 #: ../../source/authoring/llm-providers.md
 msgid "Provider"
-msgstr ""
+msgstr "プロバイダー"
 
 #: ../../source/authoring/llm-providers.md
 msgid "Default model"
-msgstr ""
+msgstr "デフォルトモデル"
 
 #: ../../source/authoring/llm-providers.md
 msgid "Credentials"
-msgstr ""
+msgstr "認証情報"
 
 #: ../../source/authoring/llm-providers.md
 msgid "Tool-use loop"
-msgstr ""
+msgstr "ツール使用ループ"
 
 #: ../../source/authoring/llm-providers.md
 msgid "`openrouter` (default)"
-msgstr ""
+msgstr "`openrouter`（デフォルト）"
 
 #: ../../source/authoring/llm-providers.md
 msgid "`gemini-3.1-flash-lite-preview`"
-msgstr ""
+msgstr "`gemini-3.1-flash-lite-preview`"
 
 #: ../../source/authoring/llm-providers.md
 msgid "`OPENROUTER_API_KEY` (or `api_key:` in YAML)"
-msgstr ""
+msgstr "`OPENROUTER_API_KEY`（または YAML の `api_key:`）"
 
 #: ../../source/authoring/llm-providers.md
 msgid "OpenAI tools API"
-msgstr ""
+msgstr "OpenAI tools API"
 
 #: ../../source/authoring/llm-providers.md
 msgid "`vertex`"
-msgstr ""
+msgstr "`vertex`"
 
 #: ../../source/authoring/llm-providers.md
 msgid "ADC (`gcloud auth application-default login`)"
-msgstr ""
+msgstr "ADC（`gcloud auth application-default login`）"
 
 #: ../../source/authoring/llm-providers.md
 msgid "Gemini via `google-genai` SDK"
-msgstr ""
+msgstr "`google-genai` SDK 経由の Gemini"
 
 #: ../../source/authoring/llm-providers.md:28
 msgid ""
@@ -140,6 +149,8 @@ msgid ""
 "works with only a credential set; override per-call with `--model` (or "
 "`llm.model`) for a specific one."
 msgstr ""
+"どちらのプロバイダーにもデフォルトモデルがあるので、認証情報を設定するだけで、オプションなしの `gap generate \"<task>\"`"
+" が動作します。特定のモデルを使うには、`--model`（または `llm.model`）で呼び出しごとに上書きしてください。"
 
 #: ../../source/authoring/llm-providers.md:32
 msgid ""
@@ -150,6 +161,12 @@ msgid ""
 "if the bare default 404s for your account, set `--model` / `llm.model` / "
 "`GAP_LLM_MODEL` to the namespaced slug."
 msgstr ""
+"`openrouter` は、OpenRouter の OpenAI 互換 chat-completions API "
+"を使います。`endpoint:` で、ほかの任意の OpenAI 互換サーバー（ローカルの "
+"vLLM、プロキシ）を指定できます。OpenRouter "
+"では、モデルのスラッグには通常名前空間が付きます（例：`google/gemini-3.1-flash-lite-"
+"preview`、`anthropic/claude-sonnet-4.5`）。名前空間なしのデフォルトがお使いのアカウントで 404 "
+"になる場合は、`--model` / `llm.model` / `GAP_LLM_MODEL` に名前空間付きのスラッグを設定してください。"
 
 #: ../../source/authoring/llm-providers.md:39
 msgid ""
@@ -159,10 +176,13 @@ msgid ""
 "topology (perceptions front-loaded). Override for other tasks where you "
 "want a stronger or different model."
 msgstr ""
+"デフォルト（`gemini-3.1-flash-lite-preview`）が選ばれたのは、公開されている `libero_quickstart`"
+" タスクで、有効な 4 サブグラフのグラフを約 18 秒でコード生成でき（`gemini-2.5-flash` では約 50 "
+"秒）、人手で調整したものと同じトポロジー（認識を先頭にまとめる構成）を選ぶためです。より強力なモデルや別のモデルを使いたいタスクでは、上書きしてください。"
 
 #: ../../source/authoring/llm-providers.md:45
 msgid "openrouter (default; any OpenAI-compatible endpoint)"
-msgstr ""
+msgstr "openrouter（デフォルト。任意の OpenAI 互換エンドポイント）"
 
 #: ../../source/authoring/llm-providers.md:52
 msgid ""
@@ -170,22 +190,28 @@ msgid ""
 "custom OpenAI-compatible endpoint (a local vLLM server, a proxy) via "
 "`endpoint:` in the config YAML:"
 msgstr ""
+"デフォルトでは `https://openrouter.ai/api/v1` を対象にします。設定 YAML の `endpoint:` "
+"で、カスタムの OpenAI 互換エンドポイント（ローカルの vLLM サーバー、プロキシ）を指定できます："
 
 #: ../../source/authoring/llm-providers.md:77
 msgid "Details worth knowing:"
-msgstr ""
+msgstr "知っておくとよい詳細："
 
 #: ../../source/authoring/llm-providers.md:79
 msgid ""
 "`endpoint:` accepts a base URL (`http://host:port/v1`) **or** a full "
 "`.../chat/completions` URL — both work. Unset means OpenRouter."
 msgstr ""
+"`endpoint:` には、ベース URL（`http://host:port/v1`）**または** 完全な "
+"`.../chat/completions` の URL を指定でき、どちらでも動作します。未設定の場合は OpenRouter になります。"
 
 #: ../../source/authoring/llm-providers.md:81
 msgid ""
 "The key is read from `api_key:` (YAML) or `OPENROUTER_API_KEY`; a keyless"
 " endpoint (e.g. a local vLLM) works with neither set."
 msgstr ""
+"キーは `api_key:`（YAML）または `OPENROUTER_API_KEY` "
+"から読み取られます。キーが不要なエンドポイント（ローカルの vLLM など）は、どちらも設定しなくても動作します。"
 
 #: ../../source/authoring/llm-providers.md:83
 msgid ""
@@ -193,6 +219,8 @@ msgid ""
 "backoff, 5xx and transport errors retry (3 retries), any other 4xx raises"
 " immediately."
 msgstr ""
+"リクエストは httpx 上で 600 秒のタイムアウトで実行されます。429 では指数バックオフが行われ、5xx "
+"とトランスポートエラーはリトライし（3 回）、それ以外の 4xx は即座に例外を送出します。"
 
 #: ../../source/authoring/llm-providers.md:86
 msgid ""
@@ -200,16 +228,18 @@ msgid ""
 "response was thinking tokens; GaP coalesces `reasoning_content` so "
 "downstream parsers don't crash."
 msgstr ""
+"推論パーサーを有効にした vLLM は、レスポンス全体が思考トークンだった場合に `content: null` を返すことがあります。GaP は"
+" `reasoning_content` で補うので、下流のパーサーがクラッシュすることはありません。"
 
 #: ../../source/authoring/llm-providers.md:89
 msgid ""
 "Tools are translated from the canonical descriptor shape to the OpenAI "
 "tools API automatically."
-msgstr ""
+msgstr "ツールは、正規のディスクリプター形式から OpenAI tools API へ自動的に変換されます。"
 
 #: ../../source/authoring/llm-providers.md:92
 msgid "vertex"
-msgstr ""
+msgstr "vertex"
 
 #: ../../source/authoring/llm-providers.md:109
 msgid ""
@@ -218,6 +248,9 @@ msgid ""
 "global endpoint only — pinning a regional endpoint such as `us-central1` "
 "returns a 404 (\"publisher model not found\")."
 msgstr ""
+"プレビュー版の Gemini モデル（`gemini-3.1-pro-preview`、`gemini-3.1-flash-lite-"
+"preview`）では、`region: global` のままにしてください。これらはグローバルエンドポイントからのみ提供されており、`us-"
+"central1` のようなリージョンエンドポイントに固定すると 404（\"publisher model not found\"）が返ります。"
 
 #: ../../source/authoring/llm-providers.md:114
 msgid ""
@@ -229,10 +262,15 @@ msgid ""
 "exports `GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_REGION` from the config "
 "into spawned workers."
 msgstr ""
+"Vertex が提供するのは **Gemini モデルのみ** です（Claude-on-Vertex は削除されました）。リクエストは "
+"`google-genai` を通り、ネイティブの関数呼び出しによるツールループを使います。認証は Application Default "
+"Credentials です。プロジェクトは `llm.project_id` で設定します。未設定の場合は、環境変数 "
+"`GOOGLE_CLOUD_PROJECT` にフォールバックします。ベンチマークランチャーは、設定の "
+"`GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_REGION` を、起動したワーカーにエクスポートします。"
 
 #: ../../source/authoring/llm-providers.md:122
 msgid "Pipeline config YAML"
-msgstr ""
+msgstr "パイプライン設定の YAML"
 
 #: ../../source/authoring/llm-providers.md:124
 msgid ""
@@ -240,6 +278,9 @@ msgid ""
 "file (parsed by [gap/agent/config.py](gh-engine:gap/agent/config.py)). "
 "The generation-relevant keys, with defaults:"
 msgstr ""
+"`gap generate --config <yaml>` と `PipelineConfig.from_yaml` は、1 "
+"つのファイルを読み込みます（[gap/agent/config.py](gh-engine:gap/agent/config.py) "
+"がパースします）。生成に関係するキーとそのデフォルト値は次のとおりです："
 
 #: ../../source/authoring/llm-providers.md:153
 msgid ""
@@ -250,6 +291,11 @@ msgid ""
 "`subgraph_temperature` only takes effect when `subgraph_model` is also "
 "set — pin both to control subagent sampling."
 msgstr ""
+"**ロールごとの解決：** コーディネーターは `coordinator_model` "
+"を使い、サブグラフ、チェックポイント、コーダーの各エージェントは `subgraph_model` と "
+"`subgraph_temperature` を使います。それぞれ、未設定の場合は `llm.model` / `llm.temperature`"
+" にフォールバックします。現在のリゾルバーでは、`subgraph_temperature` が有効になるのは `subgraph_model` "
+"も設定されている場合だけである点に注意してください。サブエージェントのサンプリングを制御するには、両方を固定してください。"
 
 #: ../../source/authoring/llm-providers.md:159
 msgid ""
@@ -258,6 +304,10 @@ msgid ""
 " retry knob is `max_validation_retries` (the post-assembly fix loop — see"
 " [Generating graphs](generation.md))."
 msgstr ""
+"`max_subgraph_retries` / `max_coordinator_retries` "
+"はパースされますが、現在はランナーに接続されていません。すべてのエージェントロールに 3 回の試行が与えられます。実際に効くリトライの設定項目は "
+"`max_validation_retries`（組み立て後の修正ループ。[グラフの生成](generation.md) "
+"を参照してください）です。"
 
 #: ../../source/authoring/llm-providers.md:163
 #, python-brace-format
@@ -269,6 +319,11 @@ msgid ""
 "active registries are resolved as usual "
 "([Registries](../skills/registries.md))."
 msgstr ""
+"`skills:` には、1 つのパス、または優先順位順のリストを指定します。これらのエントリーには `${VAR}` "
+"形式の環境変数の展開が適用され、相対パスは YAML "
+"ファイルのディレクトリを基準に解決されます。すべてのエントリーは読み込み時に存在していなければならず、存在しない場合は設定が "
+"`ValueError` "
+"を送出します。このキーを省略すると、有効なレジストリが通常どおり解決されます（[レジストリ](../skills/registries.md)）。"
 
 #: ../../source/authoring/llm-providers.md:169
 msgid ""
@@ -277,6 +332,8 @@ msgid ""
 "generation — see the [benchmark config reference](../reference/benchmark-"
 "config.md)."
 msgstr ""
+"残りのキー（`task`、`suites`、`trials`、`environment`、`safety_limits`、`policies`、`policy_manager`）は、ベンチマーク規模の生成を制御します。[ベンチマーク設定リファレンス](../reference"
+"/benchmark-config.md) を参照してください。"
 
 #: ../../source/authoring/llm-providers.md:174
 msgid ""
@@ -285,10 +342,13 @@ msgid ""
 "raises `ValueError` with a migration message. Inline the inherited keys "
 "instead."
 msgstr ""
+"`base:` による継承はありません 以前の設定ファイルは、`base:` を使って `platform.yaml` "
+"から継承できました。この機能は廃止されており、`base:` を含む設定は、移行メッセージ付きの `ValueError` "
+"を送出します。代わりに、継承していたキーを直接記述してください。"
 
 #: ../../source/authoring/llm-providers.md:179
 msgid "Temperature and models that reject sampling parameters"
-msgstr ""
+msgstr "temperature と、サンプリングパラメーターを拒否するモデル"
 
 #: ../../source/authoring/llm-providers.md:181
 msgid ""
@@ -297,10 +357,14 @@ msgid ""
 "through OpenRouter) reject sampling parameters and return a 400 — set "
 "`temperature: null` to omit the parameter entirely."
 msgstr ""
+"`openrouter` の経路は、`temperature` が `null` "
+"でない限り、すべてのリクエストでそれを転送します。一部のモデル（たとえば OpenRouter "
+"経由でルーティングされる特定の推論モデル）は、サンプリングパラメーターを拒否して 400 "
+"を返します。パラメーターを完全に省略するには、`temperature: null` を設定してください。"
 
 #: ../../source/authoring/llm-providers.md:186
 msgid "The runtime VLM provider (`GAP_VLM_*`)"
-msgstr ""
+msgstr "ランタイム VLM プロバイダー（`GAP_VLM_*`）"
 
 #: ../../source/authoring/llm-providers.md:188
 msgid ""
@@ -312,38 +376,47 @@ msgid ""
 "variable when unset, so a shell already configured for the agent LLM "
 "doesn't need a parallel set:"
 msgstr ""
+"認識スキル（例：`perceiving-objects`）は、[tools/vlm](gh-skills:tools/vlm) バンドルの "
+"`vlm.query` / `vlm.query_yes_no` "
+"ツールを通じて、ホストされた視覚言語モデルを呼び出します。この設定面は、実行時に読み取られる環境変数 **だけ** で設定します。各 "
+"`GAP_VLM_*` の設定項目は、未設定の場合、対応する `GAP_LLM_*` / google-SDK の変数を引き継ぐので、エージェント"
+" LLM 用に設定済みのシェルでは、同じ内容をもう一式設定する必要はありません："
 
 #: ../../source/authoring/llm-providers.md:173
 msgid "Variable"
-msgstr ""
+msgstr "変数"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid "`GAP_VLM_PROVIDER`"
-msgstr ""
+msgstr "`GAP_VLM_PROVIDER`"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid ""
 "`openrouter` (default) | `vertex`. A per-call `provider=` tool argument "
 "overrides it; inherits `GAP_LLM_PROVIDER` when unset."
 msgstr ""
+"`openrouter`（デフォルト）| `vertex`。呼び出しごとのツール引数 `provider=` で上書きできます。未設定の場合は "
+"`GAP_LLM_PROVIDER` を引き継ぎます。"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid "`GAP_VLM_MODEL`"
-msgstr ""
+msgstr "`GAP_VLM_MODEL`"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid ""
 "Model id. Defaults to `gemini-3.1-flash-lite-preview` on both providers; "
 "inherits `GAP_LLM_MODEL` when unset."
 msgstr ""
+"モデル ID。どちらのプロバイダーでもデフォルトは `gemini-3.1-flash-lite-preview` です。未設定の場合は "
+"`GAP_LLM_MODEL` を引き継ぎます。"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid "`GAP_VLM_BASE_URL`"
-msgstr ""
+msgstr "`GAP_VLM_BASE_URL`"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid ""
@@ -351,32 +424,34 @@ msgid ""
 "(default `https://openrouter.ai/api/v1`), e.g. "
 "`http://localhost:8000/v1`."
 msgstr ""
+"`openrouter` のみ、省略可：別の OpenAI 互換エンドポイントを指定します（デフォルトは "
+"`https://openrouter.ai/api/v1`）。例：`http://localhost:8000/v1`。"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid "`GAP_VLM_API_KEY`"
-msgstr ""
+msgstr "`GAP_VLM_API_KEY`"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid ""
 "`openrouter` only, optional bearer token (falls back to "
 "`OPENROUTER_API_KEY`)."
-msgstr ""
+msgstr "`openrouter` のみ、省略可のベアラートークン（`OPENROUTER_API_KEY` にフォールバックします）。"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid "`GAP_VLM_PROJECT_ID`"
-msgstr ""
+msgstr "`GAP_VLM_PROJECT_ID`"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid "`vertex` only: GCP project (falls back to `GOOGLE_CLOUD_PROJECT`)."
-msgstr ""
+msgstr "`vertex` のみ：GCP プロジェクト（`GOOGLE_CLOUD_PROJECT` にフォールバックします）。"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid "`GAP_VLM_REGION`"
-msgstr ""
+msgstr "`GAP_VLM_REGION`"
 
 #: ../../source/authoring/llm-providers.md:173
 msgid "`vertex` only; defaults to `global`."
-msgstr ""
+msgstr "`vertex` のみ。デフォルトは `global` です。"
 
 #: ../../source/authoring/llm-providers.md:205
 msgid ""
@@ -386,10 +461,13 @@ msgid ""
 "callers make binary judgments that depend on deterministic decoding — and"
 " expose no sampling knobs."
 msgstr ""
+"vertex の経路は、コード生成と同じく `google-genai` 経由で Gemini を提供し、同様に `[vertex]` extra"
+" が必要です。コード生成とは異なり、VLM ツールはすべてのプロバイダーで `temperature: 0.0` と `max_tokens: "
+"1024` を固定し、サンプリングの設定項目は公開していません。認識の呼び出し側は、決定的なデコードに依存する二値判定を行うためです。"
 
 #: ../../source/authoring/llm-providers.md:211
 msgid "Example — Gemini on Vertex for runtime perception:"
-msgstr ""
+msgstr "例 — ランタイムの認識に Vertex 上の Gemini を使う："
 
 #: ../../source/authoring/llm-providers.md:223
 msgid ""
@@ -402,26 +480,34 @@ msgid ""
 "The full list lives in the [environment variable reference](../reference"
 "/environment-variables.md)."
 msgstr ""
+"認識結果は、チェックアウトごとに `<open-robot-skills>/.llm_cache/perceiving-objects` "
+"の下にキャッシュされます（`GAP_PERCEPTION_CACHE_DIR` で場所を変更、`GAP_PERCEPTION_CACHE=0` "
+"で無効化できます）。キャッシュキーには `GAP_VLM_PROVIDER` と `GAP_VLM_MODEL` "
+"が含まれるので、モデルを切り替えても古い選択結果が返ることはありません。このキャッシュは、コード生成のキャッシュ（`GAP_LLM_CACHE_DIR`。[グラフの生成](generation.md)"
+" を参照してください）とは別のものです。全体の一覧は [環境変数リファレンス](../reference/environment-"
+"variables.md) にあります。"
 
 #: ../../source/authoring/llm-providers.md:232
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/authoring/llm-providers.md:234
 msgid ""
 "[Generating graphs from language](generation.md) — the pipeline these "
 "providers power."
-msgstr ""
+msgstr "[自然言語からのグラフ生成](generation.md) — これらのプロバイダーが支えるパイプライン。"
 
 #: ../../source/authoring/llm-providers.md:236
 msgid ""
 "[Benchmark config reference](../reference/benchmark-config.md) — the rest"
 " of the YAML schema."
-msgstr ""
+msgstr "[ベンチマーク設定リファレンス](../reference/benchmark-config.md) — YAML スキーマの残りの部分。"
 
 #: ../../source/authoring/llm-providers.md:238
 msgid ""
 "[Environment variables](../reference/environment-variables.md) — every "
 "`GAP_*` knob in one table."
 msgstr ""
+"[環境変数](../reference/environment-variables.md) — すべての `GAP_*` の設定項目を 1 "
+"つの表にまとめています。"
 

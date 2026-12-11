@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/reference/benchmark-config.md:1
 msgid "Benchmark Config Reference"
-msgstr ""
+msgstr "ベンチマーク設定リファレンス"
 
 #: ../../source/reference/benchmark-config.md:3
 msgid ""
@@ -31,18 +31,24 @@ msgid ""
 "pipeline config (`task:` / `skills:` / `llm:` / `policies:` / `trials:` "
 "…) and once for the `benchmark:` block, whose presence selects the shape:"
 msgstr ""
+"ベンチマーク YAML は、**単体で完結するパイプライン設定** に、必要に応じて `benchmark:` "
+"ブロックを加えたものです。ローダーはこのファイルを 2 回解析します。1 回目は共通のパイプライン設定（`task:` / `skills:` /"
+" `llm:` / `policies:` / `trials:` …）として、2 回目は `benchmark:` "
+"ブロックとして解析し、このブロックの有無によって形式が決まります："
 
 #: ../../source/reference/benchmark-config.md:8
 msgid ""
 "**Grid mode** — `benchmark:` present: sweep `modes × (family, variation) "
 "× policies` cells."
 msgstr ""
+"**グリッドモード** — `benchmark:` がある場合：`modes × (family, variation) × policies`"
+" のセルをスイープします。"
 
 #: ../../source/reference/benchmark-config.md:10
 msgid ""
 "**Suites mode** — no `benchmark:` block: the pipeline's own `suites:` "
 "list is the cell axis."
-msgstr ""
+msgstr "**スイートモード** — `benchmark:` ブロックがない場合：パイプライン自身の `suites:` リストがセルの軸になります。"
 
 #: ../../source/reference/benchmark-config.md:13
 msgid ""
@@ -51,74 +57,82 @@ msgid ""
 "[benchmarking guide](../benchmarks/benchmarking.md); for the checked-in "
 "configs see [examples/benchmark](gh-engine:examples/benchmark)."
 msgstr ""
+"`benchmark:` ブロックも `suites:` リストもない YAML "
+"は、ロード時にエラーになります。動作の詳細（ゲート判定、再開、出力、GPU への分散）は "
+"[ベンチマークガイド](../benchmarks/benchmarking.md) を、リポジトリに含まれる設定は "
+"[examples/benchmark](gh-engine:examples/benchmark) を参照してください。"
 
 #: ../../source/reference/benchmark-config.md:19
 msgid ""
 "`base:` YAML inheritance is **rejected** with an error — inline every "
 "key. Benchmark YAMLs must be standalone."
 msgstr ""
+"`base:` による YAML の継承はエラーとして **拒否されます**。すべてのキーをインラインで記述してください。ベンチマーク YAML "
+"は単体で完結している必要があります。"
 
 #: ../../source/reference/benchmark-config.md:23
 msgid "Shared pipeline keys"
-msgstr ""
+msgstr "共通のパイプラインキー"
 
 #: ../../source/reference/benchmark-config.md:25
 msgid "These keys apply to both shapes."
-msgstr ""
+msgstr "以下のキーはどちらの形式にも適用されます。"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:27
 msgid "`task`"
-msgstr ""
+msgstr "`task`"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "Key"
-msgstr ""
+msgstr "キー"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "Type"
-msgstr ""
+msgstr "型"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "Notes"
-msgstr ""
+msgstr "備考"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "str"
-msgstr ""
+msgstr "str"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "`\"\"`"
-msgstr ""
+msgstr "`\"\"`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid ""
 "The sentinel `\"auto\"` resolves per-task language prompts from LIBERO "
 "suite metadata. Grid cells force `task: \"auto\"` internally regardless."
 msgstr ""
+"特別な値 `\"auto\"` を指定すると、タスクごとの言語プロンプトが LIBERO "
+"スイートのメタデータから解決されます。グリッドのセルでは、指定にかかわらず内部的に `task: \"auto\"` が強制されます。"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:33
 msgid "`skills`"
-msgstr ""
+msgstr "`skills`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "path or list of paths"
-msgstr ""
+msgstr "パスまたはパスのリスト"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "auto-discovered"
-msgstr ""
+msgstr "自動検出"
 
 #: ../../source/reference/benchmark-config.md:18
 #, python-brace-format
@@ -130,154 +144,163 @@ msgid ""
 "an `open-robot-skills` checkout next to the GaP repo — see "
 "[Registries](../skills/registries.md)."
 msgstr ""
+"コード生成用レジストリの構築元となるスキルレジストリのルート（複数可）です。`${VAR}` 形式の環境変数展開が適用され、相対パスは YAML "
+"のあるディレクトリを基準に解決されます。各パスは存在している必要があります（存在しない場合は "
+"`ValueError`）。省略した場合、レジストリは `$GAP_SKILLS_PATH`、プロジェクト／ユーザー設定、または GaP "
+"リポジトリの隣にある `open-robot-skills` "
+"のチェックアウトから解決されます。[レジストリ](../skills/registries.md) を参照してください。"
 
 #: ../../source/reference/benchmark-config.md:39
 msgid "`llm`"
-msgstr ""
+msgstr "`llm`"
 
 #: ../../source/reference/benchmark-config.md:41
 msgid ""
 "The LLM used for graph codegen (`llm_generation` mode and suites mode). "
 "See [LLM providers](../authoring/llm-providers.md)."
 msgstr ""
+"グラフのコード生成（`llm_generation` モードとスイートモード）に使う LLM です。[LLM "
+"プロバイダー](../authoring/llm-providers.md) を参照してください。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`llm.provider`"
-msgstr ""
+msgstr "`llm.provider`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`openrouter`"
-msgstr ""
+msgstr "`openrouter`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`openrouter` | `vertex`"
-msgstr ""
+msgstr "`openrouter` | `vertex`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`llm.model`"
-msgstr ""
+msgstr "`llm.model`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`gemini-3.1-flash-lite-preview` (openrouter)"
-msgstr ""
+msgstr "`gemini-3.1-flash-lite-preview`（openrouter）"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "**Required** for `vertex` — omitting it raises `ValueError`."
-msgstr ""
+msgstr "`vertex` では **必須** です。省略すると `ValueError` になります。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`llm.endpoint`"
-msgstr ""
+msgstr "`llm.endpoint`"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "null"
-msgstr ""
+msgstr "null"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid ""
 "OpenAI-compatible base URL or full `/chat/completions` URL; set it to "
 "reach a local vLLM or other OpenAI-compatible server."
 msgstr ""
+"OpenAI 互換のベース URL、または完全な `/chat/completions` URL です。ローカルの vLLM などの OpenAI"
+" 互換サーバーに接続する場合に設定します。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`llm.api_key`"
-msgstr ""
+msgstr "`llm.api_key`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Falls back to `OPENROUTER_API_KEY`."
-msgstr ""
+msgstr "未指定の場合は `OPENROUTER_API_KEY` が使われます。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`llm.project_id`"
-msgstr ""
+msgstr "`llm.project_id`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "GCP project (vertex)."
-msgstr ""
+msgstr "GCP プロジェクト（vertex）。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`llm.region`"
-msgstr ""
+msgstr "`llm.region`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "null (`\"global\"` at call time)"
-msgstr ""
+msgstr "null（呼び出し時は `\"global\"`）"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Vertex region."
-msgstr ""
+msgstr "Vertex のリージョン。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`llm.temperature`"
-msgstr ""
+msgstr "`llm.temperature`"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "float"
-msgstr ""
+msgstr "float"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`0.7`"
-msgstr ""
+msgstr "`0.7`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Silently omitted for models that reject sampling params."
-msgstr ""
+msgstr "サンプリングパラメーターを受け付けないモデルでは、何も通知せずに省略されます。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`llm.max_tokens`"
-msgstr ""
+msgstr "`llm.max_tokens`"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "int"
-msgstr ""
+msgstr "int"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`20480`"
-msgstr ""
+msgstr "`20480`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`llm.max_concurrent_requests`"
-msgstr ""
+msgstr "`llm.max_concurrent_requests`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`4`"
-msgstr ""
+msgstr "`4`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Per-event-loop semaphore."
-msgstr ""
+msgstr "イベントループごとのセマフォ。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`llm.cache_dir`"
-msgstr ""
+msgstr "`llm.cache_dir`"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "path"
-msgstr ""
+msgstr "パス"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Disk LLM response cache (also `GAP_LLM_CACHE_DIR`)."
-msgstr ""
+msgstr "LLM 応答のディスクキャッシュ（`GAP_LLM_CACHE_DIR` でも指定可）。"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:57
 msgid "`gate_threshold`"
-msgstr ""
+msgstr "`gate_threshold`"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "`0.90`"
-msgstr ""
+msgstr "`0.90`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid ""
 "Acceptance bar for `--gate`: pooled success rate must reach it, with no "
 "errored cell and at least one trial."
-msgstr ""
+msgstr "`--gate` の合格基準です。全体を合算した成功率がこの値に達し、エラーになったセルがなく、試行が 1 回以上あることが条件です。"
 
 #: ../../source/reference/benchmark-config.md:63
 msgid ""
@@ -286,10 +309,12 @@ msgid ""
 "placements are accepted everywhere — when both are present, the "
 "`benchmark:` block value wins."
 msgstr ""
+"配置のルール：スイートモードの設定では `gate_threshold` を **トップレベル** に、グリッド設定では `benchmark:`"
+" ブロックの中に置きます。どちらの配置もすべての場面で受け付けられ、両方がある場合は `benchmark:` ブロックの値が優先されます。"
 
 #: ../../source/reference/benchmark-config.md:68
 msgid "`policies`"
-msgstr ""
+msgstr "`policies`"
 
 #: ../../source/reference/benchmark-config.md:70
 msgid ""
@@ -301,10 +326,16 @@ msgid ""
 "preset, and is referenced by the `policy_id` axis (`benchmark.policies` /"
 " `mode_overrides.<mode>.policy_id`), whose values are policy-skill names:"
 msgstr ""
+"学習済みポリシーは **スキル** の一種です（例：`pi05-libero`、`molmoact-"
+"libero`）。ワークフローがそのスキルを参照していれば、ランチャーがプリセットのサーバーを自動的に起動するため、`policies:` "
+"ブロックは **省略可能** です。エントリを追加するのは、スキルの提供方法を **上書き** したい場合だけで、エントリの "
+"**キーはスキル名と一致している必要があります**。各エントリは external、managed、preset のうち **ちょうど 1 つ**"
+" に該当し、`policy_id` 軸（`benchmark.policies` / "
+"`mode_overrides.<mode>.policy_id`）から参照されます。この軸の値はポリシースキルの名前です："
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`policies.<id>.url`"
-msgstr ""
+msgstr "`policies.<id>.url`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid ""
@@ -314,10 +345,14 @@ msgid ""
 " id is named in `benchmark.policies` or a "
 "`mode_overrides.<mode>.policy_id`."
 msgstr ""
+"外部サーバーです。例：`ws://host:port`（`wss://` や `host:port` "
+"だけの形式も受け付けますが、ポートは必須です）。ハーネスがこのサーバーを起動・停止することはありません。グリッドモードでは、その id が "
+"`benchmark.policies` または `mode_overrides.<mode>.policy_id` で指定されている場合、5 "
+"秒の websocket ハンドシェイクで事前にプローブします。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`policies.<id>.start_cmd`"
-msgstr ""
+msgstr "`policies.<id>.start_cmd`"
 
 #: ../../source/reference/benchmark-config.md:18
 #, python-brace-format
@@ -328,15 +363,19 @@ msgid ""
 "`policy_manager.startup_timeout_s`. Torn down (SIGTERM, then SIGKILL "
 "after `evict_grace_s`) when the run ends."
 msgstr ""
+"管理対象サーバーです。`{port}` プレースホルダーは、OS "
+"が割り当てた空きポートに置き換えられます。コマンドはシェル経由で独自のプロセスグループとして実行され、`policy_manager.startup_timeout_s`"
+" 以内に `127.0.0.1:{port}` を開く必要があります。実行の終了時に停止されます（SIGTERM "
+"を送り、`evict_grace_s` 経過後に SIGKILL）。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`policies.<id>.env`"
-msgstr ""
+msgstr "`policies.<id>.env`"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "mapping str→str"
-msgstr ""
+msgstr "str→str のマッピング"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid ""
@@ -344,10 +383,12 @@ msgid ""
 "`os.environ` (config values win key-by-key). Only meaningful with "
 "`start_cmd` / `preset`."
 msgstr ""
+"管理対象サブプロセスに追加する環境変数です。`os.environ` に **上書きする形で** "
+"マージされます（キーごとに設定値が優先されます）。`start_cmd` / `preset` と併用した場合にのみ意味を持ちます。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`policies.<id>.preset`"
-msgstr ""
+msgstr "`policies.<id>.preset`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid ""
@@ -355,28 +396,30 @@ msgid ""
 " managed entry; a sibling `env:` mapping overrides the preset's `env` "
 "key-by-key. See `gap policy list`."
 msgstr ""
+"名前付きのレシピ（例：`pi05-libero`、`molmoact-libero`）で、完全な管理対象エントリに展開されます。同じ階層の "
+"`env:` マッピングは、プリセットの `env` をキーごとに上書きします。`gap policy list` を参照してください。"
 
 #: ../../source/reference/benchmark-config.md:95
 msgid ""
 "Specifying both `url` and `start_cmd` is a config error; so is specifying"
 " neither."
-msgstr ""
+msgstr "`url` と `start_cmd` の両方を指定すると設定エラーになります。どちらも指定しない場合も同様です。"
 
 #: ../../source/reference/benchmark-config.md:98
 msgid "`policy_manager`"
-msgstr ""
+msgstr "`policy_manager`"
 
 #: ../../source/reference/benchmark-config.md:100
 msgid "Tuning for the managed-policy lifecycle manager."
-msgstr ""
+msgstr "管理対象ポリシーのライフサイクルマネージャーの調整項目です。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`policy_manager.startup_timeout_s`"
-msgstr ""
+msgstr "`policy_manager.startup_timeout_s`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`120.0`"
-msgstr ""
+msgstr "`120.0`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid ""
@@ -384,89 +427,91 @@ msgid ""
 "connections. The posvar grid uses `900` — first run downloads "
 "checkpoints."
 msgstr ""
+"各管理対象ポリシーのポートが TCP 接続を受け付けるまでの実時間の上限です。posvar グリッドでは `900` "
+"を使います。初回実行時にチェックポイントをダウンロードするためです。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`policy_manager.evict_grace_s`"
-msgstr ""
+msgstr "`policy_manager.evict_grace_s`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`10.0`"
-msgstr ""
+msgstr "`10.0`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Seconds between SIGTERM and SIGKILL at teardown."
-msgstr ""
+msgstr "終了処理時に SIGTERM から SIGKILL までに待つ秒数。"
 
 #: ../../source/reference/benchmark-config.md:107
 msgid "`trials`"
-msgstr ""
+msgstr "`trials`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`trials.trials_per_generation`"
-msgstr ""
+msgstr "`trials.trials_per_generation`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`30`"
-msgstr ""
+msgstr "`30`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Trials per task (alias: `total`)."
-msgstr ""
+msgstr "タスクあたりの試行数（エイリアス：`total`）。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`trials.task_ids`"
-msgstr ""
+msgstr "`trials.task_ids`"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "list of int"
-msgstr ""
+msgstr "int のリスト"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`[0]`"
-msgstr ""
+msgstr "`[0]`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Tasks to run."
-msgstr ""
+msgstr "実行するタスク。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`trials.code_generations`"
-msgstr ""
+msgstr "`trials.code_generations`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`1`"
-msgstr ""
+msgstr "`1`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Independent codegen attempts per task."
-msgstr ""
+msgstr "タスクあたりの独立したコード生成の回数。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`trials.regenerate_code_per_trial`"
-msgstr ""
+msgstr "`trials.regenerate_code_per_trial`"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "bool"
-msgstr ""
+msgstr "bool"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "`false`"
-msgstr ""
+msgstr "`false`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Re-run codegen for every trial."
-msgstr ""
+msgstr "試行ごとにコード生成をやり直します。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`trials.output_dir`"
-msgstr ""
+msgstr "`trials.output_dir`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`./outputs`"
-msgstr ""
+msgstr "`./outputs`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid ""
@@ -474,41 +519,43 @@ msgid ""
 "against the process working directory, not the YAML. Suites-mode runs "
 "write their timestamped run dir here."
 msgstr ""
+"ロード時に絶対パスへ解決されます。**相対** 値は YAML "
+"ではなく、プロセスの作業ディレクトリを基準に解決されます。スイートモードの実行では、タイムスタンプ付きの実行ディレクトリがここに書き込まれます。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`trials.num_workers`"
-msgstr ""
+msgstr "`trials.num_workers`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Parallel sim worker processes."
-msgstr ""
+msgstr "並列で動かすシミュレーションワーカープロセスの数。"
 
 #: ../../source/reference/benchmark-config.md:18
 #: ../../source/reference/benchmark-config.md:121
 msgid "`trials.record_video`"
-msgstr ""
+msgstr "`trials.record_video`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "Record per-trial MP4s."
-msgstr ""
+msgstr "試行ごとの MP4 を録画します。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`trials.enable_tracing`"
-msgstr ""
+msgstr "`trials.enable_tracing`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid ""
 "Per-node execution traces (the acceptance config disables them for "
 "throughput)."
-msgstr ""
+msgstr "ノードごとの実行トレース（受け入れ設定ではスループットのために無効化しています）。"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`trials.task_timeout_secs`"
-msgstr ""
+msgstr "`trials.task_timeout_secs`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid "`0`"
-msgstr ""
+msgstr "`0`"
 
 #: ../../source/reference/benchmark-config.md:18
 msgid ""
@@ -517,6 +564,9 @@ msgid ""
 "uses `900` — passing trials measured 391–537 s; a 600 s cap killed on-"
 "track trials."
 msgstr ""
+"試行ごとの実時間ウォッチドッグです。`0` で無効になります。超過すると試行は強制終了され、`exit_code=124` "
+"の失敗として記録されます。受け入れ設定では `900` を使います。成功した試行の実測値は 391〜537 秒で、上限を 600 "
+"秒にすると順調に進んでいた試行まで強制終了されたためです。"
 
 #: ../../source/reference/benchmark-config.md:122
 msgid ""
@@ -528,6 +578,13 @@ msgid ""
 "are forced. In **suites mode** the `trials:` block is load-bearing as "
 "written."
 msgstr ""
+"**グリッドモード** では、ハーネスが `trials:` の大部分をセルごとに上書きします：`trials_per_generation` ←"
+" `benchmark.n_seeds`、`task_ids` ← "
+"`benchmark.task_ids`/`n_tasks`、`num_workers` ← "
+"`benchmark.num_workers`、`record_video` ← "
+"`benchmark.record_video`、`output_dir` ← セルのディレクトリ。さらに "
+"`code_generations=1` / `regenerate_code_per_trial=false` "
+"が強制されます。**スイートモード** では、`trials:` ブロックが記述どおりにそのまま使われます。"
 
 #: ../../source/reference/benchmark-config.md:130
 msgid ""
@@ -536,109 +593,120 @@ msgid ""
 "shared with `gap generate`; see [Graph "
 "generation](../authoring/generation.md)."
 msgstr ""
+"パイプライン設定では、`environment.cameras`、`safety_limits.*`、`composition.*`、`max_retries`"
+" も指定できます。これらは `gap generate` "
+"と共通のコード生成用の設定項目です。[グラフの生成](../authoring/generation.md) を参照してください。"
 
 #: ../../source/reference/benchmark-config.md:134
 msgid "Grid mode: the `benchmark:` block"
-msgstr ""
+msgstr "グリッドモード：`benchmark:` ブロック"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.families`"
-msgstr ""
+msgstr "`benchmark.families`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "list of str"
-msgstr ""
+msgstr "str のリスト"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`[posvar]`"
-msgstr ""
+msgstr "`[posvar]`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "Families to sweep — see [Families and variations](#families-and-"
 "variations). Unknown names raise at load."
 msgstr ""
+"スイープするファミリーです。[ファミリーとバリエーション](#families-and-variations) "
+"を参照してください。未知の名前はロード時にエラーになります。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.variations`"
-msgstr ""
+msgstr "`benchmark.variations`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "In-family variation filter; null means every variation of each selected "
 "family. Unknown names raise at load."
 msgstr ""
+"ファミリー内のバリエーションのフィルターです。null "
+"は、選択した各ファミリーのすべてのバリエーションを意味します。未知の名前はロード時にエラーになります。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.modes`"
-msgstr ""
+msgstr "`benchmark.modes`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "all 3"
-msgstr ""
+msgstr "3 つすべて"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "Subset of `llm_generation` / `llm_plus_policy` / `policy_only`. Unknown "
 "names raise at load."
 msgstr ""
+"`llm_generation` / `llm_plus_policy` / `policy_only` "
+"の部分集合です。未知の名前はロード時にエラーになります。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.n_tasks`"
-msgstr ""
+msgstr "`benchmark.n_tasks`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`10`"
-msgstr ""
+msgstr "`10`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Task count when `task_ids` is unset (ids `0..n_tasks-1`)."
-msgstr ""
+msgstr "`task_ids` が未設定のときのタスク数（id は `0..n_tasks-1`）。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.task_ids`"
-msgstr ""
+msgstr "`benchmark.task_ids`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Explicit task subset; overrides `n_tasks`."
-msgstr ""
+msgstr "タスクの部分集合を明示的に指定します。`n_tasks` より優先されます。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.n_seeds`"
-msgstr ""
+msgstr "`benchmark.n_seeds`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`50`"
-msgstr ""
+msgstr "`50`"
 
 #: ../../source/reference/benchmark-config.md:121
 #, python-format
 msgid ""
 "Trials per task. Seed `i` maps to LIBERO init state `(i-1) % len` — "
 "identical across modes."
-msgstr ""
+msgstr "タスクあたりの試行数です。シード `i` は LIBERO の初期状態 `(i-1) % len` に対応し、モードが違っても同一です。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.num_workers`"
-msgstr ""
+msgstr "`benchmark.num_workers`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`8`"
-msgstr ""
+msgstr "`8`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "Per-cell parallelism, passed to `launch()` as `trials.num_workers`. GPU "
 "spread is `GAP_MUJOCO_EGL_DEVICES=<csv>`."
 msgstr ""
+"セルごとの並列数で、`trials.num_workers` として `launch()` に渡されます。GPU への分散は "
+"`GAP_MUJOCO_EGL_DEVICES=<csv>` で指定します。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.policies`"
-msgstr ""
+msgstr "`benchmark.policies`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`[]`"
-msgstr ""
+msgstr "`[]`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
@@ -647,155 +715,163 @@ msgid ""
 "When non-empty, every policy-dependent mode runs once per skill and cell "
 "dirs gain a `/<policy_id>/` segment."
 msgstr ""
+"A/B 比較の軸です。ポリシー **スキル** の名前（例：`pi05-libero`、`molmoact-"
+"libero`）を並べます。それぞれ、トップレベルの `policies:` "
+"ブロックで上書きできます。空でない場合、ポリシーに依存するモードはスキルごとに 1 回ずつ実行され、セルのディレクトリに "
+"`/<policy_id>/` の階層が加わります。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.record_video`"
-msgstr ""
+msgstr "`benchmark.record_video`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Record + collate trial videos into `<run>/videos/`."
-msgstr ""
+msgstr "試行の動画を録画し、`<run>/videos/` にまとめます。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.output_dir`"
-msgstr ""
+msgstr "`benchmark.output_dir`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`./benchmark_runs`"
-msgstr ""
+msgstr "`./benchmark_runs`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "Run-dir parent; relative paths resolve against the **YAML's directory**. "
 "Ignored in suites mode (which uses `trials.output_dir`)."
 msgstr ""
+"実行ディレクトリの親ディレクトリです。相対パスは **YAML のあるディレクトリ** "
+"を基準に解決されます。スイートモードでは無視されます（スイートモードは `trials.output_dir` を使います）。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.gate_threshold`"
-msgstr ""
+msgstr "`benchmark.gate_threshold`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Wins over a top-level `gate_threshold`."
-msgstr ""
+msgstr "トップレベルの `gate_threshold` より優先されます。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.smoke`"
-msgstr ""
+msgstr "`benchmark.smoke`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Parsed and stored but **never read by the harness** — an inert marker."
-msgstr ""
+msgstr "解析されて保持されますが、**ハーネスからは一切読み取られません**。何の効果もないマーカーです。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`benchmark.mode_overrides`"
-msgstr ""
+msgstr "`benchmark.mode_overrides`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "mapping"
-msgstr ""
+msgstr "マッピング"
 
 #: ../../source/reference/benchmark-config.md:121
 #, python-brace-format
 msgid "`{}`"
-msgstr ""
+msgstr "`{}`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Per-mode knobs, below."
-msgstr ""
+msgstr "モードごとの設定項目（後述）。"
 
 #: ../../source/reference/benchmark-config.md:170
 msgid "Families and variations"
-msgstr ""
+msgstr "ファミリーとバリエーション"
 
 #: ../../source/reference/benchmark-config.md:172
 msgid ""
 "Each `(family, variation)` pair maps to a registered suite; the grid "
 "sweeps the union over the selected families."
 msgstr ""
+"`(family, variation)` の各ペアは、登録済みのスイート 1 "
+"つに対応します。グリッドは、選択したファミリー全体の和集合をスイープします。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Family"
-msgstr ""
+msgstr "ファミリー"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Variation"
-msgstr ""
+msgstr "バリエーション"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Suite"
-msgstr ""
+msgstr "スイート"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`libero`"
-msgstr ""
+msgstr "`libero`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`object`"
-msgstr ""
+msgstr "`object`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`libero_object`"
-msgstr ""
+msgstr "`libero_object`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`libero_pro`"
-msgstr ""
+msgstr "`libero_pro`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`object_swap`"
-msgstr ""
+msgstr "`object_swap`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`libero_object_swap`"
-msgstr ""
+msgstr "`libero_object_swap`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`posvar`"
-msgstr ""
+msgstr "`posvar`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`pos_var`"
-msgstr ""
+msgstr "`pos_var`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`libero_object_target_pos_var20x20`"
-msgstr ""
+msgstr "`libero_object_target_pos_var20x20`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`permutation`"
-msgstr ""
+msgstr "`permutation`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`libero_object_target_permutation_variance`"
-msgstr ""
+msgstr "`libero_object_target_permutation_variance`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`basket_swap`"
-msgstr ""
+msgstr "`basket_swap`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`libero_object_target_basket_swap_variance`"
-msgstr ""
+msgstr "`libero_object_target_basket_swap_variance`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`all`"
-msgstr ""
+msgstr "`all`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`libero_object_all_variance`"
-msgstr ""
+msgstr "`libero_object_all_variance`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`grocery_packing`"
-msgstr ""
+msgstr "`grocery_packing`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`libero_object_packing`"
-msgstr ""
+msgstr "`libero_object_packing`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`permutation_packing`"
-msgstr ""
+msgstr "`permutation_packing`"
 
 #: ../../source/reference/benchmark-config.md:186
 msgid ""
@@ -803,38 +879,41 @@ msgid ""
 "(`all` is the union of the perturbation kinds). `libero_pro` deliberately"
 " omits an `object` variation — it would duplicate `libero/object`."
 msgstr ""
+"4 つの `posvar` スイートは、それぞれ 10 タスク × 50 行の焼き込み済み初期状態を持ちます（`all` "
+"は各種の摂動を合わせたものです）。`libero_pro` は意図的に `object` "
+"バリエーションを省いています。`libero/object` と重複してしまうためです。"
 
 #: ../../source/reference/benchmark-config.md:190
 msgid "`mode_overrides.<mode>`"
-msgstr ""
+msgstr "`mode_overrides.<mode>`"
 
 #: ../../source/reference/benchmark-config.md:192
 msgid ""
 "Per-mode overrides of the top-level grid sizing; an omitted key (or "
 "`null`) inherits the top-level value."
-msgstr ""
+msgstr "トップレベルのグリッドサイズ設定をモードごとに上書きします。キーを省略した場合（または `null` の場合）は、トップレベルの値を継承します。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`mode_overrides.<mode>.n_seeds`"
-msgstr ""
+msgstr "`mode_overrides.<mode>.n_seeds`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "inherit"
-msgstr ""
+msgstr "継承"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`mode_overrides.<mode>.num_workers`"
-msgstr ""
+msgstr "`mode_overrides.<mode>.num_workers`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "Throttle policy modes when sharing one inference endpoint (posvar uses "
 "`4`)."
-msgstr ""
+msgstr "1 つの推論エンドポイントを共有するときに、ポリシーモードの並列数を抑えます（posvar では `4`）。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`mode_overrides.<mode>.workflow_dir`"
-msgstr ""
+msgstr "`mode_overrides.<mode>.workflow_dir`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
@@ -843,10 +922,13 @@ msgid ""
 "fails `--gate`). Relative paths are absolutized against the YAML's "
 "directory."
 msgstr ""
+"ワークフローテンプレートのディレクトリです。`llm_plus_policy` と `policy_only` では **必須** "
+"で、指定がないとそのモードのすべてのセルがエラーになります（その結果 `--gate` も失敗します）。相対パスは YAML "
+"のあるディレクトリを基準に絶対パス化されます。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`mode_overrides.<mode>.policy_id`"
-msgstr ""
+msgstr "`mode_overrides.<mode>.policy_id`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
@@ -854,74 +936,81 @@ msgid ""
 "when `benchmark.policies` is empty; the value is a skill name (e.g. "
 "`pi05-libero` / `molmoact-libero`). Null falls back to `pi05-libero`."
 msgstr ""
+"`benchmark.policies` が空のときに、テンプレートの `{{policy_id}}` プレースホルダーに入るポリシー "
+"**スキル** を指定します。値はスキル名です（例：`pi05-libero` / `molmoact-libero`）。null の場合は "
+"`pi05-libero` が使われます。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`mode_overrides.<mode>.time_budget_s`"
-msgstr ""
+msgstr "`mode_overrides.<mode>.time_budget_s`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Parsed but **not consumed by any built-in mode** — inert."
-msgstr ""
+msgstr "解析されますが、**組み込みのどのモードからも使われません**。効果はありません。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`mode_overrides.<mode>.extra`"
-msgstr ""
+msgstr "`mode_overrides.<mode>.extra`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Forwarded verbatim to the mode (no built-in mode reads more keys)."
-msgstr ""
+msgstr "そのままモードに渡されます（組み込みのモードで、これ以外のキーを読むものはありません）。"
 
 #: ../../source/reference/benchmark-config.md:204
 msgid "Workflow template placeholders"
-msgstr ""
+msgstr "ワークフローテンプレートのプレースホルダー"
 
 #: ../../source/reference/benchmark-config.md:206
 msgid ""
 "Template-driven modes copy `workflow_dir` per task and substitute "
 "`{{key}}` tokens in `workflow.json`:"
 msgstr ""
+"テンプレート駆動のモードは、タスクごとに `workflow_dir` をコピーし、`workflow.json` 内の `{{key}}` "
+"トークンを置換します："
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Placeholder"
-msgstr ""
+msgstr "プレースホルダー"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Value"
-msgstr ""
+msgstr "値"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`{{target}}`"
-msgstr ""
+msgstr "`{{target}}`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Target object phrase parsed from the LIBERO prompt"
-msgstr ""
+msgstr "LIBERO のプロンプトから抽出した対象物体の語句"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`{{target_full}}`"
-msgstr ""
+msgstr "`{{target_full}}`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Same as `{{target}}` (the prompt has no richer descriptor)"
-msgstr ""
+msgstr "`{{target}}` と同じ（プロンプトにはこれ以上詳しい記述がありません）"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`{{container}}`"
-msgstr ""
+msgstr "`{{container}}`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Container phrase from the prompt; falls back to `\"basket\"`"
-msgstr ""
+msgstr "プロンプトから抽出した容器の語句。取得できない場合は `\"basket\"`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`{{policy_id}}`"
-msgstr ""
+msgstr "`{{policy_id}}`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "Resolved policy-**skill** name (e.g. `pi05-libero`), substituted to form "
 "the `<skill>.run` tool node; default `pi05-libero`"
 msgstr ""
+"解決されたポリシー **スキル** の名前（例：`pi05-libero`）。置換後は `<skill>.run` "
+"ツールノードになります。デフォルトは `pi05-libero`"
 
 #: ../../source/reference/benchmark-config.md:216
 msgid ""
@@ -931,10 +1020,14 @@ msgid ""
 "contains a `{{target` token — a template that only parameterizes "
 "`{{policy_id}}` is fine with any prompt."
 msgstr ""
+"対象物体と容器は、プロンプトをピックアンドプレースの文法 `pick (up) (the) <target> and place it in "
+"(the) <container>` と照合して取り出します。プロンプトを解析できない場合に致命的なエラーとなるのは、テンプレートに実際に "
+"`{{target` トークンが含まれているときだけです。`{{policy_id}}` "
+"だけをパラメーター化しているテンプレートであれば、どのようなプロンプトでも問題ありません。"
 
 #: ../../source/reference/benchmark-config.md:222
 msgid "Suites mode: the `suites:` list"
-msgstr ""
+msgstr "スイートモード：`suites:` リスト"
 
 #: ../../source/reference/benchmark-config.md:224
 msgid ""
@@ -942,74 +1035,80 @@ msgid ""
 " all remaining cells launch concurrently, each bounded by its own "
 "`num_workers`."
 msgstr ""
+"`benchmark:` ブロックがない場合、`suites:` の各エントリが 1 "
+"つのベンチマークセルになります。残っているセルはすべて同時に起動され、それぞれ自身の `num_workers` で並列数が制限されます。"
 
 #: ../../source/reference/benchmark-config.md:250
 msgid ""
 "Per-suite keys (a `null` override means \"use the top-level `trials:` "
 "value\"):"
-msgstr ""
+msgstr "スイートごとのキー（上書き値が `null` の場合は「トップレベルの `trials:` の値を使う」という意味です）："
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`suites[].suite_name`"
-msgstr ""
+msgstr "`suites[].suite_name`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "Registered suite name. Duplicate names across entries get `_02`, `_03`, …"
 " cell-dir suffixes."
-msgstr ""
+msgstr "登録済みのスイート名です。エントリ間で名前が重複した場合、セルのディレクトリに `_02`、`_03`、… という接尾辞が付きます。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`suites[].task_prompts`"
-msgstr ""
+msgstr "`suites[].task_prompts`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "mapping int→str"
-msgstr ""
+msgstr "int→str のマッピング"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "Per-task language prompts; tasks not listed fall back to `task` (and "
 "`\"auto\"` resolves from LIBERO metadata)."
 msgstr ""
+"タスクごとの言語プロンプトです。ここにないタスクには `task` が使われます（`\"auto\"` の場合は LIBERO "
+"のメタデータから解決されます）。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`suites[].task_ids`"
-msgstr ""
+msgstr "`suites[].task_ids`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Per-suite task subset."
-msgstr ""
+msgstr "スイートごとのタスクの部分集合。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`suites[].trials_per_generation`"
-msgstr ""
+msgstr "`suites[].trials_per_generation`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Per-suite trial count override."
-msgstr ""
+msgstr "スイートごとの試行数の上書き。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`suites[].timeout_secs`"
-msgstr ""
+msgstr "`suites[].timeout_secs`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Per-suite trial-watchdog override."
-msgstr ""
+msgstr "スイートごとの試行ウォッチドッグの上書き。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`suites[].num_workers`"
-msgstr ""
+msgstr "`suites[].num_workers`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "Per-suite worker-pool bound; also sets the cell's GPU device-slot offset "
 "(cells are staggered by the cumulative `num_workers` of earlier suites)."
 msgstr ""
+"スイートごとのワーカープールの上限です。セルの GPU デバイススロットのオフセットもこの値で決まります（セルは、先行するスイートの "
+"`num_workers` の累計分だけずらして配置されます）。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`suites[].objects`"
-msgstr ""
+msgstr "`suites[].objects`"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
@@ -1017,6 +1116,8 @@ msgid ""
 " structured object hints, and substituted as `{{<key>}}` tokens into pre-"
 "built workflows."
 msgstr ""
+"任意の文字列ペアで、2 通りに使われます。構造化された物体のヒントとしてコード生成プロンプトに追加され、また、あらかじめ構築されたワークフローに "
+"`{{<key>}}` トークンとして置換されます。"
 
 #: ../../source/reference/benchmark-config.md:262
 msgid ""
@@ -1025,160 +1126,167 @@ msgid ""
 "and `shape_hint` (a geometry cue) so codegen writes unambiguous "
 "perception prompts for the LIBERO grocery assets."
 msgstr ""
+"`objects:` "
+"のキーは自由形式です。受け入れ設定では、`target`（認識用の語句）、`expected_label`（成功判定のラベル）、`shape_hint`（形状の手がかり）を使う慣例になっており、これによってコード生成は"
+" LIBERO の食料品アセットに対してあいまいさのない認識プロンプトを書けます。"
 
 #: ../../source/reference/benchmark-config.md:267
 msgid "Suites-mode specifics:"
-msgstr ""
+msgstr "スイートモード固有の動作："
 
 #: ../../source/reference/benchmark-config.md:269
 msgid ""
 "the run dir lives under `trials.output_dir` (there is no "
 "`benchmark.output_dir`);"
-msgstr ""
+msgstr "実行ディレクトリは `trials.output_dir` の下に作られます（`benchmark.output_dir` はありません）。"
 
 #: ../../source/reference/benchmark-config.md:271
 msgid "`gate_threshold` is read from the top level;"
-msgstr ""
+msgstr "`gate_threshold` はトップレベルから読み取られます。"
 
 #: ../../source/reference/benchmark-config.md:272
 msgid "`--families` / `--modes` CLI flags are rejected (exit 2);"
-msgstr ""
+msgstr "CLI フラグ `--families` / `--modes` は拒否されます（終了コード 2）。"
 
 #: ../../source/reference/benchmark-config.md:273
 msgid ""
 "policy preflight is skipped — workers boot exactly what each workflow "
 "references;"
-msgstr ""
+msgstr "ポリシーの事前チェックは行われません。ワーカーは、各ワークフローが参照しているものだけを起動します。"
 
 #: ../../source/reference/benchmark-config.md:275
 msgid ""
 "summary rows report mode `llm_generation` with family `suites` and the "
 "cell name as the variation."
-msgstr ""
+msgstr "サマリーの行では、モードは `llm_generation`、ファミリーは `suites`、バリエーションはセル名として報告されます。"
 
 #: ../../source/reference/benchmark-config.md:278
 msgid "Validation, rejected and inert keys"
-msgstr ""
+msgstr "検証、拒否されるキー、効果のないキー"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Input"
-msgstr ""
+msgstr "入力"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Behavior"
-msgstr ""
+msgstr "動作"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`base:` present"
-msgstr ""
+msgstr "`base:` がある"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`ValueError` — inheritance is not supported."
-msgstr ""
+msgstr "`ValueError` — 継承はサポートされていません。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Neither `benchmark:` nor `suites:`"
-msgstr ""
+msgstr "`benchmark:` も `suites:` もない"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`ValueError` — nothing to run."
-msgstr ""
+msgstr "`ValueError` — 実行するものがありません。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Unknown family / variation / mode"
-msgstr ""
+msgstr "未知のファミリー／バリエーション／モード"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`ValueError` at load."
-msgstr ""
+msgstr "ロード時に `ValueError`。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "`policies.<id>` with both or neither of `url` / `start_cmd`"
-msgstr ""
+msgstr "`policies.<id>` に `url` / `start_cmd` の両方がある、またはどちらもない"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Config error."
-msgstr ""
+msgstr "設定エラー。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Nonexistent `skills:` path"
-msgstr ""
+msgstr "存在しない `skills:` パス"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Parsed, never read — inert marker."
-msgstr ""
+msgstr "解析されるが読み取られない。効果のないマーカー。"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Parsed, resolved, never consumed — inert."
-msgstr ""
+msgstr "解析・解決されるが使われない。効果なし。"
 
 #: ../../source/reference/benchmark-config.md:290
 msgid "Checked-in configs"
-msgstr ""
+msgstr "リポジトリに含まれる設定"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Config"
-msgstr ""
+msgstr "設定"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Shape"
-msgstr ""
+msgstr "形式"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "What it is"
-msgstr ""
+msgstr "内容"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "[smoke.yaml](gh-engine:examples/benchmark/smoke.yaml)"
-msgstr ""
+msgstr "[smoke.yaml](gh-engine:examples/benchmark/smoke.yaml)"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "grid"
-msgstr ""
+msgstr "グリッド"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "1 cell: `grocery_packing/object` × `llm_generation` × 1 task × 1 seed"
-msgstr ""
+msgstr "1 セル：`grocery_packing/object` × `llm_generation` × 1 タスク × 1 シード"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "[posvar.yaml](gh-engine:examples/benchmark/posvar.yaml)"
-msgstr ""
+msgstr "[posvar.yaml](gh-engine:examples/benchmark/posvar.yaml)"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "4 posvar variations × 3 modes × 10 tasks × 50 seeds, policy modes "
 "throttled to 4 workers"
-msgstr ""
+msgstr "posvar の 4 バリエーション × 3 モード × 10 タスク × 50 シード。ポリシーモードは 4 ワーカーに制限"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "[grocery_acceptance_smoke.yaml](gh-"
 "engine:examples/benchmark/grocery_acceptance_smoke.yaml)"
 msgstr ""
+"[grocery_acceptance_smoke.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance_smoke.yaml)"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "suites"
-msgstr ""
+msgstr "スイート"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid "Nightly smoke: tasks 0–1 × 10 trials = 20 trials, gated at 0.9"
-msgstr ""
+msgstr "夜間スモークテスト：タスク 0〜1 × 10 試行 = 20 試行、ゲートは 0.9"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "[grocery_acceptance.yaml](gh-"
 "engine:examples/benchmark/grocery_acceptance.yaml)"
 msgstr ""
+"[grocery_acceptance.yaml](gh-"
+"engine:examples/benchmark/grocery_acceptance.yaml)"
 
 #: ../../source/reference/benchmark-config.md:121
 msgid ""
 "**The release gate**: 10 curated suites × 50 trials = 500 trials, gated "
 "at 0.90"
-msgstr ""
+msgstr "**リリースゲート**：厳選した 10 スイート × 50 試行 = 500 試行、ゲートは 0.90"
 
 #: ../../source/reference/benchmark-config.md:299
 msgid ""
 "See the [benchmarking guide](../benchmarks/benchmarking.md) for how to "
 "run them and read the outputs."
-msgstr ""
+msgstr "実行方法と出力の読み方は、[ベンチマークガイド](../benchmarks/benchmarking.md) を参照してください。"
 

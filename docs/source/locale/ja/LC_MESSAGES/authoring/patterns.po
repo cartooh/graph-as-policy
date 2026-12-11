@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/authoring/patterns.md:1
 msgid "Graph Patterns and Pitfalls"
-msgstr ""
+msgstr "グラフのパターンと落とし穴"
 
 #: ../../source/authoring/patterns.md:3
 msgid ""
@@ -34,10 +34,16 @@ msgid ""
 "page. The normative contracts live in the [workflow schema](../reference"
 "/workflow-schema.md) and [executor](../reference/executor.md) references."
 msgstr ""
+"最初から正しく動くグラフを書くための実践的なルール集です。[gap.builder](builder.md) で作成する場合にも、[`gap "
+"generate`](generation.md) "
+"が生成したものをレビューする場合にも役立ちます。各節では、それが防ぐ失敗の形を示します。これらの失敗のほとんどは *何も通知されずに起こる* "
+"もの（誤ったデフォルト値、未バインドの値、スキップされたノード）で、だからこそ 1 "
+"ページを割く価値があります。正式な契約は、[ワークフロースキーマ](../reference/workflow-schema.md) と "
+"[エグゼキューター](../reference/executor.md) のリファレンスにあります。"
 
 #: ../../source/authoring/patterns.md:12
 msgid "`$ref` path syntax"
-msgstr ""
+msgstr "`$ref` のパス構文"
 
 #: ../../source/authoring/patterns.md:14
 msgid ""
@@ -46,16 +52,22 @@ msgid ""
 "subgraph inputs); an integer segment always indexes a sequence, and every"
 " other segment is tried as a **dict key first**, then an attribute:"
 msgstr ""
+"`Ref(\"head.part.part\")` "
+"は、ノードの出力から左から右へ解決されます。先頭は現在のスコープ内のノード名（または、バインド済みのサブグラフ入力を表す "
+"`in`）でなければなりません。整数のセグメントは常にシーケンスのインデックスとして扱われ、それ以外のセグメントはすべて、**まず辞書のキー** "
+"として、次に属性として試されます："
 
 #: ../../source/authoring/patterns.md:26
 msgid "Rules worth memorizing:"
-msgstr ""
+msgstr "覚えておくとよいルール："
 
 #: ../../source/authoring/patterns.md:28
 msgid ""
 "**Dict keys win over attributes**, so a field named `items` is never "
 "shadowed by `dict.items`."
 msgstr ""
+"**辞書のキーは属性より優先されます** 。そのため、`items` という名前のフィールドが `dict.items` "
+"に隠されることはありません。"
 
 #: ../../source/authoring/patterns.md:30
 msgid ""
@@ -64,12 +76,17 @@ msgid ""
 "you need anything fancier than dotted walking and integer indices "
 "(slices, per-element transforms), write a small adapter script node."
 msgstr ""
+"**整数のセグメントはシーケンスのインデックスになります** "
+"。負のインデックスも使えます（`poses.-1`）。角括弧の構文はなく、`poses[0]` "
+"はパスではありません。ドット区切りの走査と整数インデックス以上のこと（スライス、要素ごとの変換）が必要な場合は、小さなアダプター用のスクリプトノードを書いてください。"
 
 #: ../../source/authoring/patterns.md:34
 msgid ""
 "**Lists containing refs resolve element-wise**: an input value "
 "`[Ref(\"a.x\"), Ref(\"b.x\")]` becomes a list of the two resolved values."
 msgstr ""
+"**参照を含むリストは要素ごとに解決されます** 。入力値 `[Ref(\"a.x\"), Ref(\"b.x\")]` は、解決された 2 "
+"つの値のリストになります。"
 
 #: ../../source/authoring/patterns.md:36
 msgid ""
@@ -78,80 +95,86 @@ msgid ""
 "subgraph's data, declare an input (`add_input`) and publish an output "
 "(`set_outputs`) — the binding happens by name (next section)."
 msgstr ""
+"**`$ref` はサブグラフの境界を決して越えません。** サブグラフ内で参照できるのは、そのサブグラフ自身のノードと `in.*` "
+"だけです。別のサブグラフのデータを利用するには、入力を宣言し（`add_input`）、出力を公開します（`set_outputs`）。バインディングは名前によって行われます（次の節）。"
 
 #: ../../source/authoring/patterns.md:41
 msgid "Wrapped tool outputs"
-msgstr ""
+msgstr "ラップされたツール出力"
 
 #: ../../source/authoring/patterns.md:43
 msgid ""
 "Tools return dicts, and many geometry tools wrap their single result in a"
 " named field. Binding the bare node is the most common authoring error:"
-msgstr ""
+msgstr "ツールは辞書を返し、多くのジオメトリツールは単一の結果を名前付きフィールドでラップします。ノードそのものをバインドしてしまうのが、最もよくある作成時の誤りです："
 
 #: ../../source/authoring/patterns.md
 msgid "Tool"
-msgstr ""
+msgstr "ツール"
 
 #: ../../source/authoring/patterns.md
 msgid "Bind"
-msgstr ""
+msgstr "バインド対象"
 
 #: ../../source/authoring/patterns.md
 msgid "`geometry.filter_and_compute_obb`, `geometry.compute_obb`"
-msgstr ""
+msgstr "`geometry.filter_and_compute_obb`, `geometry.compute_obb`"
 
 #: ../../source/authoring/patterns.md
 msgid "`.obb`"
-msgstr ""
+msgstr "`.obb`"
 
 #: ../../source/authoring/patterns.md
 msgid "`geometry.filter_noise`, `geometry.mask_to_world_points`"
-msgstr ""
+msgstr "`geometry.filter_noise`, `geometry.mask_to_world_points`"
 
 #: ../../source/authoring/patterns.md
 msgid "`.points`"
-msgstr ""
+msgstr "`.points`"
 
 #: ../../source/authoring/patterns.md
 msgid "`geometry.compute_drop_position`"
-msgstr ""
+msgstr "`geometry.compute_drop_position`"
 
 #: ../../source/authoring/patterns.md
 msgid "`.position`"
-msgstr ""
+msgstr "`.position`"
 
 #: ../../source/authoring/patterns.md
 msgid "`geometry.top_down_grasp_from_obb`"
-msgstr ""
+msgstr "`geometry.top_down_grasp_from_obb`"
 
 #: ../../source/authoring/patterns.md
 msgid "`.pose`"
-msgstr ""
+msgstr "`.pose`"
 
 #: ../../source/authoring/patterns.md
 msgid "`geometry.top_down_grasp_candidates`"
-msgstr ""
+msgstr "`geometry.top_down_grasp_candidates`"
 
 #: ../../source/authoring/patterns.md
 msgid "`.candidates` (a `GraspCandidates`, poses best-first)"
-msgstr ""
+msgstr "`.candidates`（`GraspCandidates`。姿勢は良い順）"
 
 #: ../../source/authoring/patterns.md:59
 msgid ""
 "Point-cloud tools take `points=`, not the legacy `point_cloud=`. See the "
 "[tool catalog](../skills/tool-catalog.md) for each tool's exact schema."
 msgstr ""
+"点群ツールは、従来の `point_cloud=` ではなく `points=` を受け取ります。各ツールの正確なスキーマは "
+"[ツールカタログ](../skills/tool-catalog.md) を参照してください。"
 
 #: ../../source/authoring/patterns.md:62
 msgid "Where a wrong path fails — and where it doesn't"
-msgstr ""
+msgstr "誤ったパスが失敗する場所と、失敗しない場所"
 
 #: ../../source/authoring/patterns.md:64
 msgid ""
 "In a **node's `inputs`**, a path that doesn't resolve raises at runtime "
 "(and routes to the subgraph's `on_error` if one is declared)."
 msgstr ""
+"**ノードの `inputs`** では、解決できないパスは実行時に例外を送出します（サブグラフの `on_error` "
+"が宣言されていれば、そこに向かいます）。"
 
 #: ../../source/authoring/patterns.md:66
 msgid ""
@@ -159,6 +182,8 @@ msgid ""
 "exit is **silently unbound** (debug log only). Downstream consumers then "
 "see no value and scripts quietly fall back to parameter defaults."
 msgstr ""
+"**サブグラフの `outputs`** では、ある出口で解決に失敗したパスは **何も通知されずに未バインド** "
+"になります（デバッグログのみ）。その結果、下流の利用側には値が渡らず、スクリプトはひそかにパラメーターのデフォルト値にフォールバックします。"
 
 #: ../../source/authoring/patterns.md:70
 msgid ""
@@ -169,10 +194,15 @@ msgid ""
 "`ee_pose_at_grasp=None` and falls back to an inferior height estimate. "
 "The robot drops the object from too high, and nothing ever errored."
 msgstr ""
+"典型的な例を挙げます。エンドエフェクターの姿勢は `observe.arms.0.ee_pose` にあり、`observe.ee_pose` "
+"は存在しません。サブグラフの出力として `ee_pose_at_grasp=Ref(\"observe.ee_pose\")` "
+"をバインドすると、何も通知されずに未バインドになります。すると `compute_drop_pose.py` は "
+"`ee_pose_at_grasp=None` "
+"で実行され、精度の劣る高さの推定にフォールバックします。ロボットは高すぎる位置から物体を落としますが、エラーは一度も発生しません。"
 
 #: ../../source/authoring/patterns.md:77
 msgid "Cross-subgraph dataflow binds by name"
-msgstr ""
+msgstr "サブグラフ間のデータフローは名前でバインドされる"
 
 #: ../../source/authoring/patterns.md:79
 msgid ""
@@ -181,10 +211,12 @@ msgid ""
 "validation rule W8 checks that some producer exists; the executor takes "
 "the latest one."
 msgstr ""
+"サブグラフ間に明示的な配線はありません。サブグラフの入力は、**同じ名前を持つ直近の上流サブグラフの出力** にバインドされます。検証ルール W8"
+" は何らかの生成元が存在することをチェックし、エグゼキューターは最新のものを採用します。"
 
 #: ../../source/authoring/patterns.md:88
 msgid "Two consequences:"
-msgstr ""
+msgstr "ここから 2 つのことが導かれます："
 
 #: ../../source/authoring/patterns.md:90
 msgid ""
@@ -194,6 +226,10 @@ msgid ""
 "`container_obb`, `handle_obb` — as the [skill bundles](../skills/skill-"
 "catalog.md) do (`<name>_obb` / `<name>_mask` / `<name>_cloud`)."
 msgstr ""
+"**最新の生成元が、何も通知されずに優先されます。** 2 つの認識サブグラフがどちらも `target_obb` "
+"を公開すると、直近に実行されたほうが、警告なしにもう一方を隠します。[スキルバンドル](../skills/skill-catalog.md) "
+"がしているように（`<name>_obb` / `<name>_mask` / `<name>_cloud`）、出力名には "
+"`target_obb`、`container_obb`、`handle_obb` のように役割に応じたプレフィックスを付けてください。"
 
 #: ../../source/authoring/patterns.md:96
 msgid ""
@@ -203,16 +239,21 @@ msgid ""
 "kwarg, then computes the drop without the held object's height — wrong by"
 " the object's full extent, silently."
 msgstr ""
+"**名前の変更は、両端で動作を左右します。** 搬送スキルの落下位置の計算は、把持している物体を `target_obb` ではなく "
+"`held_obb` として受け取ります。代わりに `target_obb=` を渡すと、スクリプトは余分なキーワード引数について "
+"*警告を出して破棄* し、把持している物体の高さを考慮せずに落下位置を計算します。結果は物体の全高分だけずれますが、何も通知されません。"
 
 #: ../../source/authoring/patterns.md:102
 msgid ""
 "The reserved input name `observation_stream` is exempt from W8: the "
 "executor injects the graph-scoped observation stream itself."
 msgstr ""
+"予約済みの入力名 `observation_stream` は、W8 "
+"の対象外です。グラフスコープの観測ストリームは、エグゼキューター自身が注入します。"
 
 #: ../../source/authoring/patterns.md:105
 msgid "Literal strings vs `Ref`"
-msgstr ""
+msgstr "リテラル文字列と `Ref`"
 
 #: ../../source/authoring/patterns.md:107
 msgid ""
@@ -220,6 +261,8 @@ msgid ""
 "`parent_prompt`, `subpart_prompt`, `placement_description` — are "
 "**literal strings baked into the graph**, not dataflow:"
 msgstr ""
+"認識用のプロンプト（`object_name`、`object_description`、`parent_prompt`、`subpart_prompt`、`placement_description`）は、データフローではなく、**グラフに埋め込まれたリテラル文字列**"
+" です："
 
 #: ../../source/authoring/patterns.md:117
 msgid ""
@@ -229,10 +272,13 @@ msgid ""
 "measured at run time flows through `Ref`; task parameters known at "
 "authoring time are literals."
 msgstr ""
+"`Ref(\"in.object_name\")` と書くと、`object_name` "
+"を上流の生成元を持つサブグラフ入力としても宣言していない限り、検証エラーになります。そして、プロンプト文字列に対してそのような宣言をするコーディネーターはありません。目安として、実行時に計測されるデータは"
+" `Ref` を通して流し、作成時に分かっているタスクのパラメーターはリテラルにします。"
 
 #: ../../source/authoring/patterns.md:123
 msgid "`on_error` is a semantic exit, not just a catch-all"
-msgstr ""
+msgstr "`on_error` は単なるキャッチオールではなく、意味を持つ出口"
 
 #: ../../source/authoring/patterns.md:125
 msgid ""
@@ -242,12 +288,16 @@ msgid ""
 "exist only as symbols (rules S9/S10), and without `on_error` an exception"
 " crashes the entire run."
 msgstr ""
+"サブグラフが持つ失敗シンボルは、ちょうど 1 つです。サブグラフ内で送出された例外はすべて `on_error` "
+"の出口値になり、最上位の条件付きエッジは、それをほかの出口と同じように分岐させます。`failed` "
+"ノードは決して宣言しないでください。失敗の出口はシンボルとしてのみ存在し（ルール S9/S10）、`on_error` "
+"がなければ、例外は実行全体をクラッシュさせます。"
 
 #: ../../source/authoring/patterns.md:131
 msgid ""
 "Because the symbol is yours to name, it can carry *meaning*, not just "
 "\"something broke\":"
-msgstr ""
+msgstr "シンボルの名前は自分で決められるので、単に「何かが壊れた」というだけでなく、*意味* を持たせることができます："
 
 #: ../../source/authoring/patterns.md:142
 msgid ""
@@ -257,6 +307,10 @@ msgid ""
 "around this: it returns a clean `found: False` instead of raising, so a "
 "router or conditional can terminate the loop deliberately."
 msgstr ""
+"すべてのアイテムを片付けるループでは、認識が次のターゲットを見つけられないこと *こそが* 成功条件です。`not_found`（または "
+"`table_clean`）は、成功の end ノードに向かいます。`perceiving-objects-oneshot` "
+"バンドルはこれを前提に設計されており、例外を送出する代わりに明確な `found: False` "
+"を返すので、ルーターや条件分岐でループを意図的に終了できます。"
 
 #: ../../source/authoring/patterns.md:148
 msgid ""
@@ -264,10 +318,13 @@ msgid ""
 "[checkpoints](../running/checkpoints.md) are skipped on the `on_error` "
 "path — the postcondition of a subgraph that bailed out is moot."
 msgstr ""
+"強制に関する注意点が 1 つあります。`validate=True` の "
+"[チェックポイント](../running/checkpoints.md) は、`on_error` "
+"経路ではスキップされます。途中で抜けたサブグラフの事後条件には意味がないためです。"
 
 #: ../../source/authoring/patterns.md:152
 msgid "Loops are subgraph revisits, never inner cycles"
-msgstr ""
+msgstr "ループはサブグラフの再訪であり、内部の循環ではない"
 
 #: ../../source/authoring/patterns.md:154
 msgid ""
@@ -276,6 +333,8 @@ msgid ""
 "skipped** — a cycle attempt inside a subgraph doesn't error or retry, it "
 "just stops. So:"
 msgstr ""
+"スケジューラーは、完了済みノードの集合ですべてのスコープを保護しています。現在のスコープですでに実行されたノードに再び入るエッジは、**何も通知されずにスキップされます**"
+" 。サブグラフ内で循環を試みても、エラーにもリトライにもならず、ただ止まります。したがって："
 
 #: ../../source/authoring/patterns.md:159
 msgid ""
@@ -285,6 +344,9 @@ msgid ""
 "script (`for attempt in range(3): ...`), or make the whole subgraph the "
 "unit of repetition."
 msgstr ""
+"**サブグラフ内のノード間にリトライ用の循環を配線してはいけません** （例：`verify → descend` "
+"の逆向きエッジ）。再び入ろうとしたノードはスキップされ、サブグラフはそのまま先へ抜けてしまいます。あるステップにリトライが必要な場合は、リトライをスクリプトの中に入れる（`for"
+" attempt in range(3): ...`）か、サブグラフ全体を繰り返しの単位にしてください。"
 
 #: ../../source/authoring/patterns.md:164
 msgid ""
@@ -296,6 +358,11 @@ msgid ""
 " terminates through a semantic exit (`target.not_found → done`, previous "
 "section)."
 msgstr ""
+"**反復は、ワークフローのレベルで、サブグラフへの訪問をまたいで表現します。** "
+"サブグラフを訪問するたびに新しいスコープが開かれるので、その内部ノードは再び実行されます。標準的な形は、[ステアリング付きポリシーのサンプル](../examples"
+"/steered-policy.md) にある、すべてのアイテムを片付ける配線です。最上位の条件付きエッジが `reset → target → "
+"approach → run → reset → ...` と分岐し、ループは意味を持つ出口（`target.not_found → "
+"done`、前の節）を通じて終了します。"
 
 #: ../../source/authoring/patterns.md:171
 msgid ""
@@ -305,10 +372,14 @@ msgid ""
 "runaway loop`. See [environment variables](../reference/environment-"
 "variables.md)."
 msgstr ""
+"スキーマのどこにも `max_retries` フィールドはありません。繰り返しはグラフの配線で表現します。暴走を防ぐのは、スーパーステップの上限"
+" `GAP_ITERATION_CAP`（デフォルトは `10000`）です。これを超えると `PipelineError: ... "
+"possible runaway loop` が送出されます。[環境変数](../reference/environment-"
+"variables.md) を参照してください。"
 
 #: ../../source/authoring/patterns.md:177
 msgid "Streaming nodes and Send fan-out"
-msgstr ""
+msgstr "ストリーミングノードと Send によるファンアウト"
 
 #: ../../source/authoring/patterns.md:179
 msgid ""
@@ -316,6 +387,8 @@ msgid ""
 "here, fully specified in the [executor "
 "reference](../reference/executor.md)."
 msgstr ""
+"足並みをそろえたスーパーステップ実行から抜け出す方法が 2 つあります。どちらもここでは概要のみを示し、完全な仕様は "
+"[エグゼキューターリファレンス](../reference/executor.md) にあります。"
 
 #: ../../source/authoring/patterns.md:182
 msgid ""
@@ -325,6 +398,10 @@ msgid ""
 "`streaming: true` (S4). Consumers simply `Ref` the node name and "
 "transparently receive the latest published snapshot:"
 msgstr ""
+"**ストリーミングノード** （`streaming=True`、tool/script "
+"のみ）は、切り離された状態で起動され、純粋なデータソースとして振る舞います。出力エッジも条件付きエッジも持ってはならず（ルール "
+"S3）、スキルの契約でも `streaming: true` を宣言しなければなりません（S4）。利用側は単にノード名を `Ref` "
+"するだけで、最新の公開済みスナップショットを透過的に受け取ります："
 
 #: ../../source/authoring/patterns.md:195
 msgid ""
@@ -334,18 +411,26 @@ msgid ""
 "(`GAP_PARALLEL_CANCEL_GRACE_S`, default 2.0 s) — streaming skills must "
 "check `ctx.cancel_token` each iteration."
 msgstr ""
+"最初の読み取りは、ノードの最初の公開を最大 60 秒待ってブロックし、その後 `PipelineError` "
+"で失敗します。スコープの終了時に、エグゼキューターはノードのキャンセルトークンを発火させ、猶予期間（`GAP_PARALLEL_CANCEL_GRACE_S`、デフォルトは"
+" 2.0 秒）の後に強制的にキャンセルします。ストリーミングスキルは、反復のたびに `ctx.cancel_token` "
+"をチェックしなければなりません。"
 
 #: ../../source/authoring/patterns.md:201
 msgid ""
 "**Router nodes** (`type=\"router\"`) run a script whose `run()` returns a"
 " dict with a `route` key:"
 msgstr ""
+"**ルーターノード** （`type=\"router\"`）は、`run()` が `route` "
+"キーを持つ辞書を返すスクリプトを実行します。その値は次のいずれかです："
 
 #: ../../source/authoring/patterns.md:204
 msgid ""
 "a **string** — static dispatch through the node's conditional-edge "
 "mapping (the router's `router_field` must be `null`, rule S8), or"
 msgstr ""
+"**文字列** — ノードの条件付きエッジのマッピングを通じた静的なディスパッチ（ルーターの `router_field` は `null` "
+"でなければなりません。ルール S8）、または"
 
 #: ../../source/authoring/patterns.md:206
 #, python-brace-format
@@ -355,10 +440,13 @@ msgid ""
 " all copies run in parallel, and the results collect as a list under the "
 "router's own name for downstream `Ref`s."
 msgstr ""
+"**`{\"to\": node, \"inputs\": {...}}` 形式の Send 辞書のリスト** — "
+"動的なファンアウト。各エントリーが、その入力を持つ対象ノードのコピーを 1 つ起動し、すべてのコピーが並列に実行され、結果は下流の `Ref` "
+"用に、ルーター自身の名前の下にリストとして集められます。"
 
 #: ../../source/authoring/patterns.md:211
 msgid "Sim time: `settle_steps`, not `time.sleep`"
-msgstr ""
+msgstr "シミュレーション時間：`time.sleep` ではなく `settle_steps`"
 
 #: ../../source/authoring/patterns.md:213
 msgid ""
@@ -366,6 +454,8 @@ msgid ""
 "tool steps it. To let physics settle after a gripper command, pass "
 "`settle_steps` (sim steps, not seconds):"
 msgstr ""
+"`time.sleep()` "
+"では、シミュレーターは決して進みません。シミュレーションは、ツールがステップさせたときにだけ進みます。グリッパーのコマンドの後に物理状態を落ち着かせるには、`settle_steps`（秒ではなくシミュレーションのステップ数）を渡します："
 
 #: ../../source/authoring/patterns.md:224
 msgid ""
@@ -373,83 +463,85 @@ msgid ""
 "does not mean \"skip settling\" — it falls back to the connector's "
 "default."
 msgstr ""
+"同梱のグラフでは、開くときに 40、閉じるときに 60 を使っています。`settle_steps=0` "
+"は「落ち着くのを待たない」という意味ではない点に注意してください。コネクターのデフォルト値にフォールバックします。"
 
 #: ../../source/authoring/patterns.md:227
 msgid "Units and conventions that bite"
-msgstr ""
+msgstr "つまずきやすい単位と規約"
 
 #: ../../source/authoring/patterns.md
 msgid "Convention"
-msgstr ""
+msgstr "規約"
 
 #: ../../source/authoring/patterns.md
 msgid "GaP"
-msgstr ""
+msgstr "GaP"
 
 #: ../../source/authoring/patterns.md
 msgid "Elsewhere"
-msgstr ""
+msgstr "ほかの場所"
 
 #: ../../source/authoring/patterns.md
 msgid "Quaternion order"
-msgstr ""
+msgstr "クォータニオンの順序"
 
 #: ../../source/authoring/patterns.md
 #, python-brace-format
 msgid "`{w, x, y, z}` — **scalar-first (wxyz)** everywhere in `gap.types`"
-msgstr ""
+msgstr "`{w, x, y, z}` — `gap.types` 全体で **スカラー先頭（wxyz）**"
 
 #: ../../source/authoring/patterns.md
 msgid "scipy, MuJoCo, LIBERO use xyzw"
-msgstr ""
+msgstr "scipy、MuJoCo、LIBERO は xyzw を使用"
 
 #: ../../source/authoring/patterns.md
 msgid "OBB `extent`"
-msgstr ""
+msgstr "OBB の `extent`"
 
 #: ../../source/authoring/patterns.md
 msgid "**Half**-extents along local axes"
-msgstr ""
+msgstr "ローカル軸に沿った **半分** の寸法（ハーフエクステント）"
 
 #: ../../source/authoring/patterns.md
 msgid "many libraries use full extents"
-msgstr ""
+msgstr "多くのライブラリは全体の寸法を使用"
 
 #: ../../source/authoring/patterns.md
 msgid "`GripperState.position`"
-msgstr ""
+msgstr "`GripperState.position`"
 
 #: ../../source/authoring/patterns.md
 msgid "meters; `0.0` = **closed**"
-msgstr ""
+msgstr "メートル。`0.0` = **閉**"
 
 #: ../../source/authoring/patterns.md
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: ../../source/authoring/patterns.md
 msgid "`ArmState.gripper_fraction`"
-msgstr ""
+msgstr "`ArmState.gripper_fraction`"
 
 #: ../../source/authoring/patterns.md
 msgid "`0.0` closed → `1.0` = **open**"
-msgstr ""
+msgstr "`0.0` が閉 → `1.0` = **開**"
 
 #: ../../source/authoring/patterns.md
 msgid "opposite feel to `position`"
-msgstr ""
+msgstr "`position` とは逆の感覚"
 
 #: ../../source/authoring/patterns.md
 msgid "End-effector pose path"
-msgstr ""
+msgstr "エンドエフェクターの姿勢のパス"
 
 #: ../../source/authoring/patterns.md
 msgid "`observe.arms.0.ee_pose`"
-msgstr ""
+msgstr "`observe.arms.0.ee_pose`"
 
 #: ../../source/authoring/patterns.md
 msgid "`observe.ee_pose` does not exist"
-msgstr ""
+msgstr "`observe.ee_pose` は存在しません"
 
 #: ../../source/authoring/patterns.md:237
 msgid ""
@@ -458,12 +550,17 @@ msgid ""
 "wxyz. Mixing the orders produces poses that are subtly rotated, not "
 "obviously broken."
 msgstr ""
+"クォータニオンは、境界で `gap.types.quat_xyzw_to_wxyz(q)` / `quat_wxyz_to_xyzw(q)` "
+"を使って変換してください。グラフ内では、すべての `Quaternion` 辞書は wxyz "
+"です。順序を混在させると、明らかに壊れているのではなく、微妙に回転した姿勢になります。"
 
 #: ../../source/authoring/patterns.md:241
 msgid ""
 "Because `extent` is half-extents, \"0.15 m above the box top\" is "
 "`center.z + extent.z + 0.15`, not `center.z + extent.z / 2 + 0.15`."
 msgstr ""
+"`extent` はハーフエクステントなので、「箱の上面から 0.15 m 上」は `center.z + extent.z / 2 + "
+"0.15` ではなく、`center.z + extent.z + 0.15` です。"
 
 #: ../../source/authoring/patterns.md:243
 msgid ""
@@ -472,142 +569,145 @@ msgid ""
 "the two conventions straight when writing scripts and "
 "[checkpoints](../running/checkpoints.md)."
 msgstr ""
+"`position == 0.0` を「開」と読む（あるいは `gripper_fraction == 1.0` "
+"を「閉」と読む）グリッパーのチェックは、把持のロジックを反転させてしまいます。スクリプトや "
+"[チェックポイント](../running/checkpoints.md) を書くときは、2 つの規約を取り違えないようにしてください。"
 
 #: ../../source/authoring/patterns.md:248
 msgid "Quick reference"
-msgstr ""
+msgstr "クイックリファレンス"
 
 #: ../../source/authoring/patterns.md
 msgid "Pitfall"
-msgstr ""
+msgstr "落とし穴"
 
 #: ../../source/authoring/patterns.md
 msgid "Symptom"
-msgstr ""
+msgstr "症状"
 
 #: ../../source/authoring/patterns.md
 msgid "Fix"
-msgstr ""
+msgstr "対処"
 
 #: ../../source/authoring/patterns.md
 msgid "`Ref(\"filter_obb\")` instead of `Ref(\"filter_obb.obb\")`"
-msgstr ""
+msgstr "`Ref(\"filter_obb.obb\")` ではなく `Ref(\"filter_obb\")` と書く"
 
 #: ../../source/authoring/patterns.md
 msgid "downstream gets a wrapping dict"
-msgstr ""
+msgstr "下流がラップした辞書を受け取る"
 
 #: ../../source/authoring/patterns.md
 msgid "bind the named field"
-msgstr ""
+msgstr "名前付きフィールドをバインドする"
 
 #: ../../source/authoring/patterns.md
 msgid "Wrong path in a subgraph *output*"
-msgstr ""
+msgstr "サブグラフの *出力* のパスが誤っている"
 
 #: ../../source/authoring/patterns.md
 msgid "silently unbound; script defaults kick in"
-msgstr ""
+msgstr "何も通知されずに未バインドになり、スクリプトのデフォルト値が使われる"
 
 #: ../../source/authoring/patterns.md
 msgid "verify paths against tool schemas; check trace `node_data`"
-msgstr ""
+msgstr "ツールのスキーマとパスを照合し、トレースの `node_data` を確認する"
 
 #: ../../source/authoring/patterns.md
 msgid "Two subgraphs publish the same output name"
-msgstr ""
+msgstr "2 つのサブグラフが同じ出力名を公開する"
 
 #: ../../source/authoring/patterns.md
 msgid "latest producer silently shadows"
-msgstr ""
+msgstr "最新の生成元が何も通知されずに他方を隠す"
 
 #: ../../source/authoring/patterns.md
 msgid "prefix outputs by role (`target_*`, `container_*`)"
-msgstr ""
+msgstr "出力に役割に応じたプレフィックスを付ける（`target_*`、`container_*`）"
 
 #: ../../source/authoring/patterns.md
 msgid "`Ref(\"in.object_name\")` for a prompt"
-msgstr ""
+msgstr "プロンプトに `Ref(\"in.object_name\")` を使う"
 
 #: ../../source/authoring/patterns.md
 msgid "validation error"
-msgstr ""
+msgstr "検証エラー"
 
 #: ../../source/authoring/patterns.md
 msgid "prompts are literal strings"
-msgstr ""
+msgstr "プロンプトはリテラル文字列にする"
 
 #: ../../source/authoring/patterns.md
 msgid "Declared `failed` node"
-msgstr ""
+msgstr "`failed` ノードを宣言する"
 
 #: ../../source/authoring/patterns.md
 msgid ""
 "S9 error if it matches `on_error`; else failure masquerades as a success "
 "value"
-msgstr ""
+msgstr "`on_error` と一致すれば S9 エラー。そうでなければ、失敗が成功値に見せかけられる"
 
 #: ../../source/authoring/patterns.md
 msgid "failure exits via `set_on_error` only"
-msgstr ""
+msgstr "失敗の出口は `set_on_error` だけで宣言する"
 
 #: ../../source/authoring/patterns.md
 msgid "No `on_error` on a subgraph"
-msgstr ""
+msgstr "サブグラフに `on_error` がない"
 
 #: ../../source/authoring/patterns.md
 msgid "one exception crashes the whole run"
-msgstr ""
+msgstr "1 つの例外で実行全体がクラッシュする"
 
 #: ../../source/authoring/patterns.md
 msgid "always set a semantic failure symbol"
-msgstr ""
+msgstr "意味を持つ失敗シンボルを必ず設定する"
 
 #: ../../source/authoring/patterns.md
 msgid "Retry edge inside a subgraph"
-msgstr ""
+msgstr "サブグラフ内のリトライ用エッジ"
 
 #: ../../source/authoring/patterns.md
 msgid "node silently skipped, subgraph stalls"
-msgstr ""
+msgstr "ノードが何も通知されずにスキップされ、サブグラフが止まる"
 
 #: ../../source/authoring/patterns.md
 msgid "loop at the workflow level across subgraph visits"
-msgstr ""
+msgstr "ワークフローのレベルで、サブグラフへの訪問をまたいでループさせる"
 
 #: ../../source/authoring/patterns.md
 msgid "`time.sleep` after gripper command"
-msgstr ""
+msgstr "グリッパーのコマンドの後に `time.sleep` を使う"
 
 #: ../../source/authoring/patterns.md
 msgid "object not settled; grasp/release flaky"
-msgstr ""
+msgstr "物体が落ち着かず、把持／解放が不安定になる"
 
 #: ../../source/authoring/patterns.md
 msgid "`settle_steps` on the tool call"
-msgstr ""
+msgstr "ツール呼び出しに `settle_steps` を指定する"
 
 #: ../../source/authoring/patterns.md
 msgid "xyzw quaternion fed to a graph"
-msgstr ""
+msgstr "xyzw のクォータニオンをグラフに渡す"
 
 #: ../../source/authoring/patterns.md
 msgid "subtly wrong orientations"
-msgstr ""
+msgstr "姿勢の向きが微妙にずれる"
 
 #: ../../source/authoring/patterns.md
 msgid "convert with `quat_xyzw_to_wxyz`"
-msgstr ""
+msgstr "`quat_xyzw_to_wxyz` で変換する"
 
 #: ../../source/authoring/patterns.md
 msgid "Treating `extent` as full size"
-msgstr ""
+msgstr "`extent` を全体のサイズとして扱う"
 
 #: ../../source/authoring/patterns.md
 msgid "grasps/drops off by half the object"
-msgstr ""
+msgstr "把持／落下位置が物体の半分だけずれる"
 
 #: ../../source/authoring/patterns.md
 msgid "`extent` is half-extents"
-msgstr ""
+msgstr "`extent` はハーフエクステント"
 

@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/real-robots/safety.md:1
 msgid "Safety"
-msgstr ""
+msgstr "安全性"
 
 #: ../../source/real-robots/safety.md:4
 msgid ""
@@ -31,10 +31,14 @@ msgid ""
 "execute perception-derived motions. **Treat every run as capable of "
 "unexpected motion.** Read this page before connecting a robot."
 msgstr ""
+"GaP は実機ハードウェアを駆動できます（`gap.connector.real(...)`、`gap run --real`）。グラフは LLM"
+" "
+"が生成したものかもしれませんし、手作業で作成したグラフであっても、認識から導かれた動作を実行します。**どの実行も予期しない動作を起こし得るものとして扱ってください。**"
+" ロボットを接続する前に、このページを読んでください。"
 
 #: ../../source/real-robots/safety.md:10
 msgid "Before every session"
-msgstr ""
+msgstr "毎回のセッションの前に"
 
 #: ../../source/real-robots/safety.md:12
 msgid ""
@@ -43,6 +47,10 @@ msgid ""
 "the Franka user-stop). Software-level guards in GaP are *not* a "
 "substitute — they run in the same process they are trying to stop."
 msgstr ""
+"**ハードウェアの E-stop を手元に。** "
+"セッション中は常に物理的な非常停止スイッチを手の届く範囲に置き、ロボットのソフトウェア停止（たとえば Franka "
+"のユーザーストップ）も把握しておいてください。GaP のソフトウェアレベルのガードは、その代わりには "
+"*なりません*。ガードは、止めようとしている対象と同じプロセス内で動いているからです。"
 
 #: ../../source/real-robots/safety.md:16
 msgid ""
@@ -51,6 +59,9 @@ msgid ""
 "Perception errors put grasps in surprising places; an OBB fit to a mis-"
 "segmented background object is a commanded target like any other."
 msgstr ""
+"**作業領域を片付ける。** "
+"テーブルの上だけでなく、アームが届く範囲全体から、人、ペット、ケーブル、壊れやすいものをすべて取り除いてください。認識の誤りによって、把持位置は思いもよらない場所になることがあります。誤ってセグメンテーションされた背景の物体にフィットした"
+" OBB も、ほかの目標と同じく指令対象になります。"
 
 #: ../../source/real-robots/safety.md:20
 msgid ""
@@ -58,6 +69,8 @@ msgid ""
 "were written for a specific scene; stale graphs on rearranged tables move"
 " the arm through whatever is there now."
 msgstr ""
+"**シーンがタスクと一致していることを確認する。** "
+"グラフ内の物体の説明は、特定のシーンに合わせて書かれています。配置を変えたテーブルで古いグラフを実行すると、そのとき置かれているものが何であれ、アームはその中を突っ切って動きます。"
 
 #: ../../source/real-robots/safety.md:23
 msgid ""
@@ -65,6 +78,8 @@ msgid ""
 "without executing; running the same graph in sim first catches most logic"
 " errors for free."
 msgstr ""
+"**まずドライランを行う。** `gap run <graph> --validate-only` "
+"は、グラフを実行せずに検証します。同じグラフを先にシミュレーターで実行すれば、ロジックの誤りの大半を手間なく見つけられます。"
 
 #: ../../source/real-robots/safety.md:26
 msgid ""
@@ -72,16 +87,18 @@ msgid ""
 "count-guards)) so a runaway perceive/plan loop halts the workflow instead"
 " of hammering the robot."
 msgstr ""
+"**控えめなガード上限から始める**（[呼び出し回数ガード](#call-count-guards) "
+"を参照してください）。そうすれば、暴走した認識／計画ループがロボットを酷使する前に、ワークフローが停止します。"
 
 #: ../../source/real-robots/safety.md:30
 msgid "What GaP itself enforces"
-msgstr ""
+msgstr "GaP 自体が強制すること"
 
 #: ../../source/real-robots/safety.md:32
 msgid ""
 "These mitigations ship in the connector and runtime — understand them, "
 "don't rely on them:"
-msgstr ""
+msgstr "以下の緩和策は、コネクターとランタイムに組み込まれています。内容を理解しておくべきですが、これらに頼ってはいけません。"
 
 #: ../../source/real-robots/safety.md:35
 msgid ""
@@ -92,6 +109,9 @@ msgid ""
 "should open the gripper and stop, not re-home. Command explicit joint "
 "moves if you genuinely need to re-home, with eyes on the arm."
 msgstr ""
+"**実機ロボットでは `robot.go_home` が無効化されています。** `config.is_real` が設定されていると（両方の実機"
+" env が設定します）、`go_home` "
+"は警告をログに出力し、動かずに戻ります。未知のポーズから、場合によっては物体を持ったまま、やみくもにホームへ移動すると、衝突を招きます。実機ロボットでのリカバリー手順は、ホームに戻すのではなく、グリッパーを開いて停止するべきです。どうしてもホームに戻す必要がある場合は、アームから目を離さずに、明示的な関節移動を指令してください。"
 
 #: ../../source/real-robots/safety.md:41
 msgid ""
@@ -103,6 +123,12 @@ msgid ""
 "should not move at session start; if it does, stop and check the rr-"
 "session config."
 msgstr ""
+"**ホーム保持コマンドの事前設定（Franka）。** `FrankaRealEnv` は msgpack "
+"サーバーをバインドし、リアルタイムクライアントが接続する "
+"*前に*、現在のポーズを保持するコマンドをアクションスロットにあらかじめ設定します。この設定がないと、クライアントの最初のアクション要求に空の応答が返り、クライアントは自身の"
+" IK "
+"ギズモにフォールバックして、ワークフローが何も指令していないうちにアームを急に動かしてしまいます。セッション開始時にアームが動くことはないはずです。動いた場合は、停止して"
+" rr-session の設定を確認してください。"
 
 #: ../../source/real-robots/safety.md:47
 msgid ""
@@ -111,6 +137,9 @@ msgid ""
 "than silently going stale. See [heartbeat diagnostics](connectors.md"
 "#heartbeat-diagnostics) for the field semantics."
 msgstr ""
+"**ハートビート／古いデータの検出。** 50 Hz "
+"のリパブリッシャーとハートビートのスレッドが、リアルタイムリンクの停滞を検出します。観測は、気づかないうちに古くなるのではなく、流れが止まります。各フィールドの意味は"
+" [ハートビート診断](connectors.md#heartbeat-diagnostics) を参照してください。"
 
 #: ../../source/real-robots/safety.md:52
 msgid ""
@@ -119,6 +148,9 @@ msgid ""
 "`robot.go_to_pose`, no gripper, no trajectories — so accidental motion is"
 " structurally impossible on that path."
 msgstr ""
+"**認識専用のコネクターはモーションツールを登録しません。** `ur_zed` "
+"コネクターは、カメラと読み取り専用の関節状態だけを接続します。`robot.go_to_pose` "
+"も、グリッパーも、軌道もありません。そのため、この経路では意図しない動作は構造的に起こり得ません。"
 
 #: ../../source/real-robots/safety.md:56
 msgid ""
@@ -126,6 +158,8 @@ msgid ""
 "success check, and no privileged world state on hardware; checkpoint "
 "enforcement degrades to a logged skip."
 msgstr ""
+"**実機コネクターには `sim.*` ツールがありません。** "
+"ハードウェアには、リセットも、スクリプトによる成功判定も、特権的なワールド状態もありません。チェックポイントの強制は、スキップした旨のログ出力に縮退します。"
 
 #: ../../source/real-robots/safety.md:59
 msgid ""
@@ -134,6 +168,10 @@ msgid ""
 "subclasses `BaseException`, so a bare `except Exception:` in skill code "
 "cannot accidentally silence a safety limit."
 msgstr ""
+"**呼び出し回数ガード。** "
+"認識、計画、シミュレーターステップのタグが付いたツールの呼び出しは、回数が数えられ、制限されます（次の節）。`GuardLimitExceeded`"
+" は `BaseException` のサブクラスであるため、スキルのコード内の素の `except Exception:` "
+"が安全上の制限を誤って握りつぶすことはありません。"
 
 #: ../../source/real-robots/safety.md:63
 msgid ""
@@ -141,10 +179,12 @@ msgid ""
 "only the tool calls the graph declares (typically `robot.open_gripper`); "
 "nothing implicit moves the arm after an abort."
 msgstr ""
+"**リカバリー動作はベストエフォートで、明示的です。** 失敗の終了ノードは、グラフが宣言したツール呼び出し（通常は "
+"`robot.open_gripper`）だけを実行します。中断後に、暗黙のうちにアームが動くことはありません。"
 
 #: ../../source/real-robots/safety.md:67
 msgid "Call-count guards"
-msgstr ""
+msgstr "呼び出し回数ガード"
 
 #: ../../source/real-robots/safety.md:69
 msgid ""
@@ -153,44 +193,46 @@ msgid ""
 " order: per-workflow `gap.tools.guards.set_limits(...)` overrides, then "
 "the environment variables, else unlimited."
 msgstr ""
+"ツールはレジストリのタグ（`perception`、`planning`、`sim_step`）で分類され、タグ付きの呼び出しはすべて数えられます。上限は次の優先順位で決まります。まずワークフローごとの"
+" `gap.tools.guards.set_limits(...)` によるオーバーライド、次に環境変数、どちらもなければ無制限です。"
 
 #: ../../source/real-robots/safety.md:3
 msgid "Environment variable"
-msgstr ""
+msgstr "環境変数"
 
 #: ../../source/real-robots/safety.md:3
 msgid "Caps"
-msgstr ""
+msgstr "上限の対象"
 
 #: ../../source/real-robots/safety.md:3
 msgid "`GAP_MAX_PERCEPTION_CALLS`"
-msgstr ""
+msgstr "`GAP_MAX_PERCEPTION_CALLS`"
 
 #: ../../source/real-robots/safety.md:3
 msgid "Calls to perception-tagged tools (detectors, segmenters, VLM queries)."
-msgstr ""
+msgstr "認識タグ付きツール（検出器、セグメンター、VLM クエリ）の呼び出し。"
 
 #: ../../source/real-robots/safety.md:3
 msgid "`GAP_MAX_PLANNING_CALLS`"
-msgstr ""
+msgstr "`GAP_MAX_PLANNING_CALLS`"
 
 #: ../../source/real-robots/safety.md:3
 msgid "Calls to planning-tagged tools (IK, motion planning)."
-msgstr ""
+msgstr "計画タグ付きツール（IK、動作計画）の呼び出し。"
 
 #: ../../source/real-robots/safety.md:3
 msgid "`GAP_MAX_SIM_STEPS`"
-msgstr ""
+msgstr "`GAP_MAX_SIM_STEPS`"
 
 #: ../../source/real-robots/safety.md:3
 msgid ""
 "Calls to step-tagged control tools (`robot.go_to_pose`, "
 "`robot.move_to_joints`, gripper and trajectory tools)."
-msgstr ""
+msgstr "ステップタグ付きの制御ツール（`robot.go_to_pose`、`robot.move_to_joints`、グリッパーおよび軌道ツール）の呼び出し。"
 
 #: ../../source/real-robots/safety.md:85
 msgid "Or programmatically, per workflow:"
-msgstr ""
+msgstr "または、プログラムからワークフローごとに設定します。"
 
 #: ../../source/real-robots/safety.md:93
 msgid ""
@@ -202,10 +244,16 @@ msgid ""
 "variables — **unset means unlimited**, so set them explicitly for "
 "hardware sessions."
 msgstr ""
+"上限に達すると、実行は `GuardLimitExceeded` で停止します。コード生成とベンチマークのパイプライン（`gap "
+"generate`、`gap benchmark`）は、タスク設定の `safety_limits:` "
+"ブロックの上限をすべての試行に適用します（デフォルト：`max_perception_calls: "
+"50`、`max_planning_calls: 20`、`max_sim_steps: 5000`）。単独の `gap run` / "
+"`gap.execute` は環境変数に依存します。**未設定は無制限を意味する** "
+"ため、ハードウェアを使うセッションでは明示的に設定してください。"
 
 #: ../../source/real-robots/safety.md:101
 msgid "What GaP does NOT do"
-msgstr ""
+msgstr "GaP が行わないこと"
 
 #: ../../source/real-robots/safety.md:103
 msgid ""
@@ -216,20 +264,23 @@ msgid ""
 "target and drive the joints straight to the solution with **no collision "
 "awareness**."
 msgstr ""
+"実機ハードウェアでは、力／トルクの制限も、速度スケーリングも、衝突検出も行いません。これらは、ロボットのコントローラー設定（たとえば Franka"
+" の衝突しきい値）と、選択した動作計画バンドルの役割です。直接 IK による動作（`robot.go_to_pose`）は、目標に対して IK "
+"を解き、**衝突を一切考慮せずに**、関節をその解へまっすぐ駆動します。"
 
 #: ../../source/real-robots/safety.md:108
 msgid ""
 "No workspace fencing. If your controller supports virtual walls, "
 "configure them there."
-msgstr ""
+msgstr "作業領域のフェンシングは行いません。コントローラーが仮想壁に対応している場合は、そちらで設定してください。"
 
 #: ../../source/real-robots/safety.md:110
 msgid "No human detection. Keep the cell clear."
-msgstr ""
+msgstr "人の検出は行いません。セル内に人が入らないようにしてください。"
 
 #: ../../source/real-robots/safety.md:112
 msgid "Franka + robots_realtime specifics"
-msgstr ""
+msgstr "Franka + robots_realtime 固有の注意点"
 
 #: ../../source/real-robots/safety.md:114
 msgid ""
@@ -238,22 +289,30 @@ msgid ""
 "GaP crashes hard, verify the rr-session process is gone before re-"
 "launching — two clients fighting over one arm is undefined."
 msgstr ""
+"リアルタイムループは、同梱の `robots_realtime` サブプロセス（`rr-"
+"session`）内で動作します。このサブプロセスはプロセスグループ内で起動され、コネクターを閉じるときに強制終了されます。GaP "
+"が異常終了した場合は、再起動する前に rr-session プロセスが残っていないことを確認してください。2 つのクライアントが 1 "
+"本のアームを奪い合ったときの動作は未定義です。"
 
 #: ../../source/real-robots/safety.md:118
 msgid ""
 "`rr_autostart=False` (or `gap run --no-rr-autostart`) restores the two-"
 "terminal debug flow so you can watch the realtime log directly."
 msgstr ""
+"`rr_autostart=False`（または `gap run --no-rr-autostart`）にすると 2 "
+"ターミナルでのデバッグ手順に戻り、リアルタイムのログを直接確認できます。"
 
 #: ../../source/real-robots/safety.md:120
 msgid ""
 "First-observation timeout surfaces camera diagnostics; do not work around"
 " a missing RGB stream by skipping `wait_ready`."
 msgstr ""
+"最初の観測のタイムアウト時には、カメラの診断情報が表示されます。RGB ストリームがないからといって、`wait_ready` "
+"をスキップして回避しないでください。"
 
 #: ../../source/real-robots/safety.md:123
 msgid "Reporting"
-msgstr ""
+msgstr "報告"
 
 #: ../../source/real-robots/safety.md:125
 msgid ""
@@ -261,24 +320,28 @@ msgid ""
 "ignores `is_real`, …)? Open an issue with the `safety` label — these are "
 "prioritized over everything else."
 msgstr ""
+"安全性に関わるバグ（回避できてしまうガード、`is_real` を無視する動作など）を見つけた場合は、`safety` ラベルを付けて issue"
+" を作成してください。これらは、ほかのすべてよりも優先して対応されます。"
 
 #: ../../source/real-robots/safety.md:129
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/real-robots/safety.md:131
 msgid ""
 "[Real-Robot Connectors](connectors.md) — the `franka` and `ur_zed` "
 "connectors in detail."
-msgstr ""
+msgstr "[実機ロボットコネクター](connectors.md) — `franka` および `ur_zed` コネクターの詳細。"
 
 #: ../../source/real-robots/safety.md:133
 msgid ""
 "[Real Franka Pick & Place](../examples/real-franka-pick-place.md) — a "
 "full-motion example with its safety notice."
 msgstr ""
+"[Real Franka Pick & Place](../examples/real-franka-pick-place.md) — "
+"安全上の注意を含むフルモーションのサンプル。"
 
 #: ../../source/real-robots/safety.md:135
 msgid "[Cable UR](../examples/cable-ur.md) — the perception-only path."
-msgstr ""
+msgstr "[Cable UR](../examples/cable-ur.md) — 認識専用の経路。"
 

@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/benchmarks/policies.md:1
 msgid "Learned Policies"
-msgstr ""
+msgstr "学習済みポリシー"
 
 #: ../../source/benchmarks/policies.md:3
 msgid ""
@@ -38,6 +38,13 @@ msgid ""
 "register a `policies:` override, the steered-policy pattern, what happens"
 " inside the loop, and collecting data to train your own policy."
 msgstr ""
+"GaP は学習済みポリシーを置き換えるものではなく、それに構造を与えるものです。vision-language-"
+"action（VLA）モデルはグラフ内の 1 つの **ノード** "
+"であり、プログラム全体ではありません。グラフが認識を行い、アームをあらかじめ位置決めし、器用さが求められる区間の制御をポリシーに渡し、ポリシーがいつ完了したかを判断し、結果を検証します。このページでは、その全体像を扱います。第一級の"
+" **`kind='policy'` バンドル** としての学習済みポリシー、同梱されている 2 つのポリシーバンドル（[pi05-libero"
+"](gh-skills:policies/pi05-libero) と [molmoact-libero](gh-skills:policies"
+"/molmoact-libero)）、ポリシーノードがバンドル自身の起動レシピからサーバーを自動起動する仕組み、`policies:` "
+"オーバーライドを登録すべき場面、ステアリング付きポリシーのパターン、ループ内部で起きること、そして独自のポリシーを学習するためのデータ収集です。"
 
 #: ../../source/benchmarks/policies.md:14
 msgid ""
@@ -52,10 +59,17 @@ msgid ""
 "`policy` extra in the engine repo (`pip install \"graph-as-"
 "policy[policy]\"`)."
 msgstr ""
+"要件 VLA の提供には GPU が必要です。各ポリシーバンドルは **自己完結** しています。独自の `pyproject.toml` "
+"と独自の `server.py` を同梱し、`gap skills install <bundle>`（バンドルのディレクトリ内で `uv "
+"sync` を実行します）によって専用の `.venv/` にインストールされます。共有の openpi チェックアウトはなく、指定すべき "
+"`GAP_OPENPI_DIR` もありません。バンドルの pyproject がモデルの依存関係を固定し（たとえば `openpi` を git"
+" 依存として）、ランチャーが `uv run --project <bundle_dir>` を通じてその venv "
+"を自動的に有効化します。GaP 側の websocket クライアントは軽量です（JAX は不要）。エンジンのリポジトリで `policy` "
+"extra を指定してインストールしてください（`pip install \"graph-as-policy[policy]\"`）。"
 
 #: ../../source/benchmarks/policies.md:23
 msgid "A learned policy is a `kind='policy'` bundle"
-msgstr ""
+msgstr "学習済みポリシーは `kind='policy'` バンドルです"
 
 #: ../../source/benchmarks/policies.md:25
 msgid ""
@@ -68,42 +82,48 @@ msgid ""
 "`Literal[\"tool\", \"skill\", \"policy\"]` `kind` field is what tells the"
 " launcher to spawn a server for it. The two shipped policy bundles are:"
 msgstr ""
+"VLA は、不透明な ID でパラメーター化された汎用の「ポリシーランナー」ではありません。モデルの **チェックポイント** "
+"それぞれが、`kind: policy` と宣言された独立したバンドルであり、`<registry-root>/policies/<name>/`"
+" から検出されます。コーディネーターは、ほかのスキルを選ぶときと同じ方法、つまり能力が詳しく書かれた `SKILL.md` "
+"の説明を読むことで、それらの中から選択します。ポリシーバンドルは、レジストリの `skills/` および `tools/` "
+"ルートと並んで置かれます。ランタイムの `Literal[\"tool\", \"skill\", \"policy\"]` 型の `kind` "
+"フィールドが、そのバンドル用のサーバーを起動するようランチャーに伝えます。同梱されている 2 つのポリシーバンドルは次のとおりです。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Bundle"
-msgstr ""
+msgstr "バンドル"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Checkpoint"
-msgstr ""
+msgstr "チェックポイント"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "What it is for"
-msgstr ""
+msgstr "用途"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "[policies/pi05-libero](gh-skills:policies/pi05-libero)"
-msgstr ""
+msgstr "[policies/pi05-libero](gh-skills:policies/pi05-libero)"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "openpi π0.5 LIBERO (`pi05_libero`)"
-msgstr ""
+msgstr "openpi π0.5 LIBERO（`pi05_libero`）"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "The LIBERO Franka pick-and-place distribution"
-msgstr ""
+msgstr "LIBERO の Franka ピックアンドプレース分布"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "[policies/molmoact-libero](gh-skills:policies/molmoact-libero)"
-msgstr ""
+msgstr "[policies/molmoact-libero](gh-skills:policies/molmoact-libero)"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "MolmoAct LIBERO (`allenai/MolmoAct-7B-D-LIBERO-0812`)"
-msgstr ""
+msgstr "MolmoAct LIBERO（`allenai/MolmoAct-7B-D-LIBERO-0812`）"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Same task family — the MolmoAct alternative to `pi05-libero`"
-msgstr ""
+msgstr "同じタスクファミリー — `pi05-libero` の代替となる MolmoAct 版"
 
 #: ../../source/benchmarks/policies.md:37
 msgid ""
@@ -118,6 +138,12 @@ msgid ""
 "to delegate an out-of-envelope task to a learned policy and instead "
 "report a missing capability."
 msgstr ""
+"どちらも同じ閉ループ本体と、同じく不可欠な LIBERO "
+"の観測エンコーディングをラップしています。違いは、提供するチェックポイントと、それぞれが自身の SKILL.md "
+"で宣言する起動レシピだけです。両者の `SKILL.md` の説明には、タスクファミリー（LIBERO の Franka "
+"ピックアンドプレース）、行動空間（robosuite の `OSC_POSE` デルタ）、そして何に **使えない** "
+"かが明示されています。変形物体／布たたみ、関節物体、Franka 以外の身体（エンボディメント）、そして LIBERO "
+"のピックアンドプレース分布から外れるものすべてです。この「使えない」リストがあるからこそ、コーディネーターは対応範囲外のタスクを学習済みポリシーに委任せず、代わりに能力の不足を報告できます。"
 
 #: ../../source/benchmarks/policies.md:45
 msgid ""
@@ -125,10 +151,12 @@ msgid ""
 "`policy_id`\" handoff. There is no `policy_id` input anymore — the bundle"
 " *is* the model."
 msgstr ""
+"これは、従来の「`policy_id` を持つ汎用の `running-policies` "
+"ノードを出力する」という引き渡し方を置き換えるものです。`policy_id` 入力はもうありません。バンドル *そのもの* がモデルです。"
 
 #: ../../source/benchmarks/policies.md:48
 msgid "Where a VLA fits in a graph"
-msgstr ""
+msgstr "グラフにおける VLA の位置づけ"
 
 #: ../../source/benchmarks/policies.md:50
 msgid ""
@@ -137,6 +165,9 @@ msgid ""
 "its model, so the node carries **no `policy_id`**. Everything around it "
 "stays a typed graph:"
 msgstr ""
+"ポリシーステージは、ポリシースキルの `.run` ツール（たとえば `pi05-libero.run` や `molmoact-"
+"libero.run`）を呼び出す通常のツールノードです。スキルが自身のモデルを所有しているため、ノードは **`policy_id` "
+"を持ちません**。その周囲はすべて、型付きのグラフのままです。"
 
 #: ../../source/benchmarks/policies.md:54
 msgid ""
@@ -144,6 +175,9 @@ msgid ""
 "effector somewhere close to the policy's training distribution (see [the "
 "steered-policy pattern](#the-steered-policy-pattern))."
 msgstr ""
+"ポリシーの実行 **前** "
+"に、認識と直交座標での移動によって、エンドエフェクターをポリシーの学習分布に近い位置へ移動させます（[ステアリング付きポリシーのパターン"
+"](#the-steered-policy-pattern) を参照してください）。"
 
 #: ../../source/benchmarks/policies.md:56
 msgid ""
@@ -151,6 +185,8 @@ msgid ""
 "observation stream — the same 10 Hz stream the rest of the graph sees "
 "(see [Execution](../running/execution.md))."
 msgstr ""
+"実行 **中** は、ループがグラフスコープの観測ストリームからフレームを読み取ります。これは、グラフのほかの部分が見ているのと同じ 10 Hz "
+"のストリームです（[実行](../running/execution.md) を参照してください）。"
 
 #: ../../source/benchmarks/policies.md:58
 msgid ""
@@ -158,6 +194,8 @@ msgid ""
 "loop back to re-perception, hand off to a geometric place skill, or end "
 "the workflow."
 msgstr ""
+"ポリシーの終了 **後** "
+"は、次に何をするかをグラフが決めます。再認識へループバックするか、幾何ベースの配置スキルに引き渡すか、ワークフローを終了するかです。"
 
 #: ../../source/benchmarks/policies.md:61
 msgid ""
@@ -167,10 +205,14 @@ msgid ""
 "scaffolding as its baseline — isolating exactly what the graph buys over "
 "the raw policy on perturbed layouts. See [Benchmarking](benchmarking.md)."
 msgstr ""
+"ベンチマークハーネスが構造をアブレーションする方法もこれと同じです。`llm_plus_policy` "
+"モードはステアリング付きポリシーのテンプレートをタスクごとに具体化し、`policy_only` は認識／アプローチの足場を持たない VLA "
+"単体をベースラインとして実行します。これにより、配置を変化させたレイアウトで、グラフが素のポリシーに対して何をもたらすかだけを切り分けます。[ベンチマーク](benchmarking.md)"
+" を参照してください。"
 
 #: ../../source/benchmarks/policies.md:66
 msgid "Serving: the bundle owns its launch recipe"
-msgstr ""
+msgstr "提供：起動レシピはバンドルが所有します"
 
 #: ../../source/benchmarks/policies.md:68
 msgid ""
@@ -182,18 +224,23 @@ msgid ""
 "bundle's own SKILL.md says. The block populates a `Serving` dataclass on "
 "`SkillMeta`:"
 msgstr ""
+"各ポリシーバンドルは、`gap.serving:` フロントマターブロックで、**自身のサーバー起動レシピを SKILL.md に宣言** "
+"します。共有の `policy_presets.py` も、ハードコードされた `PRESETS` dict "
+"もありません。既知のポリシーのカタログとは、`gap policy list` が有効なスキルレジストリ内で検出する "
+"`kind='policy'` バンドルそのものであり、起動レシピとは、バンドル自身の SKILL.md "
+"に書かれている内容そのものです。このブロックは、`SkillMeta` 上の `Serving` データクラスに反映されます。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Field"
-msgstr ""
+msgstr "フィールド"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`command`"
-msgstr ""
+msgstr "`command`"
 
 #: ../../source/benchmarks/policies.md:13
 #, python-brace-format
@@ -202,42 +249,46 @@ msgid ""
 "allowed for `protocol: websocket` and is substituted with an OS-allocated"
 " free port at spawn time."
 msgstr ""
+"argv（`list[str]` であり、シェル文字列ではありません）。`protocol: websocket` の場合は `{port}` "
+"プレースホルダーを 1 つ使用でき、起動時に OS が割り当てた空きポートに置換されます。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`protocol`"
-msgstr ""
+msgstr "`protocol`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid ""
 "`websocket` for policies. (`stdio-msgpack` is the tool-bundle RPC path; "
 "`in-process` is the no-server default for in-process tools.)"
 msgstr ""
+"ポリシーの場合は `websocket`。（`stdio-msgpack` はツールバンドルの RPC 経路、`in-process` "
+"はインプロセスツール用の、サーバーを持たないデフォルトです。）"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`env`"
-msgstr ""
+msgstr "`env`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Extra env vars passed to the spawned process, merged over `os.environ`."
-msgstr ""
+msgstr "起動されるプロセスに渡す追加の環境変数。`os.environ` に上書きマージされます。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`requires_gpu`"
-msgstr ""
+msgstr "`requires_gpu`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Surfaced by `gap check`; the server needs a GPU at the spawn host."
-msgstr ""
+msgstr "`gap check` で表示されます。サーバーは起動先のホストに GPU を必要とします。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`weights_uri`"
-msgstr ""
+msgstr "`weights_uri`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid ""
 "Informational — where the server downloads weights from on first run (the"
 " server, not GaP, performs the fetch)."
-msgstr ""
+msgstr "参考情報 — 初回実行時にサーバーが重みをダウンロードする取得元です（取得を行うのは GaP ではなくサーバーです）。"
 
 #: ../../source/benchmarks/policies.md:96
 msgid ""
@@ -251,58 +302,67 @@ msgid ""
 "no global env var. No `policies:` config block is needed for the common "
 "case."
 msgstr ""
+"通常、これを自分で配線する必要はありません。ワークフローが `kind='policy'` "
+"バンドルを参照していると、ランチャーがそれを検出し、`info.meta.serving` を読み取って `uv run --project "
+"<bundle_dir> -- <command>` を実行することで、**サーバーを自動起動** します（[policy_boot.py"
+"](gh-engine:gap/runtime/policy_boot.py) を参照してください）。`uv` がバンドル自身の "
+"`.venv/`（`gap skills install <bundle>` "
+"で構築されます）を有効化するため、モデルの依存関係はバンドルと同じ場所に置かれます。`cd $GAP_OPENPI_DIR` "
+"も、共有チェックアウトも、グローバルな環境変数も不要です。一般的なケースでは `policies:` 設定ブロックは必要ありません。"
 
 #: ../../source/benchmarks/policies.md:104
 msgid "The two shipped bundles:"
-msgstr ""
+msgstr "同梱されている 2 つのバンドル："
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Server"
-msgstr ""
+msgstr "サーバー"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "venv lives in"
-msgstr ""
+msgstr "venv の場所"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`pi05-libero`"
-msgstr ""
+msgstr "`pi05-libero`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`s3://openpi-assets/checkpoints/pi05_libero`"
-msgstr ""
+msgstr "`s3://openpi-assets/checkpoints/pi05_libero`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "openpi's serve script, vendored as `server.py`"
-msgstr ""
+msgstr "openpi の serve スクリプト（`server.py` として同梱）"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`policies/pi05-libero/.venv/`"
-msgstr ""
+msgstr "`policies/pi05-libero/.venv/`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`molmoact-libero`"
-msgstr ""
+msgstr "`molmoact-libero`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`hf://allenai/MolmoAct-7B-D-LIBERO-0812`"
-msgstr ""
+msgstr "`hf://allenai/MolmoAct-7B-D-LIBERO-0812`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid ""
 "vLLM-style serve script speaking the openpi websocket protocol, vendored "
 "as `server.py`"
-msgstr ""
+msgstr "openpi の websocket プロトコルを話す vLLM 風の serve スクリプト（`server.py` として同梱）"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`policies/molmoact-libero/.venv/`"
-msgstr ""
+msgstr "`policies/molmoact-libero/.venv/`"
 
 #: ../../source/benchmarks/policies.md:111
 msgid ""
 "To run a server by hand (so several workflows or workers can share one "
 "endpoint), the one-command path spawns the bundle's recipe directly:"
 msgstr ""
+"サーバーを手動で起動する場合（複数のワークフローやワーカーが 1 つのエンドポイントを共有できるようにするため）は、次の 1 "
+"コマンドでバンドルのレシピを直接起動できます。"
 
 #: ../../source/benchmarks/policies.md:118
 msgid ""
@@ -313,6 +373,10 @@ msgid ""
 "`kind='policy'` bundle in your registry shows up there too. Two flags "
 "matter:"
 msgstr ""
+"`gap policy list` は、有効なレジストリセットで検出されたポリシーバンドルを表示します（`--skills` / "
+"`--registry` の優先順位は `gap skills list` と同じです）。現在同梱されているバンドル名は "
+"`pi05-libero` と `molmoact-libero` ですが、カタログはハードコードではなく **レジストリ駆動** "
+"です。レジストリに新しい `kind='policy'` バンドルを追加すれば、それもここに表示されます。重要なフラグは 2 つあります。"
 
 #: ../../source/benchmarks/policies.md:123
 msgid ""
@@ -320,6 +384,8 @@ msgid ""
 " whenever anything else needs a stable endpoint, e.g. a `policies:` "
 "override's `url:` entry."
 msgstr ""
+"`--port N` — **デフォルトのポートは OS が割り当てます（ランダム）**。`policies:` オーバーライドの `url:` "
+"エントリーなど、ほかの何かが固定のエンドポイントを必要とする場合は、必ず `--port` を指定してください。"
 
 #: ../../source/benchmarks/policies.md:125
 msgid ""
@@ -327,14 +393,16 @@ msgid ""
 "checkpoint through the serve script itself, which legitimately takes "
 "minutes; the command waits for the TCP port to open."
 msgstr ""
+"`--startup-timeout SECS` — デフォルトは **900** です。初回実行時は serve "
+"スクリプト自身がチェックポイントをダウンロードするため、実際に数分かかります。コマンドは TCP ポートが開くまで待機します。"
 
 #: ../../source/benchmarks/policies.md:128
 msgid "The command blocks until Ctrl-C, then tears the server down."
-msgstr ""
+msgstr "このコマンドは Ctrl-C が押されるまでブロックし、その後サーバーを停止します。"
 
 #: ../../source/benchmarks/policies.md:130
 msgid "Overriding the serving recipe in config"
-msgstr ""
+msgstr "設定で提供レシピをオーバーライドする"
 
 #: ../../source/benchmarks/policies.md:132
 msgid ""
@@ -347,10 +415,17 @@ msgid ""
 "engine's `PolicyManager` ([gap/runtime/policy_manager.py](gh-"
 "engine:gap/runtime/policy_manager.py)). Two override styles:"
 msgstr ""
+"一般的なケースでは設定はまったく不要です。バンドルを参照するだけで、そのバンドル自身の `gap.serving:` "
+"ブロックからサーバーが自動起動されます。`policies:` ブロックを追加するのは、バンドルの提供方法を **オーバーライド** "
+"したい場合だけです。たとえば、すでに稼働させている外部サーバーを指定する場合や、独自の `command:` "
+"を渡す場合です。オーバーライドのキーは "
+"**バンドル名と一致していなければなりません**。そのエントリーが、自動解決されたレシピよりも優先されます。このブロックは、エンジンの "
+"`PolicyManager`（[gap/runtime/policy_manager.py](gh-"
+"engine:gap/runtime/policy_manager.py)）が読み取ります。オーバーライドの書き方は 2 通りあります。"
 
 #: ../../source/benchmarks/policies.md:152
 msgid "Rules (violations raise `PolicyConfigError`):"
-msgstr ""
+msgstr "ルール（違反すると `PolicyConfigError` が送出されます）："
 
 #: ../../source/benchmarks/policies.md:154
 #, python-brace-format
@@ -365,12 +440,19 @@ msgid ""
 "resolved path uses; without it the command runs as-is from the workflow's"
 " cwd."
 msgstr ""
+"**管理対象** のエントリーの `command` は `list[str]` です（シェル文字列ではありません）。`{port}` "
+"プレースホルダーを含められる要素はちょうど 1 つです。マネージャーは OS "
+"が割り当てた空きポートに置換し、コマンドを専用のプロセスグループで起動し（`shell=False`）、TCP "
+"で接続可能になるのを待ち、シャットダウン時に SIGTERM（続いて SIGKILL）を送ります。任意の `env:` "
+"エントリーは、起動時の環境に上書きされます。オーバーライドのエントリーには "
+"`bundle_dir:`（バンドルルートへのパス）も設定でき、自動解決の経路が使う `uv run --project ...` "
+"ラッパーを引き継げます。設定しない場合、コマンドはワークフローの cwd からそのまま実行されます。"
 
 #: ../../source/benchmarks/policies.md:161
 msgid ""
 "Specifying both `url` and `command` is an error, as is an entry with "
 "neither."
-msgstr ""
+msgstr "`url` と `command` の両方を指定するとエラーになります。どちらも指定しないエントリーも同様です。"
 
 #: ../../source/benchmarks/policies.md:162
 msgid ""
@@ -379,6 +461,9 @@ msgid ""
 "come up, every subprocess it started is torn down and the error "
 "propagates. There is no eviction or runtime registration."
 msgstr ""
+"ランチャーは、グラフが必要とする **すべての** ポリシーサーバー（自動解決されたバンドルと、`policies:` "
+"オーバーライドのすべて）を事前に起動します。1 "
+"つでも起動に失敗すると、ランチャーが開始したサブプロセスはすべて停止され、エラーが伝播します。退避や実行時の登録はありません。"
 
 #: ../../source/benchmarks/policies.md:166
 msgid ""
@@ -388,10 +473,15 @@ msgid ""
 "entries are spawned and torn down by the benchmark workers themselves "
 "(see [Benchmark config](../reference/benchmark-config.md))."
 msgstr ""
+"ベンチマークハーネスは `url:` "
+"オーバーライドのエントリーを事前チェックしますが、それらのサーバーを所有することはありません。ポリシーモードのベンチマークを開始する前に、自分で "
+"`gap policy serve` を起動してください。自動解決されたバンドルと管理対象の `command:` "
+"エントリーは、ベンチマークのワーカー自身が起動し、停止します（[ベンチマーク設定](../reference/benchmark-"
+"config.md) を参照してください）。"
 
 #: ../../source/benchmarks/policies.md:171
 msgid "The policy `.run` tool"
-msgstr ""
+msgstr "ポリシーの `.run` ツール"
 
 #: ../../source/benchmarks/policies.md:173
 msgid ""
@@ -402,26 +492,31 @@ msgid ""
 "not reconnect on every iteration. The node names the skill and carries "
 "**no `policy_id`**:"
 msgstr ""
+"ポリシースキルの `.run` ツール（`pi05-libero.run`、`molmoact-libero.run`）は、VLA "
+"ステージのエントリーポイントです。これはクラスベースの状態を持つスキルです。websocket "
+"接続はプリセットごとにエグゼキューター上にキャッシュされ、1 "
+"つのワークフロー内の呼び出し間で再利用されるため、すべてのアイテムを片付けるループでも反復のたびに再接続することはありません。ノードはスキルを指定し、**`policy_id`"
+" を持ちません**。"
 
 #: ../../source/benchmarks/policies.md:191
 msgid "Parameters"
-msgstr ""
+msgstr "パラメーター"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Parameter"
-msgstr ""
+msgstr "パラメーター"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`observation_stream`"
-msgstr ""
+msgstr "`observation_stream`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "required"
-msgstr ""
+msgstr "必須"
 
 #: ../../source/benchmarks/policies.md:13
 #, python-brace-format
@@ -430,110 +525,112 @@ msgid ""
 "\"in.observation_stream\"}`). The loop reads `.latest()` once per window "
 "instead of calling `robot.get_observation`."
 msgstr ""
+"グラフスコープの観測ストリーム（`{\"$ref\": \"in.observation_stream\"}`）。ループは "
+"`robot.get_observation` を呼び出す代わりに、ウィンドウごとに 1 回 `.latest()` を読み取ります。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`prompt`"
-msgstr ""
+msgstr "`prompt`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Task instruction passed verbatim to the policy."
-msgstr ""
+msgstr "ポリシーにそのまま渡されるタスク指示。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`termination_prompt`"
-msgstr ""
+msgstr "`termination_prompt`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`\"\"`"
-msgstr ""
+msgstr "`\"\"`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Optional VLM yes/no question; empty skips all VLM calls."
-msgstr ""
+msgstr "VLM への任意の yes/no 質問。空の場合は VLM 呼び出しをすべてスキップします。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`gripper_cycle_termination`"
-msgstr ""
+msgstr "`gripper_cycle_termination`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`false`"
-msgstr ""
+msgstr "`false`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "End the stage after one commanded open→close→open gripper cycle."
-msgstr ""
+msgstr "グリッパーへの開→閉→開の指令サイクルが 1 回完了したらステージを終了します。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`max_windows`"
-msgstr ""
+msgstr "`max_windows`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`20`"
-msgstr ""
+msgstr "`20`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Hard ceiling on closed-loop iterations."
-msgstr ""
+msgstr "閉ループの反復回数の厳格な上限。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`replan_every`"
-msgstr ""
+msgstr "`replan_every`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`5`"
-msgstr ""
+msgstr "`5`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid ""
 "Action rows consumed per window before replanning (the π-series LIBERO "
 "cadence)."
-msgstr ""
+msgstr "再計画までにウィンドウごとに消費する行動の行数（π シリーズの LIBERO における周期）。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`term_period`"
-msgstr ""
+msgstr "`term_period`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`2`"
-msgstr ""
+msgstr "`2`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "VLM termination check cadence, in windows."
-msgstr ""
+msgstr "VLM による終了チェックの周期（ウィンドウ単位）。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`arm_id`"
-msgstr ""
+msgstr "`arm_id`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`0`"
-msgstr ""
+msgstr "`0`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Index into the observation's arm states."
-msgstr ""
+msgstr "観測内のアーム状態へのインデックス。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`vlm_camera`"
-msgstr ""
+msgstr "`vlm_camera`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "Camera index for VLM termination screenshots."
-msgstr ""
+msgstr "VLM の終了判定用スクリーンショットに使うカメラのインデックス。"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`settle_steps`"
-msgstr ""
+msgstr "`settle_steps`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid "`10`"
-msgstr ""
+msgstr "`10`"
 
 #: ../../source/benchmarks/policies.md:13
 msgid ""
 "Zero-EE-delta / gripper-open dummy actions sent before the first "
 "inference so freshly spawned objects settle."
-msgstr ""
+msgstr "生成されたばかりの物体が落ち着くよう、最初の推論の前に送る、EE デルタがゼロでグリッパーを開いたダミー行動の数。"
 
 #: ../../source/benchmarks/policies.md:206
 #, python-brace-format
@@ -542,10 +639,13 @@ msgid ""
 "`completed_by_vlm`, `gripper_cycle`, or `max_windows`, and `num_steps` "
 "counts the action rows applied across all windows."
 msgstr ""
+"出力：`{status, num_windows, num_steps}`。`status` は "
+"`completed_by_vlm`、`gripper_cycle`、`max_windows` のいずれかで、`num_steps` "
+"はすべてのウィンドウで適用された行動の行数の合計です。"
 
 #: ../../source/benchmarks/policies.md:209
 msgid "Exit conditions"
-msgstr ""
+msgstr "出口の条件"
 
 #: ../../source/benchmarks/policies.md:211
 msgid ""
@@ -555,6 +655,10 @@ msgid ""
 " taken when the loop raises (server / inference / execution error). It is"
 " the subgraph's `on_error` exit."
 msgstr ""
+"各ポリシースキルは、出口の条件を `SKILL.md` で宣言します。上記の 3 "
+"つの成功ステータスがサブグラフの成功の出口（`gripper_cycle`、`completed_by_vlm`、`max_windows`）です。失敗の出口は"
+" `failed` の 1 つだけで、ループが例外を送出したとき（サーバー／推論／実行のエラー）に選ばれます。これがサブグラフの "
+"`on_error` の出口です。"
 
 #: ../../source/benchmarks/policies.md:216
 msgid ""
@@ -565,20 +669,24 @@ msgid ""
 "the object is in the container), never by an exit status. Each policy "
 "skill ships its own canonical capability checkpoint for exactly this."
 msgstr ""
+"**出口の値は、タスクが成功したことを決して意味しません。** `gripper_cycle` "
+"が示すのは、グリッパーが開き、閉じ、再び開いたということであり、正しい物体が正しい場所に置かれたということではありません。*タスク* "
+"が実際に成功したかどうかは、ワールドを確認する "
+"**事後条件チェックポイント**（たとえば、物体が容器の中にあること）によって検証され、出口のステータスによって検証されることは決してありません。各ポリシースキルは、まさにこのために、独自の標準的な能力チェックポイントを同梱しています。"
 
 #: ../../source/benchmarks/policies.md:222
 msgid "Termination"
-msgstr ""
+msgstr "終了判定"
 
 #: ../../source/benchmarks/policies.md:224
 msgid ""
 "Three additive terminators; the loop exits with the corresponding success"
 " status on whichever fires first:"
-msgstr ""
+msgstr "併用できる 3 つの終了条件があります。ループは、最初に発動した条件に対応する成功ステータスで終了します。"
 
 #: ../../source/benchmarks/policies.md:227
 msgid "**`max_windows`** — the hard backstop; always on."
-msgstr ""
+msgstr "**`max_windows`** — 厳格な最終防衛線で、常に有効です。"
 
 #: ../../source/benchmarks/policies.md:228
 msgid ""
@@ -586,6 +694,9 @@ msgid ""
 "`term_period` windows the loop calls `vlm.query_yes_no` on the "
 "`vlm_camera` frame and exits with `completed_by_vlm` on yes."
 msgstr ""
+"**VLM による終了** — `termination_prompt` が空でない場合、ループは `term_period` ウィンドウごとに "
+"`vlm_camera` のフレームに対して `vlm.query_yes_no` を呼び出し、yes であれば "
+"`completed_by_vlm` で終了します。"
 
 #: ../../source/benchmarks/policies.md:230
 msgid ""
@@ -598,16 +709,21 @@ msgid ""
 "VLM calls, and it hands control back to the graph exactly when one item "
 "has been picked and released."
 msgstr ""
+"**グリッパーサイクルによる終了** — 有効にすると、ループは VLA がウィンドウごとに出力するグリッパー指令の列を監視し（LIBERO "
+"の規約：−1 が開、+1 が閉、±0.5 のヒステリシス不感帯付き）、開→閉→開のサイクルが 1 回完了した時点で `gripper_cycle`"
+" で終了します。閉じた状態が少なくとも 3 "
+"ウィンドウ続く必要があるため、一瞬の把持失敗では発動しません。これは複数アイテムのループにおけるアイテム単位の終了条件です。VLM "
+"呼び出しを必要とせず、1 つのアイテムを掴んで放したちょうどそのときに、制御をグラフへ返します。"
 
 #: ../../source/benchmarks/policies.md:237
 msgid ""
 "The loop also checks the executor's cancel token every window, so a "
 "policy stage inside a parallel branch can be cooperatively cancelled."
-msgstr ""
+msgstr "ループはウィンドウごとにエグゼキューターのキャンセルトークンも確認するため、並列ブランチ内のポリシーステージを協調的にキャンセルできます。"
 
 #: ../../source/benchmarks/policies.md:240
 msgid "The steered-policy pattern"
-msgstr ""
+msgstr "ステアリング付きポリシーのパターン"
 
 #: ../../source/benchmarks/policies.md:242
 msgid ""
@@ -616,6 +732,8 @@ msgid ""
 "control — robust object localization on perturbed layouts, then closed-"
 "loop dexterity from a familiar starting pose:"
 msgstr ""
+"VLA は学習分布の近くで最もよく機能します。ステアリング付きポリシーのパターンでは、制御を渡す前に、幾何ベースの認識を使って VLA を "
+"*そこへ導きます*。配置を変化させたレイアウトでも頑健に物体の位置を特定し、そのうえで慣れた開始姿勢から閉ループの器用な操作を行います。"
 
 #: ../../source/benchmarks/policies.md:246
 msgid ""
@@ -623,6 +741,8 @@ msgid ""
 "target. A clean `not_found` exit (the VLM answers \"none\") ends a clean-"
 "all-items loop with success."
 msgstr ""
+"**認識** — OBB を出力する認識サブグラフが、次の対象の位置を特定します。正常な `not_found` の出口（VLM "
+"が「none」と答えた場合）は、すべてのアイテムを片付けるループを成功として終了させます。"
 
 #: ../../source/benchmarks/policies.md:248
 msgid ""
@@ -635,6 +755,12 @@ msgid ""
 "early and leaves the rotation a few degrees off, drifting the hand-off "
 "proprio."
 msgstr ""
+"**ホバー** — 直交座標でのアプローチにより、**現在のエンドエフェクターの回転を保ったまま**、エンドエフェクターを対象 OBB "
+"の上方（サンプルでは `approach_z = max(obb_top + 0.12, "
+"0.30)`）へ並進させます。トップダウンのクォータニオンを強制すると、π0.5 "
+"の固有受容状態が分布外に押し出されてしまうためです。この移動では厳しい許容誤差（`0.003`、`max_steps=400`）を使います。`robot.go_to_pose`"
+" のデフォルトの収束条件（0.01 rad、120 "
+"ステップ）では早く停止して回転が数度ずれたままになり、引き渡し時の固有受容状態がずれてしまうためです。"
 
 #: ../../source/benchmarks/policies.md:254
 msgid ""
@@ -642,6 +768,8 @@ msgid ""
 "takes over for the pick-and-place, terminating on the gripper cycle, then"
 " the graph loops back to re-perception."
 msgstr ""
+"**引き渡し** — ポリシースキルの `.run` ツール（たとえば "
+"`pi05-libero.run`）がピックアンドプレースを引き継ぎ、グリッパーサイクルで終了します。その後、グラフは再認識へループバックします。"
 
 #: ../../source/benchmarks/policies.md:257
 msgid ""
@@ -655,10 +783,18 @@ msgid ""
 "[Steered policy](../examples/steered-policy.md); the graphs live at "
 "[examples/steered_policy](gh-engine:examples/steered_policy)."
 msgstr ""
+"サンプルのグラフには `{{policy_id}}.run` というツールのプレースホルダーが含まれているため、1 "
+"つのグラフがどのポリシーバンドルに対しても動作します。`{{policy_id}}` トークンはポリシー **バンドル** の名前（たとえば "
+"`pi05-libero` や `molmoact-libero`）に置換され、具体的な `.run` "
+"ツールになります。ベンチマークハーネスはこれをセルごとに具体化します。単独の `gap run` "
+"では、先に自分で置換する必要があります（ワークフローをテンプレート処理するか、sed でプレースホルダーを置き換えます）。VLA による把持 + "
+"幾何ベースの配置というバリエーションを含む詳しい解説は [ステアリング付きポリシー](../examples/steered-policy.md)"
+" にあり、グラフは [examples/steered_policy](gh-engine:examples/steered_policy) "
+"にあります。"
 
 #: ../../source/benchmarks/policies.md:265
 msgid "Inside the loop"
-msgstr ""
+msgstr "ループの内部"
 
 #: ../../source/benchmarks/policies.md:267
 msgid ""
@@ -681,10 +817,23 @@ msgid ""
 "any of this and the policy \"looks lost\" even with the action space "
 "wired correctly."
 msgstr ""
+"閉ループ本体（[gap/runtime/policy.py](gh-engine:gap/runtime/policy.py) の "
+"`run_policy_loop`）は openpi の websocket プロトコルを話します。ウィンドウごとに、最新の観測を openpi "
+"の obs dict にエンコードし、`client.infer` を呼び出し、返された行動チャンクの最初の `replan_every` 行を "
+"`sim.apply_policy_action` 経由で env "
+"に転送します。行動は変換されず、チェックポイント本来の行動空間のままです。VLA のパススルーを持たないコネクターは "
+"`sim.apply_policy_action` "
+"を登録しないため、誤った行動空間でロボットを動かすのではなく、呼び出しがはっきりと失敗します。軌道を実行できるロボット上の関節空間チェックポイントでは、代わりに"
+" `chunk_to_trajectory` ヘルパーが `(H, D)` のチャンクを `robot.execute_trajectory` "
+"用の `gap.types.Trajectory` にまとめます。LIBERO の観測エンコーディングは **不可欠** です。画像は W "
+"方向に反転され（コネクターの H 方向の反転と合わさって、チェックポイントが学習した 180° "
+"回転になります）、正方形に中央クロップされ、`resize_with_pad` で 224×224 の uint8 に変換されます。8 "
+"次元の状態は `[eef_pos(3), axis-angle(3), gripper_qpos(2)]` "
+"であり、関節角度ではありません。これらのどれかを省くと、行動空間が正しく配線されていても、ポリシーは「迷子になった」ように見えます。"
 
 #: ../../source/benchmarks/policies.md:280
 msgid "Collecting data and training your own policy"
-msgstr ""
+msgstr "データの収集と独自ポリシーの学習"
 
 #: ../../source/benchmarks/policies.md:282
 msgid ""
@@ -695,6 +844,12 @@ msgid ""
 "policy-bundle) and [Authoring bundles](../skills/authoring-bundles.md)) "
 "or, for a one-off, as a managed `policies:` entry."
 msgstr ""
+"ループは逆方向にも閉じます。GaP "
+"のグラフをスクリプト化されたエキスパートとして実行し、デモンストレーションを記録し、外部でポリシーを学習し、それを GaP "
+"に戻します。戻す方法は、独自の `kind='policy'` バンドルにする（同梱の 2 "
+"つのバンドルが採っている方法です。[新しいポリシーバンドルの追加](#adding-a-new-policy-bundle) と "
+"[バンドルの作成](../skills/authoring-bundles.md) を参照してください）か、一度きりの用途であれば管理対象の "
+"`policies:` エントリーにするかのどちらかです。"
 
 #: ../../source/benchmarks/policies.md:289
 msgid ""
@@ -702,6 +857,8 @@ msgid ""
 "callback and records one synchronized row per control step into a flat, "
 "append-only HDF5 file:"
 msgstr ""
+"`gap.connector.collector.DataCollector` "
+"はコネクターのステップコールバックにフックし、制御ステップごとに同期した 1 行を、フラットで追記専用の HDF5 ファイルに記録します。"
 
 #: ../../source/benchmarks/policies.md:302
 msgid ""
@@ -710,6 +867,10 @@ msgid ""
 "can convert and train with LeRobot recipes or fine-tune an openpi "
 "checkpoint. Filter to `success=True` episodes during conversion."
 msgstr ""
+"このレイアウトは LeRobot "
+"データセット（`observation.images.<camera>`、`observation.state`、`action`）と一対一に対応するため、変換して"
+" LeRobot のレシピで学習することも、openpi のチェックポイントをファインチューニングすることもできます。変換時に "
+"`success=True` のエピソードだけに絞り込んでください。"
 
 #: ../../source/benchmarks/policies.md:324
 msgid ""
@@ -719,6 +880,10 @@ msgid ""
 "boundaries. An episode still open at `close()` time is ended and marked "
 "as a failure."
 msgstr ""
+"エピソードのインデックステーブル（`/episode_ends`、`/episode_success`）を書き込み、ファイルを閉じるのは "
+"`close()` "
+"です。必ず呼び出してください（またはコレクターをコンテキストマネージャーとして使ってください）。そうしないと、データセットにエピソードの境界が残りません。`close()`"
+" の時点でまだ開いているエピソードは終了され、失敗としてマークされます。"
 
 #: ../../source/benchmarks/policies.md:330
 msgid ""
@@ -729,26 +894,33 @@ msgid ""
 "you can instead reference it from a graph by a placeholder name and "
 "supply a managed `policies:` entry keyed by that same name:"
 msgstr ""
+"学習が済んだら、openpi プロトコルを話す任意の websocket "
+"サーバーの背後でチェックポイントを提供します。コーディネーターが選択できる第一級のバンドルにするには、`kind='policy'` "
+"バンドルとしてパッケージ化してください（[新しいポリシーバンドルの追加](#adding-a-new-policy-bundle) "
+"を参照してください）。手早く一度きりで使うのであれば、代わりにグラフからプレースホルダー名で参照し、同じ名前をキーとする管理対象の "
+"`policies:` エントリーを用意することもできます。"
 
 #: ../../source/benchmarks/policies.md:342
 msgid ""
 "The end-to-end walkthrough is [Collect and train](../examples/collect-"
 "and-train.md)."
-msgstr ""
+msgstr "エンドツーエンドの解説は [収集と学習](../examples/collect-and-train.md) にあります。"
 
 #: ../../source/benchmarks/policies.md:344
 msgid "Adding a new policy bundle"
-msgstr ""
+msgstr "新しいポリシーバンドルの追加"
 
 #: ../../source/benchmarks/policies.md:346
 msgid ""
 "Adding a new policy no longer needs a GaP PR. Drop a `kind='policy'` "
 "bundle into any active registry and the catalog picks it up:"
 msgstr ""
+"新しいポリシーを追加するのに、GaP への PR はもう必要ありません。有効なレジストリのいずれかに `kind='policy'` "
+"バンドルを置けば、カタログがそれを取り込みます。"
 
 #: ../../source/benchmarks/policies.md:357
 msgid "Then:"
-msgstr ""
+msgstr "続いて："
 
 #: ../../source/benchmarks/policies.md:365
 #, python-brace-format
@@ -760,38 +932,43 @@ msgid ""
 "protocol to it. Everything model-specific — checkpoint URI, framework "
 "deps, env vars — lives in the bundle."
 msgstr ""
+"SKILL.md の `gap.serving:` ブロックが要となる部分です。`command` はランチャーがバンドルの venv "
+"内で（`uv run --project <bundle_dir> --` を通じて）実行する argv、`{port}` "
+"は起動時に置換され、`protocol: websocket` はランタイムに openpi の websocket "
+"プロトコルで通信するよう伝えます。チェックポイントの "
+"URI、フレームワークの依存関係、環境変数といったモデル固有のものは、すべてバンドル内にあります。"
 
 #: ../../source/benchmarks/policies.md:370
 msgid "See also"
-msgstr ""
+msgstr "関連項目"
 
 #: ../../source/benchmarks/policies.md:372
 msgid ""
 "[Steered policy example](../examples/steered-policy.md) — the hybrid "
 "graphs in detail"
-msgstr ""
+msgstr "[ステアリング付きポリシーのサンプル](../examples/steered-policy.md) — ハイブリッドグラフの詳細"
 
 #: ../../source/benchmarks/policies.md:373
 msgid ""
 "[Collect and train example](../examples/collect-and-train.md) — "
 "demonstrations → HDF5 → training"
-msgstr ""
+msgstr "[収集と学習のサンプル](../examples/collect-and-train.md) — デモンストレーション → HDF5 → 学習"
 
 #: ../../source/benchmarks/policies.md:374
 msgid ""
 "[Benchmarking](benchmarking.md) — running `llm_plus_policy` / "
 "`policy_only` modes at scale"
-msgstr ""
+msgstr "[ベンチマーク](benchmarking.md) — `llm_plus_policy` / `policy_only` モードの大規模な実行"
 
 #: ../../source/benchmarks/policies.md:375
 msgid ""
 "[CLI reference](../reference/cli.md) — `gap policy serve` / `gap policy "
 "list`"
-msgstr ""
+msgstr "[CLI リファレンス](../reference/cli.md) — `gap policy serve` / `gap policy list`"
 
 #: ../../source/benchmarks/policies.md:376
 msgid ""
 "[Authoring bundles](../skills/authoring-bundles.md) — the bundle layout "
 "that backs a policy"
-msgstr ""
+msgstr "[バンドルの作成](../skills/authoring-bundles.md) — ポリシーを支えるバンドルのレイアウト"
 

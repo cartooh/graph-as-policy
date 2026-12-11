@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/benchmarks/benchmarking.md:1
 msgid "Benchmarking"
-msgstr ""
+msgstr "ベンチマーク"
 
 #: ../../source/benchmarks/benchmarking.md:3
 msgid ""
@@ -33,6 +33,10 @@ msgid ""
 "grocery acceptance config must clear its `gate_threshold` across the full"
 " task × trial grid before any release."
 msgstr ""
+"`gap benchmark` は、評価セルのグリッド（パイプラインのアブレーション *モード* × タスクスイートの *バリエーション* × "
+"学習済み *ポリシー*）を一括で実行し、すべてのセルをひと目で確認できる 1 つの `summary.tsv` にまとめます。あわせて、CI "
+"に組み込める合否ゲートも提供します。GaP 自体もこのハーネスを基準にリリースされています。リリースの前には必ず、grocery "
+"の受け入れ設定がタスク × 試行のグリッド全体で `gate_threshold` をクリアしなければなりません。"
 
 #: ../../source/benchmarks/benchmarking.md:10
 msgid ""
@@ -43,6 +47,11 @@ msgid ""
 "deterministic and identical across modes: seed `i` maps to the same "
 "LIBERO initial state in every cell."
 msgstr ""
+"ハーネスは独自の実行経路を追加しません。各セルは `tasks × seeds` に対するネイティブな [`launch()`](gh-"
+"engine:gap/agent/launcher.py) の 1 回の呼び出しであり、`gap generate` "
+"と試行の実行を担うのと同じエンジンです。そのため、モード間の *唯一の* "
+"違いはワークフローの作り方です。シードの割り当ては決定的で、どのモードでも同一です。シード `i` は、すべてのセルで同じ LIBERO "
+"の初期状態に対応します。"
 
 #: ../../source/benchmarks/benchmarking.md:17
 msgid ""
@@ -54,10 +63,16 @@ msgid ""
 "additionally need a running VLA policy server (see [Learned "
 "Policies](policies.md))."
 msgstr ""
+"要件 Linux + EGL ヘッドレスレンダリング（`MUJOCO_GL=egl`）が使える NVIDIA GPU、LLM の API "
+"キー（デフォルトの OpenAI 互換プロバイダーである OpenRouter、または Vertex）、そしてベンチマークファミリー用の "
+"`grocery` extra（`CUDA_HOME=/usr/local/cuda uv sync --extra "
+"grocery`。これらのファミリーは CuRobo で動作計画を行います）が必要です。`llm_plus_policy` / "
+"`policy_only` モードでは、さらに稼働中の VLA ポリシーサーバーが必要です（[学習済みポリシー](policies.md) "
+"を参照してください）。"
 
 #: ../../source/benchmarks/benchmarking.md:24
 msgid "Two config shapes"
-msgstr ""
+msgstr "2 種類の設定形式"
 
 #: ../../source/benchmarks/benchmarking.md:26
 msgid ""
@@ -65,10 +80,12 @@ msgid ""
 "`policies:` / `trials:` …) plus, optionally, a `benchmark:` block. The "
 "block's presence selects the shape:"
 msgstr ""
+"ベンチマーク YAML は、単独で完結するパイプライン設定（`llm:` / `skills:` / `policies:` / "
+"`trials:` …）に、必要に応じて `benchmark:` ブロックを加えたものです。このブロックの有無で形式が決まります。"
 
 #: ../../source/benchmarks/benchmarking.md:33
 msgid "Grid mode — benchmark: block present"
-msgstr ""
+msgstr "グリッドモード — benchmark: ブロックあり"
 
 #: ../../source/benchmarks/benchmarking.md:34
 msgid ""
@@ -76,10 +93,13 @@ msgid ""
 "suite over `task_ids × n_seeds`. This is the ablation shape ([posvar.yaml"
 "](gh-engine:examples/benchmark/posvar.yaml))."
 msgstr ""
+"`modes × (family, variation) × policies` を一括で実行します。各セルは 1 つのスイートを "
+"`task_ids × n_seeds` で評価します。これはアブレーション用の形式です（[posvar.yaml](gh-"
+"engine:examples/benchmark/posvar.yaml)）。"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Suites mode — no benchmark: block"
-msgstr ""
+msgstr "スイートモード — benchmark: ブロックなし"
 
 #: ../../source/benchmarks/benchmarking.md:40
 msgid ""
@@ -88,6 +108,9 @@ msgid ""
 "acceptance-gate shape ([grocery_acceptance.yaml](gh-"
 "engine:examples/benchmark/grocery_acceptance.yaml))."
 msgstr ""
+"YAML 自身の `suites:` リストがセルの軸になります。手作業で用意したスイートのエントリー（タスクごとのプロンプト + "
+"`objects:` ヒント）1 つにつき 1 セルです。これは受け入れゲート用の形式です（[grocery_acceptance.yaml"
+"](gh-engine:examples/benchmark/grocery_acceptance.yaml)）。"
 
 #: ../../source/benchmarks/benchmarking.md:46
 msgid ""
@@ -96,10 +119,13 @@ msgid ""
 "standalone. Every key for both shapes is documented in the [benchmark "
 "config reference](../reference/benchmark-config.md)."
 msgstr ""
+"`benchmark:` ブロックも `suites:` リストもない YAML は読み込みに失敗します。また、`base:` "
+"による継承は拒否されます。ベンチマーク YAML は単独で完結している必要があります。両方の形式のすべてのキーは "
+"[ベンチマーク設定リファレンス](../reference/benchmark-config.md) に記載されています。"
 
 #: ../../source/benchmarks/benchmarking.md:51
 msgid "A minimal grid config:"
-msgstr ""
+msgstr "最小限のグリッド設定："
 
 #: ../../source/benchmarks/benchmarking.md:71
 msgid ""
@@ -109,64 +135,68 @@ msgid ""
 " task, one seed — a minutes-long sanity check that codegen plus the in-"
 "process sim eval work end to end."
 msgstr ""
+"これは [smoke.yaml](gh-engine:examples/benchmark/smoke.yaml) から省略可能な 2 "
+"つのキー（省略すると open-robot-skills のチェックアウトを自動検出する `skills:` と、何の効果も持たない "
+"`smoke: true` マーカー）を除いたものです。1 セル、1 タスク、1 "
+"シードで、コード生成とインプロセスのシミュレーター評価が一通り動作することを数分で確かめる簡易チェックです。"
 
 #: ../../source/benchmarks/benchmarking.md:77
 msgid "The three modes"
-msgstr ""
+msgstr "3 つのモード"
 
 #: ../../source/benchmarks/benchmarking.md:79
 msgid "Grid mode ablates *how the workflow is produced*; scoring is shared:"
-msgstr ""
+msgstr "グリッドモードでは *ワークフローの作り方* をアブレーションします。スコアリングは共通です。"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Mode"
-msgstr ""
+msgstr "モード"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Workflow source"
-msgstr ""
+msgstr "ワークフローの生成元"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Needs a policy server"
-msgstr ""
+msgstr "ポリシーサーバーの要否"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "`llm_generation`"
-msgstr ""
+msgstr "`llm_generation`"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid ""
 "Zero-shot multi-agent codegen per task (one shot — no rehearsal, no "
 "refine loop)"
-msgstr ""
+msgstr "タスクごとのゼロショットのマルチエージェントコード生成（1 回限りで、リハーサルも改善ループもなし）"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "No"
-msgstr ""
+msgstr "不要"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "`llm_plus_policy`"
-msgstr ""
+msgstr "`llm_plus_policy`"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid ""
 "A fixed workflow template materialized per task: LLM-authored OBB "
 "approach + a `run_policy` VLA node"
-msgstr ""
+msgstr "タスクごとに具体化される固定のワークフローテンプレート：LLM が作成した OBB アプローチ + `run_policy` の VLA ノード"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Yes"
-msgstr ""
+msgstr "必要"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "`policy_only`"
-msgstr ""
+msgstr "`policy_only`"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid ""
 "Bare-VLA baseline: home/open-gripper bring-up + `run_policy` — no "
 "perception, no OBB, no approach"
-msgstr ""
+msgstr "VLA 単体のベースライン：ホーム復帰／グリッパーを開く初期動作 + `run_policy`。認識、OBB、アプローチはなし"
 
 #: ../../source/benchmarks/benchmarking.md:87
 msgid ""
@@ -178,10 +208,17 @@ msgid ""
 "task from the LIBERO prompt — see [template placeholders](../reference"
 "/benchmark-config.md#workflow-template-placeholders)."
 msgstr ""
+"`policy_only` は、`llm_plus_policy` のグラフによる足場が素の VLA "
+"に対して何をもたらすかだけを切り分けます。どちらのテンプレートモードも、YAML に "
+"`mode_overrides.<mode>.workflow_dir`（テンプレートディレクトリ）が **必須** "
+"です。テンプレートがないと、セル全体がエラーになります。テンプレートには `{{target}}` / `{{container}}` / "
+"`{{policy_id}}` のプレースホルダーがあり、LIBERO "
+"のプロンプトをもとにタスクごとに埋められます。[テンプレートのプレースホルダー](../reference/benchmark-config.md"
+"#workflow-template-placeholders) を参照してください。"
 
 #: ../../source/benchmarks/benchmarking.md:94
 msgid "The policy A/B axis"
-msgstr ""
+msgstr "ポリシーの A/B 軸"
 
 #: ../../source/benchmarks/benchmarking.md:96
 msgid ""
@@ -192,66 +229,71 @@ msgid ""
 "overwrite each other, and the summary pivots key rows as "
 "`mode@policy_id`. `llm_generation` ignores the axis and runs once."
 msgstr ""
+"`benchmark.policies` にポリシー ID（最上位の `policies:` "
+"レジストリのエントリー）のリストを設定すると、ポリシーに依存する各モードが ID ごとに 1 回ずつ実行されます。つまり、1 "
+"回のベンチマークで登録済みの VLA をエンドツーエンドで A/B 比較できます。セルのディレクトリには `/<policy_id>/` "
+"セグメントが加わるため、2 つのポリシーが互いを上書きすることはありません。サマリーのピボットでは行のキーが `mode@policy_id` "
+"になります。`llm_generation` はこの軸を無視し、1 回だけ実行されます。"
 
 #: ../../source/benchmarks/benchmarking.md:103
 msgid "Running a benchmark"
-msgstr ""
+msgstr "ベンチマークの実行"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Flag"
-msgstr ""
+msgstr "フラグ"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Effect"
-msgstr ""
+msgstr "効果"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "`--gate`"
-msgstr ""
+msgstr "`--gate`"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Apply the acceptance gate; exit nonzero on FAIL"
-msgstr ""
+msgstr "受け入れゲートを適用し、FAIL のときは 0 以外で終了します"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "`--resume`"
-msgstr ""
+msgstr "`--resume`"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Reuse the latest run dir; skip already-scored cells"
-msgstr ""
+msgstr "最新の実行ディレクトリを再利用し、スコア済みのセルをスキップします"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "`--families FAMILY ...`"
-msgstr ""
+msgstr "`--families FAMILY ...`"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Restrict the grid to these families (**grid mode only**)"
-msgstr ""
+msgstr "グリッドを指定したファミリーに限定します（**グリッドモードのみ**）"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "`--modes MODE ...`"
-msgstr ""
+msgstr "`--modes MODE ...`"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Restrict the grid to these modes (**grid mode only**)"
-msgstr ""
+msgstr "グリッドを指定したモードに限定します（**グリッドモードのみ**）"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "`--output-dir DIR`"
-msgstr ""
+msgstr "`--output-dir DIR`"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Override the config's output directory"
-msgstr ""
+msgstr "設定の出力ディレクトリを上書きします"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "`-v` / `--verbose`"
-msgstr ""
+msgstr "`-v` / `--verbose`"
 
 #: ../../source/benchmarks/benchmarking.md:39
 msgid "Debug logging"
-msgstr ""
+msgstr "デバッグログを出力します"
 
 #: ../../source/benchmarks/benchmarking.md:119
 msgid ""
@@ -259,6 +301,9 @@ msgid ""
 "config load failure — or `--families`/`--modes` used on a suites-mode "
 "config, where they have no effect."
 msgstr ""
+"終了コード：`0` は成功（ゲート PASS）、`1` は実行時の例外またはゲート FAIL、`2` "
+"は設定の読み込み失敗です。`--families` / `--modes` "
+"をスイートモードの設定に対して使った場合も同じコードになります（スイートモードではこれらは効果を持ちません）。"
 
 #: ../../source/benchmarks/benchmarking.md:123
 msgid ""
@@ -269,32 +314,38 @@ msgid ""
 "crashed cell is recorded as an `error` cell and the run keeps going — the"
 " grid never aborts."
 msgstr ""
+"モードは **逐次的に** 実行されます（シミュレーター用 GPU と共有ポリシーサーバーを取り合うためです）。タスク × シードは各セルの "
+"*内部で* 並列に実行され、その並列数は `num_workers` で制限されます。スイートモードでは、残りのスイートセルがすべて "
+"**同時に** 起動し、それぞれがスイートごとの `num_workers` で制限されます。クラッシュしたセルは `error` "
+"セルとして記録され、実行は続行されます。グリッドが途中で中断されることはありません。"
 
 #: ../../source/benchmarks/benchmarking.md:130
 msgid "Gating (`--gate`)"
-msgstr ""
+msgstr "ゲート判定（`--gate`）"
 
 #: ../../source/benchmarks/benchmarking.md:132
 msgid "The gate passes only when **all three** hold:"
-msgstr ""
+msgstr "ゲートは、次の **3 つすべて** が成り立つ場合にのみ合格します。"
 
 #: ../../source/benchmarks/benchmarking.md:134
 msgid "at least one trial ran,"
-msgstr ""
+msgstr "少なくとも 1 つの試行が実行された"
 
 #: ../../source/benchmarks/benchmarking.md:135
 msgid "**no cell errored**, and"
-msgstr ""
+msgstr "**エラーになったセルがない**"
 
 #: ../../source/benchmarks/benchmarking.md:136
 msgid "the trial-pooled success rate ≥ `gate_threshold` (default **0.90**)."
-msgstr ""
+msgstr "全試行をプールした成功率 ≥ `gate_threshold`（デフォルトは **0.90**）"
 
 #: ../../source/benchmarks/benchmarking.md:138
 msgid ""
 "The CLI prints `gate PASS|FAIL: success_rate=... threshold=...` and exits"
 " `1` on FAIL — wire it into a CI job or release checklist as-is."
 msgstr ""
+"CLI は `gate PASS|FAIL: success_rate=... threshold=...` を出力し、FAIL のときは `1`"
+" で終了します。そのまま CI ジョブやリリースチェックリストに組み込めます。"
 
 #: ../../source/benchmarks/benchmarking.md:142
 msgid ""
@@ -303,10 +354,14 @@ msgid ""
 "its `workflow_dir` override, an unreachable policy server, or a crashed "
 "`launch()`. Check the `error` column of `summary.tsv`."
 msgstr ""
+"エラーになったセルが 1 "
+"つでもあると、プールした成功率がしきい値を超えていてもゲートは不合格になります。エラーセルの典型的な原因は、テンプレートモードで "
+"`workflow_dir` のオーバーライドが欠けている、ポリシーサーバーに到達できない、`launch()` "
+"がクラッシュした、などです。`summary.tsv` の `error` 列を確認してください。"
 
 #: ../../source/benchmarks/benchmarking.md:148
 msgid "Resuming (`--resume`)"
-msgstr ""
+msgstr "再開（`--resume`）"
 
 #: ../../source/benchmarks/benchmarking.md:150
 msgid ""
@@ -318,23 +373,29 @@ msgid ""
 "logs a warning and re-runs the cell. A 500-trial acceptance run survives "
 "interruption."
 msgstr ""
+"再開は **セル単位** です。`--resume` を付けると、ハーネスは `output_dir` 配下の **最新の** "
+"タイムスタンプ付き実行ディレクトリ（`YYYYMMDD_HHMMSS`）を再利用し、`cell_result.json` "
+"が存在するセルをすべてスキップします。統合されたサマリーは、既存のセルと新しいセルの両方から再構築されます。エラーセルは意図的に永続化されないため、再開した実行ではそれらが再実行されます。`cell_result.json`"
+" が壊れている場合は警告をログに出力し、そのセルを再実行します。500 試行の受け入れ実行も、中断を乗り越えられます。"
 
 #: ../../source/benchmarks/benchmarking.md:158
 msgid ""
 "Resume only matches the latest stamped directory and does not re-check "
 "persisted cells against a changed grid or threshold — keep the config "
 "stable across resumes, or start a fresh run dir."
-msgstr ""
+msgstr "再開は最新のタイムスタンプ付きディレクトリだけを対象とし、永続化済みのセルを変更後のグリッドやしきい値と照合し直すことはありません。再開をまたいで設定を変えないようにするか、新しい実行ディレクトリで始めてください。"
 
 #: ../../source/benchmarks/benchmarking.md:163
 msgid "Outputs"
-msgstr ""
+msgstr "出力"
 
 #: ../../source/benchmarks/benchmarking.md:165
 msgid ""
 "Each run writes a timestamped directory under `output_dir` (grid mode) or"
 " under the pipeline's `trials.output_dir` (suites mode):"
 msgstr ""
+"各実行は、`output_dir` 配下（グリッドモード）またはパイプラインの `trials.output_dir` "
+"配下（スイートモード）にタイムスタンプ付きのディレクトリを書き出します。"
 
 #: ../../source/benchmarks/benchmarking.md:188
 msgid ""
@@ -343,6 +404,9 @@ msgid ""
 "write produced workflows to the `__wf` *sibling* of the cell dir because "
 "`launch()` cleans its artifact dir at start."
 msgstr ""
+"スイートモードのセルは、代わりに `<run>/suites/<suite_name>/` 配下に置かれます（スイート名が重複する場合は "
+"`_02`、`_03`、… のサフィックスが付きます）。テンプレートモードは、生成したワークフローをセルディレクトリの *隣にある* `__wf`"
+" に書き出します。これは、`launch()` が開始時に自身の成果物ディレクトリを消去するためです。"
 
 #: ../../source/benchmarks/benchmarking.md:193
 msgid ""
@@ -353,6 +417,11 @@ msgid ""
 "with one row per `mode@policy_id` and one column per `family/variation` "
 "(`ERR` for errored cells, `-` for cells not in the grid)."
 msgstr ""
+"**`summary.tsv`** — セルごとに 1 "
+"行（`mode`、`policy_id`、`family`、`variation`、`suite_name`、`success_rate`、`completion_rate`、`avg_reward`、`n_success`、`n_trials`、`wall_clock_s`、`error`）が並び、その後に"
+" 2 つのピボットブロック `success_rate_pivot` と `completion_rate_pivot` が続きます。ピボットは "
+"`mode@policy_id` ごとに 1 行、`family/variation` ごとに 1 列です（エラーになったセルは "
+"`ERR`、グリッドに含まれないセルは `-`）。"
 
 #: ../../source/benchmarks/benchmarking.md:199
 msgid ""
@@ -361,6 +430,9 @@ msgid ""
 " `completion_rate`, `avg_reward`, `n_trials`, `n_success`) and the "
 "produce/eval wall-clock split, plus the pivot `matrix`."
 msgstr ""
+"**`summary.json`** — 同じデータをプログラムから扱える形にしたものです。`grid` "
+"の写し、タスクごとの行（`task_id`、`success_rate`、`completion_rate`、`avg_reward`、`n_trials`、`n_success`）と生成／評価の実時間の内訳を含むセルごとの完全なレコード、そしてピボットの"
+" `matrix` が入っています。"
 
 #: ../../source/benchmarks/benchmarking.md:203
 msgid ""
@@ -369,6 +441,9 @@ msgid ""
 "zero even when no trial fully succeeds; for single-goal suites it equals "
 "`success_rate`."
 msgstr ""
+"**`completion_rate`** "
+"は部分点で、試行ごとに達成したサブゴールの割合の平均です。複数アイテムのスイート（`grocery_packing`）では、完全に成功した試行が "
+"1 つもなくても 0 以外になります。単一ゴールのスイートでは `success_rate` と等しくなります。"
 
 #: ../../source/benchmarks/benchmarking.md:207
 #, python-brace-format
@@ -378,22 +453,26 @@ msgid ""
 " across filesystems, so no extra disk in the common case) into a flat "
 "directory with `__`-joined descriptive names next to `summary.tsv`."
 msgstr ""
+"**`videos/`** — `record_video: true` の場合、試行ごとの "
+"`.../task_NN/trial_*_{pass,fail}/video.mp4` がすべて、`summary.tsv` "
+"の隣にあるフラットなディレクトリへ、`__` "
+"で連結した説明的な名前でハードリンクされます（ファイルシステムをまたぐ場合はコピーにフォールバックするため、通常は追加のディスク容量を消費しません）。"
 
 #: ../../source/benchmarks/benchmarking.md:212
 msgid "Quick looks:"
-msgstr ""
+msgstr "手早く確認するには："
 
 #: ../../source/benchmarks/benchmarking.md:219
 msgid "See [Traces](../running/traces.md) for what each trial records."
-msgstr ""
+msgstr "各試行が何を記録するかは [トレース](../running/traces.md) を参照してください。"
 
 #: ../../source/benchmarks/benchmarking.md:221
 msgid "Operational guidance"
-msgstr ""
+msgstr "運用上の指針"
 
 #: ../../source/benchmarks/benchmarking.md:223
 msgid "Spread workers across GPUs"
-msgstr ""
+msgstr "ワーカーを複数の GPU に分散する"
 
 #: ../../source/benchmarks/benchmarking.md:230
 #, python-format
@@ -407,6 +486,12 @@ msgid ""
 "perception models (a few GB), so budget VRAM per worker. Listing `1,2,3` "
 "keeps GPU 0 free for a co-tenant policy server."
 msgstr ""
+"`GAP_MUJOCO_EGL_DEVICES=<csv>` は、列挙した GPU にワーカープロセスをラウンドロビンで割り当てます。ワーカー "
+"*i* にはデバイス `devices[(offset + i) % len]` が割り当てられます。起動された各ワーカーでは、CUDA "
+"のインポートより *前に* `CUDA_VISIBLE_DEVICES` と `MUJOCO_EGL_DEVICE_ID` の両方がその物理 ID"
+" でエクスポートされ、ワーカーのスタック全体（認識モデル、動作計画、EGL レンダリング）が 1 つの GPU "
+"に固定されます。ワーカー同士は何も共有しません。それぞれが自前の認識モデル（数 GB）をロードするため、VRAM "
+"はワーカー単位で見積もってください。`1,2,3` と指定すれば、GPU 0 を同居するポリシーサーバー用に空けておけます。"
 
 #: ../../source/benchmarks/benchmarking.md:239
 msgid ""
@@ -414,10 +499,12 @@ msgid ""
 "start at an offset equal to the cumulative `num_workers` of the suites "
 "before it, so every cell's model stack does not land on GPU 0."
 msgstr ""
+"スイートモードでは、同時に走るセルの割り当てをずらします。各セルのワーカースロットは、それより前のスイートの `num_workers` "
+"の累計に等しいオフセットから始まるため、すべてのセルのモデルスタックが GPU 0 に集中することはありません。"
 
 #: ../../source/benchmarks/benchmarking.md:243
 msgid "Size the trial watchdog"
-msgstr ""
+msgstr "試行ウォッチドッグの時間を見積もる"
 
 #: ../../source/benchmarks/benchmarking.md:245
 msgid ""
@@ -429,10 +516,15 @@ msgid ""
 "pose iteration — a 600 s cap was killing trials that were on track to "
 "succeed."
 msgstr ""
+"`trials.task_timeout_secs` は、上限を超えた試行を強制終了し、`exit_code=124` "
+"の失敗として記録します。`0`（デフォルト）にするとウォッチドッグは無効になります。この値は平均ではなく、*成功した試行のうち最も遅いもの* "
+"を基準に決めてください。受け入れ設定では **900 秒** "
+"を使っています。動作計画がポーズごとの反復にフォールバックした場合、平たい箱を把持する試行は成功するものでも実際に 391〜537 "
+"秒かかったためで、600 秒の上限では成功するはずの試行が打ち切られていました。"
 
 #: ../../source/benchmarks/benchmarking.md:252
 msgid "Throttle workers on shared policy endpoints"
-msgstr ""
+msgstr "共有ポリシーエンドポイントではワーカー数を絞る"
 
 #: ../../source/benchmarks/benchmarking.md:254
 msgid ""
@@ -442,10 +534,14 @@ msgid ""
 "runs `llm_generation` at 8 workers but overrides the two policy modes to "
 "`num_workers: 4` via `mode_overrides`."
 msgstr ""
+"1 つの websocket VLA サーバーは、それを呼び出すすべてのワーカーの推論を直列に処理します。`num_workers` "
+"をサーバーのスループット以上に増やしても、リクエストが待ち行列に溜まるだけです。[posvar.yaml](gh-"
+"engine:examples/benchmark/posvar.yaml) は `llm_generation` を 8 "
+"ワーカーで実行しますが、2 つのポリシーモードは `mode_overrides` で `num_workers: 4` に上書きしています。"
 
 #: ../../source/benchmarks/benchmarking.md:260
 msgid "Policy-server preflight"
-msgstr ""
+msgstr "ポリシーサーバーの事前チェック"
 
 #: ../../source/benchmarks/benchmarking.md:262
 msgid ""
@@ -457,6 +553,13 @@ msgid ""
 "only through the implicit `pi05-libero` template fallback (whose preset "
 "the workers auto-boot) is not probed. Start the server first:"
 msgstr ""
+"外部ポリシー（`url:` "
+"を持つエントリー）をハーネスが起動することはありません。グリッドモードでは、セルを実行する前に、`benchmark.policies` または "
+"`mode_overrides.<mode>.policy_id` で指定された `url:` ポリシーそれぞれを 5 秒間の websocket"
+" "
+"ハンドシェイクでプローブし、到達できないものがあれば即座に例外を送出します。一括実行の途中でセルをエラーにするのではなく、早い段階で失敗させるためです。暗黙の"
+" `pi05-libero` "
+"テンプレートフォールバック（そのプリセットはワーカーが自動起動します）を通じてのみ到達するポリシーは、プローブされません。先にサーバーを起動してください。"
 
 #: ../../source/benchmarks/benchmarking.md:274
 msgid ""
@@ -466,10 +569,14 @@ msgid ""
 "after the run. Suites mode skips preflight entirely: each worker boots "
 "exactly what its workflow references."
 msgstr ""
+"管理対象のエントリー（`start_cmd:` / "
+"`preset:`）はプローブをスキップします。[PolicyManager](policies.md) "
+"が自ら起動し、ポートが開くのを待ち（デフォルトは `policy_manager.startup_timeout_s: "
+"120`）、実行後に停止します。スイートモードは事前チェックをまったく行いません。各ワーカーが、自身のワークフローが参照するものだけを起動します。"
 
 #: ../../source/benchmarks/benchmarking.md:280
 msgid "Debugging a cell in-process"
-msgstr ""
+msgstr "セルをインプロセスでデバッグする"
 
 #: ../../source/benchmarks/benchmarking.md:286
 msgid ""
@@ -480,10 +587,13 @@ msgid ""
 "GIL, and one set of process-global guard counters, which corrupts "
 "results)."
 msgstr ""
+"`num_workers` が 1 のとき、`GAP_PARALLEL_INPROC=1` "
+"を設定すると、ワーカーを起動する代わりに現在のプロセス内で試行を逐次実行します。ブレークポイントやモンキーパッチが使えます。これはテスト／デバッグ専用の抜け道です。本番の実行のスコアリングには決して使わないでください（1"
+" つのプロセス内で同時に走るセルは、1 つの GPU、1 つの GIL、プロセスグローバルなガードカウンターを共有するため、結果が壊れます）。"
 
 #: ../../source/benchmarks/benchmarking.md:292
 msgid "Python API"
-msgstr ""
+msgstr "Python API"
 
 #: ../../source/benchmarks/benchmarking.md:307
 msgid ""
@@ -498,32 +608,44 @@ msgid ""
 "`BenchmarkModeOverride`, `DEFAULT_GATE_THRESHOLD`, `FAMILY_SUITES`, "
 "`KNOWN_FAMILIES`, `KNOWN_MODES`, and `POSVAR_SUITES`."
 msgstr ""
+"`gap.benchmark.run(config, *, gate=False, resume=False)` は "
+"`BenchmarkConfig` または YAML "
+"のパスを受け取り、`ok`、`gated`、`gate_threshold`、`success_rate`、`completion_rate`、`n_trials`、`n_success`、`run_dir`、`cells`、`summary`（`summary.json`"
+" にも書き出される統合済みの dict）を持つ `BenchmarkSummary` を返します。これは同期関数です（`asyncio.run` "
+"をラップしています）。既存のイベントループ内からは、非同期版の `gap.benchmark.run_benchmark(cfg, *, "
+"gate=False, resume=False)` を使ってください。`gap.benchmark` は、ほかに "
+"`BenchmarkConfig`（`from_yaml`）、`BenchmarkModeOverride`、`DEFAULT_GATE_THRESHOLD`、`FAMILY_SUITES`、`KNOWN_FAMILIES`、`KNOWN_MODES`、`POSVAR_SUITES`"
+" もエクスポートしています。"
 
 #: ../../source/benchmarks/benchmarking.md:317
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/benchmarks/benchmarking.md:319
 msgid ""
 "[Benchmark config reference](../reference/benchmark-config.md) — every "
 "YAML key for both shapes, with types and defaults."
 msgstr ""
+"[ベンチマーク設定リファレンス](../reference/benchmark-config.md) — 両方の形式のすべての YAML "
+"キーと、その型およびデフォルト値。"
 
 #: ../../source/benchmarks/benchmarking.md:321
 msgid ""
 "[Learned Policies](policies.md) — registering, serving, and managing VLA "
 "policy servers."
-msgstr ""
+msgstr "[学習済みポリシー](policies.md) — VLA ポリシーサーバーの登録、提供、管理。"
 
 #: ../../source/benchmarks/benchmarking.md:323
 msgid ""
 "[Benchmark example walkthrough](../examples/benchmark.md) — the checked-"
 "in configs, from the 1-cell smoke to the release gate."
 msgstr ""
+"[ベンチマークのサンプル解説](../examples/benchmark.md) — 1 "
+"セルのスモークテストからリリースゲートまで、リポジトリに含まれる設定の解説。"
 
 #: ../../source/benchmarks/benchmarking.md:325
 msgid ""
 "[Traces](../running/traces.md) — inspecting per-trial artifacts with `gap"
 " viz`."
-msgstr ""
+msgstr "[トレース](../running/traces.md) — `gap viz` による試行ごとの成果物の確認。"
 

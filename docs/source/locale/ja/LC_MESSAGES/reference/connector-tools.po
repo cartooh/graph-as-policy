@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/reference/connector-tools.md:1
 msgid "Connector Tools"
-msgstr ""
+msgstr "コネクターツール"
 
 #: ../../source/reference/connector-tools.md:3
 msgid ""
@@ -33,20 +33,24 @@ msgid ""
 "planning) comes from skill bundles, documented in the [Tool "
 "catalog](../skills/tool-catalog.md)."
 msgstr ""
+"すべてのコネクターには、身体（エンボディメント）を操作するための小規模で固定されたツール群が付属します。コネクターの基底クラスが登録する 13 "
+"個の `robot.*` ツールと、シミュレーションコネクターが追加する 6 個の `sim.*` "
+"ツールです。エンジンに組み込まれているツールはこれですべてです。それ以外（認識、幾何計算、動作計画）はスキルバンドルから提供され、[ツールカタログ](../skills"
+"/tool-catalog.md) に記載されています。"
 
 #: ../../source/reference/connector-tools.md:10
 msgid "Graphs reach these tools two ways:"
-msgstr ""
+msgstr "グラフからこれらのツールを使う方法は 2 つあります："
 
 #: ../../source/reference/connector-tools.md:12
 msgid ""
 "a `type: \"tool\"` node in `workflow.json`, e.g. `\"tool\": "
 "\"robot.go_to_pose\"`;"
-msgstr ""
+msgstr "`workflow.json` の `type: \"tool\"` ノード。例：`\"tool\": \"robot.go_to_pose\"`"
 
 #: ../../source/reference/connector-tools.md:13
 msgid "`ctx.tool(\"robot.go_to_pose\", pose=..., ...)` from inside a script node."
-msgstr ""
+msgstr "script ノードの中から `ctx.tool(\"robot.go_to_pose\", pose=..., ...)` を呼び出す。"
 
 #: ../../source/reference/connector-tools.md:15
 msgid ""
@@ -56,10 +60,13 @@ msgid ""
 "bundle `@tool` registrations are drained into it by `gap.execute(..., "
 "skills=...)`."
 msgstr ""
+"どちらも同じフラットなディスパッチ機構を通るため、以下の名前はどちらの場合もそのまま記述できます。レジストリはコネクターごとに 1 "
+"回構築されます（[`gap/connector/core.py`](gh-engine:gap/connector/core.py)）。バンドルの"
+" `@tool` による登録は、`gap.execute(..., skills=...)` によってこのレジストリに取り込まれます。"
 
 #: ../../source/reference/connector-tools.md:21
 msgid "Conventions"
-msgstr ""
+msgstr "規約"
 
 #: ../../source/reference/connector-tools.md:23
 #, python-brace-format
@@ -68,10 +75,13 @@ msgid ""
 "\"rotation\": {\"w\", \"x\", \"y\", \"z\"}}` — quaternions are **wxyz "
 "scalar-first** everywhere in GaP."
 msgstr ""
+"**ポーズ** は `Se3Pose` の dict です：`{\"position\": {\"x\", \"y\", \"z\"}, "
+"\"rotation\": {\"w\", \"x\", \"y\", \"z\"}}`。クォータニオンは、GaP 全体で **スカラーが先頭の "
+"wxyz** です。"
 
 #: ../../source/reference/connector-tools.md:26
 msgid "**Gripper fraction** is `0.0` = fully closed, `1.0` = fully open."
-msgstr ""
+msgstr "**グリッパーの開度** は、`0.0` が全閉、`1.0` が全開です。"
 
 #: ../../source/reference/connector-tools.md:27
 #, python-brace-format
@@ -79,16 +89,20 @@ msgid ""
 "**Joint configs** are `{\"positions\": [...]}` dicts (a bare list is also"
 " accepted); a **trajectory** is `{\"waypoints\": [joint_config, ...]}`."
 msgstr ""
+"**関節コンフィグ** は `{\"positions\": [...]}` 形式の dict です（素のリストも受け付けます）。**軌道** は"
+" `{\"waypoints\": [joint_config, ...]}` です。"
 
 #: ../../source/reference/connector-tools.md:29
 msgid ""
 "Failures raise `ToolError(tool, detail)` — a `PipelineError` subclass "
 "that workflow `on_error` exits can catch."
 msgstr ""
+"失敗時には `ToolError(tool, detail)` が送出されます。これは `PipelineError` "
+"のサブクラスで、ワークフローの `on_error` 出口で捕捉できます。"
 
 #: ../../source/reference/connector-tools.md:32
 msgid "Guard tags"
-msgstr ""
+msgstr "ガードタグ"
 
 #: ../../source/reference/connector-tools.md:34
 msgid ""
@@ -103,86 +117,97 @@ msgid ""
 "with `except Exception`. See [Environment variables](environment-"
 "variables.md#safety-guards) and [Executor semantics](executor.md)."
 msgstr ""
+"各ツールには、ガードタグが 0 個または 1 個付きます。タグは `gap.tools.guards` の呼び出し回数ガードで使われます。環境変数"
+" `GAP_MAX_SIM_STEPS` / `GAP_MAX_PLANNING_CALLS` / "
+"`GAP_MAX_PERCEPTION_CALLS`、またはワークフローごとの `guards.set_limits()` "
+"で上限が設定されていると、タグ付きツールがディスパッチされるたびに、プロセス全体で共有されるカウンターが加算されます（上限のないカテゴリーでは、カウンター自体が使われません）。上限を超えると"
+" `GuardLimitExceeded` が送出されます。これは意図的に `BaseException` を継承しており、暴走したループが "
+"`except Exception` で握りつぶせないようになっています。[環境変数](environment-variables.md"
+"#safety-guards) と [エグゼキューターの動作仕様](executor.md) を参照してください。"
 
 #: ../../source/reference/connector-tools.md
 msgid "Tag"
-msgstr ""
+msgstr "タグ"
 
 #: ../../source/reference/connector-tools.md
 msgid "Cap variable"
-msgstr ""
+msgstr "上限の変数"
 
 #: ../../source/reference/connector-tools.md
 msgid "Tools"
-msgstr ""
+msgstr "ツール"
 
 #: ../../source/reference/connector-tools.md
 msgid "*(none)*"
-msgstr ""
+msgstr "*（なし）*"
 
 #: ../../source/reference/connector-tools.md
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: ../../source/reference/connector-tools.md
 msgid ""
 "the five `robot.get_*` getters, `sim.reset`, `sim.check_success`, "
 "`sim.enable_video`, `sim.save_video`"
 msgstr ""
+"5 つの `robot.get_*` "
+"取得ツール、`sim.reset`、`sim.check_success`、`sim.enable_video`、`sim.save_video`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`sim_step`"
-msgstr ""
+msgstr "`sim_step`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`GAP_MAX_SIM_STEPS`"
-msgstr ""
+msgstr "`GAP_MAX_SIM_STEPS`"
 
 #: ../../source/reference/connector-tools.md
 msgid "all seven `robot.*` motion tools, `sim.step`, `sim.apply_policy_action`"
-msgstr ""
+msgstr "7 つの `robot.*` 動作ツールすべて、`sim.step`、`sim.apply_policy_action`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`planning`"
-msgstr ""
+msgstr "`planning`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`GAP_MAX_PLANNING_CALLS`"
-msgstr ""
+msgstr "`GAP_MAX_PLANNING_CALLS`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.solve_ik`"
-msgstr ""
+msgstr "`robot.solve_ik`"
 
 #: ../../source/reference/connector-tools.md:52
 msgid ""
 "No connector tool carries the `perception` tag — that one is used by "
 "perception bundles (see the [Tool catalog](../skills/tool-catalog.md))."
 msgstr ""
+"`perception` タグを持つコネクターツールはありません。このタグは認識バンドルで使われます（[ツールカタログ](../skills"
+"/tool-catalog.md) を参照）。"
 
 #: ../../source/reference/connector-tools.md:55
 msgid "robot.* — observation getters"
-msgstr ""
+msgstr "robot.* — 観測の取得"
 
 #: ../../source/reference/connector-tools.md:57
 msgid "Untagged, read-only, available on every connector (sim and real)."
-msgstr ""
+msgstr "タグなし、読み取り専用で、すべてのコネクター（シミュレーターと実機）で利用できます。"
 
 #: ../../source/reference/connector-tools.md
 msgid "Tool"
-msgstr ""
+msgstr "ツール"
 
 #: ../../source/reference/connector-tools.md
 msgid "Parameters"
-msgstr ""
+msgstr "パラメーター"
 
 #: ../../source/reference/connector-tools.md
 msgid "Returns"
-msgstr ""
+msgstr "戻り値"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.get_observation`"
-msgstr ""
+msgstr "`robot.get_observation`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
@@ -190,60 +215,62 @@ msgid ""
 "`Observation`: `{\"cameras\": [CameraFrame, ...], \"arms\": [ArmState, "
 "...]}`"
 msgstr ""
+"`Observation`: `{\"cameras\": [CameraFrame, ...], \"arms\": [ArmState, "
+"...]}`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.get_camera_pose`"
-msgstr ""
+msgstr "`robot.get_camera_pose`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`camera_name: str`"
-msgstr ""
+msgstr "`camera_name: str`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
 msgid ""
 "`{\"pose\": Se3Pose}` (camera-to-world); `ToolError` if the camera is "
 "unknown"
-msgstr ""
+msgstr "`{\"pose\": Se3Pose}`（カメラからワールドへの変換）。カメラが未知の場合は `ToolError`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.get_ee_pose`"
-msgstr ""
+msgstr "`robot.get_ee_pose`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`arm_id: int = 0`"
-msgstr ""
+msgstr "`arm_id: int = 0`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
 msgid "`{\"pose\": Se3Pose}` — end-effector in world frame"
-msgstr ""
+msgstr "`{\"pose\": Se3Pose}` — ワールド座標系でのエンドエフェクター"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.get_gripper`"
-msgstr ""
+msgstr "`robot.get_gripper`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
 msgid "`{\"position\": float}` — open fraction, 0 closed → 1 open"
-msgstr ""
+msgstr "`{\"position\": float}` — 開度。0 が閉、1 が開"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.get_gripper_pose`"
-msgstr ""
+msgstr "`robot.get_gripper_pose`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
 msgid "`{\"pose\": Se3Pose}` — same pose as `robot.get_ee_pose`"
-msgstr ""
+msgstr "`{\"pose\": Se3Pose}` — `robot.get_ee_pose` と同じポーズ"
 
 #: ../../source/reference/connector-tools.md:67
 msgid "robot.* — motion (tag: `sim_step`)"
-msgstr ""
+msgstr "robot.* — 動作（タグ：`sim_step`）"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.go_to_pose`"
-msgstr ""
+msgstr "`robot.go_to_pose`"
 
 #: ../../source/reference/connector-tools.md
 msgid ""
@@ -251,72 +278,79 @@ msgid ""
 "`tcp_offset = None`, `arm_id: int = 0`, `z_approach: float = 0.0`, "
 "`nonblocking: bool = False`"
 msgstr ""
+"`pose: Se3Pose`, `tolerance: float = 0.0`, `max_steps: int = 0`, "
+"`tcp_offset = None`, `arm_id: int = 0`, `z_approach: float = 0.0`, "
+"`nonblocking: bool = False`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`None`"
-msgstr ""
+msgstr "`None`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.go_to_pose_cartesian`"
-msgstr ""
+msgstr "`robot.go_to_pose_cartesian`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`pose: Se3Pose`, `arm_id: int = 0`"
-msgstr ""
+msgstr "`pose: Se3Pose`, `arm_id: int = 0`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.move_to_joints`"
-msgstr ""
+msgstr "`robot.move_to_joints`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`joint_config`, `tolerance: float = 0.0`, `max_steps: int = 0`"
-msgstr ""
+msgstr "`joint_config`, `tolerance: float = 0.0`, `max_steps: int = 0`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.execute_trajectory`"
-msgstr ""
+msgstr "`robot.execute_trajectory`"
 
 #: ../../source/reference/connector-tools.md
 msgid ""
 "`trajectory: Trajectory`, `subsample: int = 0`, `tolerance: float = 0.0`,"
 " `max_steps_per_waypoint: int = 0`"
 msgstr ""
+"`trajectory: Trajectory`, `subsample: int = 0`, `tolerance: float = 0.0`,"
+" `max_steps_per_waypoint: int = 0`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.go_home`"
-msgstr ""
+msgstr "`robot.go_home`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.open_gripper`"
-msgstr ""
+msgstr "`robot.open_gripper`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`settle_steps: int = 40`, `arm_id: int = 0`"
-msgstr ""
+msgstr "`settle_steps: int = 40`, `arm_id: int = 0`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
 msgid "`{\"position\": float}` — measured fraction after settling"
-msgstr ""
+msgstr "`{\"position\": float}` — 整定後に計測した開度"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.close_gripper`"
-msgstr ""
+msgstr "`robot.close_gripper`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`settle_steps: int = 60`, `arm_id: int = 0`"
-msgstr ""
+msgstr "`settle_steps: int = 60`, `arm_id: int = 0`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
 msgid "`{\"position\": float}`"
-msgstr ""
+msgstr "`{\"position\": float}`"
 
 #: ../../source/reference/connector-tools.md:79
 msgid ""
 "Behavioral details, verified against [`gap/connector/core.py`](gh-"
 "engine:gap/connector/core.py):"
 msgstr ""
+"動作の詳細です。[`gap/connector/core.py`](gh-engine:gap/connector/core.py) "
+"と照合して確認済みです："
 
 #: ../../source/reference/connector-tools.md:82
 #, python-brace-format
@@ -331,6 +365,14 @@ msgid ""
 "immediately — each new call supersedes the last. IK failure raises "
 "`ToolError`."
 msgstr ""
+"**`robot.go_to_pose`** は、ワールド座標系のポーズに対して IK を解き、ブロッキングの関節移動を実行します。値が 0 "
+"のパラメーターには、身体（エンボディメント）ごとのデフォルトが使われます：`tolerance <= 0` → 0.01 rad（7 自由度の "
+"Panda）または 0.03 rad（6 自由度アーム）、`max_steps <= 0` → 120（Panda）または 300（6 "
+"自由度）。`tcp_offset=None` のデフォルトは `{\"x\": 0, \"y\": 0, \"z\": -0.1}` "
+"です（メートル単位、EE 座標系）。`z_approach > 0` "
+"の場合は、まず目標からその距離だけ上方の点に移動します。`nonblocking=True` は `max_steps=0` を強制し、コマンドを"
+" 1 回発行してすぐに戻ります。新しい呼び出しのたびに、直前の呼び出しが置き換えられます。IK に失敗すると `ToolError` "
+"が送出されます。"
 
 #: ../../source/reference/connector-tools.md:91
 msgid ""
@@ -339,6 +381,10 @@ msgid ""
 "link frame** (`panda_hand` for Franka, `link_6` for 6-DOF arms). Raises "
 "`ToolError` when the linear plan fails."
 msgstr ""
+"**`robot.go_to_pose_cartesian`** は、現在の EE "
+"ポーズからデカルト空間の直線軌道を計画して実行します。目標は、あらかじめ **IK リンク座標系**（Franka では "
+"`panda_hand`、6 自由度アームでは `link_6`）で表されている必要があります。直線の計画に失敗すると `ToolError` "
+"が送出されます。"
 
 #: ../../source/reference/connector-tools.md:95
 msgid ""
@@ -346,6 +392,8 @@ msgid ""
 "0.01 rad, `max_steps <= 0` → 120. Empty `joint_config` raises "
 "`ToolError`."
 msgstr ""
+"**`robot.move_to_joints`** は収束するまでブロックします。`tolerance <= 0` → 0.01 "
+"rad、`max_steps <= 0` → 120。`joint_config` が空の場合は `ToolError` が送出されます。"
 
 #: ../../source/reference/connector-tools.md:98
 msgid ""
@@ -356,6 +404,11 @@ msgid ""
 "objects). On envs with a streaming joint interface, `subsample` is "
 "ignored — the dense interpolation *is* the control sequence."
 msgstr ""
+"**`robot.execute_trajectory`** はウェイポイントを順に実行します。デフォルトは `subsample` → "
+"1、`tolerance` → 0.01、`max_steps_per_waypoint` → 120 です。実行中は、環境を強制的に "
+"`closed_loop` 関節動作モードにします（ウェイポイントごとに qpos "
+"をテレポートさせると接触の積分が行われず、物体へ降下する動作が破綻するためです）。ストリーミング関節インターフェースを持つ環境では "
+"`subsample` は無視されます。密な補間 *そのもの* が制御シーケンスになるためです。"
 
 #: ../../source/reference/connector-tools.md:105
 msgid ""
@@ -364,6 +417,10 @@ msgid ""
 "op**: when `config.is_real` is true the call logs a warning and returns "
 "without moving, to avoid blind multi-joint sweeps into the workspace."
 msgstr ""
+"**`robot.go_home`** は、すべてのアームを `EnvConfig.home_joints` "
+"のコンフィグへ移動します（未設定の場合は Franka のデフォルト）。**実機では何もしません**。`config.is_real` が "
+"true "
+"の場合、この呼び出しは警告をログに出力し、動かずに戻ります。作業空間へ向かって複数の関節を周囲の確認なしに大きく動かすことを避けるためです。"
 
 #: ../../source/reference/connector-tools.md:110
 msgid ""
@@ -371,14 +428,17 @@ msgid ""
 " and run a physics settle loop (`settle_steps <= 0` falls back to the "
 "40/60-step defaults), then return the measured fraction."
 msgstr ""
+"**`robot.open_gripper` / `robot.close_gripper`** "
+"は、グリッパーの開度を設定して物理シミュレーションの整定ループを実行し（`settle_steps <= 0` の場合は、デフォルトの 40/60"
+" ステップが使われます）、計測した開度を返します。"
 
 #: ../../source/reference/connector-tools.md:114
 msgid "robot.* — planning (tag: `planning`)"
-msgstr ""
+msgstr "robot.* — 計画（タグ：`planning`）"
 
 #: ../../source/reference/connector-tools.md
 msgid "`pose: Se3Pose`, `tcp_offset = None`, `arm_id: int = 0`"
-msgstr ""
+msgstr "`pose: Se3Pose`, `tcp_offset = None`, `arm_id: int = 0`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
@@ -386,6 +446,8 @@ msgid ""
 "`{\"joint_config\": {\"positions\": [...]}, \"success\": True}`; "
 "`ToolError(\"Target pose is unreachable\")` on failure"
 msgstr ""
+"`{\"joint_config\": {\"positions\": [...]}, \"success\": True}`。失敗時は "
+"`ToolError(\"Target pose is unreachable\")`"
 
 #: ../../source/reference/connector-tools.md:120
 msgid ""
@@ -393,10 +455,12 @@ msgid ""
 "positions. The first solve per robot JIT-compiles (a few seconds); "
 "subsequent solves take milliseconds."
 msgstr ""
+"IK は pyroki バックエンドによりプロセス内で実行され、現在の関節位置を初期値とします。ロボットごとの最初の求解では JIT "
+"コンパイルが行われ（数秒かかります）、以降の求解はミリ秒単位で完了します。"
 
 #: ../../source/reference/connector-tools.md:124
 msgid "sim.* — simulation control"
-msgstr ""
+msgstr "sim.* — シミュレーションの制御"
 
 #: ../../source/reference/connector-tools.md:126
 msgid ""
@@ -406,82 +470,90 @@ msgid ""
 "calls `sim.check_success` simply has no such tool on hardware (validation"
 " flags it as a warning before the run)."
 msgstr ""
+"`SimConnector` だけが登録します（[`gap/connector/sim.py`](gh-"
+"engine:gap/connector/sim.py)）。**実機コネクターに `sim.*` "
+"ツールが追加されることはありません**。基底クラスの登録フックは何もしないため、`sim.check_success` "
+"を呼び出すグラフを実機で動かしても、そのようなツールは単に存在しません（検証の段階で、実行前に警告として報告されます）。"
 
 #: ../../source/reference/connector-tools.md
 msgid "`sim.reset`"
-msgstr ""
+msgstr "`sim.reset`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`seed: int = 0`"
-msgstr ""
+msgstr "`seed: int = 0`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
 msgid "`{\"observation\": Observation}`"
-msgstr ""
+msgstr "`{\"observation\": Observation}`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`sim.step`"
-msgstr ""
+msgstr "`sim.step`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`gripper_fraction: float = -1.0`"
-msgstr ""
+msgstr "`gripper_fraction: float = -1.0`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
 msgid "`{\"observation\", \"reward\", \"terminated\", \"truncated\"}`"
-msgstr ""
+msgstr "`{\"observation\", \"reward\", \"terminated\", \"truncated\"}`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`sim.check_success`"
-msgstr ""
+msgstr "`sim.check_success`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
 msgid "`{\"task_completed\": bool, \"reward\": float}`"
-msgstr ""
+msgstr "`{\"task_completed\": bool, \"reward\": float}`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`sim.apply_policy_action`"
-msgstr ""
+msgstr "`sim.apply_policy_action`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`action: list[float]`"
-msgstr ""
+msgstr "`action: list[float]`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`sim.enable_video`"
-msgstr ""
+msgstr "`sim.enable_video`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`enabled: bool = True`, `clear: bool = True`"
-msgstr ""
+msgstr "`enabled: bool = True`, `clear: bool = True`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`sim.save_video`"
-msgstr ""
+msgstr "`sim.save_video`"
 
 #: ../../source/reference/connector-tools.md
 msgid "`output_path: str`, `fps: int = 20`, `clear: bool = False`"
-msgstr ""
+msgstr "`output_path: str`, `fps: int = 20`, `clear: bool = False`"
 
 #: ../../source/reference/connector-tools.md
 #, python-brace-format
 msgid "`{\"success\": bool, \"file_path\": str, \"num_frames\": int}`"
-msgstr ""
+msgstr "`{\"success\": bool, \"file_path\": str, \"num_frames\": int}`"
 
 #: ../../source/reference/connector-tools.md:141
 msgid ""
 "**`sim.reset`** — `seed=0` means *unseeded*; any other value seeds the "
 "episode's initial state."
 msgstr ""
+"**`sim.reset`** — `seed=0` は *シードなし* "
+"を意味します。それ以外の値を指定すると、エピソードの初期状態にシードが設定されます。"
 
 #: ../../source/reference/connector-tools.md:143
 msgid ""
 "**`sim.step`** advances one control step holding the current pose; "
 "`gripper_fraction >= 0` sets the gripper first (negative leaves it)."
 msgstr ""
+"**`sim.step`** は、現在のポーズを保持したまま制御ステップを 1 つ進めます。`gripper_fraction >= 0` "
+"の場合は、先にグリッパーを設定します（負の値の場合は変更しません）。"
 
 #: ../../source/reference/connector-tools.md:145
 msgid ""
@@ -493,6 +565,13 @@ msgid ""
 "raise `ToolError`. This is the hand-off point for learned policies — see "
 "[Policies](../benchmarks/policies.md)."
 msgstr ""
+"**`sim.apply_policy_action`** は、低レベルのアクション 1 "
+"つを、そのまま環境のパススルーコントローラーに渡します。`apply_policy_action` を公開している環境だけが対応しており、現在は "
+"`FrankaLiberoEnv` のみです。そのアクション空間は、pi05-libero が使う 7 次元の OSC_POSE レイアウト "
+"`[Δx, Δy, Δz, Δrx, Δry, Δrz, gripper]` です（gripper が正の値で閉じます）。それ以外の環境では "
+"`ToolError` "
+"が送出されます。ここが学習済みポリシーへの引き渡し点になります。[ポリシー](../benchmarks/policies.md) "
+"を参照してください。"
 
 #: ../../source/reference/connector-tools.md:152
 msgid ""
@@ -501,50 +580,54 @@ msgid ""
 "empty buffer returns `success: True` with `num_frames: 0`; encoding "
 "errors return `success: False` rather than raising."
 msgstr ""
+"**`sim.save_video`** は、バッファーにたまったフレームを libx264 "
+"でエンコードし、カメラごとの追加動画もメインファイルの隣に `<stem>_<cam>.mp4` として書き出します。バッファーが空の場合は "
+"`num_frames: 0` とともに `success: True` を返します。エンコードエラーの場合は、例外を送出せずに "
+"`success: False` を返します。"
 
 #: ../../source/reference/connector-tools.md:157
 msgid "Availability by backend"
-msgstr ""
+msgstr "バックエンド別の対応状況"
 
 #: ../../source/reference/connector-tools.md
 msgid "Backend"
-msgstr ""
+msgstr "バックエンド"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.*` getters (5)"
-msgstr ""
+msgstr "`robot.*` 取得（5）"
 
 #: ../../source/reference/connector-tools.md
 msgid "`robot.*` motion (7)"
-msgstr ""
+msgstr "`robot.*` 動作（7）"
 
 #: ../../source/reference/connector-tools.md
 msgid "`sim.*` (6)"
-msgstr ""
+msgstr "`sim.*`（6）"
 
 #: ../../source/reference/connector-tools.md
 msgid "`gap.connector.sim(\"libero\", ...)`"
-msgstr ""
+msgstr "`gap.connector.sim(\"libero\", ...)`"
 
 #: ../../source/reference/connector-tools.md
 msgid "yes"
-msgstr ""
+msgstr "あり"
 
 #: ../../source/reference/connector-tools.md
 msgid "`gap.connector.real(\"franka\")`"
-msgstr ""
+msgstr "`gap.connector.real(\"franka\")`"
 
 #: ../../source/reference/connector-tools.md
 msgid "yes (`robot.go_home` is a no-op)"
-msgstr ""
+msgstr "あり（`robot.go_home` は何もしません）"
 
 #: ../../source/reference/connector-tools.md
 msgid "**no**"
-msgstr ""
+msgstr "**なし**"
 
 #: ../../source/reference/connector-tools.md
 msgid "`gap.connector.real(\"ur_zed\")`"
-msgstr ""
+msgstr "`gap.connector.real(\"ur_zed\")`"
 
 #: ../../source/reference/connector-tools.md:165
 msgid ""
@@ -555,6 +638,11 @@ msgid ""
 "robots/connectors.md) for backend setup and [Safety](../real-"
 "robots/safety.md) for the full real-robot gating story."
 msgstr ""
+"UR+ZED コネクターは認識専用です。登録されるのは 5 "
+"つの観測取得ツールだけなので、意図しない動作は構造上起こりえません。呼び出せる動作ツールがそもそも存在しないからです（[`gap/connector/real.py"
+"`](gh-engine:gap/connector/real.py)）。バックエンドのセットアップは [コネクター](../real-"
+"robots/connectors.md) を、実機ロボットの安全ゲートの全体像は [安全性](../real-robots/safety.md)"
+" を参照してください。"
 
 #: ../../source/reference/connector-tools.md:173
 msgid ""
@@ -563,32 +651,38 @@ msgid ""
 " classes expose shims for interface parity. Harness code must branch on "
 "`connector.capabilities`, not on whether a method exists."
 msgstr ""
+"実機コネクターは、インターフェースをそろえるために環境クラスが代替実装を公開していても、`Capabilities(reset=False, "
+"success_check=False, video=False, world_state=False)` "
+"を報告します。ハーネスのコードは、メソッドが存在するかどうかではなく、`connector.capabilities` "
+"で分岐しなければなりません。"
 
 #: ../../source/reference/connector-tools.md:179
 msgid "Related pages"
-msgstr ""
+msgstr "関連ページ"
 
 #: ../../source/reference/connector-tools.md:181
 msgid ""
 "[Tool catalog](../skills/tool-catalog.md) — bundle-provided tools "
 "(`sam3.*`, `geometry.*`, `curobo.*`, ...)."
 msgstr ""
+"[ツールカタログ](../skills/tool-catalog.md) — "
+"バンドルが提供するツール（`sam3.*`、`geometry.*`、`curobo.*`、...）。"
 
 #: ../../source/reference/connector-tools.md:183
 msgid ""
 "[Workflow schema](workflow-schema.md) — how `type: \"tool\"` nodes bind "
 "inputs and outputs."
-msgstr ""
+msgstr "[ワークフロースキーマ](workflow-schema.md) — `type: \"tool\"` ノードが入力と出力を束縛する方法。"
 
 #: ../../source/reference/connector-tools.md:185
 msgid ""
 "[Executor semantics](executor.md) — dispatch, guards, and tracing of "
 "`ctx.tool` calls."
-msgstr ""
+msgstr "[エグゼキューターの動作仕様](executor.md) — `ctx.tool` 呼び出しのディスパッチ、ガード、トレース。"
 
 #: ../../source/reference/connector-tools.md:187
 msgid ""
 "[Environments](../running/environments.md) — the env registry behind each"
 " connector."
-msgstr ""
+msgstr "[環境](../running/environments.md) — 各コネクターの背後にある環境レジストリ。"
 

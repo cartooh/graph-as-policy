@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/reference/executor.md:1
 msgid "Executor Semantics"
-msgstr ""
+msgstr "エグゼキューターの動作仕様"
 
 #: ../../source/reference/executor.md:3
 msgid ""
@@ -32,6 +32,10 @@ msgid ""
 "[Workflow JSON Schema](workflow-schema.md), and the practical how-to-run "
 "guide is [Running Graphs](../running/execution.md)."
 msgstr ""
+"このページでは、GaP ランタイムがロード済みの v3 ワークフローをどのように実行するかを規定します。実装は "
+"[gap/runtime/executor.py](gh-engine:gap/runtime/executor.py) の "
+"`WorkflowExecutor` です。エグゼキューターが受け取るスキーマは [ワークフロー JSON スキーマ](workflow-"
+"schema.md) で規定されており、実践的な実行手順は [グラフの実行](../running/execution.md) にあります。"
 
 #: ../../source/reference/executor.md:9
 msgid ""
@@ -42,34 +46,42 @@ msgid ""
 "Streaming nodes are detached producers consumed by snapshot; Send fan-out"
 " spawns dynamic copies of a target node."
 msgstr ""
+"エグゼキューターは **フロンティアベースのスーパーステップスケジューラー** "
+"です。ティックごとに、実行可能なすべてのノードを並行して実行し、その出力をスコープのローカル出力 dict "
+"に取り込み、エッジと条件付きエッジに沿ってフロンティアを進めます。サブグラフノードは、同じスケジューラーに再帰的に入ります。ストリーミングノードは切り離されたプロデューサーで、スナップショットとして消費されます。Send"
+" ファンアウトは、ターゲットノードのコピーを動的に生成します。"
 
 #: ../../source/reference/executor.md:16
 msgid "Entry"
-msgstr ""
+msgstr "エントリポイント"
 
 #: ../../source/reference/executor.md:18
 msgid ""
 "`WorkflowExecutor.execute()` (or the `gap.execute(...)` facade — see "
 "[Python API](api.md)):"
 msgstr ""
+"`WorkflowExecutor.execute()`（または `gap.execute(...)` ファサード。[Python "
+"API](api.md) を参照）は、次の処理を行います："
 
 #: ../../source/reference/executor.md:21
 msgid "resets guard counters and checkpoint results;"
-msgstr ""
+msgstr "ガードカウンターとチェックポイントの結果をリセットします。"
 
 #: ../../source/reference/executor.md:22
 msgid ""
 "runs `validate_workflow` — error-severity issues raise "
 "`GraphValidationError` before anything executes;"
 msgstr ""
+"`validate_workflow` を実行します。重大度が error の問題があれば、何も実行しないうちに "
+"`GraphValidationError` を送出します。"
 
 #: ../../source/reference/executor.md:24
 msgid "initializes the trace (graph topology + a copy of the workflow dir);"
-msgstr ""
+msgstr "トレースを初期化します（グラフのトポロジーと、ワークフローディレクトリのコピー）。"
 
 #: ../../source/reference/executor.md:25
 msgid "starts the observation stream when the connector provides a poll fn;"
-msgstr ""
+msgstr "コネクターがポーリング関数を提供している場合、観測ストリームを開始します。"
 
 #: ../../source/reference/executor.md:26
 msgid ""
@@ -77,6 +89,9 @@ msgid ""
 "`status` is recorded as `exit_status`, recovery runs, the trace flushes, "
 "and a `failure` status raises `PipelineError`."
 msgstr ""
+"トップレベルのスコープを実行します。終端ノードは `type: end` でなければなりません。その `status` が "
+"`exit_status` として記録され、リカバリーが実行され、トレースが書き出されます。ステータスが `failure` の場合は "
+"`PipelineError` を送出します。"
 
 #: ../../source/reference/executor.md:31
 msgid ""
@@ -86,16 +101,20 @@ msgid ""
 "differ on the checkpoints default: the facade defaults to "
 "`checkpoints=\"warn\"`, the raw executor to `\"off\"`."
 msgstr ""
+"`WorkflowExecutor.execute()` は失敗時に例外を送出しますが、`gap.execute(...)` "
+"ファサードは決して送出せず、例外を `ExecutionResult(success=False, error=...)` に変換します。この 2"
+" つのエントリポイントは、チェックポイントのデフォルトも異なります。ファサードのデフォルトは "
+"`checkpoints=\"warn\"`、素のエグゼキューターは `\"off\"` です。"
 
 #: ../../source/reference/executor.md:38
 msgid "Scope scheduling (super-steps)"
-msgstr ""
+msgstr "スコープのスケジューリング（スーパーステップ）"
 
 #: ../../source/reference/executor.md:40
 msgid ""
 "Each scope (the top-level workflow or one subgraph visit) runs the same "
 "loop:"
-msgstr ""
+msgstr "各スコープ（トップレベルのワークフロー、またはサブグラフへの 1 回の訪問）は、同じループを実行します："
 
 #: ../../source/reference/executor.md:55
 msgid ""
@@ -104,6 +123,9 @@ msgid ""
 "hot path. The first exception cancels not-yet-started siblings and re-"
 "raises."
 msgstr ""
+"1 つのスーパーステップに属するノードは、すべて `ThreadPoolExecutor`（`max_node_workers`、デフォルト "
+"8）で実行されます。実行可能なノードが 1 "
+"つだけの場合は、スレッドを使わない高速パスを通ります。最初に例外が発生すると、まだ開始していない兄弟ノードをキャンセルし、その例外を再送出します。"
 
 #: ../../source/reference/executor.md:59
 msgid ""
@@ -111,6 +133,8 @@ msgid ""
 "entry attempts are silently skipped. **Looping is done across subgraphs**"
 " (each subgraph visit gets a fresh scope), not within one."
 msgstr ""
+"そのスコープ内ですでに完了したノードが再実行されることはなく、再入しようとしても何も通知せずにスキップされます。**ループはサブグラフをまたいで行われ**（サブグラフを訪問するたびに新しいスコープが作られます）、1"
+" つのスコープ内では行われません。"
 
 #: ../../source/reference/executor.md:62
 msgid ""
@@ -119,10 +143,14 @@ msgid ""
 "Termination is otherwise a property of the graph's exit-condition wiring "
 "— there is no `max_retries` anywhere in the schema."
 msgstr ""
+"各スコープは、暴走ループに対するガードとして、スーパーステップ数を `node_visit_cap`（コンストラクター引数、なければ "
+"`GAP_ITERATION_CAP`、デフォルト "
+"10000）と照らして数えます。それ以外の点では、終了するかどうかはグラフの出口条件の配線によって決まります。スキーマのどこにも "
+"`max_retries` はありません。"
 
 #: ../../source/reference/executor.md:67
 msgid "Conditional dispatch"
-msgstr ""
+msgstr "条件付きディスパッチ"
 
 #: ../../source/reference/executor.md:69
 msgid ""
@@ -133,10 +161,15 @@ msgid ""
 "edge's `mapping`; anything else is a runtime `PipelineError`. A resolved "
 "target of `END` marks the source as the scope terminal."
 msgstr ""
+"ノードが完了すると、その条件付きエッジ（あれば）が [スキーマのルール](workflow-schema.md#conditional-"
+"edges) に従って解決されます。サブグラフノードの場合、標準的な `router_field: \"exit\"` "
+"は、サブグラフノードの結果にある予約済みの `_exit` キーを読み取ります。解決された値は、エッジの `mapping` "
+"のキーでなければなりません。それ以外は実行時の `PipelineError` になります。解決されたターゲットが `END` "
+"の場合、ソースがスコープの終端ノードになります。"
 
 #: ../../source/reference/executor.md:76
 msgid "Cross-subgraph data"
-msgstr ""
+msgstr "サブグラフ間のデータ"
 
 #: ../../source/reference/executor.md:78
 #, python-brace-format
@@ -149,6 +182,11 @@ msgid ""
 "`in.<name>`). A missing producer raises (the validator's W8 catches this "
 "statically for name-level wiring)."
 msgstr ""
+"エグゼキューターは `cross_subgraph_outputs: {sg_name: {output: value}}` "
+"を保持しており、**最も新しい実行結果が優先されます**（ループで後から訪問した結果が、それ以前の結果を上書きします）。サブグラフの入口では、宣言された各入力が最新の生成元から束縛され、なければファサードから渡された初期入力（`gap.execute(...,"
+" inputs={...})`。トップレベルでは `in.<name>` "
+"としても参照可能）が使われます。生成元が見つからない場合は例外が送出されます（名前レベルの配線については、バリデーターの W8 "
+"が静的に検出します）。"
 
 #: ../../source/reference/executor.md:87
 msgid ""
@@ -156,23 +194,25 @@ msgid ""
 "producer wins — two upstream subgraphs declaring an output of the same "
 "name silently shadow each other."
 msgstr ""
+"サブグラフの入力は、サブグラフをまたいで *名前だけ* で解決され、最新の生成元が優先されます。上流の 2 "
+"つのサブグラフが同じ名前の出力を宣言していると、何も通知されないまま一方がもう一方を隠してしまいます。"
 
 #: ../../source/reference/executor.md:92
 msgid "Subgraph node execution"
-msgstr ""
+msgstr "サブグラフノードの実行"
 
 #: ../../source/reference/executor.md:94
 #, python-brace-format
 msgid "A top-level `{\"type\": \"subgraph\", \"ref\": ...}` node runs as:"
-msgstr ""
+msgstr "トップレベルの `{\"type\": \"subgraph\", \"ref\": ...}` ノードは、次の順で実行されます："
 
 #: ../../source/reference/executor.md:96
 msgid "Bind declared inputs (see above) into the reserved `in` pseudostate."
-msgstr ""
+msgstr "宣言された入力を（前述のとおり）予約済みの疑似状態 `in` に束縛します。"
 
 #: ../../source/reference/executor.md:97
 msgid "Run the inner scope with the same super-step loop."
-msgstr ""
+msgstr "同じスーパーステップループで内部スコープを実行します。"
 
 #: ../../source/reference/executor.md:98
 #, python-brace-format
@@ -181,6 +221,9 @@ msgid ""
 "exit-declaration) / [on_error](workflow-schema.md#the-on_error-failure-"
 "exit)) and check it against `success_values ∪ {on_error}`."
 msgstr ""
+"出口値を計算し（[出口宣言](workflow-schema.md#subgraph-exit-declaration) / [on_error"
+"](workflow-schema.md#the-on_error-failure-exit)）、`success_values ∪ "
+"{on_error}` に含まれるかを確認します。"
 
 #: ../../source/reference/executor.md:102
 msgid ""
@@ -188,6 +231,8 @@ msgid ""
 "scope's outputs. Outputs unresolvable on this exit path are dropped with "
 "a debug log — downstream consumers simply see no value."
 msgstr ""
+"宣言された出力を、その `$ref` "
+"を内部スコープの出力に対して解決することで束縛します。この出口経路で解決できない出力は、デバッグログを出して破棄されます。下流の利用側からは、単に値がないように見えます。"
 
 #: ../../source/reference/executor.md:105
 msgid ""
@@ -195,6 +240,8 @@ msgid ""
 "never on the `on_error` path (see "
 "[Checkpoints](../running/checkpoints.md))."
 msgstr ""
+"サブグラフの `validate=True` のチェックポイントを強制します。対象は通常の出口のみで、`on_error` "
+"の経路では決して行われません（[チェックポイント](../running/checkpoints.md) を参照）。"
 
 #: ../../source/reference/executor.md:108
 #, python-brace-format
@@ -205,6 +252,10 @@ msgid ""
 " leave it `None` (zero overhead). Hook exceptions are logged, never "
 "propagated."
 msgstr ""
+"`subgraph_exit_hook`（設定されていれば）を、`SubgraphExitEvent` `{sg_name, "
+"visit_index, bound_outputs, exit_value, error_path, elapsed_s}` "
+"とともに呼び出します。ハーネスは、この接合点をワールドのスナップショットの取得に利用します。本番の実行では `None` "
+"のままにします（オーバーヘッドはゼロです）。フック内の例外はログに記録されるだけで、伝播しません。"
 
 #: ../../source/reference/executor.md:113
 #, python-brace-format
@@ -213,10 +264,12 @@ msgid ""
 "— the reserved `_exit` key is what the top-level conditional edge "
 "dispatches on."
 msgstr ""
+"サブグラフノードの結果は `{**bound_outputs, \"_exit\": exit_value}` "
+"です。トップレベルの条件付きエッジは、この予約済みの `_exit` キーに基づいてディスパッチします。"
 
 #: ../../source/reference/executor.md:117
 msgid "Streaming nodes"
-msgstr ""
+msgstr "ストリーミングノード"
 
 #: ../../source/reference/executor.md:119
 msgid ""
@@ -224,6 +277,8 @@ msgid ""
 "the moment the frontier reaches it; it never blocks downstream readiness "
 "and is removed from the frontier immediately."
 msgstr ""
+"`streaming: true` のノードは、フロンティアが到達した時点で、切り離されたシングルスレッドの future "
+"として起動されます。下流のノードが実行可能になるのを妨げることはなく、フロンティアからはただちに取り除かれます。"
 
 #: ../../source/reference/executor.md:123
 msgid ""
@@ -233,12 +288,18 @@ msgid ""
 "returns the newest value. If nothing is published within the timeout, the"
 " consumer's read raises `PipelineError`."
 msgstr ""
+"その `StreamSlot` は起動 **前** に `local_outputs` へ置かれるため、同じスーパーステップ内でその名前への "
+"`$ref` を解決する利用側も、このスロットを取得できます。`latest()` は最初の `ctx.publish` "
+"までブロックし（デフォルト 60 秒）、その後は最新の値を返します。タイムアウトまでに何も発行されなければ、利用側の読み取りは "
+"`PipelineError` を送出します。"
 
 #: ../../source/reference/executor.md:128
 msgid ""
 "The skill convention: loop, `ctx.publish(snapshot)` each iteration, check"
 " `ctx.cancel_token.raise_if_set()`."
 msgstr ""
+"スキル側の規約：ループの中で、反復ごとに `ctx.publish(snapshot)` "
+"を呼び、`ctx.cancel_token.raise_if_set()` を確認します。"
 
 #: ../../source/reference/executor.md:130
 msgid ""
@@ -246,6 +307,9 @@ msgid ""
 "`CancelToken`, grace-waits `GAP_PARALLEL_CANCEL_GRACE_S` (default 2.0 s) "
 "for cooperative shutdown, then force-cancels stragglers."
 msgstr ""
+"スコープの終了時（成功でもエラーでも）、ランタイムは各ストリーミングノードの `CancelToken` "
+"を発火させ、協調的なシャットダウンのために `GAP_PARALLEL_CANCEL_GRACE_S`（デフォルト 2.0 "
+"秒）だけ猶予を置いて待ち、そのあと残っているものを強制的にキャンセルします。"
 
 #: ../../source/reference/executor.md:133
 msgid ""
@@ -253,19 +317,21 @@ msgid ""
 "streaming nodes are pure sources (rule S3) whose skill contract matches "
 "(rule S4)."
 msgstr ""
+"ストリーミングノードの起動はスコープごとに冪等です。また、ストリーミングノードが純粋なソースであること（ルール "
+"S3）、そのスキルコントラクトが一致していること（ルール S4）は、検証によって保証されます。"
 
 #: ../../source/reference/executor.md:137
 msgid "Send (dynamic fan-out)"
-msgstr ""
+msgstr "Send（動的ファンアウト）"
 
 #: ../../source/reference/executor.md:139
 #, python-brace-format
 msgid "A `router` node's script returns `{\"route\": ...}`:"
-msgstr ""
+msgstr "`router` ノードのスクリプトは `{\"route\": ...}` を返します："
 
 #: ../../source/reference/executor.md:141
 msgid "**string** — static dispatch through the node's conditional-edges mapping."
-msgstr ""
+msgstr "**文字列** — ノードの条件付きエッジのマッピングを通じた静的ディスパッチです。"
 
 #: ../../source/reference/executor.md:142
 #, python-brace-format
@@ -277,10 +343,14 @@ msgid ""
 "router node's name**, so downstream `$ref`s to the router see the "
 "gathered outputs."
 msgstr ""
+"**`{\"to\": <node>, \"inputs\": {...}}` のリスト** — エントリごとにターゲットノードのコピーが 1 "
+"つずつ並行してディスパッチされ、エントリの inputs がターゲットの宣言済み入力に上書きマージされます。コピーは `<target>#<i>`"
+" としてトレースされ、**結果はリストにまとめられてルーターノードの名前で格納されます**。そのため、下流でルーターを指す `$ref` "
+"からは、集約された出力が見えます。"
 
 #: ../../source/reference/executor.md:148
 msgid "End nodes and recovery"
-msgstr ""
+msgstr "end ノードとリカバリー"
 
 #: ../../source/reference/executor.md:150
 msgid ""
@@ -292,10 +362,15 @@ msgid ""
 " reaching an end node, or terminating on a node that is not `type: end`, "
 "is also a `PipelineError`."
 msgstr ""
+"`end` ノードに到達すると、トップレベルのスコープが終了します。続いて、その [リカバリーのツール呼び出し](workflow-"
+"schema.md#recovery-toolcall) "
+"がベストエフォートで順に実行されます。失敗はそのつどログに記録され、残りのアクションは引き続き実行されます。ワークフローの終了ステータスは end"
+" ノードの `status` で、`\"failure\"` の場合、`execute()` はリカバリーの完了後に例外を送出します。end "
+"ノードに到達せずにスコープを抜けた場合や、`type: end` でないノードで終了した場合も `PipelineError` になります。"
 
 #: ../../source/reference/executor.md:158
 msgid "Observation stream"
-msgstr ""
+msgstr "観測ストリーム"
 
 #: ../../source/reference/executor.md:160
 msgid ""
@@ -303,18 +378,20 @@ msgid ""
 "thread polling `get_observation()` at a configured rate. The rate "
 "resolves in priority order:"
 msgstr ""
+"コネクターがポーリング関数を提供している場合、エグゼキューターはバックグラウンドスレッドを動かし、設定されたレートで "
+"`get_observation()` をポーリングします。レートは次の優先順位で解決されます："
 
 #: ../../source/reference/executor.md:164
 msgid "workflow `meta.observation_stream_hz`"
-msgstr ""
+msgstr "ワークフローの `meta.observation_stream_hz`"
 
 #: ../../source/reference/executor.md:165
 msgid "the `GAP_OBSERVATION_STREAM_HZ` environment variable"
-msgstr ""
+msgstr "環境変数 `GAP_OBSERVATION_STREAM_HZ`"
 
 #: ../../source/reference/executor.md:166
 msgid "the constructor's `observation_hz` (default 10 Hz)"
-msgstr ""
+msgstr "コンストラクターの `observation_hz`（デフォルト 10 Hz）"
 
 #: ../../source/reference/executor.md:168
 msgid ""
@@ -324,6 +401,11 @@ msgid ""
 "the trace as addressable `(node_id, seq)` events for deterministic replay"
 " (default `timeout` 2.0 s). The stream stops in `execute()`'s `finally`."
 msgstr ""
+"ストリームは、予約済みの束縛入力 `in.observation_stream` "
+"として注入されます。ノード本体はノードごとのハンドルを受け取り、その `.latest(timeout)` / "
+"`.latest_with_age(timeout)` による読み取りは、決定的なリプレイのために、`(node_id, seq)` "
+"で参照できるイベントとしてトレースに記録されます（`timeout` のデフォルトは 2.0 秒）。ストリームは `execute()` の "
+"`finally` で停止します。"
 
 #: ../../source/reference/executor.md:174
 msgid ""
@@ -332,10 +414,13 @@ msgid ""
 "observation even if later polls fail. Poll errors back off from 0.1 s up "
 "to a maximum of 1.0 s, doubling each time."
 msgstr ""
+"`.latest()` は、最初のポーリングが成功するまで `StreamUnavailable` を送出します。それ以降は "
+"**古いデータを許容します**。後続のポーリングが失敗しても、キャッシュされている最後の正常な観測を返します。ポーリングエラー時の待ち時間は "
+"0.1 秒から始まり、そのつど倍になって最大 1.0 秒まで延びます。"
 
 #: ../../source/reference/executor.md:179
 msgid "NodeContext"
-msgstr ""
+msgstr "NodeContext"
 
 #: ../../source/reference/executor.md:181
 msgid ""
@@ -344,6 +429,9 @@ msgid ""
 "resolved workflow inputs arrive as keyword arguments to its `run(ctx, "
 "...)` function, not through the context."
 msgstr ""
+"script/tool ノードの本体は、いずれも `NodeContext`（[gap/runtime/context.py](gh-"
+"engine:gap/runtime/context.py)）を受け取ります。スクリプトの解決済みワークフロー入力は、コンテキスト経由ではなく、`run(ctx,"
+" ...)` 関数へのキーワード引数として渡されます。"
 
 #: ../../source/reference/executor.md:186
 msgid ""
@@ -353,6 +441,10 @@ msgid ""
 "sub-call into the trace. Dispatch filters kwargs to the tool function's "
 "signature and injects `ctx` iff the function declares it."
 msgstr ""
+"**`ctx.tool(name, **kwargs)`** — "
+"唯一のディスパッチ呼び出しです。ガードを適用し、`ToolRegistry`（コネクターの `robot.*`/`sim.*` "
+"ツール、バンドルツール、`@tool` プラグイン）経由でツールを呼び出し、そのサブ呼び出しをトレースに記録します。ディスパッチの際、kwargs"
+" はツール関数のシグネチャに合わせて絞り込まれ、`ctx` は、関数がそれを宣言している場合に限って注入されます。"
 
 #: ../../source/reference/executor.md:191
 msgid ""
@@ -360,6 +452,8 @@ msgid ""
 "the node's `StreamSlot`. Calling it from a non-streaming node raises "
 "`RuntimeError`."
 msgstr ""
+"**`ctx.publish(value)`** — ストリーミングノード専用です。ノードの `StreamSlot` "
+"にスナップショットを発行します。ストリーミングでないノードから呼び出すと `RuntimeError` が送出されます。"
 
 #: ../../source/reference/executor.md:194
 msgid ""
@@ -367,16 +461,18 @@ msgid ""
 "loops must call this once per iteration and let `TaskCancelled` "
 "propagate."
 msgstr ""
+"**`ctx.cancel_token.raise_if_set()`** — 協調的なキャンセルです。長いループでは反復ごとに 1 "
+"回これを呼び出し、`TaskCancelled` をそのまま伝播させなければなりません。"
 
 #: ../../source/reference/executor.md:197
 msgid ""
 "**`ctx.policy_executor`** — shared websocket-client cache for learned-"
 "policy skills."
-msgstr ""
+msgstr "**`ctx.policy_executor`** — 学習済みポリシーのスキルが共有する websocket クライアントのキャッシュです。"
 
 #: ../../source/reference/executor.md:200
 msgid "Guards (call-count safety limits)"
-msgstr ""
+msgstr "ガード（呼び出し回数による安全上限）"
 
 #: ../../source/reference/executor.md:202
 msgid ""
@@ -384,24 +480,29 @@ msgid ""
 "`sim_step`. At every `ctx.tool` dispatch the matching counter is "
 "incremented and checked. Limits resolve in priority order:"
 msgstr ""
+"ツールは、レジストリの "
+"**タグ**（`perception`、`planning`、`sim_step`）によって分類されます。`ctx.tool` "
+"がディスパッチされるたびに、対応するカウンターが加算され、上限と照合されます。上限は次の優先順位で解決されます："
 
 #: ../../source/reference/executor.md:206
 msgid "per-workflow `gap.tools.guards.set_limits(...)` overrides"
-msgstr ""
+msgstr "ワークフローごとの `gap.tools.guards.set_limits(...)` による上書き"
 
 #: ../../source/reference/executor.md:207
 msgid ""
 "the `GAP_MAX_PERCEPTION_CALLS` / `GAP_MAX_PLANNING_CALLS` / "
 "`GAP_MAX_SIM_STEPS` environment variables"
 msgstr ""
+"環境変数 `GAP_MAX_PERCEPTION_CALLS` / `GAP_MAX_PLANNING_CALLS` / "
+"`GAP_MAX_SIM_STEPS`"
 
 #: ../../source/reference/executor.md:209
 msgid "unlimited"
-msgstr ""
+msgstr "無制限"
 
 #: ../../source/reference/executor.md:211
 msgid "Counters reset at the start of every `execute()`."
-msgstr ""
+msgstr "カウンターは `execute()` の開始時に毎回リセットされます。"
 
 #: ../../source/reference/executor.md:214
 msgid ""
@@ -409,6 +510,9 @@ msgid ""
 "skill's bare `except Exception` cannot swallow a tripped safety guard. "
 "See [Safety](../real-robots/safety.md) for the wider safety model."
 msgstr ""
+"`GuardLimitExceeded` は、意図的に **`BaseException`** のサブクラスになっています。スキル側に "
+"`except Exception` があるだけでは、作動した安全ガードを握りつぶせません。より広い安全モデルについては、[安全性"
+"](../real-robots/safety.md) を参照してください。"
 
 #: ../../source/reference/executor.md:219
 msgid ""
@@ -419,10 +523,14 @@ msgid ""
 "`on_error` declaration decides whether that becomes a routed failure exit"
 " or a workflow abort."
 msgstr ""
+"スキルは、`gap.errors.PipelineError` "
+"のサブクラス（`PerceptionFailed`、`PlanningFailed`、`GraspFailed`、`ValidationFailed`、`ToolError`、…）を送出することで失敗を通知します。ノードエグゼキューターは、ノード本体で発生したあらゆる例外を（原因を保持したまま）`NodeExecutionError`"
+" でラップします。それがルーティングされる失敗出口になるか、ワークフローの中断になるかは、そのノードを含むサブグラフの `on_error` "
+"宣言によって決まります。"
 
 #: ../../source/reference/executor.md:226
 msgid "Tracing"
-msgstr ""
+msgstr "トレース"
 
 #: ../../source/reference/executor.md:228
 msgid ""
@@ -433,10 +541,14 @@ msgid ""
 "trace-diff`; see [Traces](../running/traces.md) for the full layout and "
 "tooling."
 msgstr ""
+"トレースはデフォルトで有効です。トレースディレクトリは次の順で解決されます：コンストラクターの `trace_dir` 引数 → 環境変数 "
+"`GAP_TRACE_DIR` → ワークフローディレクトリ（`gap run` は `outputs/run_<timestamp>/` "
+"を渡します）。ディスク上のレイアウトは、`gap viz` と `gap trace-diff` "
+"が利用する安定性保証の対象です。レイアウトとツールの詳細は [トレース](../running/traces.md) を参照してください。"
 
 #: ../../source/reference/executor.md:234
 msgid "What is recorded, and when:"
-msgstr ""
+msgstr "何が、いつ記録されるか："
 
 #: ../../source/reference/executor.md:236
 msgid ""
@@ -444,6 +556,8 @@ msgid ""
 "registrations) and a snapshot copy of the executed `workflow.json` plus "
 "its `scripts/`."
 msgstr ""
+"**`execute()` の開始時** — グラフのトポロジー（ノードとエッジの登録）と、実行された `workflow.json` およびその"
+" `scripts/` のスナップショットコピー。"
 
 #: ../../source/reference/executor.md:239
 msgid ""
@@ -454,6 +568,10 @@ msgid ""
 "summarized in JSON (`<ndarray shape=…>`), so traces stay browsable "
 "without loading gigabytes."
 msgstr ""
+"**ノードの実行中** — ノードごとの解決済み入力、出力、すべての `ctx.tool` "
+"サブ呼び出し（リクエスト／レスポンス）、観測ストリームの読み取り。いずれも `node_data/<id>/` "
+"の下に逐次書き込まれます。画像、マスク、深度、点群の形をした numpy 値は PNG/NPY/NPZ アセットとして取り出され、JSON "
+"内では要約（`<ndarray shape=…>`）として表されます。そのため、数ギガバイトのデータを読み込まなくてもトレースを閲覧できます。"
 
 #: ../../source/reference/executor.md:245
 msgid ""
@@ -461,6 +579,8 @@ msgid ""
 "status, edges, condition results, the full event log) is flushed when the"
 " workflow reaches an end node."
 msgstr ""
+"**終了時** — ワークフローが end "
+"ノードに到達すると、`dag_trace.json`（拡充されたノードメタデータ：タイミング、ステータス、エッジ、条件の結果、完全なイベントログ）が書き出されます。"
 
 #: ../../source/reference/executor.md:250
 msgid ""
@@ -468,6 +588,8 @@ msgid ""
 "crashes before reaching one leaves the incrementally written `node_data/`"
 " on disk but no flushed `dag_trace.json`."
 msgstr ""
+"`dag_trace.json` が書き出されるのは、end ノードに到達したときだけです。到達前にクラッシュした実行では、逐次書き込まれた "
+"`node_data/` はディスクに残りますが、`dag_trace.json` は書き出されません。"
 
 #: ../../source/reference/executor.md:255
 msgid ""
@@ -475,4 +597,7 @@ msgid ""
 "`0` disables stream-read recording. See [Environment Variables"
 "](environment-variables.md) for all knobs mentioned on this page."
 msgstr ""
+"`GAP_TRACE_STREAM_SAMPLE_N`（デフォルト 1）を指定すると、ストリームの読み取りが N 回に 1 "
+"回だけ保存されます。`0` にすると、ストリーム読み取りの記録が無効になります。このページで触れたすべての設定項目は、[環境変数"
+"](environment-variables.md) を参照してください。"
 

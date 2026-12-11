@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/authoring/generation.md:1
 msgid "Generating Graphs from Language"
-msgstr ""
+msgstr "自然言語からのグラフ生成"
 
 #: ../../source/authoring/generation.md:3
 msgid ""
@@ -34,6 +34,11 @@ msgid ""
 "result with the same validator the runtime uses, and writes every prompt "
 "and response to disk for debugging."
 msgstr ""
+"`gap generate` は、1 "
+"文の指示を、型付きで検証済みのワークフローディレクトリにコンパイルします。これは、[gap.builder](builder.md) "
+"で手書きし、[`gap run`](../running/execution.md) で実行するのと同じ `workflow.json` + "
+"`scripts/` + `checkpoints/` の成果物です。生成では、スキルレジストリを対象にマルチエージェントの LLM "
+"パイプラインを実行し、ランタイムが使うのと同じバリデーターで結果を検証し、デバッグ用にすべてのプロンプトとレスポンスをディスクに書き出します。"
 
 #: ../../source/authoring/generation.md:12
 msgid ""
@@ -47,6 +52,13 @@ msgid ""
 "-flash-lite-preview` on Vertex, codegen is on the order of ~20 s and the "
 "sim trial on the order of ~2 min."
 msgstr ""
+"エンドツーエンド **`gap generate \"<task>\"` → `gap run --sim`** "
+"という一連の流れは、現在、公開されているクイックスタートのタスクでエンドツーエンドに動作します。コード生成はレジストリから "
+"`perceiving-objects` + `grasping-with-planner` + `transporting-objects` "
+"を選び、それらの正規スクリプトを新しいグラフディレクトリに取り込みます。そしてランタイムが、LLM "
+"が作成した事後条件チェックポイント（`target_obb_is_plausible`、`target_held`、`target_in_container`、…）をシミュレーターの正解データに対して評価します。Vertex"
+" 上の `gemini-3.1-flash-lite-preview` では、コード生成は約 20 秒、シミュレーションの試行は約 2 "
+"分のオーダーです。"
 
 #: ../../source/authoring/generation.md:24
 msgid ""
@@ -55,41 +67,46 @@ msgid ""
 "registry (an open-robot-skills checkout). Generation is pure LLM calls "
 "plus static validation — no simulator is needed."
 msgstr ""
+"要件 LLM の API キー（デフォルトのプロバイダーでは `OPENROUTER_API_KEY`。[LLM プロバイダー](llm-"
+"providers.md) を参照してください）と、少なくとも 1 つのスキルレジストリ（open-robot-skills "
+"のチェックアウト）が必要です。生成は LLM 呼び出しと静的検証だけで行われるので、シミュレーターは不要です。"
 
 #: ../../source/authoring/generation.md:30
 msgid "CLI"
-msgstr ""
+msgstr "CLI"
 
 #: ../../source/authoring/generation.md:23
 msgid "Flag"
-msgstr ""
+msgstr "フラグ"
 
 #: ../../source/authoring/generation.md:23
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/authoring/generation.md:23
 msgid "`--skills PATH`"
-msgstr ""
+msgstr "`--skills PATH`"
 
 #: ../../source/authoring/generation.md:23
 msgid ""
 "Skill registry root(s); repeatable, precedence-ordered. Default: the "
 "resolved registry set (see [Registries](../skills/registries.md))."
 msgstr ""
+"スキルレジストリのルート。複数回指定でき、指定順が優先順位になります。デフォルト：解決されたレジストリ一式（[レジストリ](../skills/registries.md)"
+" を参照してください）。"
 
 #: ../../source/authoring/generation.md:23
 #, python-brace-format
 msgid "`--provider {openrouter,vertex}`"
-msgstr ""
+msgstr "`--provider {openrouter,vertex}`"
 
 #: ../../source/authoring/generation.md:23
 msgid "LLM provider override (default: `openrouter`)."
-msgstr ""
+msgstr "LLM プロバイダーの上書き（デフォルト：`openrouter`）。"
 
 #: ../../source/authoring/generation.md:23
 msgid "`--model M`"
-msgstr ""
+msgstr "`--model M`"
 
 #: ../../source/authoring/generation.md:23
 msgid ""
@@ -98,32 +115,37 @@ msgid ""
 "without the `google/` prefix; `vertex` requires an explicit gemini "
 "model)."
 msgstr ""
+"LLM モデルの上書き（デフォルト：プロバイダーのデフォルト。`openrouter` では `gemini-3.1-flash-lite-"
+"preview` で、OpenRouter は Gemini のスラッグを `google/` "
+"プレフィックスの有無にかかわらず受け付けます。`vertex` では gemini モデルを明示的に指定する必要があります）。"
 
 #: ../../source/authoring/generation.md:23
 msgid "`--out DIR`"
-msgstr ""
+msgstr "`--out DIR`"
 
 #: ../../source/authoring/generation.md:23
 msgid "Output directory (default: `outputs/generated_<timestamp>`)."
-msgstr ""
+msgstr "出力ディレクトリ（デフォルト：`outputs/generated_<timestamp>`）。"
 
 #: ../../source/authoring/generation.md:23
 msgid "`--config YAML`"
-msgstr ""
+msgstr "`--config YAML`"
 
 #: ../../source/authoring/generation.md:23
 msgid ""
 "Pipeline config YAML — `llm:` / `composition:` / `skills:` knobs (see "
 "[LLM providers](llm-providers.md))."
 msgstr ""
+"パイプライン設定の YAML。`llm:` / `composition:` / `skills:` の設定項目です（[LLM プロバイダー"
+"](llm-providers.md) を参照してください）。"
 
 #: ../../source/authoring/generation.md:23
 msgid "`-v, --verbose`"
-msgstr ""
+msgstr "`-v, --verbose`"
 
 #: ../../source/authoring/generation.md:23
 msgid "Debug logging."
-msgstr ""
+msgstr "デバッグログを出力します。"
 
 #: ../../source/authoring/generation.md:47
 msgid ""
@@ -132,40 +154,45 @@ msgid ""
 "(color is suppressed when stdout is not a TTY or `NO_COLOR` is set), and "
 "ends with `run it with: gap run <path>`."
 msgstr ""
+"成功すると、コマンドは `OK: wrote <path> (N subgraph(s), M generated file(s))` "
+"を表示し、グラフを罫線文字によるターミナル向けテキストとして描画し（標準出力が TTY でない場合や `NO_COLOR` "
+"が設定されている場合は色が抑制されます）、最後に `run it with: gap run <path>` を表示します。"
 
 #: ../../source/authoring/generation.md:52
 msgid "Exit codes:"
-msgstr ""
+msgstr "終了コード："
 
 #: ../../source/authoring/generation.md:23
 msgid "Code"
-msgstr ""
+msgstr "コード"
 
 #: ../../source/authoring/generation.md:23
 msgid "`0`"
-msgstr ""
+msgstr "`0`"
 
 #: ../../source/authoring/generation.md:23
 msgid "Graph written and loaded."
-msgstr ""
+msgstr "グラフを書き出し、読み込みに成功しました。"
 
 #: ../../source/authoring/generation.md:23
 msgid "`1`"
-msgstr ""
+msgstr "`1`"
 
 #: ../../source/authoring/generation.md:23
 msgid ""
 "Generation failed (`FAIL: ...` — LLM retries exhausted, missing "
 "capabilities reported, or the assembled workflow did not load)."
 msgstr ""
+"生成に失敗しました（`FAIL: ...`。LLM "
+"のリトライを使い切った、不足している機能が報告された、または組み立てたワークフローを読み込めなかった場合）。"
 
 #: ../../source/authoring/generation.md:23
 msgid "`2`"
-msgstr ""
+msgstr "`2`"
 
 #: ../../source/authoring/generation.md:23
 msgid "No skill registries could be resolved (`error: ...`)."
-msgstr ""
+msgstr "スキルレジストリを 1 つも解決できませんでした（`error: ...`）。"
 
 #: ../../source/authoring/generation.md:61
 msgid ""
@@ -175,16 +202,22 @@ msgid ""
 "task benchmark launcher, which numbers tasks). Run it with `gap run "
 "my_graph/task_00`, not `gap run my_graph`."
 msgstr ""
+"出力は `task_00` サブディレクトリに書き込まれます `--out my_graph` を指定しても、`my_graph` "
+"がワークフローフォルダになるわけでは **ありません** 。ワークフローは `my_graph/task_00/` "
+"に書き込まれます（生成のエントリーポイントは、タスクに番号を振るマルチタスクのベンチマークランチャーと共有されているためです）。`gap run "
+"my_graph` ではなく、`gap run my_graph/task_00` で実行してください。"
 
 #: ../../source/authoring/generation.md:67
 msgid "Python API"
-msgstr ""
+msgstr "Python API"
 
 #: ../../source/authoring/generation.md:80
 msgid ""
 "Both entry points share one signature; `generate` is async, "
 "`generate_sync` wraps it in `asyncio.run`:"
 msgstr ""
+"2 つのエントリーポイントは同じシグネチャを共有します。`generate` は非同期で、`generate_sync` はそれを "
+"`asyncio.run` でラップしたものです："
 
 #: ../../source/authoring/generation.md:95
 msgid ""
@@ -194,18 +227,25 @@ msgid ""
 "to the GaP checkout). Generation needs at least one; resolution failure "
 "raises `FileNotFoundError` listing what was tried."
 msgstr ""
+"`skills` — レジストリのルート。1 "
+"つのパス、または優先順位順に並べたシーケンスです。省略すると、有効なレジストリが解決されます（`$GAP_SKILLS_PATH` > "
+"プロジェクトの `[tool.gap]` > ユーザー設定 > GaP のチェックアウトの隣にある open-robot-skills "
+"のチェックアウト）。生成には少なくとも 1 つ必要で、解決に失敗すると、試した場所を列挙した `FileNotFoundError` "
+"が送出されます。"
 
 #: ../../source/authoring/generation.md:100
 msgid ""
 "`model` / `provider` — per-call LLM overrides; they take precedence over "
 "the corresponding `config` fields."
-msgstr ""
+msgstr "`model` / `provider` — 呼び出しごとの LLM の上書き。対応する `config` のフィールドより優先されます。"
 
 #: ../../source/authoring/generation.md:102
 msgid ""
 "`out_dir` — defaults to `outputs/generated_<YYYYmmdd_HHMMSS>`; the "
 "workflow folder is always `<out_dir>/task_00`."
 msgstr ""
+"`out_dir` — デフォルトは `outputs/generated_<YYYYmmdd_HHMMSS>` です。ワークフローフォルダは常に"
+" `<out_dir>/task_00` になります。"
 
 #: ../../source/authoring/generation.md:104
 msgid ""
@@ -213,44 +253,47 @@ msgid ""
 "(per-role models, temperatures, retry budgets — see [LLM providers](llm-"
 "providers.md))."
 msgstr ""
+"`config` — 細かく制御するための `PipelineConfig` インスタンスまたは YAML "
+"のパス（ロールごとのモデル、temperature、リトライ回数の上限。[LLM プロバイダー](llm-providers.md) "
+"を参照してください）。"
 
 #: ../../source/authoring/generation.md:107
 msgid ""
 "Raises `RuntimeError` when generation fails and `FileNotFoundError` when "
 "no skill registry is resolvable."
-msgstr ""
+msgstr "生成に失敗すると `RuntimeError` を、スキルレジストリを解決できないと `FileNotFoundError` を送出します。"
 
 #: ../../source/authoring/generation.md:110
 msgid "The result is a `GeneratedGraph` dataclass:"
-msgstr ""
+msgstr "結果は `GeneratedGraph` データクラスです："
 
 #: ../../source/authoring/generation.md:60
 msgid "Field"
-msgstr ""
+msgstr "フィールド"
 
 #: ../../source/authoring/generation.md:60
 msgid "Contents"
-msgstr ""
+msgstr "内容"
 
 #: ../../source/authoring/generation.md:60
 msgid "`path`"
-msgstr ""
+msgstr "`path`"
 
 #: ../../source/authoring/generation.md:60
 msgid "The written workflow folder (`<out_dir>/task_00`)."
-msgstr ""
+msgstr "書き出されたワークフローフォルダ（`<out_dir>/task_00`）。"
 
 #: ../../source/authoring/generation.md:60
 msgid "`workflow`"
-msgstr ""
+msgstr "`workflow`"
 
 #: ../../source/authoring/generation.md:60
 msgid "The parsed `workflow.json` dict."
-msgstr ""
+msgstr "パース済みの `workflow.json` の辞書。"
 
 #: ../../source/authoring/generation.md:60
 msgid "`code`"
-msgstr ""
+msgstr "`code`"
 
 #: ../../source/authoring/generation.md:60
 msgid ""
@@ -258,16 +301,18 @@ msgid ""
 "plus `checkpoints/<sg>.py` sidecars. Canonical skill-owned scripts are "
 "materialized on disk but not included here."
 msgstr ""
+"ワークフローからの相対パスをキーとする、LLM が生成したソース。インラインスクリプトと `checkpoints/<sg>.py` "
+"のサイドカーです。スキルが所有する正規スクリプトはディスク上には配置されますが、ここには含まれません。"
 
 #: ../../source/authoring/generation.md:118
 msgid ""
 "`str(graph)` renders the same box-drawing text the CLI prints "
 "(`gap.viz.text.to_text`)."
-msgstr ""
+msgstr "`str(graph)` は、CLI が表示するのと同じ罫線文字のテキストを描画します（`gap.viz.text.to_text`）。"
 
 #: ../../source/authoring/generation.md:121
 msgid "What gets written"
-msgstr ""
+msgstr "書き出される内容"
 
 #: ../../source/authoring/generation.md:132
 msgid ""
@@ -276,10 +321,13 @@ msgid ""
 "[examples/generate-a-graph](../examples/generate-a-graph.md) for a "
 "complete walkthrough with real output."
 msgstr ""
+"ファイル形式については [ワークフロースキーマリファレンス](../reference/workflow-schema.md) "
+"を、実際の出力を使った完全なウォークスルーについては "
+"[examples/generate-a-graph](../examples/generate-a-graph.md) を参照してください。"
 
 #: ../../source/authoring/generation.md:136
 msgid "Pipeline anatomy"
-msgstr ""
+msgstr "パイプラインの構造"
 
 #: ../../source/authoring/generation.md:157
 msgid ""
@@ -290,6 +338,11 @@ msgid ""
 "time (non-empty nodes/edges/subgraphs; every subgraph's `skill` must "
 "exist in the registry)."
 msgstr ""
+"**コーディネーター** — "
+"タスクをワークフローのトポロジーに変換します。どのスキルを使うか、サブグラフの入出力スキーマ、サブグラフ間の条件付きエッジを決めます。`spec "
+"= WorkflowSpec(...)` をバインドする Python "
+"ブロックを出力し、それがサンドボックス内で実行され、パース時にチェックされます（ノード／エッジ／サブグラフが空でないこと、すべてのサブグラフの "
+"`skill` がレジストリに存在すること）。"
 
 #: ../../source/authoring/generation.md:163
 msgid ""
@@ -302,6 +355,13 @@ msgid ""
 "patterns](patterns.md) (declared nodes, exit values matching the skill's "
 "exit conditions, all outputs bound, ...)."
 msgstr ""
+"**サブグラフエージェント** — サブグラフごとに 1 回呼び出され、**設計上、逐次的に** "
+"実行されます。各エージェントは上流のすべてのサブグラフのバインド済み出力を見られるので、後のプロンプトは前の結果を参照できます。各エージェントは、`sg"
+" = Subgraph(...)` "
+"をバインドするビルダーブロックと、必要に応じてインラインスクリプトを出力します。インラインスクリプトは、info "
+"文字列にパスを持つフェンス付きコードブロック（`python:scripts/<sg>/<file>.py`）で、[グラフのパターン](patterns.md)"
+" "
+"で説明している構造ルール（宣言済みのノード、スキルの出口条件と一致する出口値、すべての出力がバインドされていること、など）に照らして検証されます。"
 
 #: ../../source/authoring/generation.md:172
 msgid ""
@@ -314,6 +374,14 @@ msgid ""
 "subgraph, and grasp/transport subgraphs that bind pose outputs must "
 "include a z-axis predicate. The sidecars land in `checkpoints/<sg>.py`."
 msgstr ""
+"**チェックポイントエージェント** — ワークフロー全体に対する 1 "
+"回の呼び出しで（`composition.checkpoint_agent` "
+"で有効化、デフォルトはオン）、すべてのサブグラフの事後条件チェックポイントを一度に作成します。その出力は AST "
+"で検証され（`add_checkpoint(...)` "
+"の呼び出しのみ。述語が読み取るものは宣言済みの出力と一致しなければなりません）、意味的にもチェックされます。すべてのサブグラフに、空でない根拠を持つ"
+" `validate=True` のチェックポイントが少なくとも 1 つ必要で、サブグラフあたり最大 6 "
+"個まで、姿勢の出力をバインドする把持／搬送サブグラフには z 軸の述語を含めなければなりません。サイドカーは "
+"`checkpoints/<sg>.py` に配置されます。"
 
 #: ../../source/authoring/generation.md:180
 #, python-brace-format
@@ -321,6 +389,8 @@ msgid ""
 "**Assemble** — the per-subgraph dicts are stitched into a `{\"version\": "
 "3, ...}` `workflow.json` and the folder is written."
 msgstr ""
+"**組み立て** — サブグラフごとの辞書を `{\"version\": 3, ...}` の `workflow.json` "
+"にまとめ、フォルダを書き出します。"
 
 #: ../../source/authoring/generation.md:182
 msgid ""
@@ -329,10 +399,13 @@ msgid ""
 "`composition.max_validation_retries` (default 2) LLM fix rounds, each a "
 "focused per-script \"fix ONLY these errors\" prompt."
 msgstr ""
+"**検証と修正** — ワークフローを読み込み、ランタイムのバリデーターでチェックします。スクリプトのエラーがあると、最大 "
+"`composition.max_validation_retries` 回（デフォルトは 2）の LLM "
+"による修正ラウンドが実行されます。各ラウンドは、スクリプトごとに的を絞った「これらのエラーだけを修正せよ」というプロンプトです。"
 
 #: ../../source/authoring/generation.md:187
 msgid "Retries and corrective feedback"
-msgstr ""
+msgstr "リトライと修正フィードバック"
 
 #: ../../source/authoring/generation.md:189
 msgid ""
@@ -343,6 +416,10 @@ msgid ""
 "block\") and the model tries again; exhausting the budget fails the whole"
 " generation."
 msgstr ""
+"各エージェントロール（コーディネーター、サブグラフエージェント、チェックポイントエージェント）には **3 回の試行** "
+"が与えられます。ある試行がパース時の検証に失敗すると、エラーの文面が修正を促すユーザーターン（\"Your previous response "
+"had errors: ... Fix every error and re-emit the full "
+"block\"）として会話に追加され、モデルが再試行します。回数の上限を使い切ると、生成全体が失敗します。"
 
 #: ../../source/authoring/generation.md:195
 msgid ""
@@ -353,6 +430,10 @@ msgid ""
 "tools (reading skill references and examples, requesting helper scripts "
 "from a coder subagent); the tool-use loop is capped at 6 rounds per call."
 msgstr ""
+"エージェントループの下では、LLM 呼び出しごとに独自のトランスポートリトライがあります。指数バックオフ（初期値 2 秒、ジッター付き）で 3 "
+"回リトライします。OpenAI 互換の経路では、429 はバックオフし、5xx とトランスポートエラーはリトライし、それ以外の 4xx "
+"は即座に例外を送出します。エージェントは、コード生成用のメタツール（スキルのリファレンスやサンプルの読み取り、コーダーサブエージェントへのヘルパースクリプトの依頼）を呼び出すこともできます。ツール使用ループは、1"
+" 回の呼び出しにつき 6 ラウンドが上限です。"
 
 #: ../../source/authoring/generation.md:202
 msgid ""
@@ -361,10 +442,13 @@ msgid ""
 "**aborts** after the subgraph stage with a structured list of the gaps, "
 "rather than emitting a graph that cannot work."
 msgstr ""
+"エージェントが `report_missing_capability` "
+"メタツールを呼び出した場合、つまりレジストリが提供していないスキルやツールをタスクが必要とする場合、ビルドはサブグラフの段階の後で **中断** "
+"され、動作しないグラフを出力する代わりに、不足しているものを構造化したリストとして返します。"
 
 #: ../../source/authoring/generation.md:207
 msgid "Generated (invented) skills"
-msgstr ""
+msgstr "生成された（その場で考案された）スキル"
 
 #: ../../source/authoring/generation.md:209
 msgid ""
@@ -378,6 +462,13 @@ msgid ""
 "from scratch by composing `type: tool` nodes and authoring `type: script`"
 " nodes:"
 msgstr ""
+"解決されたレジストリのどのスキルも、タスクに必要なステップに **合わない** ものの、既存のツールといくらかのカスタム Python "
+"でそのステップを構築できる場合、コーディネーターは `report_missing_capability` "
+"で中断する代わりに、**スキルをインラインで考案** できます。これは、ワークフローの仕様の中で "
+"`spec.declare_subgraph(...)` に `generated=True` "
+"を渡すことで行います（同じフラグは、手書きのグラフ用に `gap.builder.Subgraph` "
+"でも使えます）。その後、subgraph_agent が `type: tool` ノードを組み合わせ、`type: script` "
+"ノードを作成して、考案したスキルをゼロから実装します："
 
 #: ../../source/authoring/generation.md:230
 msgid ""
@@ -392,6 +483,12 @@ msgid ""
 "validation errors flow back to the authoring agent in the same self-"
 "repair feedback loop used for registered-skill subgraphs."
 msgstr ""
+"これらのスキルには、**ディスク上の正規バンドル** も **正規スクリプト** も存在しません。LLM "
+"がコード生成の一環として、スキルの宣言とそのスクリプトの両方を、すべてワークフローフォルダ内に出力します。ランタイムは一時的な "
+"`SkillInfo`（エージェントが宣言した契約を持つ最小限の "
+"`SkillMeta`）を合成するので、パイプラインの残りの部分は考案されたスキルを同じように扱えます。構造検証は引き続き完全に実行され（入出力の契約、`exit_success_values`"
+" / `on_error` の整合性、サブグラフの S1-S12 ルール、フラットなツールカタログに対する "
+"`allowed_tools`）、検証エラーは、登録済みスキルのサブグラフで使われるのと同じ自己修復のフィードバックループで、作成したエージェントに戻されます。"
 
 #: ../../source/authoring/generation.md:239
 msgid ""
@@ -405,6 +502,12 @@ msgid ""
 "canonical. The coordinator prompt enforces this preference: invent only "
 "when nothing in the Available Skills table fits."
 msgstr ""
+"これは、正規のスキルライブラリに昇格させるほどではない、**一度きりでタスク固有のマイクロスキル** "
+"に使ってください。たとえば、特定のレイアウトに固有の `compute_target_drop_zone` ステップや、専用の治具形状を伴う "
+"`insert-peg-in-hole` "
+"の区間などです。再利用が見込まれるものは、正式なバンドルとして提供してください（[バンドルの作成](../skills/authoring-"
+"bundles.md)）。考案されたスキルは実行のたびにゼロから実装されますが、レジストリのスキルはテスト済みで正規のものです。コーディネーターのプロンプトはこの優先順位を強制しており、Available"
+" Skills の表に合うものが何もない場合にのみ考案します。"
 
 #: ../../source/authoring/generation.md:246
 msgid ""
@@ -413,10 +516,13 @@ msgid ""
 "graphs.md) (the authoring digest the in-IDE skill loads when you build "
 "graphs by hand)."
 msgstr ""
+"このルールのエージェント側の対応物は、[agent/skills/gap/references/authoring-graphs.md](gh-"
+"engine:agent/skills/gap/references/authoring-graphs.md)（手作業でグラフを構築するときに "
+"IDE 内のスキルが読み込む、作成用の要約）にあります。"
 
 #: ../../source/authoring/generation.md:250
 msgid "Canonical scripts always win"
-msgstr ""
+msgstr "正規スクリプトが常に優先される"
 
 #: ../../source/authoring/generation.md:252
 msgid ""
@@ -429,10 +535,15 @@ msgid ""
 " the canonical source is authoritative; inline LLM scripts persist only "
 "under non-canonical stems."
 msgstr ""
+"スキルは、正規の（スキルが所有する）スクリプトを同梱できます。たとえば認識バンドルの `perceive_dino_vlm` "
+"です。スクリプトノードが参照するパスのステムが正規スクリプトと一致する場合、バンドルのファイルがワークフローフォルダにコピーされ、**LLM "
+"が出力したバージョンがあれば上書きされます** 。LLM "
+"による正規スクリプトの再実装は、繰り返しリグレッション（誤ったインポート、簡略化された姿勢計算、パラメーターの欠落）を引き起こしてきたため、正規のソースが正とされます。LLM"
+" のインラインスクリプトが残るのは、正規でないステムの場合だけです。"
 
 #: ../../source/authoring/generation.md:261
 msgid "Generation can \"succeed\" with residual validation errors"
-msgstr ""
+msgstr "検証エラーが残ったまま生成が「成功」することがある"
 
 #: ../../source/authoring/generation.md:264
 msgid ""
@@ -440,17 +551,19 @@ msgid ""
 " still returns successfully — the residual errors are only logged as a "
 "warning. Failures then surface at load or execution time. Always validate"
 " before running:"
-msgstr ""
+msgstr "修正回数の上限を使い切った後も検証エラーが残っている場合、生成はそれでも成功として返り、残ったエラーは警告としてログに記録されるだけです。その場合、失敗は読み込み時または実行時に表面化します。実行する前に必ず検証してください："
 
 #: ../../source/authoring/generation.md:274
 msgid "Agent trace artifacts"
-msgstr ""
+msgstr "エージェントトレースの成果物"
 
 #: ../../source/authoring/generation.md:276
 msgid ""
 "Every prompt and every response is written under "
 "`<workflow_dir>/agent_traces/`, one directory per agent:"
 msgstr ""
+"すべてのプロンプトとレスポンスは `<workflow_dir>/agent_traces/` の下に、エージェントごとに 1 "
+"つのディレクトリとして書き出されます："
 
 #: ../../source/authoring/generation.md:299
 msgid ""
@@ -460,16 +573,21 @@ msgid ""
 "rule fired. These are generation-time traces; execution traces are "
 "separate (see [Traces](../running/traces.md))."
 msgstr ""
+"生成されたグラフの挙動がおかしいときは、試行順にレスポンスを読んでください。`llm_response_attempt_N.md` "
+"ファイルが複数ある場合は、パース時の検証がそれ以前の試行を拒否したことを意味し、修正ターンを見ればどのルールに抵触したかが正確に分かります。これらは生成時のトレースであり、実行時のトレースは別物です（[トレース](../running/traces.md)"
+" を参照してください）。"
 
 #: ../../source/authoring/generation.md:305
 msgid "The LLM disk cache"
-msgstr ""
+msgstr "LLM のディスクキャッシュ"
 
 #: ../../source/authoring/generation.md:307
 msgid ""
 "Set `GAP_LLM_CACHE_DIR` (or `cache_dir:` under `llm:` in a config YAML) "
 "to memoize plain completions on disk:"
 msgstr ""
+"`GAP_LLM_CACHE_DIR`（または設定 YAML の `llm:` 以下の "
+"`cache_dir:`）を設定すると、通常の補完をディスク上にメモ化できます："
 
 #: ../../source/authoring/generation.md:315
 msgid ""
@@ -478,18 +596,23 @@ msgid ""
 "`<cache_dir>/<hash>.json`. Reruns of an identical prompt return the "
 "cached response without an API call."
 msgstr ""
+"キャッシュキーは、プロバイダー + モデル + temperature + `max_tokens` + システムプロンプト + メッセージの "
+"SHA-256 ハッシュで、エントリーは `<cache_dir>/<hash>.json` です。同一のプロンプトを再実行すると、API "
+"を呼び出さずにキャッシュされたレスポンスが返ります。"
 
 #: ../../source/authoring/generation.md:319
 msgid ""
 "`GAP_LLM_NO_CACHE=1` (or `true`/`yes`/`on`) bypasses the cache without "
 "deleting it."
-msgstr ""
+msgstr "`GAP_LLM_NO_CACHE=1`（または `true`/`yes`/`on`）を設定すると、キャッシュを削除せずに迂回します。"
 
 #: ../../source/authoring/generation.md:321
 msgid ""
 "**Tool-loop responses are never cached** — tool side effects make "
 "memoization unsound — so agents that call meta-tools always hit the API."
 msgstr ""
+"**ツールループのレスポンスは決してキャッシュされません** "
+"。ツールの副作用があるとメモ化が正しく成り立たないためです。したがって、メタツールを呼び出すエージェントは常に API を呼び出します。"
 
 #: ../../source/authoring/generation.md:325
 msgid ""
@@ -499,6 +622,10 @@ msgid ""
 " replays the first one. Set `GAP_LLM_NO_CACHE=1` when you want diverse "
 "regenerations."
 msgstr ""
+"キャッシュはサンプリングを 1 つにまとめてしまう キャッシュが正しくメモ化できるのは、決定的な呼び出しだけです。temperature > 0 "
+"では、K 個の確率的なサンプルが 1 "
+"つの保存済みレスポンスにまとめられ、同じプロンプトの「新しい」生成はすべて最初のものを再生することになります。多様な再生成が必要な場合は "
+"`GAP_LLM_NO_CACHE=1` を設定してください。"
 
 #: ../../source/authoring/generation.md:331
 msgid ""
@@ -507,32 +634,42 @@ msgid ""
 "config — see [LLM providers](llm-providers.md) and the [environment "
 "variable reference](../reference/environment-variables.md)."
 msgstr ""
+"これは **コード生成** のキャッシュです。認識パイプラインには、VLM "
+"プロバイダーの設定をキーとする別のランタイムキャッシュ（`GAP_PERCEPTION_CACHE_DIR`）があります。[LLM プロバイダー"
+"](llm-providers.md) と [環境変数リファレンス](../reference/environment-variables.md)"
+" を参照してください。"
 
 #: ../../source/authoring/generation.md:336
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/authoring/generation.md:338
 msgid ""
 "[LLM providers](llm-providers.md) — provider setup and the pipeline "
 "config YAML (per-role models, temperatures, retry budgets)."
 msgstr ""
+"[LLM プロバイダー](llm-providers.md) — プロバイダーのセットアップとパイプライン設定の "
+"YAML（ロールごとのモデル、temperature、リトライ回数の上限）。"
 
 #: ../../source/authoring/generation.md:340
 msgid ""
 "[examples/generate-a-graph](../examples/generate-a-graph.md) — the full "
 "walkthrough, from instruction to a validated run."
 msgstr ""
+"[examples/generate-a-graph](../examples/generate-a-graph.md) — "
+"指示から検証済みの実行までの完全なウォークスルー。"
 
 #: ../../source/authoring/generation.md:342
 msgid ""
 "[Authoring with the builder](builder.md) — produce the identical artifact"
 " in Python, no LLM involved."
-msgstr ""
+msgstr "[ビルダーによる作成](builder.md) — LLM を使わずに、同一の成果物を Python で作成します。"
 
 #: ../../source/authoring/generation.md:344
 msgid ""
 "[Benchmarking](../benchmarks/benchmarking.md) — drive this pipeline over "
 "task × seed grids."
 msgstr ""
+"[ベンチマーク](../benchmarks/benchmarking.md) — このパイプラインをタスク × "
+"シードのグリッドに対して実行します。"
 

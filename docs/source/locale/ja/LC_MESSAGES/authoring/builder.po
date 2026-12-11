@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/authoring/builder.md:1
 msgid "Authoring Graphs in Python"
-msgstr ""
+msgstr "Python でグラフを作成する"
 
 #: ../../source/authoring/builder.md:3
 msgid ""
@@ -35,67 +35,78 @@ msgid ""
 "the same `gap run` / `gap.execute` as an LLM-generated graph, and round-"
 "trips losslessly through `Workflow.load`."
 msgstr ""
+"`gap.builder` は、ワークフローグラフを手書きするための型付き Python API です。[`gap "
+"generate`](generation.md) "
+"が出力するものとまったく同じ成果物、つまりワークフローディレクトリ（`workflow.json` + `scripts/` + "
+"`checkpoints/`）を生成します。また `save()` "
+"は、ランタイムが使うのと同じ厳密なパーサーと構造バリデーターにグラフを通します。「ビルダー専用の方言」は存在しません。ここで作成したものはすべて、LLM"
+" が生成したグラフと同じ `gap run` / `gap.execute` で実行でき、`Workflow.load` "
+"を通しても情報を失わずにラウンドトリップします。"
 
 #: ../../source/authoring/builder.md:11
 msgid ""
 "The API is LangGraph-style and exports seven names — the six below plus "
 "`BuilderError` ([gap/builder/core.py](gh-engine:gap/builder/core.py)):"
 msgstr ""
+"API は LangGraph 風で、7 つの名前をエクスポートします。以下の 6 つと `BuilderError` "
+"です（[gap/builder/core.py](gh-engine:gap/builder/core.py)）："
 
 #: ../../source/authoring/builder.md
 msgid "Name"
-msgstr ""
+msgstr "名前"
 
 #: ../../source/authoring/builder.md
 msgid "What it is"
-msgstr ""
+msgstr "説明"
 
 #: ../../source/authoring/builder.md
 msgid "`Subgraph`"
-msgstr ""
+msgstr "`Subgraph`"
 
 #: ../../source/authoring/builder.md
 msgid ""
 "One self-contained inner graph, owned by a skill. Node types: `tool`, "
 "`script`, `router`, `noop`."
-msgstr ""
+msgstr "スキルが所有する、自己完結した 1 つの内部グラフ。ノード型：`tool`、`script`、`router`、`noop`。"
 
 #: ../../source/authoring/builder.md
 msgid "`Workflow`"
-msgstr ""
+msgstr "`Workflow`"
 
 #: ../../source/authoring/builder.md
 msgid ""
 "The top-level coordinator. All six node types, typically `subgraph` + "
 "`end`."
-msgstr ""
+msgstr "最上位のコーディネーター。6 種類すべてのノード型を使えますが、通常は `subgraph` + `end` です。"
 
 #: ../../source/authoring/builder.md
 msgid "`WorkflowSpec`"
-msgstr ""
+msgstr "`WorkflowSpec`"
 
 #: ../../source/authoring/builder.md
 msgid ""
 "A coordinator *scaffold*: topology plus subgraph metadata stubs, no inner"
 " nodes. Used by the generation pipeline."
 msgstr ""
+"コーディネーターの *スキャフォールド* "
+"。トポロジーとサブグラフのメタデータスタブだけを持ち、内部ノードは持ちません。生成パイプラインで使われます。"
 
 #: ../../source/authoring/builder.md
 msgid "`Ref(path)`"
-msgstr ""
+msgstr "`Ref(path)`"
 
 #: ../../source/authoring/builder.md
 #, python-brace-format
 msgid "Builds a `{\"$ref\": path}` dataflow reference."
-msgstr ""
+msgstr "`{\"$ref\": path}` 形式のデータフロー参照を作ります。"
 
 #: ../../source/authoring/builder.md
 msgid "`START`, `END`"
-msgstr ""
+msgstr "`START`, `END`"
 
 #: ../../source/authoring/builder.md
 msgid "The virtual edge endpoints (string sentinels `\"START\"` / `\"END\"`)."
-msgstr ""
+msgstr "仮想的なエッジの端点（文字列のセンチネル `\"START\"` / `\"END\"`）。"
 
 #: ../../source/authoring/builder.md:26
 msgid ""
@@ -106,10 +117,14 @@ msgid ""
 "[workflow schema reference](../reference/workflow-schema.md) for the JSON"
 " this API serializes to."
 msgstr ""
+"作成時の誤り（ノード名の重複、`tool=` の指定漏れ、`Ref` でない出力バインディング）は、その場で `BuilderError` "
+"を送出します。構造上の問題は `save()` の時点で `GraphValidationError` として表面化します。用語については "
+"[コアコンセプト](../getting-started/concepts.md) を、この API がシリアライズする JSON については "
+"[ワークフロースキーマリファレンス](../reference/workflow-schema.md) を参照してください。"
 
 #: ../../source/authoring/builder.md:33
 msgid "Worked example: perceive, then grasp"
-msgstr ""
+msgstr "実例：認識してから把持する"
 
 #: ../../source/authoring/builder.md:35
 msgid ""
@@ -120,14 +135,19 @@ msgid ""
 "into a coordinator with success and failure ends. Builder runs without "
 "the simulator — just `uv sync` + the open-robot-skills checkout."
 msgstr ""
+"以下の流れで [build_a_graph サンプル](../examples/build-a-graph.md)（[ソース](gh-"
+"engine:examples/build_a_graph)）を組み立てます。これはピックアンドプレースのワークフローで、各サブグラフは "
+"open-robot-skills の実在するスキルが所有し、成功と失敗の end "
+"を持つコーディネーターに接続されます。ビルダーはシミュレーターなしで動作します。必要なのは `uv sync` と open-robot-"
+"skills のチェックアウトだけです。"
 
 #: ../../source/authoring/builder.md:41
 msgid "1. A perception subgraph"
-msgstr ""
+msgstr "1. 認識サブグラフ"
 
 #: ../../source/authoring/builder.md:69
 msgid "Everything in a graph is one of two node forms here:"
-msgstr ""
+msgstr "ここでは、グラフ内のすべてのものが次の 2 つのノード形式のどちらかです："
 
 #: ../../source/authoring/builder.md:71
 msgid ""
@@ -136,6 +156,9 @@ msgid ""
 "(`geometry.filter_and_compute_obb`), and learned policies all share one "
 "dispatch namespace."
 msgstr ""
+"**`type=\"tool\"`** "
+"は、フラットな名前のツールを呼び出します。コネクターのメソッド（`robot.get_observation`）、バンドルのツール（`geometry.filter_and_compute_obb`）、学習済みポリシーは、すべて"
+" 1 つのディスパッチ名前空間を共有します。"
 
 #: ../../source/authoring/builder.md:74
 msgid ""
@@ -146,6 +169,11 @@ msgid ""
 "the `perceiving-objects` bundle's canonical recipe, copied verbatim into "
 "`scripts/` (step 4)."
 msgstr ""
+"**`type=\"script\"`** は、ワークフローディレクトリにある Python モジュールを実行します。パスは "
+"*`workflow.json` が置かれているディレクトリからの相対パス* で、モジュールは完全に型注釈を付けた `run(ctx: "
+"NodeContext, ...) -> Output` を定義しなければなりません。ここで `Output` は `TypedDict`（または"
+" `None`）です。この例のスクリプトは `perceiving-objects` バンドルの正規レシピで、そのまま `scripts/` "
+"にコピーします（手順 4）。"
 
 #: ../../source/authoring/builder.md:81
 #, python-brace-format
@@ -158,6 +186,11 @@ msgid ""
 "Both distinctions trip people up often enough to have their own sections "
 "in [Patterns and pitfalls](patterns.md)."
 msgstr ""
+"データは `Ref` を通じてのみ流れます。`Ref(\"observe.cameras\")` は、`observe` ノードの出力の "
+"`cameras` フィールドを読み取ります。`Ref(\"filter_obb\")` ではなく "
+"`Ref(\"filter_obb.obb\")` である点に注意してください。`geometry.filter_and_compute_obb`"
+" はラップした辞書 `{\"obb\": ...}` を返すためです。一方、`object_name` 入力は単なるリテラル文字列です。この 2 "
+"つの区別はよくつまずく点なので、それぞれ [パターンと落とし穴](patterns.md) に専用の節があります。"
 
 #: ../../source/authoring/builder.md:88
 msgid ""
@@ -170,10 +203,16 @@ msgid ""
 "`prefix=\"container\"` — so the container subgraph publishes "
 "`container_obb` from the same structure."
 msgstr ""
+"`add_exit(\"found\")` は `found` という名前の `noop` "
+"ノードを作成し、サブグラフの成功値として登録します。`set_on_error(\"not_found\")` "
+"は、サブグラフ内で発生した例外がすべて向かう唯一の失敗出口を宣言します。`set_outputs` は "
+"`target_obb`（およびマスクと点群）を公開し、下流のサブグラフが *名前で* 利用できるようにします。完全なサンプルではこのビルダーを "
+"2 回再利用します。1 回は `prefix=\"target\"`、もう 1 回は `prefix=\"container\"` "
+"で呼び出すので、コンテナ用のサブグラフは同じ構造から `container_obb` を公開します。"
 
 #: ../../source/authoring/builder.md:96
 msgid "2. A grasp subgraph with a typed input"
-msgstr ""
+msgstr "2. 型付き入力を持つ把持サブグラフ"
 
 #: ../../source/authoring/builder.md:128
 msgid ""
@@ -183,6 +222,10 @@ msgid ""
 " Inside the subgraph you read it through the reserved `in` pseudostate: "
 "`Ref(\"in.target_obb\")`."
 msgstr ""
+"`add_input(name, type_name=...)` は、サブグラフをまたぐ入力を宣言します。`type_name` は "
+"`gap.schema` "
+"の型レジストリで解決できなければならず（例：`\"OrientedBoundingBox\"`、`\"Se3Pose\"`、`\"str\"`）、解決できない場合は検証に失敗します。サブグラフ内では、予約済みの疑似ステート"
+" `in` を通じて `Ref(\"in.target_obb\")` のように読み取ります。"
 
 #: ../../source/authoring/builder.md:134
 msgid ""
@@ -196,10 +239,16 @@ msgid ""
 "`descend` drops straight down to the grasp pose without further yaw "
 "motion."
 msgstr ""
+"`Ref(\"compute_grasp.candidates.poses.0\")` は、ノード `compute_grasp` → "
+"その出力フィールド `candidates`（良い順に並んだ `GraspCandidates`）→ `poses` リスト → 整数インデックス"
+" `0` の順に読み取ります。`$ref` のパスは、ドット区切りの辞書キー、属性、整数インデックスをサポートします。パス構文の全体は "
+"[パターンと落とし穴](patterns.md) "
+"を参照してください。位置合わせと降下を分けているのは、グリッパーを閉じる際に物体に対してねじれるのを避けるためです。`compute_align_pose.py`"
+" が上空であらかじめ回転させた姿勢を計算し、その後 `descend` がヨー方向の動きを加えずに把持姿勢までまっすぐ降下します。"
 
 #: ../../source/authoring/builder.md:143
 msgid "3. The top-level workflow"
-msgstr ""
+msgstr "3. 最上位のワークフロー"
 
 #: ../../source/authoring/builder.md:173
 msgid ""
@@ -213,6 +262,13 @@ msgid ""
 "appear in the mapping or the run fails with a `PipelineError` at dispatch"
 " time."
 msgstr ""
+"`add_subgraph(sg)` は `Subgraph` をその名前で登録し、`add_node(..., "
+"type=\"subgraph\", ref=\"target_sg\")` "
+"はそれを実行するノードを配置します。条件付きエッジは、遷移元ノードの出力のフィールドに基づいてディスパッチします。サブグラフノードの場合は常に "
+"`router_field=\"exit\"` と書きます。エグゼキューターがこれを、サブグラフの出口値（`found`、`not_found` "
+"など）を保持する内部キー `_exit` に読み替えます。各遷移元ノードが持てる `add_conditional_edges` のエントリは 1"
+" つまでです。すべての出口値がマッピングに含まれていなければならず、含まれていない場合はディスパッチ時に `PipelineError` "
+"で実行が失敗します。"
 
 #: ../../source/authoring/builder.md:182
 msgid ""
@@ -223,6 +279,12 @@ msgid ""
 "input binds to `container_sg`'s published output. This by-name binding is"
 " validation rule W8 and has [sharp edges](patterns.md) worth knowing."
 msgstr ""
+"`grasp_sg` が宣言した入力 `target_obb` "
+"は、明示的には一度も配線されていない点に注意してください。実行時には、同じ名前の出力を公開した直近の上流サブグラフ、ここでは "
+"`target_sg` の `set_outputs(target_obb=...)` にバインドされます。同様に、`transport_sg` "
+"の `container_obb` 入力は `container_sg` "
+"が公開した出力にバインドされます。この名前によるバインディングは検証ルール W8 にあたり、知っておくべき [注意点](patterns.md) "
+"があります。"
 
 #: ../../source/authoring/builder.md:189
 msgid ""
@@ -230,16 +292,21 @@ msgid ""
 "`\"failure\"`. A failure end can carry **recovery** tool calls — best-"
 "effort cleanup executed on landing, never raising:"
 msgstr ""
+"end ノードは、`status=\"success\"` または `\"failure\"` でワークフローを終了します。失敗の end には "
+"**リカバリー** "
+"用のツール呼び出しを持たせることができます。これは到達時にベストエフォートで実行される後始末で、例外を送出することはありません："
 
 #: ../../source/authoring/builder.md:201
 msgid ""
 "(`robot.go_home` is deliberately a no-op on real robots — see [Safety"
 "](../real-robots/safety.md).)"
 msgstr ""
+"（`robot.go_home` は、実機ロボットでは意図的に何もしない処理になっています。[安全性](../real-"
+"robots/safety.md) を参照してください。）"
 
 #: ../../source/authoring/builder.md:204
 msgid "4. Materialize the directory and save"
-msgstr ""
+msgstr "4. ディレクトリを用意して保存する"
 
 #: ../../source/authoring/builder.md:206
 msgid ""
@@ -248,6 +315,9 @@ msgid ""
 " schema, resolving script paths **against the JSON file's parent "
 "directory**. So the order matters: copy scripts first, then save."
 msgstr ""
+"`wf.save(path)` は、書き込む前にパースと構造検証を行います。そして検証では、`run()` のスキーマを調べるために "
+"*すべてのスクリプトノードのモジュールをインポート* し、スクリプトのパスを **JSON ファイルの親ディレクトリを基準に** "
+"解決します。したがって順序が重要です。先にスクリプトをコピーし、その後で保存してください。"
 
 #: ../../source/authoring/builder.md:242
 msgid ""
@@ -257,6 +327,9 @@ msgid ""
 "fail (warnings) or validation error out. Build the directory layout "
 "first; save last."
 msgstr ""
+"実際のワークフローディレクトリに保存する `save(path, validate=True)` は、`scripts/...` を "
+"`path.parent` "
+"からの相対パスとして解決します。スクリプトが別の場所にある状態で一時的な場所に保存すると、スキーマの調査に失敗する（警告になる）か、検証がエラーで終了します。先にディレクトリ構成を作り、保存は最後に行ってください。"
 
 #: ../../source/authoring/builder.md:248
 msgid ""
@@ -267,10 +340,14 @@ msgid ""
 "skill registry in the loop (the same checks as `gap run <dir> --validate-"
 "only`):"
 msgstr ""
+"検証でエラー重大度の問題が見つかると、`save` はそれらを要約した `GraphValidationError` を送出します（最初の 5 "
+"件を表示）。警告、たとえばコネクターが接続されるまで未登録の `robot.*` "
+"ツールなどは、保存を妨げません。スキルレジストリを含めて、書き出した成果物を再チェックするには（`gap run <dir> "
+"--validate-only` と同じチェックです）："
 
 #: ../../source/authoring/builder.md:263
 msgid "The result renders like this (`gap.viz.render`):"
-msgstr ""
+msgstr "結果は次のように描画されます（`gap.viz.render`）："
 
 #: ../../source/authoring/builder.md:265
 msgid ""
@@ -278,16 +355,20 @@ msgid ""
 "subgraphs feeding grasp and transport, routing to done/abort end "
 "nodes](../_static/build_a_graph.png)"
 msgstr ""
+"![描画された build_a_graph ワークフロー：ターゲットとコンテナの認識サブグラフが把持と搬送につながり、done／abort の "
+"end ノードへ分岐する](../_static/build_a_graph.png)"
 
 #: ../../source/authoring/builder.md:265
 msgid ""
 "Rendered build_a_graph workflow: target and container perception "
 "subgraphs feeding grasp and transport, routing to done/abort end nodes"
 msgstr ""
+"描画された build_a_graph ワークフロー：ターゲットとコンテナの認識サブグラフが把持と搬送につながり、done／abort の end"
+" ノードへ分岐する"
 
 #: ../../source/authoring/builder.md:267
 msgid "Run it like any other graph:"
-msgstr ""
+msgstr "ほかのグラフと同じように実行します："
 
 #: ../../source/authoring/builder.md:273
 msgid ""
@@ -297,16 +378,20 @@ msgid ""
 "actions on `abort`, and an optional `--execute` flag that runs the built "
 "artifact on the LIBERO sim end-to-end."
 msgstr ""
+"[build_a_graph サンプル](../examples/build-a-graph.md)（[ソース](gh-"
+"engine:examples/build_a_graph)）は、このウォークスルーが元にしている完全なプログラムです。`dump_checkpoints_module`"
+" によるサイドカー、`abort` でのリカバリーアクション、そして構築した成果物を LIBERO "
+"シミュレーター上でエンドツーエンドに実行するオプションの `--execute` フラグも含まれています。"
 
 #: ../../source/authoring/builder.md:279
 msgid "Exits: `add_exit` vs `set_exit_router`"
-msgstr ""
+msgstr "出口：`add_exit` と `set_exit_router`"
 
 #: ../../source/authoring/builder.md:281
 msgid ""
 "A subgraph declares how it reports its outcome, in one of two mutually "
 "exclusive modes (validation rule S11):"
-msgstr ""
+msgstr "サブグラフは、結果をどのように報告するかを、相互に排他的な 2 つのモードのどちらかで宣言します（検証ルール S11）："
 
 #: ../../source/authoring/builder.md:284
 msgid ""
@@ -316,6 +401,10 @@ msgid ""
 "mode, `exit.router_field` stays `null` and every success value **must "
 "be** a declared `noop` node name."
 msgstr ""
+"**`add_exit(name)`** — 一般的なケースです。終端の `noop` ノードを作成し、その *名前* "
+"を成功値として登録します。出口値は、実行が到達した終端ノードになります。成功結果ごとに 1 "
+"回呼び出してください。このモードでは、`exit.router_field` は `null` のままで、すべての成功値は **必ず** "
+"宣言済みの `noop` ノード名でなければなりません。"
 
 #: ../../source/authoring/builder.md:289
 msgid ""
@@ -325,6 +414,9 @@ msgid ""
 "names. No `noop` markers are created — you wire your own terminal node "
 "whose output contains `router_field`."
 msgstr ""
+"**`set_exit_router(router_field=..., success_values=[...])`** — "
+"データに依存する出口のためのモードです。出口値は、終端ノードの出力にある指定されたフィールドから読み取られます。成功値はノード名と衝突しては "
+"**いけません** 。`noop` マーカーは作成されないので、出力に `router_field` を含む終端ノードを自分で配線します。"
 
 #: ../../source/authoring/builder.md:305
 msgid ""
@@ -332,6 +424,8 @@ msgid ""
 "calling `set_exit_router()` replaces any previously declared exit "
 "outright."
 msgstr ""
+"`set_exit_router()` の後に `add_exit()` を呼び出すと `BuilderError` "
+"が送出されます。`set_exit_router()` を呼び出すと、それまでに宣言した出口は完全に置き換えられます。"
 
 #: ../../source/authoring/builder.md:308
 #, python-brace-format
@@ -345,6 +439,12 @@ msgid ""
 "must land in `success_values ∪ {on_error}` or the run raises "
 "`PipelineError`."
 msgstr ""
+"**`set_on_error(value)`** "
+"は、失敗経路の出口シンボルを宣言します。サブグラフ内で送出された例外はすべてその出口値になり、最上位の条件付きエッジで分岐に使えます。`on_error`"
+" はシンボルであり、ノードではありません。ノード名と衝突してはならず（S9）、*サブグラフ内の* "
+"条件付きエッジの遷移先であってもなりません（S10）。`on_error` "
+"がない場合、サブグラフ内の例外はワークフロー全体をクラッシュさせます。解決された出口は `success_values ∪ {on_error}`"
+" に含まれていなければならず、含まれていない場合は実行が `PipelineError` を送出します。"
 
 #: ../../source/authoring/builder.md:316
 msgid ""
@@ -360,10 +460,17 @@ msgid ""
 "Streaming producers are exempt (consumers read their latest published "
 "snapshot)."
 msgstr ""
+"**`$ref` の生成元の順序（S12）。** エグゼキューターは結合バリアを持たないフロンティアスケジューラーで、入力エッジの遷移元が "
+"*どれか 1 つでも* 完了した時点でノードをキューに入れます。そのため、`Ref(\"P.*\")` "
+"を利用するノードが有効なのは、完了するとその利用側をキューに入れうる他のすべてのノードの祖先に `P` "
+"がなっている場合だけです。生成元は、利用側で合流する並列ブランチ上ではなく、同じ経路上（チェーン）に配線してください。並列の「ダイヤモンド」（例：`observe"
+" → perceive_item` と `observe → … → filter_obb` が競合して共通の `decide` "
+"に入る構成）は、S12 で検証に失敗します。実行時には、生成元が実行される前に `$ref` "
+"が解決されてしまうことが断続的に起こるためです。ストリーミングの生成元は対象外です（利用側は最新の公開済みスナップショットを読み取ります）。"
 
 #: ../../source/authoring/builder.md:327
 msgid "Outputs"
-msgstr ""
+msgstr "出力"
 
 #: ../../source/authoring/builder.md:329
 msgid ""
@@ -371,6 +478,8 @@ msgid ""
 "fields. Every value must be a `Ref()`; the call **replaces** any "
 "previously set outputs (it does not merge):"
 msgstr ""
+"`set_outputs(**bindings)` は、名前付きのサブグラフ出力を内部ノードのフィールドにバインドします。値はすべて "
+"`Ref()` でなければなりません。この呼び出しは、それまでに設定した出力を **置き換えます** （マージはしません）："
 
 #: ../../source/authoring/builder.md:341
 msgid ""
@@ -380,10 +489,13 @@ msgid ""
 "An output whose `Ref` fails to resolve on a given exit path is *silently "
 "unbound* — see [Patterns and pitfalls](patterns.md)."
 msgstr ""
+"出力名は、サブグラフ間の契約です。下流のサブグラフの入力は、同じ名前の出力を直近に公開した上流サブグラフにバインドされます。出力をバインドできるのは、宣言済みで"
+" end ではないノードだけです（S6）。ある出口経路で `Ref` の解決に失敗した出力は、*何も通知されずに未バインド* "
+"になります。[パターンと落とし穴](patterns.md) を参照してください。"
 
 #: ../../source/authoring/builder.md:347
 msgid "Checkpoints"
-msgstr ""
+msgstr "チェックポイント"
 
 #: ../../source/authoring/builder.md:349
 msgid ""
@@ -391,6 +503,9 @@ msgid ""
 "against a privileged world snapshot every time the subgraph exits on a "
 "success path (skipped on the `on_error` path):"
 msgstr ""
+"`add_checkpoint` "
+"は、サブグラフの事後条件を宣言します。事後条件は、サブグラフが成功経路で終了するたびに、特権的なワールドのスナップショットに対して評価されます（`on_error`"
+" 経路ではスキップされます）："
 
 #: ../../source/authoring/builder.md:363
 msgid ""
@@ -402,6 +517,11 @@ msgid ""
 "[Checkpoints](../running/checkpoints.md); enforcement requires a "
 "connector with ground truth (`world_snapshot`), i.e. simulation."
 msgstr ""
+"述語は `gap.runtime.verify.World` のスナップショット、または `(world, outputs)` "
+"を受け取ります。ここで `outputs` はサブグラフのバインド済み出力で、引数の数は自動的に判別されます。1 つのサブグラフに 6 "
+"個を超えるチェックポイントを宣言すると `UserWarning` が出ます（検証は的を絞ってください）。強制モードと "
+"`World`/`Body` の述語の語彙は [チェックポイント](../running/checkpoints.md) "
+"で説明しています。強制には、正解データ（`world_snapshot`）を持つコネクター、つまりシミュレーションが必要です。"
 
 #: ../../source/authoring/builder.md:372
 msgid ""
@@ -414,10 +534,17 @@ msgid ""
 "it raises `BuilderError`. When authoring by hand, write the sidecar file "
 "directly, like the quickstart example does:"
 msgstr ""
+"手書きの場合はサイドカーも手書きする チェックポイントが `workflow.json` に含まれることは **決して** "
+"ありません。エグゼキューターは、`<workflow_dir>/checkpoints/<subgraph_name>.py` にあり "
+"`CHECKPOINTS: list[Checkpoint]` "
+"をエクスポートするサイドカーモジュールからチェックポイントを読み込みます。`Subgraph.dump_checkpoints_module(path)`"
+" でこのサイドカーを生成できますが、それには元のビルダーのソースブロックが必要で、これを注入するのは `gap.agent` "
+"の生成パイプラインだけです。手作業で構築した `Subgraph` では `BuilderError` "
+"が送出されます。手書きで作成する場合は、クイックスタートのサンプルのように、サイドカーファイルを直接書いてください："
 
 #: ../../source/authoring/builder.md:402
 msgid "`WorkflowSpec` and `declare_subgraph`"
-msgstr ""
+msgstr "`WorkflowSpec` と `declare_subgraph`"
 
 #: ../../source/authoring/builder.md:404
 msgid ""
@@ -428,6 +555,8 @@ msgid ""
 "rarely need it for hand authoring, but it defines the canonical metadata "
 "stub:"
 msgstr ""
+"`WorkflowSpec` は 3 つ目のビルダーです。サブグラフのノードを埋めずに、*トポロジー* "
+"（どのサブグラフを、どの順序で、どの出口で実行するか）だけを確定させるワークフローのスキャフォールドです。生成パイプラインのコーディネーターがこれを出力し、その後でサブグラフごとのエージェントが中身を埋めます。手書きで必要になることはほとんどありませんが、正規のメタデータスタブを定義しています："
 
 #: ../../source/authoring/builder.md:428
 #, python-brace-format
@@ -437,10 +566,13 @@ msgid ""
 "*declarations*, not data bindings — the dataflow is established later by "
 "name matching."
 msgstr ""
+"`exit_success_values=` と `on_error=` は必須のキーワード引数で、デフォルト値はありません。ここでの "
+"`inputs`/`outputs` は `{name: type_name}` 形式の *宣言* "
+"であり、データのバインディングではありません。データフローは、後から名前の一致によって確立されます。"
 
 #: ../../source/authoring/builder.md:432
 msgid "Save, load, round-trip"
-msgstr ""
+msgstr "保存、読み込み、ラウンドトリップ"
 
 #: ../../source/authoring/builder.md:434
 msgid ""
@@ -450,6 +582,10 @@ msgid ""
 "issue. Pass `validate=False` to skip checks (e.g. when serializing an "
 "intentionally partial graph)."
 msgstr ""
+"`Workflow.save(path, validate=True)` — JSON "
+"にシリアライズします。その前に、厳密なランタイムパーサーでパースし、構造バリデーター（ルール W1–W8 と "
+"S1–S12）を実行して、エラー重大度の問題があれば `GraphValidationError` を送出します。チェックを省略するには "
+"`validate=False` を渡します（意図的に未完成のグラフをシリアライズする場合など）。"
 
 #: ../../source/authoring/builder.md:439
 msgid ""
@@ -458,6 +594,9 @@ msgid ""
 "equivalent for any valid `workflow.json`, so load–edit–save is a safe way"
 " to patch generated graphs."
 msgstr ""
+"`Workflow.load(path)` — 既存の `workflow.json` を厳密にパースし、新しい *変更可能な* "
+"ビルダーにします。有効な `workflow.json` であれば `to_dict()` "
+"を通したラウンドトリップはバイト単位で等価なので、読み込み・編集・保存の流れは、生成されたグラフを修正する安全な方法です。"
 
 #: ../../source/authoring/builder.md:443
 msgid ""
@@ -468,6 +607,10 @@ msgid ""
 "`subgraphs` map. Use it to hand a subgraph between processes, not as a "
 "runnable artifact."
 msgstr ""
+"`Subgraph.save(path)` / `Subgraph.load(path_or_dict)` — ラップ用の `\"name\"` "
+"フィールドを持つ、単独のサブグラフ JSON です。保存時には、サブグラフをスタブのワークフローに埋め込んで S1–S12 "
+"を実行します。このラップ形式は *正規の形式ではありません* 。エグゼキューターが利用するのは、ワークフローの `subgraphs` "
+"マップ内にあるサブグラフだけです。プロセス間でサブグラフを受け渡すために使い、実行可能な成果物としては使わないでください。"
 
 #: ../../source/authoring/builder.md:449
 msgid ""
@@ -476,38 +619,44 @@ msgid ""
 " materialized to a temp directory — script nodes then need their files "
 "staged there, so prefer a real directory once scripts are involved)."
 msgstr ""
+"どのビルダーでも、`to_dict()` は正確な JSON の形を返します。ディスクに触れずにグラフを直接 `gap.execute` "
+"に渡したい場合に使えます（辞書は一時ディレクトリに展開されます。その場合、スクリプトノードのファイルをそこに配置する必要があるので、スクリプトが絡むなら実際のディレクトリを使うことをおすすめします）。"
 
 #: ../../source/authoring/builder.md:454
 msgid "Next steps"
-msgstr ""
+msgstr "次のステップ"
 
 #: ../../source/authoring/builder.md:456
 msgid ""
 "[Graph patterns and pitfalls](patterns.md) — `$ref` path syntax, by-name "
 "binding hazards, loops, streaming, units."
 msgstr ""
+"[グラフのパターンと落とし穴](patterns.md) — `$ref` "
+"のパス構文、名前によるバインディングの危険、ループ、ストリーミング、単位。"
 
 #: ../../source/authoring/builder.md:458
 msgid ""
 "[Workflow schema reference](../reference/workflow-schema.md) — the "
 "normative JSON contract this API serializes to."
 msgstr ""
+"[ワークフロースキーマリファレンス](../reference/workflow-schema.md) — この API "
+"がシリアライズする、正式な JSON の契約。"
 
 #: ../../source/authoring/builder.md:460
 msgid ""
 "[Executor semantics](../reference/executor.md) — how the scheduler runs "
 "what you authored."
-msgstr ""
+msgstr "[エグゼキューターの動作仕様](../reference/executor.md) — 作成したものをスケジューラーがどのように実行するか。"
 
 #: ../../source/authoring/builder.md:462
 msgid ""
 "[Running graphs](../running/execution.md) — `gap run` flags, sim targets,"
 " traces."
-msgstr ""
+msgstr "[グラフの実行](../running/execution.md) — `gap run` のフラグ、シミュレーションのターゲット、トレース。"
 
 #: ../../source/authoring/builder.md:464
 msgid ""
 "[Generating graphs from language](generation.md) — let the LLM pipeline "
 "author the same artifact."
-msgstr ""
+msgstr "[自然言語からのグラフ生成](generation.md) — LLM パイプラインに同じ成果物を作成させます。"
 

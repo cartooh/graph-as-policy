@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/reference/api.md:1
 msgid "Python API Reference"
-msgstr ""
+msgstr "Python API リファレンス"
 
 #: ../../source/reference/api.md:3
 msgid ""
@@ -31,6 +31,9 @@ msgid ""
 "verified against the source tree; follow the source links for full "
 "docstrings."
 msgstr ""
+"`gap` パッケージ（ディストリビューション名 `graph-as-policy`、バージョン `0.1.0.dev0`）が公開する、厳選された"
+" Python インターフェースです。以下のシグネチャはすべてソースツリーと照合済みです。完全な docstring "
+"はソースへのリンクから確認してください。"
 
 #: ../../source/reference/api.md:7
 msgid ""
@@ -38,22 +41,25 @@ msgid ""
 "`gap.agent`, `gap.builder`, ...) load lazily on first attribute access, "
 "so importing `gap` never pulls in torch, MuJoCo, or JAX."
 msgstr ""
+"`import gap` "
+"は意図的に軽量にしてあります。サブモジュール（`gap.connector`、`gap.agent`、`gap.builder`、...）は属性に初めてアクセスしたときに遅延ロードされるため、`gap`"
+" をインポートしても torch、MuJoCo、JAX が読み込まれることはありません。"
 
 #: ../../source/reference/api.md:11
 msgid "Top level"
-msgstr ""
+msgstr "トップレベル"
 
 #: ../../source/reference/api.md:13
 msgid "Source: [gap/runtime/execute.py](gh-engine:gap/runtime/execute.py)"
-msgstr ""
+msgstr "ソース：[gap/runtime/execute.py](gh-engine:gap/runtime/execute.py)"
 
 #: ../../source/reference/api.md:15
 msgid "gap.execute"
-msgstr ""
+msgstr "gap.execute"
 
 #: ../../source/reference/api.md:30
 msgid "Execute a workflow graph and return an `ExecutionResult`."
-msgstr ""
+msgstr "ワークフローグラフを実行し、`ExecutionResult` を返します。"
 
 #: ../../source/reference/api.md:32
 msgid ""
@@ -62,6 +68,10 @@ msgid ""
 "[`gap.builder.Workflow`](#building)). Dicts and builder objects are "
 "materialized to a temporary directory first."
 msgstr ""
+"**graph** — ワークフローディレクトリまたは `workflow.json` のパス（`str | "
+"Path`）、実体化済みのワークフロー `dict`、あるいは `to_dict()` "
+"を持つ任意のオブジェクト（[`gap.builder.Workflow`](#building)）。dict "
+"とビルダーオブジェクトは、まず一時ディレクトリに実体化されます。"
 
 #: ../../source/reference/api.md:36
 msgid ""
@@ -72,6 +82,11 @@ msgid ""
 "`None` runs tools-only against the default `@tool` registry (tests, dry "
 "runs)."
 msgstr ""
+"**connector** — ダックタイピングで扱われます。`.tool_registry`（`robot.*` / `sim.*` "
+"ツールを持つ `gap.tools.ToolRegistry`）と、引数なしのポーリング関数 `.get_observation` を持ち、任意で"
+" `.world_snapshot`（正解データ。チェックポイントの強制を有効にします）と `.capabilities` "
+"を持つものなら何でも渡せます。`None` の場合は、デフォルトの `@tool` "
+"レジストリに対してツールのみで実行します（テストやドライラン向け）。"
 
 #: ../../source/reference/api.md:42
 msgid ""
@@ -82,6 +97,10 @@ msgid ""
 "GaP checkout); if none are found, execution proceeds without a skill "
 "registry."
 msgstr ""
+"**skills** — スキルレジストリのルート。1つのパス、または優先順位順に並べたシーケンスです。省略した場合、レジストリは "
+"`gap.skills.resolve_registries` で解決されます（`$GAP_SKILLS_PATH` のリスト > プロジェクトの"
+" `[tool.gap]` > ユーザー設定 > GaP のチェックアウトの隣にある open-robot-skills "
+"のチェックアウト）。1つも見つからなければ、スキルレジストリなしで実行を続けます。"
 
 #: ../../source/reference/api.md:48
 #, python-brace-format
@@ -89,12 +108,16 @@ msgid ""
 "**inputs** — initial inputs, addressable at the top level as `{\"$ref\": "
 "\"in.<name>\"}` and as base producers for subgraph input binding."
 msgstr ""
+"**inputs** — 初期入力。トップレベルでは `{\"$ref\": \"in.<name>\"}` "
+"として参照でき、サブグラフの入力バインディングでは基底のプロデューサーとして使われます。"
 
 #: ../../source/reference/api.md:50
 msgid ""
 "**trace_dir** — trace output directory (default: `GAP_TRACE_DIR` or the "
 "workflow directory). See [Traces](../running/traces.md)."
 msgstr ""
+"**trace_dir** — トレースの出力ディレクトリ（デフォルト：`GAP_TRACE_DIR` "
+"またはワークフローディレクトリ）。[トレース](../running/traces.md) を参照してください。"
 
 #: ../../source/reference/api.md:52
 msgid ""
@@ -104,10 +127,14 @@ msgid ""
 "checkpoint into a `VerificationFailed` (which, like every execution "
 "error, lands in `result.error`)."
 msgstr ""
+"**checkpoints** — `\"off\" | \"warn\" | \"raise\"`。`validate=True` "
+"の事後条件チェックポイントに対する強制モードです。コネクターが `world_snapshot` "
+"を公開している場合にのみ有効になります。`\"raise\"` では、失敗したハードチェックポイントが `VerificationFailed` "
+"に変換されます（これも他の実行エラーと同様に `result.error` に格納されます）。"
 
 #: ../../source/reference/api.md:57
 msgid "**max_node_workers** — thread budget per parallel super-step."
-msgstr ""
+msgstr "**max_node_workers** — 並列スーパーステップ1回あたりのスレッド数の上限。"
 
 #: ../../source/reference/api.md:60
 msgid ""
@@ -117,114 +144,122 @@ msgid ""
 "(The one designed exception: `GuardLimitExceeded` is a `BaseException` — "
 "see [Errors](#errors).)"
 msgstr ""
+"`gap.execute` は **ワークフローが失敗しても決して例外を送出しません**。実行中に発生した例外はすべて捕捉されて "
+"`result.error` に格納され、`result.success == False` になります。`gap.execute(...)` "
+"より後のコードは必ず実行されます。（設計上の唯一の例外：`GuardLimitExceeded` は `BaseException` です — "
+"[エラー](#errors) を参照してください。）"
 
 #: ../../source/reference/api.md:67
 msgid "ExecutionResult"
-msgstr ""
+msgstr "ExecutionResult"
 
 #: ../../source/reference/api.md:81
 msgid "Other top-level exports"
-msgstr ""
+msgstr "その他のトップレベルのエクスポート"
 
 #: ../../source/reference/api.md:59
 msgid "Attribute"
-msgstr ""
+msgstr "属性"
 
 #: ../../source/reference/api.md:59
 msgid "Resolves to"
-msgstr ""
+msgstr "解決先"
 
 #: ../../source/reference/api.md:59
 msgid "`gap.execute`"
-msgstr ""
+msgstr "`gap.execute`"
 
 #: ../../source/reference/api.md:59
 msgid "`gap.runtime.execute.execute`"
-msgstr ""
+msgstr "`gap.runtime.execute.execute`"
 
 #: ../../source/reference/api.md:59
 msgid "`gap.connector`"
-msgstr ""
+msgstr "`gap.connector`"
 
 #: ../../source/reference/api.md:59
 msgid "the [`gap.connector`](#connectors) module"
-msgstr ""
+msgstr "[`gap.connector`](#connectors) モジュール"
 
 #: ../../source/reference/api.md:59
 msgid "`gap.agent`"
-msgstr ""
+msgstr "`gap.agent`"
 
 #: ../../source/reference/api.md:59
 msgid "the [`gap.agent`](#generation) module"
-msgstr ""
+msgstr "[`gap.agent`](#generation) モジュール"
 
 #: ../../source/reference/api.md:59
 msgid "`gap.builder`"
-msgstr ""
+msgstr "`gap.builder`"
 
 #: ../../source/reference/api.md:59
 msgid "the [`gap.builder`](#building) module"
-msgstr ""
+msgstr "[`gap.builder`](#building) モジュール"
 
 #: ../../source/reference/api.md:59
 msgid "`gap.benchmark`"
-msgstr ""
+msgstr "`gap.benchmark`"
 
 #: ../../source/reference/api.md:59
 msgid "the [`gap.benchmark`](#benchmarking) module"
-msgstr ""
+msgstr "[`gap.benchmark`](#benchmarking) モジュール"
 
 #: ../../source/reference/api.md:59
 msgid "`gap.viz`"
-msgstr ""
+msgstr "`gap.viz`"
 
 #: ../../source/reference/api.md:59
 msgid "the [`gap.viz`](#visualization) module"
-msgstr ""
+msgstr "[`gap.viz`](#visualization) モジュール"
 
 #: ../../source/reference/api.md:59
 msgid "`gap.types`"
-msgstr ""
+msgstr "`gap.types`"
 
 #: ../../source/reference/api.md:59
 msgid "the [`gap.types`](#types) module"
-msgstr ""
+msgstr "[`gap.types`](#types) モジュール"
 
 #: ../../source/reference/api.md:59
 msgid "`gap.errors`"
-msgstr ""
+msgstr "`gap.errors`"
 
 #: ../../source/reference/api.md:59
 msgid "the [`gap.errors`](#errors) module"
-msgstr ""
+msgstr "[`gap.errors`](#errors) モジュール"
 
 #: ../../source/reference/api.md:59
 msgid "`gap.NodeContext`"
-msgstr ""
+msgstr "`gap.NodeContext`"
 
 #: ../../source/reference/api.md:59
 msgid ""
 "`gap.runtime.context.NodeContext` — the `ctx` passed to script nodes "
 "(`ctx.tool(name, **kwargs)`, `ctx.publish(value)`, `ctx.cancel_token`)"
 msgstr ""
+"`gap.runtime.context.NodeContext` — script ノードに渡される `ctx`（`ctx.tool(name,"
+" **kwargs)`、`ctx.publish(value)`、`ctx.cancel_token`）"
 
 #: ../../source/reference/api.md:59
 msgid "`gap.CancelToken`"
-msgstr ""
+msgstr "`gap.CancelToken`"
 
 #: ../../source/reference/api.md:59
 msgid ""
 "`gap.runtime.context.CancelToken` — cooperative cancellation; streaming "
 "skills call `ctx.cancel_token.raise_if_set()` per iteration"
 msgstr ""
+"`gap.runtime.context.CancelToken` — 協調的キャンセル。ストリーミングスキルは反復ごとに "
+"`ctx.cancel_token.raise_if_set()` を呼び出します"
 
 #: ../../source/reference/api.md:96
 msgid "Connectors"
-msgstr ""
+msgstr "コネクター"
 
 #: ../../source/reference/api.md:98
 msgid "Source: [gap/connector](gh-engine:gap/connector)"
-msgstr ""
+msgstr "ソース：[gap/connector](gh-engine:gap/connector)"
 
 #: ../../source/reference/api.md:100
 msgid ""
@@ -232,6 +267,9 @@ msgid ""
 "`Connector`, `Capabilities`, and `DataCollector`. A connector owns one "
 "environment instance and exposes:"
 msgstr ""
+"`gap.connector` は "
+"`sim`、`real`、`SimConnector`、`RealConnector`、`Connector`、`Capabilities`、`DataCollector`"
+" をエクスポートします。コネクターは環境インスタンスを1つ所有し、次のものを公開します："
 
 #: ../../source/reference/api.md:104
 msgid ""
@@ -239,26 +277,30 @@ msgid ""
 "(and, for sims, `sim.*`) tools registered (see [Connector tools"
 "](connector-tools.md));"
 msgstr ""
+"`tool_registry` — コネクターの `robot.*` ツール（シミュレーターの場合は `sim.*` も）を登録した、新しい "
+"`ToolRegistry`（[コネクターツール](connector-tools.md) を参照してください）。"
 
 #: ../../source/reference/api.md:107
 msgid ""
 "`get_observation()` — the env obs dict converted to a "
 "[`gap.types.Observation`](#types);"
 msgstr ""
+"`get_observation()` — 環境の obs dict を [`gap.types.Observation`](#types) "
+"に変換したもの。"
 
 #: ../../source/reference/api.md:109
 msgid "`capabilities` — what this backend can do;"
-msgstr ""
+msgstr "`capabilities` — このバックエンドにできること。"
 
 #: ../../source/reference/api.md:110
 msgid ""
 "`close()` plus context-manager support (`with gap.connector.sim(...) as "
 "conn:`)."
-msgstr ""
+msgstr "`close()` と、コンテキストマネージャーのサポート（`with gap.connector.sim(...) as conn:`）。"
 
 #: ../../source/reference/api.md:112
 msgid "gap.connector.sim"
-msgstr ""
+msgstr "gap.connector.sim"
 
 #: ../../source/reference/api.md:127
 msgid ""
@@ -266,6 +308,8 @@ msgid ""
 "started/installation.md)); raises `ImportError` with an install hint when"
 " `gap.envs` is unavailable."
 msgstr ""
+"`[libero]` extra が必要です（[インストール](../getting-started/installation.md) "
+"を参照してください）。`gap.envs` が利用できない場合は、インストール方法のヒントを添えた `ImportError` を送出します。"
 
 #: ../../source/reference/api.md:131
 msgid ""
@@ -273,6 +317,8 @@ msgid ""
 "`gap.envs.registry.resolve`. See "
 "[Environments](../running/environments.md)."
 msgstr ""
+"**env** — レジストリ名（`\"libero\"`、...）。`gap.envs.registry.resolve` "
+"で解決されます。[環境](../running/environments.md) を参照してください。"
 
 #: ../../source/reference/api.md:133
 msgid ""
@@ -280,34 +326,37 @@ msgid ""
 "task_id)` tuple, or a bare `int` task id (the env's registry key doubles "
 "as the suite name, e.g. `sim(\"libero_object\", task=3)`)."
 msgstr ""
+"**task** — `\"suite/task_id\"`（例：`\"libero_object/0\"`）、`(suite, "
+"task_id)` のタプル、または `int` 単体のタスク "
+"ID（環境のレジストリキーがスイート名を兼ねます。例：`sim(\"libero_object\", task=3)`）。"
 
 #: ../../source/reference/api.md:136
 msgid ""
 "**cameras** — camera-name override (default: the env's "
 "`EnvConfig.default_cameras`)."
-msgstr ""
+msgstr "**cameras** — カメラ名の上書き（デフォルト：その環境の `EnvConfig.default_cameras`）。"
 
 #: ../../source/reference/api.md:138
 msgid ""
 "**headless** — pass `False` to enable rendering even without video "
 "recording."
-msgstr ""
+msgstr "**headless** — `False` を渡すと、動画を記録しない場合でもレンダリングを有効にします。"
 
 #: ../../source/reference/api.md:140
 msgid ""
 "**seed** — stashed and consumed by the connector's first `reset()` (one "
 "reset, not two)."
-msgstr ""
+msgstr "**seed** — いったん保持され、コネクターの最初の `reset()` で消費されます（リセットは2回ではなく1回です）。"
 
 #: ../../source/reference/api.md:142
 msgid ""
 "**record_video** — construct with rendering enabled and start frame "
 "capture on reset."
-msgstr ""
+msgstr "**record_video** — レンダリングを有効にして構築し、リセット時にフレームのキャプチャを開始します。"
 
 #: ../../source/reference/api.md:144
 msgid "**env_kwargs** — extra keyword arguments forwarded to the env factory."
-msgstr ""
+msgstr "**env_kwargs** — 環境のファクトリーに転送される追加のキーワード引数。"
 
 #: ../../source/reference/api.md:146
 msgid ""
@@ -316,14 +365,19 @@ msgid ""
 "truth arm states + object poses), `world_snapshot()`, `start_video(*, "
 "clear=True)`, and `save_video(output_path, fps=20, clear=False) -> dict`."
 msgstr ""
+"`SimConnector` はさらに、`reset(seed=None) -> Observation`、`check_success() ->"
+" tuple[bool, float]`、`get_state() -> "
+"dict`（正解データとしてのアームの状態とオブジェクトの姿勢）、`world_snapshot()`、`start_video(*, "
+"clear=True)`、`save_video(output_path, fps=20, clear=False) -> dict` "
+"を公開します。"
 
 #: ../../source/reference/api.md:151
 msgid "gap.connector.real"
-msgstr ""
+msgstr "gap.connector.real"
 
 #: ../../source/reference/api.md:167
 msgid "Requires real hardware — read [Safety](../real-robots/safety.md) first."
-msgstr ""
+msgstr "実機のハードウェアが必要です — 先に [安全](../real-robots/safety.md) を読んでください。"
 
 #: ../../source/reference/api.md:169
 msgid ""
@@ -332,6 +386,10 @@ msgid ""
 "observation/camera tools, so accidental motion is structurally "
 "impossible). Anything else raises `ValueError`."
 msgstr ""
+"**robot** — `\"franka\"`（robots_realtime の msgpack ブリッジ、すべての動作が可能）または "
+"`\"ur_zed\"`（UR + "
+"ZED、**認識専用**：レジストリには観測／カメラのツールしか含まれないため、誤ってロボットを動かすことは構造上起こりえません）。それ以外の値では"
+" `ValueError` を送出します。"
 
 #: ../../source/reference/api.md:173
 msgid ""
@@ -343,6 +401,13 @@ msgid ""
 " path, and the msgpack server port (default 9000). Passing "
 "`rr_config`/`port` with `robot=\"ur_zed\"` raises `ValueError`."
 msgstr ""
+"**rr_config** / **rr_autostart** / **rr_log_path** / **port** — Franka 専用"
+"：rr-session クライアントの YAML（デフォルトは "
+"`configs/franka/franka_robotiq_client.yaml`。`third_party/robots_realtime`"
+" のチェックアウトを基準に解決されます）、クライアントを自動で起動するかどうか（`False` "
+"にすると、ターミナルを2つ使うデバッグ用の手順に戻ります）、そのログの tee 先のパス、msgpack サーバーのポート（デフォルト "
+"9000）です。`robot=\"ur_zed\"` と一緒に `rr_config`/`port` を渡すと `ValueError` "
+"を送出します。"
 
 #: ../../source/reference/api.md:180
 msgid ""
@@ -351,22 +416,29 @@ msgid ""
 "it closes the connector and raises `TimeoutError` carrying a wire-stage "
 "diagnosis."
 msgstr ""
+"**wait_timeout_s** — ファクトリーは最初の RGB フレームが届くまで `wait_ready(timeout_s, "
+"poll_s=0.5)` でブロックし、届いた時点で戻ります。タイムアウトした場合はコネクターを閉じ、通信のどの段階で止まったかの診断を含む "
+"`TimeoutError` を送出します。"
 
 #: ../../source/reference/api.md:184
 msgid ""
 "**env_kwargs** — e.g. `host=` for franka; `robot_ip=`, "
 "`calibration_path=` for ur_zed."
 msgstr ""
+"**env_kwargs** — 例：franka では `host=`、ur_zed では "
+"`robot_ip=`、`calibration_path=`。"
 
 #: ../../source/reference/api.md:187
 msgid ""
 "See [Connectors](../real-robots/connectors.md) for the hardware setup "
 "these factories assume."
 msgstr ""
+"これらのファクトリーが前提とするハードウェアのセットアップについては、[コネクター](../real-robots/connectors.md) "
+"を参照してください。"
 
 #: ../../source/reference/api.md:190
 msgid "Capabilities"
-msgstr ""
+msgstr "Capabilities"
 
 #: ../../source/reference/api.md:201
 msgid ""
@@ -377,10 +449,15 @@ msgid ""
 "check, no ground truth on hardware, so checkpoints degrade to a logged "
 "skip."
 msgstr ""
+"`gap.execute` とベンチマークハーネスは、`isinstance` "
+"によるチェックではなく、これらのフラグで処理を分岐します。`SimConnector` "
+"は、環境が実際にサポートする内容に基づいて各フラグを報告します（例：`world_state` には、アクセス可能な MuJoCo "
+"シミュレーションが必要です）。`RealConnector` は **すべて False** と報告します — "
+"ハードウェア上ではスクリプトによるリセットも、成功判定も、正解データもないため、チェックポイントはスキップされ、その旨がログに記録されるだけになります。"
 
 #: ../../source/reference/api.md:207
 msgid "DataCollector"
-msgstr ""
+msgstr "DataCollector"
 
 #: ../../source/reference/api.md:213
 msgid ""
@@ -389,14 +466,18 @@ msgid ""
 "Used by the [collect-and-train example](../examples/collect-and-"
 "train.md)."
 msgstr ""
+"コネクターから同期の取れた obs/action/reward の行を `.h5`/`.hdf5` "
+"ファイルに記録します。`start_episode()` "
+"によるエピソード境界の追跡にも対応しています。[収集と学習のサンプル](../examples/collect-and-train.md) "
+"で使われています。"
 
 #: ../../source/reference/api.md:217
 msgid "Generation"
-msgstr ""
+msgstr "生成"
 
 #: ../../source/reference/api.md:219
 msgid "Source: [gap/agent/\\_\\_init\\_\\_.py](gh-engine:gap/agent/__init__.py)"
-msgstr ""
+msgstr "ソース：[gap/agent/\\_\\_init\\_\\_.py](gh-engine:gap/agent/__init__.py)"
 
 #: ../../source/reference/api.md:221
 msgid ""
@@ -404,10 +485,13 @@ msgid ""
 "providers](../authoring/llm-providers.md)) and at least one skill "
 "registry (resolution failure raises `FileNotFoundError`)."
 msgstr ""
+"LLM の API キー（デフォルトでは `OPENROUTER_API_KEY` — [LLM プロバイダー](../authoring"
+"/llm-providers.md) を参照してください）と、少なくとも1つのスキルレジストリが必要です（解決に失敗すると "
+"`FileNotFoundError` を送出します）。"
 
 #: ../../source/reference/api.md:225
 msgid "gap.agent.generate / generate_sync"
-msgstr ""
+msgstr "gap.agent.generate / generate_sync"
 
 #: ../../source/reference/api.md:241
 msgid ""
@@ -417,22 +501,28 @@ msgid ""
 "postcondition sidecars, then the result is validated with a bounded LLM "
 "script-fix loop. See [Generation](../authoring/generation.md)."
 msgstr ""
+"自然言語の指示を、型付きで検証済みのワークフローグラフにコンパイルします。コーディネーターがトポロジーを決め、サブグラフごとに1つのサブグラフエージェントが構造とスクリプトを埋め、ワークフロー全体を見るチェックポイントエージェントが事後条件のサイドカーを作成します。その後、回数に上限のある"
+" LLM のスクリプト修正ループを使って結果を検証します。[生成](../authoring/generation.md) を参照してください。"
 
 #: ../../source/reference/api.md:247
 msgid ""
 "**model** — LLM model override (default: the provider default, "
 "`gemini-3.1-flash-lite-preview` on openrouter)."
 msgstr ""
+"**model** — LLM モデルの上書き（デフォルト：プロバイダーのデフォルト。openrouter では `gemini-3.1"
+"-flash-lite-preview`）。"
 
 #: ../../source/reference/api.md:249
 msgid "**provider** — `\"openrouter\"` | `\"vertex\"`."
-msgstr ""
+msgstr "**provider** — `\"openrouter\"` | `\"vertex\"`。"
 
 #: ../../source/reference/api.md:250
 msgid ""
 "**out_dir** — the workflow folder is written to `<out_dir>/task_00`; "
 "defaults to `outputs/generated_<timestamp>`."
 msgstr ""
+"**out_dir** — ワークフローフォルダーは `<out_dir>/task_00` に書き出されます。デフォルトは "
+"`outputs/generated_<timestamp>` です。"
 
 #: ../../source/reference/api.md:252
 msgid ""
@@ -440,6 +530,8 @@ msgid ""
 "`skills`/`model`/`provider` arguments override the corresponding config "
 "fields."
 msgstr ""
+"**config** — 細かく制御するための `PipelineConfig` または YAML のパス。引数 "
+"`skills`/`model`/`provider` は、対応する設定フィールドを上書きします。"
 
 #: ../../source/reference/api.md:256
 msgid ""
@@ -447,20 +539,25 @@ msgid ""
 "missing capabilities reported, or the assembled workflow does not load) "
 "and `FileNotFoundError` when no skill registry is given or discoverable."
 msgstr ""
+"生成に失敗した場合（LLM のリトライを使い切った、不足している機能が報告された、組み立てたワークフローがロードできない）は "
+"`RuntimeError` を、スキルレジストリが指定されておらず自動検出もできない場合は `FileNotFoundError` "
+"を送出します。"
 
 #: ../../source/reference/api.md:260
 msgid "GeneratedGraph"
-msgstr ""
+msgstr "GeneratedGraph"
 
 #: ../../source/reference/api.md:271
 msgid ""
 "`str(graph)` (and therefore `print(graph)`) renders the graph as box-"
 "drawing terminal text via `gap.viz.to_text`."
 msgstr ""
+"`str(graph)`（したがって `print(graph)` も）は、`gap.viz.to_text` "
+"を使ってグラフを罫線文字によるターミナル向けテキストとして描画します。"
 
 #: ../../source/reference/api.md:274
 msgid "Configuration dataclasses"
-msgstr ""
+msgstr "設定用のデータクラス"
 
 #: ../../source/reference/api.md:276
 msgid ""
@@ -468,270 +565,275 @@ msgid ""
 "engine:gap/agent/config.py)) — load with "
 "`PipelineConfig.from_yaml(path)`. Key fields:"
 msgstr ""
+"`PipelineConfig`（ソース：[gap/agent/config.py](gh-"
+"engine:gap/agent/config.py)）— `PipelineConfig.from_yaml(path)` "
+"で読み込みます。主なフィールド："
 
 #: ../../source/reference/api.md:59
 msgid "Field"
-msgstr ""
+msgstr "フィールド"
 
 #: ../../source/reference/api.md:59
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #: ../../source/reference/api.md:59
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/reference/api.md:59
 msgid "`task`"
-msgstr ""
+msgstr "`task`"
 
 #: ../../source/reference/api.md:59
 msgid "`\"\"`"
-msgstr ""
+msgstr "`\"\"`"
 
 #: ../../source/reference/api.md:59
 msgid "the task instruction (when driven from YAML)"
-msgstr ""
+msgstr "タスクの指示（YAML から駆動する場合）"
 
 #: ../../source/reference/api.md:59
 msgid "`llm`"
-msgstr ""
+msgstr "`llm`"
 
 #: ../../source/reference/api.md:59
 msgid "`LlmConfig()`"
-msgstr ""
+msgstr "`LlmConfig()`"
 
 #: ../../source/reference/api.md:59
 msgid "provider/model settings (below)"
-msgstr ""
+msgstr "プロバイダー／モデルの設定（後述）"
 
 #: ../../source/reference/api.md:59
 msgid "`composition`"
-msgstr ""
+msgstr "`composition`"
 
 #: ../../source/reference/api.md:59
 msgid "`CompositionConfig()`"
-msgstr ""
+msgstr "`CompositionConfig()`"
 
 #: ../../source/reference/api.md:59
 msgid "multi-agent knobs (below)"
-msgstr ""
+msgstr "マルチエージェントの調整項目（後述）"
 
 #: ../../source/reference/api.md:59
 msgid "`skills`"
-msgstr ""
+msgstr "`skills`"
 
 #: ../../source/reference/api.md:59
 msgid "`None`"
-msgstr ""
+msgstr "`None`"
 
 #: ../../source/reference/api.md:59
 msgid "registry root(s); `None` resolves via env/config/auto-discovery"
-msgstr ""
+msgstr "レジストリのルート。`None` の場合は環境変数／設定／自動検出で解決"
 
 #: ../../source/reference/api.md:59
 msgid "`safety_limits`"
-msgstr ""
+msgstr "`safety_limits`"
 
 #: ../../source/reference/api.md:59
 msgid "50 / 20 / 5000"
-msgstr ""
+msgstr "50 / 20 / 5000"
 
 #: ../../source/reference/api.md:59
 msgid "`max_perception_calls`, `max_planning_calls`, `max_sim_steps` guard limits"
-msgstr ""
+msgstr "`max_perception_calls`、`max_planning_calls`、`max_sim_steps` のガード上限"
 
 #: ../../source/reference/api.md:59
 msgid "`environment.cameras`"
-msgstr ""
+msgstr "`environment.cameras`"
 
 #: ../../source/reference/api.md:59
 msgid "`[\"agentview\", \"robot0_eye_in_hand\"]`"
-msgstr ""
+msgstr "`[\"agentview\", \"robot0_eye_in_hand\"]`"
 
 #: ../../source/reference/api.md:59
 msgid "cameras advertised to the agents"
-msgstr ""
+msgstr "エージェントに提示するカメラ"
 
 #: ../../source/reference/api.md:59
 msgid "`max_retries`"
-msgstr ""
+msgstr "`max_retries`"
 
 #: ../../source/reference/api.md:59
 msgid "`3`"
-msgstr ""
+msgstr "`3`"
 
 #: ../../source/reference/api.md:59
 msgid "LLM call retry budget"
-msgstr ""
+msgstr "LLM 呼び出しのリトライ回数の上限"
 
 #: ../../source/reference/api.md:59
 msgid "`trials`, `suites`, `policies`, `policy_manager`"
-msgstr ""
+msgstr "`trials`, `suites`, `policies`, `policy_manager`"
 
 #: ../../source/reference/api.md:59
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: ../../source/reference/api.md:59
 msgid "benchmark-harness fields (see [Benchmark config](benchmark-config.md))"
-msgstr ""
+msgstr "ベンチマークハーネス用のフィールド（[ベンチマーク設定](benchmark-config.md) を参照してください）"
 
 #: ../../source/reference/api.md:291
 msgid "`LlmConfig` (source: [gap/agent/llm.py](gh-engine:gap/agent/llm.py)):"
-msgstr ""
+msgstr "`LlmConfig`（ソース：[gap/agent/llm.py](gh-engine:gap/agent/llm.py)）："
 
 #: ../../source/reference/api.md:59
 msgid "`provider`"
-msgstr ""
+msgstr "`provider`"
 
 #: ../../source/reference/api.md:59
 msgid "`\"openrouter\"`"
-msgstr ""
+msgstr "`\"openrouter\"`"
 
 #: ../../source/reference/api.md:59
 msgid "`\"openrouter\"` | `\"vertex\"`"
-msgstr ""
+msgstr "`\"openrouter\"` | `\"vertex\"`"
 
 #: ../../source/reference/api.md:59
 msgid "`model`"
-msgstr ""
+msgstr "`model`"
 
 #: ../../source/reference/api.md:59
 msgid ""
 "`None` uses the provider default (openrouter: `gemini-3.1-flash-lite-"
 "preview`)"
-msgstr ""
+msgstr "`None` の場合はプロバイダーのデフォルトを使用（openrouter：`gemini-3.1-flash-lite-preview`）"
 
 #: ../../source/reference/api.md:59
 msgid "`endpoint`"
-msgstr ""
+msgstr "`endpoint`"
 
 #: ../../source/reference/api.md:59
 msgid ""
 "OpenAI-compatible base URL (or full `.../chat/completions` URL); set it "
 "to reach a local vLLM or other OpenAI-compatible server"
 msgstr ""
+"OpenAI 互換のベース URL（または完全な `.../chat/completions` の URL）。ローカルの vLLM などの "
+"OpenAI 互換サーバーに接続するときに設定"
 
 #: ../../source/reference/api.md:59
 msgid "`api_key`"
-msgstr ""
+msgstr "`api_key`"
 
 #: ../../source/reference/api.md:59
 msgid "falls back to `OPENROUTER_API_KEY` (openrouter)"
-msgstr ""
+msgstr "`OPENROUTER_API_KEY` にフォールバック（openrouter）"
 
 #: ../../source/reference/api.md:59
 msgid "`project_id`, `region`"
-msgstr ""
+msgstr "`project_id`, `region`"
 
 #: ../../source/reference/api.md:59
 msgid "Vertex AI only"
-msgstr ""
+msgstr "Vertex AI 専用"
 
 #: ../../source/reference/api.md:59
 msgid "`temperature`"
-msgstr ""
+msgstr "`temperature`"
 
 #: ../../source/reference/api.md:59
 msgid "`0.7`"
-msgstr ""
+msgstr "`0.7`"
 
 #: ../../source/reference/api.md:59
 msgid "omitted for models that reject sampling parameters; `None` always omits"
-msgstr ""
+msgstr "サンプリングパラメーターを受け付けないモデルでは省略。`None` の場合は常に省略"
 
 #: ../../source/reference/api.md:59
 msgid "`max_tokens`"
-msgstr ""
+msgstr "`max_tokens`"
 
 #: ../../source/reference/api.md:59
 msgid "`20480`"
-msgstr ""
+msgstr "`20480`"
 
 #: ../../source/reference/api.md:59
 msgid "`max_concurrent_requests`"
-msgstr ""
+msgstr "`max_concurrent_requests`"
 
 #: ../../source/reference/api.md:59
 msgid "`4`"
-msgstr ""
+msgstr "`4`"
 
 #: ../../source/reference/api.md:59
 msgid "per-event-loop request semaphore"
-msgstr ""
+msgstr "イベントループごとのリクエスト用セマフォ"
 
 #: ../../source/reference/api.md:59
 msgid "`cache_dir`"
-msgstr ""
+msgstr "`cache_dir`"
 
 #: ../../source/reference/api.md:59
 msgid "disk response cache; falls back to `GAP_LLM_CACHE_DIR`"
-msgstr ""
+msgstr "レスポンスのディスクキャッシュ。`GAP_LLM_CACHE_DIR` にフォールバック"
 
 #: ../../source/reference/api.md:305
 msgid "`CompositionConfig`:"
-msgstr ""
+msgstr "`CompositionConfig`："
 
 #: ../../source/reference/api.md:59
 msgid "`subgraph_temperature`"
-msgstr ""
+msgstr "`subgraph_temperature`"
 
 #: ../../source/reference/api.md:59
 msgid "`0.3`"
-msgstr ""
+msgstr "`0.3`"
 
 #: ../../source/reference/api.md:59
 msgid "temperature for subagent calls"
-msgstr ""
+msgstr "サブエージェント呼び出しの temperature"
 
 #: ../../source/reference/api.md:59
 msgid "`subgraph_model`, `coordinator_model`"
-msgstr ""
+msgstr "`subgraph_model`, `coordinator_model`"
 
 #: ../../source/reference/api.md:59
 msgid "per-role model overrides (default `llm.model`)"
-msgstr ""
+msgstr "ロールごとのモデルの上書き（デフォルトは `llm.model`）"
 
 #: ../../source/reference/api.md:59
 msgid "`max_subgraph_retries`"
-msgstr ""
+msgstr "`max_subgraph_retries`"
 
 #: ../../source/reference/api.md:59
 msgid "`2`"
-msgstr ""
+msgstr "`2`"
 
 #: ../../source/reference/api.md:59
 msgid "per-subagent retry limit on validation failure"
-msgstr ""
+msgstr "検証失敗時の、サブエージェントごとのリトライ上限"
 
 #: ../../source/reference/api.md:59
 msgid "`max_coordinator_retries`"
-msgstr ""
+msgstr "`max_coordinator_retries`"
 
 #: ../../source/reference/api.md:59
 msgid "coordinator retry limit"
-msgstr ""
+msgstr "コーディネーターのリトライ上限"
 
 #: ../../source/reference/api.md:59
 msgid "`max_validation_retries`"
-msgstr ""
+msgstr "`max_validation_retries`"
 
 #: ../../source/reference/api.md:59
 msgid "LLM fix-loop attempts for graph validation errors"
-msgstr ""
+msgstr "グラフの検証エラーに対する LLM 修正ループの試行回数"
 
 #: ../../source/reference/api.md:59
 msgid "`checkpoint_agent`"
-msgstr ""
+msgstr "`checkpoint_agent`"
 
 #: ../../source/reference/api.md:59
 msgid "`True`"
-msgstr ""
+msgstr "`True`"
 
 #: ../../source/reference/api.md:59
 msgid "run the whole-workflow checkpoint pass"
-msgstr ""
+msgstr "ワークフロー全体のチェックポイント処理を実行する"
 
 #: ../../source/reference/api.md:316
 msgid ""
@@ -739,14 +841,16 @@ msgid ""
 "`complete_with_tools` (system + messages → assistant text, with an "
 "optional native tool-use loop)."
 msgstr ""
+"`gap.agent` は、より低レベルの LLM 呼び出しである `complete` と `complete_with_tools` "
+"もエクスポートします（system + messages → アシスタントのテキスト。任意でネイティブのツール使用ループにも対応します）。"
 
 #: ../../source/reference/api.md:320
 msgid "Building"
-msgstr ""
+msgstr "構築"
 
 #: ../../source/reference/api.md:322
 msgid "Source: [gap/builder/core.py](gh-engine:gap/builder/core.py)"
-msgstr ""
+msgstr "ソース：[gap/builder/core.py](gh-engine:gap/builder/core.py)"
 
 #: ../../source/reference/api.md:324
 msgid ""
@@ -756,10 +860,16 @@ msgid ""
 " see [the builder guide](../authoring/builder.md); for the JSON the "
 "builder emits see the [workflow schema](workflow-schema.md)."
 msgstr ""
+"`gap.builder` は "
+"`Workflow`、`Subgraph`、`WorkflowSpec`、`Ref`、`START`、`END`、`BuilderError` "
+"をエクスポートします。API は LangGraph "
+"にならっており、`add_node`、`add_edge`、`add_conditional_edges` を備えています。手順を追った解説は "
+"[ビルダーガイド](../authoring/builder.md) を、ビルダーが出力する JSON については [ワークフロースキーマ"
+"](workflow-schema.md) を参照してください。"
 
 #: ../../source/reference/api.md:330
 msgid "Ref, START, END"
-msgstr ""
+msgstr "Ref, START, END"
 
 #: ../../source/reference/api.md:338
 #, python-brace-format
@@ -768,16 +878,19 @@ msgid ""
 "output, or a subgraph-bound input as `Ref(\"in.<name>\")`. `START`/`END` "
 "are the virtual edge endpoints; node names may not collide with them."
 msgstr ""
+"任意の `inputs={...}` dict の中で `Ref` "
+"をインラインで使うと、別のノードの出力を参照できます。サブグラフにバインドされた入力は `Ref(\"in.<name>\")` "
+"として参照します。`START`/`END` はエッジの仮想的な端点で、ノード名をこれらと重複させることはできません。"
 
 #: ../../source/reference/api.md:342
 msgid "Subgraph"
-msgstr ""
+msgstr "Subgraph"
 
 #: ../../source/reference/api.md:348
 msgid ""
 "Author one self-contained subgraph. Valid node types inside a subgraph "
 "are `tool`, `script`, `router`, and `noop`."
-msgstr ""
+msgstr "自己完結したサブグラフを1つ作成します。サブグラフ内で有効なノードタイプは `tool`、`script`、`router`、`noop` です。"
 
 #: ../../source/reference/api.md:354
 msgid ""
@@ -786,6 +899,9 @@ msgid ""
 "to the workflow directory). `streaming=True` is only valid on tool/script"
 " nodes."
 msgstr ""
+"ノードを追加します。`type=\"tool\"` には `tool=`（フラットなディスパッチ名）が、`type=\"script\"` と "
+"`type=\"router\"` には `script=`（ワークフローディレクトリからの相対パス）が必要です。`streaming=True`"
+" は tool/script ノードでのみ有効です。"
 
 #: ../../source/reference/api.md:362
 msgid ""
@@ -794,6 +910,10 @@ msgid ""
 "function returns the target name directly). One conditional entry per "
 "source — a second call for the same `src` raises `BuilderError`."
 msgstr ""
+"静的なエッジと条件付きディスパッチです。`router_field` "
+"には、分岐に使う出力フィールドの名前を指定します。`type=\"router\"` のノードでは `None` "
+"のままにしてください（ルーティング関数が遷移先の名前を直接返します）。条件付きエントリーは遷移元ごとに1つで、同じ `src` "
+"に対して2回目の呼び出しを行うと `BuilderError` を送出します。"
 
 #: ../../source/reference/api.md:370
 #, python-brace-format
@@ -802,6 +922,9 @@ msgid ""
 "`gap.schema.TYPE_REGISTRY` (e.g. `\"OrientedBoundingBox\"`); reference it"
 " in node inputs as `Ref(f\"in.{name}\")`."
 msgstr ""
+"サブグラフをまたぐ入力を宣言します。`type_name` は `gap.schema.TYPE_REGISTRY` "
+"にある名前（例：`\"OrientedBoundingBox\"`）で、ノードの入力では `Ref(f\"in.{name}\")` "
+"として参照します。"
 
 #: ../../source/reference/api.md:377
 msgid ""
@@ -809,12 +932,16 @@ msgid ""
 " as an exit success value (the common, `router_field: null` mode). Call "
 "once per success outcome. Mutually exclusive with `set_exit_router`."
 msgstr ""
+"成功の結果を表すマーカーを宣言します。`noop` ノードを作成し、出口の成功値として登録します（`router_field: null` "
+"の、一般的なモードです）。成功の結果1つにつき1回呼び出してください。`set_exit_router` とは併用できません。"
 
 #: ../../source/reference/api.md:384
 msgid ""
 "Data-dependent exit routing: the exit value is read from `router_field` "
 "on the terminal node's output. No `noop` markers are created."
 msgstr ""
+"データに依存する出口のルーティングです。出口の値は、終端ノードの出力の `router_field` から読み取られます。`noop` "
+"マーカーは作成されません。"
 
 #: ../../source/reference/api.md:396
 msgid ""
@@ -827,6 +954,13 @@ msgid ""
 "they live in `checkpoints/<subgraph>.py` sidecars (see "
 "[Checkpoints](../running/checkpoints.md))."
 msgstr ""
+"事後条件チェックポイントを宣言します。`predicate` は、サブグラフの出口で取得した `gap.runtime.verify.World`"
+" のスナップショットに対して評価されます。`validate=True`（デフォルト）は *ハード* "
+"な事後条件を表し、コネクターが正解データを公開している場合に強制されます。`validate=False` "
+"のチェックポイントはプローブで、実行を止めることはありません。サブグラフあたり 6 個を超えるチェックポイントを宣言すると "
+"`UserWarning` が出ます。チェックポイントが `workflow.json` "
+"にシリアライズされることはなく、`checkpoints/<subgraph>.py` "
+"のサイドカーに置かれます（[チェックポイント](../running/checkpoints.md) を参照してください）。"
 
 #: ../../source/reference/api.md:408
 msgid ""
@@ -836,22 +970,30 @@ msgid ""
 "instead, like [examples/libero_quickstart](gh-"
 "engine:examples/libero_quickstart/graph/checkpoints/grasp_sg.py)."
 msgstr ""
+"チェックポイントのサイドカーを書き出します（チェックポイントが宣言されていなければ "
+"`None`）。サイドカーには元のビルダーのソースブロックが埋め込まれます。これは通常、生成パイプラインが設定するものです。手作業で作成する場合は、[examples/libero_quickstart"
+"](gh-engine:examples/libero_quickstart/graph/checkpoints/grasp_sg.py) "
+"のようにサイドカーを直接手で書きます。"
 
 #: ../../source/reference/api.md:418
 msgid ""
 "Standalone subgraph JSON is non-canonical — executors consume subgraphs "
 "only inside a workflow's `subgraphs` map."
 msgstr ""
+"サブグラフ単体の JSON は正規の形式ではありません — エグゼキューターは、ワークフローの `subgraphs` "
+"マップの中にあるサブグラフだけを扱います。"
 
 #: ../../source/reference/api.md:421
 msgid "Workflow"
-msgstr ""
+msgstr "Workflow"
 
 #: ../../source/reference/api.md:427
 msgid ""
 "Author the top-level workflow. Top-level nodes are typically `subgraph` "
 "and `end`; `tool`/`script`/`router`/`noop` are also allowed."
 msgstr ""
+"トップレベルのワークフローを作成します。トップレベルのノードは通常 `subgraph` と `end` "
+"ですが、`tool`/`script`/`router`/`noop` も使えます。"
 
 #: ../../source/reference/api.md:434
 #, python-brace-format
@@ -862,6 +1004,11 @@ msgid ""
 "\"inputs\": {...}}` dicts (or `ToolCall` objects) run best-effort when "
 "that end node is reached."
 msgstr ""
+"6 種類すべてのノードタイプに対応します。`type=\"subgraph\"` には "
+"`ref=`（登録済みサブグラフのキー）が必要です。`type=\"end\"` には `status=\"success\"` または "
+"`\"failure\"` が必要で、`recovery=` も指定できます。これは `{\"tool\": ..., \"inputs\": "
+"{...}}` の dict（または `ToolCall` オブジェクト）のシーケンスで、その end "
+"ノードに到達したときにベストエフォートで実行されます。"
 
 #: ../../source/reference/api.md:444
 msgid ""
@@ -869,6 +1016,8 @@ msgid ""
 "`router_field=\"exit\"` (remapped internally to the subgraph's exit "
 "value)."
 msgstr ""
+"`Subgraph` と同じです。subgraph ノードに対するトップレベルの条件付きエッジでは `router_field=\"exit\"`"
+" を使います（内部でサブグラフの出口の値に読み替えられます）。"
 
 #: ../../source/reference/api.md:454
 msgid ""
@@ -878,10 +1027,14 @@ msgid ""
 "introspection. `Workflow.load` → `to_dict()` round-trips byte-"
 "equivalently for any valid `workflow.json`."
 msgstr ""
+"`save(validate=True)` は、エラーレベルの問題があると `GraphValidationError` "
+"を送出します。また、スクリプトのパスを JSON ファイルの親ディレクトリを基準に解決するため、`scripts/` "
+"から離れた一時的な場所に保存すると、スクリプトのイントロスペクションが機能しなくなります。`Workflow.load` → "
+"`to_dict()` は、有効な `workflow.json` であればバイト単位で同一の内容に往復変換できます。"
 
 #: ../../source/reference/api.md:460
 msgid "WorkflowSpec"
-msgstr ""
+msgstr "WorkflowSpec"
 
 #: ../../source/reference/api.md:466
 msgid ""
@@ -889,6 +1042,8 @@ msgid ""
 "stubs* (no nodes/edges inside the subgraphs — the generation pipeline's "
 "subgraph agents fill those in afterward). Methods:"
 msgstr ""
+"コーディネーターの出力となる骨組みです。ワークフローのトポロジーと、サブグラフの *メタデータのスタブ* "
+"で構成されます（サブグラフの中にノードやエッジはありません — 生成パイプラインのサブグラフエージェントが後から埋めます）。メソッド："
 
 #: ../../source/reference/api.md:478
 #, python-brace-format
@@ -897,16 +1052,21 @@ msgid ""
 "declarations (not data bindings); `stage` must be `\"grasp\"`, "
 "`\"transport\"`, `\"place\"`, or `None`."
 msgstr ""
+"`declare_subgraph` の `inputs`/`outputs` は `{name: type_name_str}` "
+"形式の型宣言です（データのバインディングではありません）。`stage` は "
+"`\"grasp\"`、`\"transport\"`、`\"place\"`、`None` のいずれかでなければなりません。"
 
 #: ../../source/reference/api.md:482
 msgid "Benchmarking"
-msgstr ""
+msgstr "ベンチマーク"
 
 #: ../../source/reference/api.md:484
 msgid ""
 "Source: [gap/benchmark/\\_\\_init\\_\\_.py](gh-"
 "engine:gap/benchmark/__init__.py)"
 msgstr ""
+"ソース：[gap/benchmark/\\_\\_init\\_\\_.py](gh-"
+"engine:gap/benchmark/__init__.py)"
 
 #: ../../source/reference/api.md:495
 msgid ""
@@ -918,6 +1078,12 @@ msgid ""
 "directory under `config.output_dir`, skipping cells whose results already"
 " exist; the merged summary is rebuilt over old + new cells."
 msgstr ""
+"設定オブジェクトまたは YAML のパスからベンチマークグリッドを実行します（同期版です。非同期の "
+"`gap.benchmark.run_benchmark` もエクスポートされています）。`gate=True` の場合、全体の成功率が "
+"`config.gate_threshold`（デフォルト "
+"`0.90`）を下回ったとき、いずれかのセルでエラーが発生したとき、または試行が1つも実行されなかったときに、返されるサマリーの `ok` が "
+"`False` になります。`resume=True` は `config.output_dir` "
+"の下にある最新の実行ディレクトリを再利用し、結果がすでにあるセルをスキップします。統合されたサマリーは、古いセルと新しいセルの両方をもとに再構築されます。"
 
 #: ../../source/reference/api.md:503
 msgid ""
@@ -926,6 +1092,9 @@ msgid ""
 "`n_trials`, `n_success`, `run_dir`, `cells`, and `summary` (the merged "
 "dict also written to `<run>/summary.json`)."
 msgstr ""
+"`BenchmarkSummary` "
+"のフィールド：`ok`、`gated`、`gate_threshold`、`success_rate`（全試行をプールして算出）、`completion_rate`（試行数で重み付け）、`n_trials`、`n_success`、`run_dir`、`cells`、`summary`（統合された"
+" dict。`<run>/summary.json` にも書き出されます）。"
 
 #: ../../source/reference/api.md:508
 msgid ""
@@ -935,14 +1104,18 @@ msgid ""
 "config.md) for the YAML shape and "
 "[Benchmarking](../benchmarks/benchmarking.md) for the workflow."
 msgstr ""
+"このモジュールは "
+"`BenchmarkConfig`、`BenchmarkModeOverride`、`DEFAULT_GATE_THRESHOLD`、`KNOWN_FAMILIES`、`KNOWN_MODES`、`FAMILY_SUITES`、`POSVAR_SUITES`"
+" もエクスポートします — YAML の形式は [ベンチマーク設定](benchmark-config.md) を、作業の流れは "
+"[ベンチマークの実行](../benchmarks/benchmarking.md) を参照してください。"
 
 #: ../../source/reference/api.md:514
 msgid "Visualization"
-msgstr ""
+msgstr "可視化"
 
 #: ../../source/reference/api.md:516
 msgid "Source: [gap/viz/\\_\\_init\\_\\_.py](gh-engine:gap/viz/__init__.py)"
-msgstr ""
+msgstr "ソース：[gap/viz/\\_\\_init\\_\\_.py](gh-engine:gap/viz/__init__.py)"
 
 #: ../../source/reference/api.md:529
 msgid ""
@@ -953,6 +1126,11 @@ msgid ""
 " renders PNG/JPEG node assets inline; recorded videos are written to the "
 "trace directory and viewed from disk, not played in the browser."
 msgstr ""
+"`root` を対象に、インタラクティブなトレースビジュアライザー（FastAPI + 同梱の React "
+"フロントエンド）を提供します。このディレクトリは再帰的に走査され、試行（`dag_trace.json` または `workflow.json` "
+"を含むディレクトリ）が検出されます。`services` には open-robot-skills "
+"のチェックアウトを指定します。これにより、ノードのツールチップにポートのスキーマが表示されます。Web UI はノードの PNG/JPEG "
+"アセットをインラインで表示します。記録した動画はトレースディレクトリに書き出され、ブラウザーで再生するのではなく、ディスク上のファイルを開いて確認します。"
 
 #: ../../source/reference/api.md:548
 msgid ""
@@ -962,6 +1140,11 @@ msgid ""
 " data-flow (`$ref`) edges. Lazy import — `import gap.viz` does not pull "
 "in matplotlib."
 msgstr ""
+"v3 ワークフローを、論文にそのまま使える matplotlib の図として描画します。出力形式は `out` "
+"の拡張子で決まります。`also_png=True` で、かつ `out` が PNG でない場合は、同じ場所に `.png` "
+"も書き出されます。`data_edges=True` "
+"を指定すると、データフロー（`$ref`）のエッジが破線で重ねて描かれます。遅延インポートのため、`import gap.viz` だけでは "
+"matplotlib は読み込まれません。"
 
 #: ../../source/reference/api.md:562
 msgid ""
@@ -969,16 +1152,20 @@ msgid ""
 "this is what `print(generated_graph)` and `gap generate` show). Default "
 "width cap 76 columns, floor 24; `color=True` emits ANSI colors."
 msgstr ""
+"v3 ワークフローを、Unicode "
+"の罫線文字によるターミナル向けテキストとして描画します（標準ライブラリのみで動作します。`print(generated_graph)` や "
+"`gap generate` が表示するのはこれです）。幅の上限はデフォルトで 76 桁、下限は 24 桁です。`color=True` "
+"を指定すると ANSI カラーを出力します。"
 
 #: ../../source/reference/api.md:566
 msgid "Testing"
-msgstr ""
+msgstr "テスト"
 
 #: ../../source/reference/api.md:568
 msgid ""
 "Source: [gap/testing/\\_\\_init\\_\\_.py](gh-"
 "engine:gap/testing/__init__.py)"
-msgstr ""
+msgstr "ソース：[gap/testing/\\_\\_init\\_\\_.py](gh-engine:gap/testing/__init__.py)"
 
 #: ../../source/reference/api.md:571
 msgid ""
@@ -986,6 +1173,9 @@ msgid ""
 "`ToolCallRecord`, `make_test_observation`, and `assert_graph_valid`. "
 "There is no `FakeConnector` and no `connector_contract_suite`."
 msgstr ""
+"`gap.testing` "
+"がエクスポートする名前は、`FakeContext`、`ToolCallRecord`、`make_test_observation`、`assert_graph_valid`"
+" のちょうど4つです。`FakeConnector` や `connector_contract_suite` はありません。"
 
 #: ../../source/reference/api.md:576
 msgid ""
@@ -993,46 +1183,49 @@ msgid ""
 "bundle can be unit-tested without a robot, a GPU, or an LLM. See [Testing"
 " bundles](../skills/testing-bundles.md) for the workflow."
 msgstr ""
+"これらは GaP 自身のテストスイートが使っているのと同じフィクスチャで、ロボットも GPU も LLM "
+"も使わずにスキルバンドルを単体テストできるようにエクスポートされています。作業の流れは [バンドルのテスト](../skills/testing-"
+"bundles.md) を参照してください。"
 
 #: ../../source/reference/api.md:580
 msgid "FakeContext"
-msgstr ""
+msgstr "FakeContext"
 
 #: ../../source/reference/api.md:586
 msgid ""
 "A `NodeContext` stand-in with scripted per-tool responses. Each "
 "`tool_responses` value is one of:"
-msgstr ""
+msgstr "ツールごとの応答をあらかじめ指定できる、`NodeContext` の代役です。`tool_responses` の各値は、次のいずれかです："
 
 #: ../../source/reference/api.md:589
 msgid "a **plain value** — returned on every call;"
-msgstr ""
+msgstr "**単純な値** — 呼び出しのたびにその値を返します。"
 
 #: ../../source/reference/api.md:590
 msgid ""
 "a **callable** — invoked with the call kwargs (raise inside it to "
 "exercise error paths);"
-msgstr ""
+msgstr "**呼び出し可能オブジェクト** — 呼び出し時の kwargs を渡して実行されます（エラー経路をテストするには、この中で例外を送出します）。"
 
 #: ../../source/reference/api.md:592
 msgid ""
 "a **list** — values popped front-to-back, one per call; exhausting the "
 "list raises `ToolError`."
-msgstr ""
+msgstr "**リスト** — 呼び出しのたびに、先頭から順に値を1つずつ取り出します。リストを使い切ると `ToolError` を送出します。"
 
 #: ../../source/reference/api.md:595
 msgid ""
 "Tools without a scripted response raise `ToolError`, so tests fail loudly"
 " on unexpected calls. Surface:"
-msgstr ""
+msgstr "応答が指定されていないツールは `ToolError` を送出するため、想定外の呼び出しがあればテストははっきりと失敗します。インターフェース："
 
 #: ../../source/reference/api.md:607
 msgid "ToolCallRecord"
-msgstr ""
+msgstr "ToolCallRecord"
 
 #: ../../source/reference/api.md:616
 msgid "make_test_observation"
-msgstr ""
+msgstr "make_test_observation"
 
 #: ../../source/reference/api.md:632
 #, python-brace-format
@@ -1047,10 +1240,17 @@ msgid ""
 "object name to `{\"center\", \"size\", \"color\", \"mask\"}` plus "
 "`\"camera_pose_mat\"` (the 4x4 camera-to-world matrix)."
 msgstr ""
+"色付きの軸平行なボックスからなる合成の卓上シーンを、実際のピンホールカメラモデルで描画します。返される `depth` + "
+"`intrinsics` + カメラの `pose` は、ボックスのワールド空間での表面に正確に再投影されるため、認識の計算（マスク → 点群 →"
+" OBB）をモックではなく真の数値に対してテストできます。`objects` の各エントリーは `(name, center_xyz, "
+"size_xyz)` で、サイズはメートル単位の **全体** の寸法です（デフォルト：原点に置いた一辺 6 cm "
+"の立方体1つ）。`(observation, ground_truth)` を返します。`ground_truth` は各オブジェクト名を "
+"`{\"center\", \"size\", \"color\", \"mask\"}` に対応付け、さらに "
+"`\"camera_pose_mat\"`（カメラからワールドへの 4x4 行列）を含みます。"
 
 #: ../../source/reference/api.md:642
 msgid "assert_graph_valid"
-msgstr ""
+msgstr "assert_graph_valid"
 
 #: ../../source/reference/api.md:648
 msgid ""
@@ -1058,20 +1258,25 @@ msgid ""
 "workflow directory); raises `AssertionError` listing every error-level "
 "finding. Pass registries to also check tool/skill bindings."
 msgstr ""
+"グラフ（dict、`workflow.json` "
+"のパス、またはワークフローディレクトリ）を読み込んで構造を検証し、エラーレベルの指摘をすべて列挙した `AssertionError` "
+"を送出します。レジストリを渡すと、ツール／スキルのバインディングも検査します。"
 
 #: ../../source/reference/api.md:652
 msgid "Types"
-msgstr ""
+msgstr "型"
 
 #: ../../source/reference/api.md:654
 msgid "Source: [gap/types.py](gh-engine:gap/types.py)"
-msgstr ""
+msgstr "ソース：[gap/types.py](gh-engine:gap/types.py)"
 
 #: ../../source/reference/api.md:656
 msgid ""
 "Plain `TypedDict`s carrying numpy arrays — no protobuf. Traces serialize "
 "them directly and `$ref` dataflow walks them as plain dicts."
 msgstr ""
+"numpy 配列を保持する素の `TypedDict` です — protobuf "
+"は使いません。トレースはこれらをそのままシリアライズし、`$ref` のデータフローは通常の dict としてたどります。"
 
 #: ../../source/reference/api.md:660
 msgid ""
@@ -1080,45 +1285,49 @@ msgid ""
 "`quat_xyzw_to_wxyz`. And **`OrientedBoundingBox.extent` holds half-"
 "extents** along the box's local axes — not full sizes."
 msgstr ""
+"**GaP では、クォータニオンはどこでも wxyz（スカラーが先頭）です。** LIBERO/MuJoCo と scipy は内部で xyzw "
+"を使っているため、env クラスが境界で `quat_xyzw_to_wxyz` "
+"を使って変換します。また、**`OrientedBoundingBox.extent` が保持するのは半分の寸法（half-extents）** "
+"で、ボックスのローカル軸に沿った値です — 全体のサイズではありません。"
 
 #: ../../source/reference/api.md:659
 msgid "Type"
-msgstr ""
+msgstr "型"
 
 #: ../../source/reference/api.md:659
 msgid "Shape"
-msgstr ""
+msgstr "構造"
 
 #: ../../source/reference/api.md:659
 msgid "`Vec3`"
-msgstr ""
+msgstr "`Vec3`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{x, y, z}` floats"
-msgstr ""
+msgstr "`{x, y, z}`（float）"
 
 #: ../../source/reference/api.md:659
 msgid "`Quaternion`"
-msgstr ""
+msgstr "`Quaternion`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{w, x, y, z}` — **wxyz scalar-first**"
-msgstr ""
+msgstr "`{w, x, y, z}` — **wxyz（スカラーが先頭）**"
 
 #: ../../source/reference/api.md:659
 msgid "`Se3Pose`"
-msgstr ""
+msgstr "`Se3Pose`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{position: Vec3, rotation: Quaternion}`"
-msgstr ""
+msgstr "`{position: Vec3, rotation: Quaternion}`"
 
 #: ../../source/reference/api.md:659
 msgid "`OrientedBoundingBox`"
-msgstr ""
+msgstr "`OrientedBoundingBox`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
@@ -1126,27 +1335,29 @@ msgid ""
 "`{center: Vec3, extent: Vec3, orientation: Quaternion}` — extent = "
 "**half**-extents"
 msgstr ""
+"`{center: Vec3, extent: Vec3, orientation: Quaternion}` — extent は **半分**"
+" の寸法"
 
 #: ../../source/reference/api.md:659
 msgid "`BoundingBox2D`"
-msgstr ""
+msgstr "`BoundingBox2D`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{x1, y1, x2, y2}` pixels, top-left → bottom-right"
-msgstr ""
+msgstr "`{x1, y1, x2, y2}`（ピクセル単位、左上 → 右下）"
 
 #: ../../source/reference/api.md:659
 msgid "`Mask`"
-msgstr ""
+msgstr "`Mask`"
 
 #: ../../source/reference/api.md:659
 msgid "`np.ndarray`, `uint8 [H, W]`, 0 = background, 255 = foreground"
-msgstr ""
+msgstr "`np.ndarray`、`uint8 [H, W]`、0 = 背景、255 = 前景"
 
 #: ../../source/reference/api.md:659
 msgid "`CameraFrame`"
-msgstr ""
+msgstr "`CameraFrame`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
@@ -1155,91 +1366,94 @@ msgid ""
 " `float32 [H, W]` meters; `intrinsics` `float64 [3, 3]` pinhole K; `pose`"
 " camera-to-world"
 msgstr ""
+"`{name, rgb, depth, intrinsics, pose}` — `rgb` は `uint8 [H, W, "
+"3]`、`depth` は `float32 [H, W]`（メートル単位）、`intrinsics` は `float64 [3, 3]` "
+"のピンホール K、`pose` はカメラからワールドへの変換"
 
 #: ../../source/reference/api.md:659
 msgid "`PointCloud`"
-msgstr ""
+msgstr "`PointCloud`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{points: float32 [N, 3], colors?: float32 [N, 3] in [0, 1]}`"
-msgstr ""
+msgstr "`{points: float32 [N, 3], colors?: float32 [N, 3] in [0, 1]}`"
 
 #: ../../source/reference/api.md:659
 msgid "`JointState`"
-msgstr ""
+msgstr "`JointState`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{positions: float64 [dof] radians, names?}`"
-msgstr ""
+msgstr "`{positions: float64 [dof] radians, names?}`"
 
 #: ../../source/reference/api.md:659
 msgid "`Trajectory`"
-msgstr ""
+msgstr "`Trajectory`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{waypoints: list[JointState]}`"
-msgstr ""
+msgstr "`{waypoints: list[JointState]}`"
 
 #: ../../source/reference/api.md:659
 msgid "`GripperState`"
-msgstr ""
+msgstr "`GripperState`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{position: float}` — meters, **0.0 = closed**"
-msgstr ""
+msgstr "`{position: float}` — メートル単位、**0.0 = 閉じた状態**"
 
 #: ../../source/reference/api.md:659
 msgid "`ArmState`"
-msgstr ""
+msgstr "`ArmState`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{joint_state, gripper_fraction, ee_pose, gripper_qpos?, proprio_state?}`"
-msgstr ""
+msgstr "`{joint_state, gripper_fraction, ee_pose, gripper_qpos?, proprio_state?}`"
 
 #: ../../source/reference/api.md:659
 msgid "`Observation`"
-msgstr ""
+msgstr "`Observation`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{cameras: list[CameraFrame], arms: list[ArmState]}`"
-msgstr ""
+msgstr "`{cameras: list[CameraFrame], arms: list[ArmState]}`"
 
 #: ../../source/reference/api.md:659
 msgid "`CollisionMesh`"
-msgstr ""
+msgstr "`CollisionMesh`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{name, vertices, faces, pose}`"
-msgstr ""
+msgstr "`{name, vertices, faces, pose}`"
 
 #: ../../source/reference/api.md:659
 msgid "`WorldConfig`"
-msgstr ""
+msgstr "`WorldConfig`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{meshes: list[CollisionMesh]}`"
-msgstr ""
+msgstr "`{meshes: list[CollisionMesh]}`"
 
 #: ../../source/reference/api.md:659
 msgid "`GraspCandidates`"
-msgstr ""
+msgstr "`GraspCandidates`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{poses: list[Se3Pose] (best-first), scores?}`"
-msgstr ""
+msgstr "`{poses: list[Se3Pose] (best-first), scores?}`"
 
 #: ../../source/reference/api.md:659
 msgid "`FunctionalFeature`"
-msgstr ""
+msgstr "`FunctionalFeature`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
@@ -1249,19 +1463,23 @@ msgid ""
 "insertion_depth?, seating_margin?, local_center?}` — a loop, shaft, tip, "
 "aperture, surface or region with the metric geometry a mate needs"
 msgstr ""
+"`{kind, pose: Se3Pose, axis: Vec3, description?, confidence?, "
+"fit_quality?, radius_inner?, radius_outer?, length?, usable_length?, "
+"insertion_depth?, seating_margin?, local_center?}` — "
+"ループ、軸、先端、開口部、面、領域のいずれかで、はめ合わせに必要な寸法情報を持つ"
 
 #: ../../source/reference/api.md:659
 msgid "`CollisionSphere`"
-msgstr ""
+msgstr "`CollisionSphere`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
 msgid "`{center: [x, y, z], radius}` meters, in `AttachedObject.frame`"
-msgstr ""
+msgstr "`{center: [x, y, z], radius}`（メートル単位、`AttachedObject.frame` 座標系）"
 
 #: ../../source/reference/api.md:659
 msgid "`AttachedObject`"
-msgstr ""
+msgstr "`AttachedObject`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
@@ -1270,10 +1488,12 @@ msgid ""
 "sphere_radius_shrink_m?}` — a held object's collision model in the TCP "
 "frame"
 msgstr ""
+"`{frame, spheres: list[CollisionSphere], sphere_fit_type?, "
+"sphere_radius_shrink_m?}` — 把持中のオブジェクトの、TCP 座標系での衝突モデル"
 
 #: ../../source/reference/api.md:659
 msgid "`PoseWaypoint`"
-msgstr ""
+msgstr "`PoseWaypoint`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
@@ -1281,10 +1501,12 @@ msgid ""
 "`{pose: Se3Pose, mode?, cartesian?, allow_goal_contact?, "
 "allow_start_contact?}`"
 msgstr ""
+"`{pose: Se3Pose, mode?, cartesian?, allow_goal_contact?, "
+"allow_start_contact?}`"
 
 #: ../../source/reference/api.md:659
 msgid "`PoseSequence`"
-msgstr ""
+msgstr "`PoseSequence`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
@@ -1292,10 +1514,12 @@ msgid ""
 "`{waypoints: list[PoseWaypoint], time_scale?, world_config?, "
 "attached_object?}` — an ordered TCP plan with what it was solved against"
 msgstr ""
+"`{waypoints: list[PoseWaypoint], time_scale?, world_config?, "
+"attached_object?}` — 順序付きの TCP の計画と、それを解いたときの前提条件"
 
 #: ../../source/reference/api.md:659
 msgid "`Centerline`"
-msgstr ""
+msgstr "`Centerline`"
 
 #: ../../source/reference/api.md:659
 #, python-brace-format
@@ -1304,6 +1528,8 @@ msgid ""
 "visibility?, tracked?}` — an ordered centreline of a deformable linear "
 "object"
 msgstr ""
+"`{points: [[x, y, z], ...], arclength_m, radius_m, nodes, ordered, "
+"visibility?, tracked?}` — 変形する線状オブジェクトの、順序付きの中心線"
 
 #: ../../source/reference/api.md:691
 msgid ""
@@ -1314,10 +1540,15 @@ msgid ""
 "openpi-LIBERO `[eef_pos(3), axisangle(3), gripper_qpos(2)]`) and must "
 "**never** be transformed by the runtime."
 msgstr ""
+"`ArmState` のセマンティクス：`gripper_fraction` は **0.0（閉）→ 1.0（開）** "
+"の範囲を取ります（`GripperState.position` とは基準が逆である点に注意してください。こちらはメートル単位の開き幅で、0.0 "
+"= 閉です）。`ee_pose` はワールド座標系でのエンドエフェクターの姿勢です。`proprio_state` "
+"はポリシーの学習時と完全に同じレイアウト（例：openpi-LIBERO の `[eef_pos(3), axisangle(3), "
+"gripper_qpos(2)]`）であり、ランタイムが変換することは **決して** あってはなりません。"
 
 #: ../../source/reference/api.md:698
 msgid "Helpers:"
-msgstr ""
+msgstr "ヘルパー："
 
 #: ../../source/reference/api.md:709
 msgid ""
@@ -1326,14 +1557,18 @@ msgid ""
 "`\"CameraObservation\"` → `CameraFrame`, `\"ObservationResponse\"` → "
 "`Observation`, plus `str`/`int`/`float`/`bool` scalars)."
 msgstr ""
+"サブグラフの `inputs:` 宣言では、`gap.schema.TYPE_REGISTRY` "
+"を通じてこれらの型を名前で指定します（エイリアス：`\"Pose\"` → `Se3Pose`、`\"CameraObservation\"` →"
+" `CameraFrame`、`\"ObservationResponse\"` → `Observation`。加えて "
+"`str`/`int`/`float`/`bool` のスカラー）。"
 
 #: ../../source/reference/api.md:714
 msgid "Skills"
-msgstr ""
+msgstr "スキル"
 
 #: ../../source/reference/api.md:716
 msgid "Source: [gap/skills/\\_\\_init\\_\\_.py](gh-engine:gap/skills/__init__.py)"
-msgstr ""
+msgstr "ソース：[gap/skills/\\_\\_init\\_\\_.py](gh-engine:gap/skills/__init__.py)"
 
 #: ../../source/reference/api.md:718
 msgid ""
@@ -1346,10 +1581,14 @@ msgid ""
 "`load_prompt`, and `tool` (the `@tool` decorator, re-exported from "
 "`gap.tools`)."
 msgstr ""
+"スキルバンドルの作成者向けの、安定したインポート用インターフェースです（[バンドルの作成](../skills/authoring-"
+"bundles.md) "
+"を参照してください）。エクスポート：`Skill`、`SkillMeta`、`SkillRequires`、`Param`、`CanonicalScript`、`SkillsRegistry`、`SkillInfo`、`ScriptInfo`、`RegistrySet`、`RegistrySpec`、`load_skills`、`load_registry_set`、`resolve_registries`、`as_registry_paths`、`find_skills_path`、`looks_like_skills_checkout`、`parse_skill_md`、`load_prompt`、`tool`（`@tool`"
+" デコレーター。`gap.tools` から再エクスポートされています）。"
 
 #: ../../source/reference/api.md:727
 msgid "Skill"
-msgstr ""
+msgstr "Skill"
 
 #: ../../source/reference/api.md:737
 msgid ""
@@ -1361,10 +1600,15 @@ msgid ""
 " state needs (replan caches, trackers accumulating evidence). `meta` is a"
 " `ClassVar[SkillMeta]`; the base `run` raises `NotImplementedError`."
 msgstr ""
+"**状態を持つクラスベースのスキル** "
+"の基底クラスです。ランタイムは、ワークフローの実行1回につき、スキルごとに1つのインスタンスを生成します。インスタンス属性は、その実行中に対応するノードを何度訪れても保持され、エグゼキューターの終了処理で破棄されます。関数形式のスキル（モジュールレベルの"
+" `run(ctx, ...)`）はこれまでどおり動作します — "
+"サブクラス化は、本当に状態が必要な場合（再計画のキャッシュ、証拠を蓄積するトラッカーなど）にだけ選ぶものです。`meta` は "
+"`ClassVar[SkillMeta]` で、基底クラスの `run` は `NotImplementedError` を送出します。"
 
 #: ../../source/reference/api.md:745
 msgid "load_skills"
-msgstr ""
+msgstr "load_skills"
 
 #: ../../source/reference/api.md:752
 msgid ""
@@ -1377,10 +1621,17 @@ msgid ""
 "merge registries in precedence order with first-wins shadowing — see "
 "[Registries](../skills/registries.md)."
 msgstr ""
+"1つの open-robot-skills のチェックアウトから `SkillsRegistry` "
+"を構築します。2つのバンドルルート（`<root>/tools/`、`<root>/skills/`）の両方を探索し、各バンドルの `kind` "
+"を置かれているフォルダーから決めます。バンドル名が衝突すると `ValueError` を送出します。複数レジストリの解決には "
+"`resolve_registries(...) -> RegistrySet` と "
+"`load_registry_set(registry_set, *, only=None, disable=None)` "
+"を使います。これらはレジストリを優先順位順に統合し、同名のものは先に見つかったほうが優先されます — "
+"[レジストリ](../skills/registries.md) を参照してください。"
 
 #: ../../source/reference/api.md:761
 msgid "parse_skill_md"
-msgstr ""
+msgstr "parse_skill_md"
 
 #: ../../source/reference/api.md:767
 msgid ""
@@ -1391,6 +1642,11 @@ msgid ""
 " the bundle's callables. Raises `FileNotFoundError` for a missing file "
 "and `ValueError` for malformed frontmatter."
 msgstr ""
+"バンドルの `SKILL.md` を読み込み、`SkillMeta` を生成します。必須のフロントマターは "
+"`name`（バンドルのディレクトリ名と一致している必要があります）と `description` です。GaP の拡張はすべて、1つの "
+"`gap:` キーの下に置かれます。`params` と `outputs` はフロントマター *ではなく*、バンドルの呼び出し可能オブジェクトを"
+" Python でイントロスペクションして得られます。ファイルがなければ `FileNotFoundError` "
+"を、フロントマターの形式が正しくなければ `ValueError` を送出します。"
 
 #: ../../source/reference/api.md:774
 msgid ""
@@ -1400,20 +1656,24 @@ msgid ""
 "`tips`, `hard_rules`, `streaming`, `tools`, and `requires: SkillRequires "
 "| None` (`gpu`, `env`, `env_any`, `weights` — consumed by `gap check`)."
 msgstr ""
+"`SkillMeta` "
+"は解析済みのコントラクトを保持します：`allowed_tools`、`exit_conditions`、`produces_outputs`、`required_inputs`、`canonical_scripts`、`prompts`、`references`、`examples`、`errors`、`tips`、`hard_rules`、`streaming`、`tools`、`requires:"
+" SkillRequires | None`（`gpu`、`env`、`env_any`、`weights` — `gap check` "
+"が使用します）。"
 
 #: ../../source/reference/api.md:780
 msgid "Errors"
-msgstr ""
+msgstr "エラー"
 
 #: ../../source/reference/api.md:782
 msgid "Source: [gap/errors.py](gh-engine:gap/errors.py)"
-msgstr ""
+msgstr "ソース：[gap/errors.py](gh-engine:gap/errors.py)"
 
 #: ../../source/reference/api.md:784
 msgid ""
 "All runtime errors derive from `PipelineError(Exception)` — with one "
 "deliberate exception:"
-msgstr ""
+msgstr "ランタイムのエラーはすべて `PipelineError(Exception)` から派生します — ただし、意図的な例外が1つあります："
 
 #: ../../source/reference/api.md:788
 msgid ""
@@ -1421,82 +1681,85 @@ msgid ""
 "A bare `except Exception:` in skill code cannot swallow it — safety call-"
 "count guard violations always terminate the workflow."
 msgstr ""
+"`GuardLimitExceeded` は `Exception` ではなく **`BaseException`** "
+"を継承します。スキルのコードに `except Exception:` と書いただけでは握りつぶせません — "
+"安全のための呼び出し回数ガードに違反すると、ワークフローは必ず終了します。"
 
 #: ../../source/reference/api.md:787
 msgid "Exception"
-msgstr ""
+msgstr "例外"
 
 #: ../../source/reference/api.md:787
 msgid "Raised when"
-msgstr ""
+msgstr "送出される条件"
 
 #: ../../source/reference/api.md:787
 msgid "`PipelineError`"
-msgstr ""
+msgstr "`PipelineError`"
 
 #: ../../source/reference/api.md:787
 msgid "base class for pipeline execution failures"
-msgstr ""
+msgstr "パイプラインの実行失敗を表す基底クラス"
 
 #: ../../source/reference/api.md:787
 msgid "`PerceptionFailed`"
-msgstr ""
+msgstr "`PerceptionFailed`"
 
 #: ../../source/reference/api.md:787
 msgid "object not detected or segmentation failed"
-msgstr ""
+msgstr "オブジェクトが検出されなかった、またはセグメンテーションに失敗した"
 
 #: ../../source/reference/api.md:787
 msgid "`PlanningFailed`"
-msgstr ""
+msgstr "`PlanningFailed`"
 
 #: ../../source/reference/api.md:787
 msgid "motion planning failed after retries"
-msgstr ""
+msgstr "リトライしても動作計画に失敗した"
 
 #: ../../source/reference/api.md:787
 msgid "`GraspFailed`"
-msgstr ""
+msgstr "`GraspFailed`"
 
 #: ../../source/reference/api.md:787
 msgid "gripper position indicates an empty grasp or a dropped object"
-msgstr ""
+msgstr "グリッパーの位置から、何も把持していないか、オブジェクトを落としたと判断された"
 
 #: ../../source/reference/api.md:787
 msgid "`ValidationFailed`"
-msgstr ""
+msgstr "`ValidationFailed`"
 
 #: ../../source/reference/api.md:787
 msgid "a VLM validation check rejected a result"
-msgstr ""
+msgstr "VLM による検証チェックが結果を却下した"
 
 #: ../../source/reference/api.md:787
 msgid "`VerificationFailed`"
-msgstr ""
+msgstr "`VerificationFailed`"
 
 #: ../../source/reference/api.md:787
 msgid "a postcondition checkpoint failed (`checkpoints=\"raise\"`)"
-msgstr ""
+msgstr "事後条件チェックポイントが失敗した（`checkpoints=\"raise\"`）"
 
 #: ../../source/reference/api.md:787
 msgid "`ToolError(tool, detail=\"\")`"
-msgstr ""
+msgstr "`ToolError(tool, detail=\"\")`"
 
 #: ../../source/reference/api.md:787
 msgid "a tool call failed; carries `.tool` and `.detail`"
-msgstr ""
+msgstr "ツール呼び出しが失敗した。`.tool` と `.detail` を保持"
 
 #: ../../source/reference/api.md:787
 msgid "`WorkflowValidationError`"
-msgstr ""
+msgstr "`WorkflowValidationError`"
 
 #: ../../source/reference/api.md:787
 msgid "workflow JSON is structurally invalid (strict parsing: any unknown key)"
-msgstr ""
+msgstr "ワークフローの JSON が構造的に不正（厳密な解析：未知のキーがあればエラー）"
 
 #: ../../source/reference/api.md:787
 msgid "`GraphValidationError(issues)`"
-msgstr ""
+msgstr "`GraphValidationError(issues)`"
 
 #: ../../source/reference/api.md:787
 msgid ""
@@ -1504,18 +1767,20 @@ msgid ""
 "errors — carries `.issues: list[ValidationIssue]` and summarizes the "
 "first 5"
 msgstr ""
+"`WorkflowValidationError` のサブクラス。実行前の検証でエラーが見つかった — `.issues: "
+"list[ValidationIssue]` を保持し、最初の 5 件を要約"
 
 #: ../../source/reference/api.md:787
 msgid "`NodeExecutionError(node_id, cause)`"
-msgstr ""
+msgstr "`NodeExecutionError(node_id, cause)`"
 
 #: ../../source/reference/api.md:787
 msgid "a node failed during execution; carries `.node_id` and `.cause`"
-msgstr ""
+msgstr "ノードが実行中に失敗した。`.node_id` と `.cause` を保持"
 
 #: ../../source/reference/api.md:787
 msgid "`TaskCancelled`"
-msgstr ""
+msgstr "`TaskCancelled`"
 
 #: ../../source/reference/api.md:787
 msgid ""
@@ -1523,22 +1788,24 @@ msgid ""
 "(`ctx.cancel_token.raise_if_set()`); catchable as a `PipelineError`, "
 "routable via `on_error`"
 msgstr ""
+"長時間実行されるスキル／並列ブランチが協調的にキャンセルされた（`ctx.cancel_token.raise_if_set()`）。`PipelineError`"
+" として捕捉でき、`on_error` でルーティング可能"
 
 #: ../../source/reference/api.md:787
 msgid "`StreamUnavailable(cause=None)`"
-msgstr ""
+msgstr "`StreamUnavailable(cause=None)`"
 
 #: ../../source/reference/api.md:787
 msgid "the observation stream produced no first sample within the timeout"
-msgstr ""
+msgstr "観測ストリームがタイムアウトまでに最初のサンプルを生成しなかった"
 
 #: ../../source/reference/api.md:787
 msgid "`GuardLimitExceeded`"
-msgstr ""
+msgstr "`GuardLimitExceeded`"
 
 #: ../../source/reference/api.md:787
 msgid "a safety call-count guard was exceeded — **`BaseException`**"
-msgstr ""
+msgstr "安全のための呼び出し回数ガードを超過した — **`BaseException`**"
 
 #: ../../source/reference/api.md:809
 #, python-brace-format
@@ -1546,6 +1813,8 @@ msgid ""
 "`ValidationIssue` is a dataclass `{severity, node_id, field, message}` "
 "with `severity` either `\"error\"` or `\"warning\"`."
 msgstr ""
+"`ValidationIssue` は `{severity, node_id, field, message}` "
+"のデータクラスで、`severity` は `\"error\"` または `\"warning\"` です。"
 
 #: ../../source/reference/api.md:812
 msgid ""
@@ -1555,6 +1824,10 @@ msgid ""
 " retries (the `gap.agent.generate` facade converts terminal failures into"
 " `RuntimeError`)."
 msgstr ""
+"生成側のエラーの1つは `gap.errors` "
+"の外にあります：`gap.agent.subgraph_runner.CodegenError(RuntimeError)` — "
+"コーディネーターまたはサブグラフエージェントがリトライを使い切ったときに、生成パイプラインが送出します（`gap.agent.generate` "
+"のファサードは、最終的な失敗を `RuntimeError` に変換します）。"
 
 #: ../../source/reference/api.md:818
 msgid ""
@@ -1564,4 +1837,8 @@ msgid ""
 "`ExecutionResult.error`, since [`gap.execute`](#top-level) never raises. "
 "See the [executor reference](executor.md) for the full semantics."
 msgstr ""
+"グラフの中では、例外は制御フローと関わり合います。サブグラフの `on_error` "
+"宣言は、サブグラフ内で発生したあらゆる例外を出口の値に変換します。宣言がなければ、その例外でワークフローはクラッシュし、[`gap.execute"
+"`](#top-level) は決して例外を送出しないため、`ExecutionResult.error` に格納されます。詳しいセマンティクスは"
+" [エグゼキューターのリファレンス](executor.md) を参照してください。"
 

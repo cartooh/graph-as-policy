@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/reference/workflow-schema.md:1
 msgid "Workflow JSON Schema"
-msgstr ""
+msgstr "ワークフロー JSON スキーマ"
 
 #: ../../source/reference/workflow-schema.md:3
 msgid ""
@@ -33,6 +33,10 @@ msgid ""
 "engine:gap/runtime/validate.py). For how a loaded graph actually runs, "
 "see [Executor Semantics](executor.md)."
 msgstr ""
+"このページは、GaP グラフのディスク上の表現である v3 `workflow.json` 形式のリファレンスです。ローダーは "
+"[gap/runtime/workflow.py](gh-engine:gap/runtime/workflow.py) に、構造バリデーターは "
+"[gap/runtime/validate.py](gh-engine:gap/runtime/validate.py) "
+"にあります。ロードされたグラフが実際にどのように実行されるかは、[エグゼキューターの動作仕様](executor.md) を参照してください。"
 
 #: ../../source/reference/workflow-schema.md:10
 msgid ""
@@ -45,10 +49,15 @@ msgid ""
 "entirely as edges between subgraphs routed on exit conditions. There are "
 "no retry counters, no `branch_on` constructs, and no magic strings."
 msgstr ""
+"GaP のワークフローは、**サブグラフからなる制御／データの二重グラフ** です。トップレベルは `subgraph` ノードと `end` "
+"ノードからなるループ付きの DAG で、エッジと条件付きエッジで接続されます。各サブグラフは `tool` / `script` / "
+"`router` / `noop` "
+"ノードからなる自己完結した内部グラフで、同じエッジの語彙、宣言された型付きの入出力、少数の型付き出口条件を持ちます。ループ、リトライ、フォールバックといった制御フローは、すべて出口条件に基づいてルーティングされるサブグラフ間のエッジとして表現されます。リトライカウンターも、`branch_on`"
+" 構文も、マジック文字列もありません。"
 
 #: ../../source/reference/workflow-schema.md:19
 msgid "Data flows two ways:"
-msgstr ""
+msgstr "データは 2 通りの方法で流れます："
 
 #: ../../source/reference/workflow-schema.md:21
 #, python-brace-format
@@ -56,6 +65,8 @@ msgid ""
 "**Inside a subgraph** — tagged-object references (`{\"$ref\": "
 "\"node.field.subfield\"}`) pull values from upstream node outputs."
 msgstr ""
+"**サブグラフ内** — タグ付きオブジェクトによる参照（`{\"$ref\": "
+"\"node.field.subfield\"}`）で、上流ノードの出力から値を取り出します。"
 
 #: ../../source/reference/workflow-schema.md:23
 msgid ""
@@ -63,6 +74,8 @@ msgid ""
 "`inputs`, and at entry each input binds to the most recent upstream "
 "subgraph that declared an output of the same name."
 msgstr ""
+"**サブグラフ間** — **出力名** で受け渡します。サブグラフは型付きの `inputs` "
+"を宣言し、入口で各入力は、同じ名前の出力を宣言した上流サブグラフのうち最も新しく実行されたものに束縛されます。"
 
 #: ../../source/reference/workflow-schema.md:27
 msgid ""
@@ -72,61 +85,64 @@ msgid ""
 "resolve through the `gap.schema` registry, and node I/O schemas come from"
 " Python type-hint introspection."
 msgstr ""
+"受け渡される値は素の Python オブジェクト、つまり `gap.types` の TypedDict と numpy "
+"配列です。プロセス内のシリアライズ層はありません。スキーマの型名文字列（`\"OrientedBoundingBox\"`、`\"PointCloud\"`、…）は"
+" `gap.schema` レジストリを通じて解決され、ノードの入出力スキーマは Python の型ヒントのイントロスペクションから得られます。"
 
 #: ../../source/reference/workflow-schema.md:33
 msgid "Top-level workflow.json"
-msgstr ""
+msgstr "トップレベルの workflow.json"
 
 #: ../../source/reference/workflow-schema.md
 #: ../../source/reference/workflow-schema.md:76
 msgid "Field"
-msgstr ""
+msgstr "フィールド"
 
 #: ../../source/reference/workflow-schema.md
 #: ../../source/reference/workflow-schema.md:76
 msgid "Type"
-msgstr ""
+msgstr "型"
 
 #: ../../source/reference/workflow-schema.md
 #: ../../source/reference/workflow-schema.md:76
 msgid "Required"
-msgstr ""
+msgstr "必須"
 
 #: ../../source/reference/workflow-schema.md
 #: ../../source/reference/workflow-schema.md:76
 msgid "Notes"
-msgstr ""
+msgstr "備考"
 
 #: ../../source/reference/workflow-schema.md
 msgid "`version`"
-msgstr ""
+msgstr "`version`"
 
 #: ../../source/reference/workflow-schema.md
 msgid "int"
-msgstr ""
+msgstr "int"
 
 #: ../../source/reference/workflow-schema.md
 #: ../../source/reference/workflow-schema.md:76
 msgid "yes"
-msgstr ""
+msgstr "はい"
 
 #: ../../source/reference/workflow-schema.md
 msgid "Must be `3`."
-msgstr ""
+msgstr "`3` でなければなりません。"
 
 #: ../../source/reference/workflow-schema.md
 msgid "`meta`"
-msgstr ""
+msgstr "`meta`"
 
 #: ../../source/reference/workflow-schema.md
 #: ../../source/reference/workflow-schema.md:76
 msgid "object"
-msgstr ""
+msgstr "object"
 
 #: ../../source/reference/workflow-schema.md
 #: ../../source/reference/workflow-schema.md:76
 msgid "no"
-msgstr ""
+msgstr "いいえ"
 
 #: ../../source/reference/workflow-schema.md
 msgid ""
@@ -134,65 +150,69 @@ msgid ""
 "`observation_stream_hz` is consumed by the executor (see [Observation "
 "stream](executor.md#observation-stream))."
 msgstr ""
+"自由形式の文字列です。`name`/`description` の指定を推奨します。`observation_stream_hz` "
+"はエグゼキューターが使用します（[観測ストリーム](executor.md#observation-stream) を参照）。"
 
 #: ../../source/reference/workflow-schema.md
 msgid "`nodes`"
-msgstr ""
+msgstr "`nodes`"
 
 #: ../../source/reference/workflow-schema.md
 msgid "yes, non-empty"
-msgstr ""
+msgstr "はい（空でないこと）"
 
 #: ../../source/reference/workflow-schema.md
 msgid "Node name → NodeDef. Names `START`/`END` are reserved."
-msgstr ""
+msgstr "ノード名 → NodeDef。`START`/`END` という名前は予約されています。"
 
 #: ../../source/reference/workflow-schema.md
 msgid "`edges`"
-msgstr ""
+msgstr "`edges`"
 
 #: ../../source/reference/workflow-schema.md
 msgid "list of `[src, dst]`"
-msgstr ""
+msgstr "`[src, dst]` のリスト"
 
 #: ../../source/reference/workflow-schema.md
 msgid ""
 "Static edges. Multiple outgoing edges from one node = parallel fan-out in"
 " the same super-step."
-msgstr ""
+msgstr "静的なエッジです。1 つのノードから複数のエッジが出ている場合、同じスーパーステップ内での並列ファンアウトになります。"
 
 #: ../../source/reference/workflow-schema.md
 msgid "`conditional_edges`"
-msgstr ""
+msgstr "`conditional_edges`"
 
 #: ../../source/reference/workflow-schema.md
 #, python-brace-format
 msgid ""
 "Source node → `{router_field, mapping}` ([Conditional edges"
 "](#conditional-edges))."
-msgstr ""
+msgstr "ソースノード → `{router_field, mapping}`（[条件付きエッジ](#conditional-edges)）。"
 
 #: ../../source/reference/workflow-schema.md
 msgid "`subgraphs`"
-msgstr ""
+msgstr "`subgraphs`"
 
 #: ../../source/reference/workflow-schema.md
 msgid "Name → SubgraphDef. Top level only — subgraphs do not nest."
-msgstr ""
+msgstr "名前 → SubgraphDef。トップレベル専用で、サブグラフは入れ子にできません。"
 
 #: ../../source/reference/workflow-schema.md:74
 msgid "Unknown keys anywhere are a hard load-time error (strict-key parsing)."
-msgstr ""
+msgstr "未知のキーは、どこにあってもロード時の致命的なエラーになります（厳密なキー解析）。"
 
 #: ../../source/reference/workflow-schema.md:77
 msgid "Legacy v2 constructs are rejected with targeted migration messages:"
-msgstr ""
+msgstr "旧来の v2 の構文は、移行方法を具体的に示すメッセージとともに拒否されます："
 
 #: ../../source/reference/workflow-schema.md:79
 msgid ""
 "node types `service`/`skill`/`policy` — rewrite as `type: \"tool\"` with "
 "a flat dispatch name;"
 msgstr ""
+"ノードタイプ `service`/`skill`/`policy` — フラットなディスパッチ名を持つ `type: \"tool\"` "
+"に書き換えてください。"
 
 #: ../../source/reference/workflow-schema.md:81
 #, python-brace-format
@@ -200,22 +220,24 @@ msgid ""
 "recovery entries with `service`/`method` keys — rewrite as `{\"tool\": "
 "..., \"inputs\": ...}`;"
 msgstr ""
+"`service`/`method` キーを持つリカバリーエントリ — `{\"tool\": ..., \"inputs\": ...}` "
+"に書き換えてください。"
 
 #: ../../source/reference/workflow-schema.md:83
 msgid "the retired `exit.values` key — split into `success_values` + `on_error`."
-msgstr ""
+msgstr "廃止された `exit.values` キー — `success_values` と `on_error` に分割してください。"
 
 #: ../../source/reference/workflow-schema.md:86
 msgid "Subgraph definition (SubgraphDef)"
-msgstr ""
+msgstr "サブグラフ定義（SubgraphDef）"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`skill`"
-msgstr ""
+msgstr "`skill`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "string"
-msgstr ""
+msgstr "string"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
@@ -223,10 +245,13 @@ msgid ""
 " in this subgraph import under the bundle's synthetic package, which "
 "enables `load_prompt`."
 msgstr ""
+"このサブグラフを所有するスキルバンドルです（旧来のキー `agent` "
+"もエイリアスとして受け付けます）。このサブグラフ内のスクリプトはバンドルの合成パッケージの下でインポートされ、これにより "
+"`load_prompt` が使えるようになります。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`inputs`"
-msgstr ""
+msgstr "`inputs`"
 
 #: ../../source/reference/workflow-schema.md:76
 #, python-brace-format
@@ -234,39 +259,43 @@ msgid ""
 "`{name: type-name string}`. Type names resolve through the `gap.schema` "
 "registry. Referenced inside as `{\"$ref\": \"in.<name>\"}`."
 msgstr ""
+"`{name: type-name string}`。型名は `gap.schema` レジストリを通じて解決されます。内部からは "
+"`{\"$ref\": \"in.<name>\"}` として参照します。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`outputs`"
-msgstr ""
+msgstr "`outputs`"
 
 #: ../../source/reference/workflow-schema.md:76
 #, python-brace-format
 msgid ""
 "`{name: {\"$ref\": ...}}` bindings from internal node fields to declared "
 "output names."
-msgstr ""
+msgstr "内部ノードのフィールドを、宣言した出力名に束縛する `{name: {\"$ref\": ...}}` 形式の定義です。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`nodes` / `edges` / `conditional_edges`"
-msgstr ""
+msgstr "`nodes` / `edges` / `conditional_edges`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "yes / no / no"
-msgstr ""
+msgstr "はい / いいえ / いいえ"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
 "Same shape as the top level. Valid inner node types: `tool`, `script`, "
 "`router`, `noop`. A node named `in` is rejected (reserved)."
 msgstr ""
+"トップレベルと同じ形式です。内部ノードとして有効なタイプは `tool`、`script`、`router`、`noop` です。`in` "
+"という名前のノードは拒否されます（予約済み）。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`exit`"
-msgstr ""
+msgstr "`exit`"
 
 #: ../../source/reference/workflow-schema.md:76
 #, python-brace-format
@@ -274,88 +303,90 @@ msgid ""
 "`{router_field, success_values}` — see [Exit declaration](#subgraph-exit-"
 "declaration)."
 msgstr ""
+"`{router_field, success_values}` — [出口宣言](#subgraph-exit-declaration) "
+"を参照してください。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`on_error`"
-msgstr ""
+msgstr "`on_error`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
 "The single failure exit value — see [the on_error failure exit](#the-"
 "on_error-failure-exit)."
-msgstr ""
+msgstr "唯一の失敗出口値です。[on_error 失敗出口](#the-on_error-failure-exit) を参照してください。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`stage`"
-msgstr ""
+msgstr "`stage`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "Canonical pick-and-place stage tag; ignored by the runtime."
-msgstr ""
+msgstr "ピックアンドプレースの標準的なステージを示すタグです。ランタイムは無視します。"
 
 #: ../../source/reference/workflow-schema.md:121
 msgid "Node definition by type (NodeDef)"
-msgstr ""
+msgstr "タイプ別のノード定義（NodeDef）"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`tool`"
-msgstr ""
+msgstr "`tool`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`script`"
-msgstr ""
+msgstr "`script`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`router`"
-msgstr ""
+msgstr "`router`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`subgraph`"
-msgstr ""
+msgstr "`subgraph`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`noop`"
-msgstr ""
+msgstr "`noop`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`end`"
-msgstr ""
+msgstr "`end`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`tool` (flat dispatch name)"
-msgstr ""
+msgstr "`tool`（フラットなディスパッチ名）"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "**required**"
-msgstr ""
+msgstr "**必須**"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`script` (path relative to workflow dir)"
-msgstr ""
+msgstr "`script`（ワークフローディレクトリからの相対パス）"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "**required** (routing function)"
-msgstr ""
+msgstr "**必須**（ルーティング関数）"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`ref` (subgraph name)"
-msgstr ""
+msgstr "`ref`（サブグラフ名）"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`streaming`"
-msgstr ""
+msgstr "`streaming`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`status` (`\"success\"`/`\"failure\"`)"
-msgstr ""
+msgstr "`status`（`\"success\"`/`\"failure\"`）"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`recovery` (list of ToolCalls)"
-msgstr ""
+msgstr "`recovery`（ToolCall のリスト）"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "optional"
-msgstr ""
+msgstr "任意"
 
 #: ../../source/reference/workflow-schema.md:133
 msgid ""
@@ -366,6 +397,9 @@ msgid ""
 "whatever the tool returns. See [Connector Tools](connector-tools.md) for "
 "the `robot.*`/`sim.*` surface."
 msgstr ""
+"**`tool`** — フラットな名前を `ToolRegistry` "
+"経由でディスパッチします。対象はコネクターツール（`robot.get_observation`、`sim.check_success`）、ツールバンドルの関数（`sam3.segment_box`、`geometry.iou`）、または自身の名前で登録された呼び出し可能なスキルバンドル（`pi05-libero.run`）です。ツールが返した値をそのまま返します。`robot.*`/`sim.*`"
+" のツール一覧は [コネクターツール](connector-tools.md) を参照してください。"
 
 #: ../../source/reference/workflow-schema.md:139
 msgid ""
@@ -375,6 +409,9 @@ msgid ""
 "dropped with a warning; declared output keys missing from the returned "
 "dict are an execution error."
 msgstr ""
+"**`script`** — Python ファイルをインポートし、型付きの `run(ctx: NodeContext, ...) -> "
+"Output` 関数を呼び出します。`Output` は TypedDict（または `None`）です。解決されたワークフロー入力のうち "
+"`run()` のシグネチャにないものは、警告を出して破棄されます。宣言した出力キーが返された dict にない場合は、実行エラーになります。"
 
 #: ../../source/reference/workflow-schema.md:144
 #, python-brace-format
@@ -384,18 +421,26 @@ msgid ""
 "the node's `conditional_edges` mapping) or a **list** of `{\"to\", "
 "\"inputs\"}` dicts ([Send fan-out](executor.md#send-dynamic-fan-out))."
 msgstr ""
+"**`router`** — script ノードと同様にスクリプトを実行しますが、返される dict には `route` キーが必要です。値は"
+" **文字列**（静的ディスパッチ。ノードの `conditional_edges` のマッピングから検索されます）か、`{\"to\", "
+"\"inputs\"}` 形式の dict の **リスト**（[Send ファンアウト](executor.md#send-dynamic-"
+"fan-out)）です。"
 
 #: ../../source/reference/workflow-schema.md:148
 msgid ""
 "**`subgraph`** — top level only; recurses into the referenced SubgraphDef"
 " ([Subgraph node execution](executor.md#subgraph-node-execution))."
 msgstr ""
+"**`subgraph`** — トップレベル専用です。参照先の SubgraphDef "
+"に再帰的に入ります（[サブグラフノードの実行](executor.md#subgraph-node-execution)）。"
 
 #: ../../source/reference/workflow-schema.md:150
 msgid ""
 "**`noop`** — a passthrough marker with empty output; used as a named "
 "subgraph terminal (success exit) when `exit.router_field` is null."
 msgstr ""
+"**`noop`** — 出力が空のパススルー用マーカーです。`exit.router_field` が null "
+"のときに、名前付きのサブグラフ終端（成功出口）として使われます。"
 
 #: ../../source/reference/workflow-schema.md:152
 msgid ""
@@ -403,6 +448,8 @@ msgid ""
 "running its `recovery` tool calls best-effort ([End nodes and "
 "recovery](executor.md#end-nodes-and-recovery))."
 msgstr ""
+"**`end`** — トップレベル専用です。`recovery` のツール呼び出しをベストエフォートで実行したあと、`status` "
+"でワークフローを終了します（[end ノードとリカバリー](executor.md#end-nodes-and-recovery)）。"
 
 #: ../../source/reference/workflow-schema.md:156
 msgid ""
@@ -411,10 +458,14 @@ msgid ""
 "`ctx.publish` and is consumed via `$ref` ([Streaming nodes](executor.md"
 "#streaming-nodes))."
 msgstr ""
+"`streaming: true` フラグは `tool` ノードと `script` "
+"ノードでのみ有効です。このフラグを付けたノードは切り離されたプロデューサーとなり、`ctx.publish` "
+"でスナップショットを発行し、`$ref` 経由で消費されます（[ストリーミングノード](executor.md#streaming-"
+"nodes)）。"
 
 #: ../../source/reference/workflow-schema.md:161
 msgid "Recovery ToolCall"
-msgstr ""
+msgstr "リカバリー ToolCall"
 
 #: ../../source/reference/workflow-schema.md:167
 msgid ""
@@ -424,50 +475,54 @@ msgid ""
 "literal values (no `$ref` resolution). Failures are logged and never "
 "raise."
 msgstr ""
+"リカバリーアクションは、ノードディスパッチの仕組みの外側にあります。ワークフローが end "
+"ノードに到達したときにベストエフォートで実行される、短いツール呼び出しのリストです。`tool` は `type: tool` "
+"ノードと同じフラットなディスパッチ名前空間で、`inputs` はリテラル値です（`$ref` "
+"の解決は行われません）。失敗はログに記録されるだけで、例外は送出されません。"
 
 #: ../../source/reference/workflow-schema.md:172
 msgid "Conditional edges"
-msgstr ""
+msgstr "条件付きエッジ"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "Source node type"
-msgstr ""
+msgstr "ソースノードのタイプ"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`router_field`"
-msgstr ""
+msgstr "`router_field`"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "Dispatch value"
-msgstr ""
+msgstr "ディスパッチ値"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "must be `null`"
-msgstr ""
+msgstr "`null` でなければならない"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "the routing function's returned `route` string"
-msgstr ""
+msgstr "ルーティング関数が返した `route` 文字列"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`\"exit\"` (aliased to the reserved `_exit` output key)"
-msgstr ""
+msgstr "`\"exit\"`（予約済みの出力キー `_exit` のエイリアス）"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "the subgraph's exit value"
-msgstr ""
+msgstr "サブグラフの出口値"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "any other"
-msgstr ""
+msgstr "その他"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "required string"
-msgstr ""
+msgstr "文字列（必須）"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "that field of the source node's output"
-msgstr ""
+msgstr "ソースノードの出力のそのフィールド"
 
 #: ../../source/reference/workflow-schema.md:187
 msgid ""
@@ -475,16 +530,18 @@ msgid ""
 "runtime `PipelineError`. Mapping targets are node names (or `END` inside "
 "subgraphs)."
 msgstr ""
+"解決された値は `mapping` のキーでなければなりません。それ以外は実行時の `PipelineError` "
+"になります。マッピングのターゲットはノード名です（サブグラフ内では `END` も指定できます）。"
 
 #: ../../source/reference/workflow-schema.md:190
 msgid "Subgraph exit declaration"
-msgstr ""
+msgstr "サブグラフの出口宣言"
 
 #: ../../source/reference/workflow-schema.md:196
 msgid ""
 "The subgraph's terminal node is the one whose edge points to `END`. Two "
 "modes:"
-msgstr ""
+msgstr "サブグラフの終端ノードは、エッジが `END` を指しているノードです。モードは 2 つあります："
 
 #: ../../source/reference/workflow-schema.md:199
 msgid ""
@@ -493,6 +550,8 @@ msgid ""
 "declared `noop` node — the success exits are literally named markers in "
 "the graph."
 msgstr ""
+"**`router_field: null`**（一般的なケース）：終端ノードの *名前* が出口値になります。`success_values` "
+"の各エントリは、宣言済みの `noop` ノードでなければなりません。つまり成功出口は、文字どおりグラフ内の名前付きマーカーです。"
 
 #: ../../source/reference/workflow-schema.md:202
 msgid ""
@@ -500,6 +559,9 @@ msgid ""
 "read from that field on the terminal node's output. Success values are "
 "returned strings and must **not** collide with node names."
 msgstr ""
+"**`router_field: "
+"\"<field>\"`**（データ依存の出口）：出口値は、終端ノードの出力のそのフィールドから読み取られます。成功値は返された文字列であり、ノード名と衝突しては"
+" **いけません**。"
 
 #: ../../source/reference/workflow-schema.md:206
 #, python-brace-format
@@ -507,10 +569,12 @@ msgid ""
 "At runtime the resolved exit value must be a member of `success_values ∪ "
 "{on_error}`; anything else raises."
 msgstr ""
+"実行時には、解決された出口値が `success_values ∪ {on_error}` "
+"の要素でなければなりません。それ以外の場合は例外が送出されます。"
 
 #: ../../source/reference/workflow-schema.md:209
 msgid "The on_error failure exit"
-msgstr ""
+msgstr "on_error 失敗出口"
 
 #: ../../source/reference/workflow-schema.md:211
 msgid ""
@@ -521,6 +585,10 @@ msgid ""
 "(bypassing the terminal-node path), and the top-level conditional edge "
 "routes accordingly — the idiom for \"any failure → abort\" wiring."
 msgstr ""
+"`on_error` は、**サブグラフ内のいずれかのノードが例外を送出した** "
+"ときに出力される出口値を指定します。指定がない場合、例外はそのまま伝播してワークフローを中断します（例外は "
+"`ExecutionResult.error` "
+"に現れます）。指定がある場合、例外は捕捉され、宣言した値がサブグラフの出口条件になり（終端ノードの経路は通りません）、トップレベルの条件付きエッジがそれに応じてルーティングします。「どんな失敗でも中断する」という配線を表す定石です。"
 
 #: ../../source/reference/workflow-schema.md:218
 msgid ""
@@ -529,14 +597,17 @@ msgid ""
 "(S10). [Checkpoints](../running/checkpoints.md) are not evaluated on the "
 "`on_error` path (the postcondition is moot)."
 msgstr ""
+"`on_error` "
+"は純粋なシンボルです。宣言済みのノードであってはならず（S9）、サブグラフ内の条件付きエッジのマッピングターゲットとして現れてもいけません（S10）。[チェックポイント](../running/checkpoints.md)"
+" は `on_error` の経路では評価されません（事後条件に意味がないためです）。"
 
 #: ../../source/reference/workflow-schema.md:223
 msgid "Reference syntax (`$ref`)"
-msgstr ""
+msgstr "参照構文（`$ref`）"
 
 #: ../../source/reference/workflow-schema.md:234
 msgid "Resolution rules (`gap.runtime.workflow.resolve_ref`):"
-msgstr ""
+msgstr "解決ルール（`gap.runtime.workflow.resolve_ref`）："
 
 #: ../../source/reference/workflow-schema.md:236
 msgid ""
@@ -545,6 +616,9 @@ msgid ""
 "current subgraph** — cross-subgraph data crosses only through declared "
 "`inputs`/`outputs`."
 msgstr ""
+"先頭要素は、現在のスコープ内のノード名か、予約済みの疑似状態 `in`（束縛されたサブグラフ入力）でなければなりません。参照が "
+"**現在のサブグラフの外に出ることはできません**。サブグラフ間のデータは、宣言した `inputs`/`outputs` "
+"を通じてのみ受け渡されます。"
 
 #: ../../source/reference/workflow-schema.md:240
 msgid ""
@@ -552,6 +626,8 @@ msgid ""
 "`StreamSlot` or the observation stream), it is invoked transparently to "
 "snapshot the latest published value before walking sub-fields."
 msgstr ""
+"先頭要素の値が呼び出し可能な `.latest()` を持つ場合（ストリーミングの `StreamSlot` "
+"や観測ストリーム）、サブフィールドをたどる前にこれが透過的に呼び出され、最新の発行値のスナップショットが取得されます。"
 
 #: ../../source/reference/workflow-schema.md:243
 msgid ""
@@ -560,13 +636,16 @@ msgid ""
 "attributes, so TypedDict keys like `\"items\"` are never shadowed by dict"
 " methods), then an attribute."
 msgstr ""
+"それ以降のパス要素は、次の順で解釈されます：リスト／タプルへの整数インデックス（負のインデックスも可）、**dict "
+"のキー**（属性より先に確認されるため、`\"items\"` のような TypedDict のキーが dict "
+"のメソッドに隠されることはありません）、そして属性。"
 
 #: ../../source/reference/workflow-schema.md:247
 #, python-brace-format
 msgid ""
 "Inside literal lists, refs resolve element-wise: `[\"a\", {\"$ref\": "
 "\"x.y\"}]` is a legal input value."
-msgstr ""
+msgstr "リテラルのリスト内では、参照は要素ごとに解決されます。`[\"a\", {\"$ref\": \"x.y\"}]` は有効な入力値です。"
 
 #: ../../source/reference/workflow-schema.md:250
 msgid ""
@@ -574,10 +653,12 @@ msgid ""
 "distinguish refs from literals by structure, and literal lists are never "
 "ambiguous with references."
 msgstr ""
+"文字列ベースの DSL "
+"ではなくタグ付きオブジェクトを使っているのは、バリデーターが参照とリテラルを構造で区別できるようにし、リテラルのリストが参照と紛らわしくならないようにするためです。"
 
 #: ../../source/reference/workflow-schema.md:254
 msgid "Dataflow typing"
-msgstr ""
+msgstr "データフローの型付け"
 
 #: ../../source/reference/workflow-schema.md:256
 msgid ""
@@ -587,12 +668,19 @@ msgid ""
 " mid-execution. `\"Any\"`/`\"dict\"` are open escape hatches; "
 "`\"ObservationStream\"` marks the injected stream."
 msgstr ""
+"サブグラフの `inputs` 宣言に書く "
+"**型名文字列**（`\"Se3Pose\"`、`\"PointCloud\"`、`\"Mask\"`、…）は、`gap.types` の "
+"TypedDict を登録した `gap.schema` "
+"レジストリを通じて解決されます。未知の名前は、実行の途中ではなく検証の時点で失敗します。`\"Any\"`/`\"dict\"` "
+"は型を限定しない抜け道で、`\"ObservationStream\"` は注入されるストリームを表します。"
 
 #: ../../source/reference/workflow-schema.md:261
 msgid ""
 "**Tool nodes** get their I/O schemas from the registry's `UnitSchema` "
 "(extracted from the tool function's type hints at registration)."
 msgstr ""
+"**tool ノード** の入出力スキーマは、レジストリの "
+"`UnitSchema`（登録時にツール関数の型ヒントから抽出されたもの）から得られます。"
 
 #: ../../source/reference/workflow-schema.md:263
 msgid ""
@@ -602,6 +690,10 @@ msgid ""
 "`list[...]`, `dict`, `T | None`, `Any`, `ObservationStream`, bare classes"
 " (`np.ndarray`)."
 msgstr ""
+"**script ノード** の入出力スキーマは、`run()` のシグネチャから得られます。`ctx` "
+"以外のすべてのパラメーターに型アノテーションが必要で、戻り値のアノテーションは TypedDict（または "
+"`None`）でなければなりません。サポートされる型ヒントの形：スカラー、TypedDict、`list[...]`、`dict`、`T | "
+"None`、`Any`、`ObservationStream`、素のクラス（`np.ndarray`）。"
 
 #: ../../source/reference/workflow-schema.md:268
 msgid ""
@@ -612,14 +704,17 @@ msgid ""
 "this field-level compatibility relation is defined but not enforced at "
 "validation time."
 msgstr ""
+"束縛をまたぐ互換性：同じ名前の構造化型は名前で一致し、`int`/`float` は相互に置き換え可能で、`Any`/`dict` "
+"は何とでも一致します。型ヒントをイントロスペクションできないフィールドは、緩い判定に切り替わります。なお、構造バリデーターが現在強制しているのは、サブグラフ間の配線の"
+" *名前* による整合性だけです（W8）。このフィールドレベルの互換性関係は定義されていますが、検証時には強制されません。"
 
 #: ../../source/reference/workflow-schema.md:275
 msgid "Validation rules"
-msgstr ""
+msgstr "検証ルール"
 
 #: ../../source/reference/workflow-schema.md:277
 msgid "Validation has two layers:"
-msgstr ""
+msgstr "検証は 2 層に分かれています："
 
 #: ../../source/reference/workflow-schema.md:279
 msgid ""
@@ -629,6 +724,9 @@ msgid ""
 " migration errors above. Loader violations raise "
 "`WorkflowValidationError` immediately."
 msgstr ""
+"**ローダー**（`load_workflow`）は構文を強制します。すべての階層での厳密なキー、バージョンの確認、タイプごとの必須フィールド、予約名（`START`/`END`/`in`）の拒否、`streaming`"
+" を tool/script に限定すること、そして前述の v2 由来の構文に対する移行エラーです。ローダーの違反は、ただちに "
+"`WorkflowValidationError` を送出します。"
 
 #: ../../source/reference/workflow-schema.md:284
 msgid ""
@@ -636,92 +734,94 @@ msgid ""
 "`ValidationIssue` objects; the executor hard-fails on any "
 "`error`-severity issue before running and logs warnings."
 msgstr ""
+"**構造バリデーター**（`validate_workflow`）は `ValidationIssue` "
+"オブジェクトのリストを返します。エグゼキューターは、重大度が `error` の問題が 1 つでもあれば実行前に失敗させ、警告はログに記録します。"
 
 #: ../../source/reference/workflow-schema.md:288
 msgid "Workflow level"
-msgstr ""
+msgstr "ワークフローレベル"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "#"
-msgstr ""
+msgstr "#"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "Severity"
-msgstr ""
+msgstr "重大度"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "Rule"
-msgstr ""
+msgstr "ルール"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "W1"
-msgstr ""
+msgstr "W1"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "error"
-msgstr ""
+msgstr "エラー"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`version == 3`."
-msgstr ""
+msgstr "`version == 3` であること。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "W2"
-msgstr ""
+msgstr "W2"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "At least one edge from `START`."
-msgstr ""
+msgstr "`START` から出るエッジが少なくとも 1 本あること。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "W3"
-msgstr ""
+msgstr "W3"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "Every edge endpoint is `START`, `END`, or a declared node."
-msgstr ""
+msgstr "すべてのエッジの端点が `START`、`END`、または宣言済みのノードであること。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "W4"
-msgstr ""
+msgstr "W4"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
 "Every non-end node is reachable from `START` (through edges and "
 "conditional mappings)."
-msgstr ""
+msgstr "end 以外のすべてのノードが `START` から到達可能であること（エッジと条件付きマッピングを経由）。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "W5"
-msgstr ""
+msgstr "W5"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
 "Every node has an outgoing edge or a conditional-edges entry, unless it "
 "is `type: end`."
-msgstr ""
+msgstr "`type: end` を除くすべてのノードに、出ていくエッジまたは条件付きエッジのエントリがあること。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "W6"
-msgstr ""
+msgstr "W6"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
 "Conditional-edges sources are declared nodes; every mapping target is a "
 "declared node or `END`."
-msgstr ""
+msgstr "条件付きエッジのソースが宣言済みのノードであり、すべてのマッピングターゲットが宣言済みのノードまたは `END` であること。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "W7"
-msgstr ""
+msgstr "W7"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "Every `subgraph` node's `ref` resolves to a declared subgraph."
-msgstr ""
+msgstr "すべての `subgraph` ノードの `ref` が、宣言済みのサブグラフに解決されること。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "W8"
-msgstr ""
+msgstr "W8"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
@@ -729,42 +829,44 @@ msgid ""
 "injected `observation_stream` or by a reachable upstream subgraph "
 "declaring an output of the same name."
 msgstr ""
+"到達可能なすべてのサブグラフの宣言済み入力が供給されること。供給元は、エグゼキューターが注入する "
+"`observation_stream`、または同じ名前の出力を宣言している到達可能な上流サブグラフです。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "At least one `end` node exists."
-msgstr ""
+msgstr "`end` ノードが少なくとも 1 つ存在すること。"
 
 #: ../../source/reference/workflow-schema.md:302
 msgid "Subgraph level"
-msgstr ""
+msgstr "サブグラフレベル"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "S1"
-msgstr ""
+msgstr "S1"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "S2"
-msgstr ""
+msgstr "S2"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
 "Every node reachable from `START` (streaming nodes that are direct "
 "`START` targets count)."
-msgstr ""
+msgstr "すべてのノードが `START` から到達可能であること（`START` の直接のターゲットであるストリーミングノードも到達可能とみなします）。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "S3"
-msgstr ""
+msgstr "S3"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
 "Streaming nodes are pure sources: no outgoing edges, no conditional-edges"
 " entry."
-msgstr ""
+msgstr "ストリーミングノードは純粋なソースであること：出ていくエッジも、条件付きエッジのエントリも持ちません。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "S4"
-msgstr ""
+msgstr "S4"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
@@ -772,76 +874,84 @@ msgid ""
 "invoke a skill whose bundle contract declares `streaming: true`, and vice"
 " versa (enforced when a skill registry is provided)."
 msgstr ""
+"ストリーミングフラグとスキルコントラクトの整合性：`streaming: true` のノードは、バンドルのコントラクトで `streaming:"
+" true` を宣言しているスキルを呼び出さなければならず、その逆も同様です（スキルレジストリが渡された場合に強制されます）。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "S5"
-msgstr ""
+msgstr "S5"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
 "`$ref` heads reference declared nodes, or `in.<name>` for declared inputs"
 " / `in.observation_stream`. Edge and conditional targets are declared."
 msgstr ""
+"`$ref` の先頭要素が、宣言済みのノード、または宣言済み入力に対する `in.<name>` / "
+"`in.observation_stream` を参照していること。エッジと条件付きエッジのターゲットが宣言済みであること。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "S6"
-msgstr ""
+msgstr "S6"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "Subgraph `outputs` bind to declared, non-end nodes."
-msgstr ""
+msgstr "サブグラフの `outputs` が、宣言済みの end 以外のノードに束縛されていること。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "S7"
-msgstr ""
+msgstr "S7"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`exit.success_values` is non-empty."
-msgstr ""
+msgstr "`exit.success_values` が空でないこと。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "S8"
-msgstr ""
+msgstr "S8"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
 "Conditional edges from a non-router source declare `router_field`; from a"
 " router source `router_field` is null."
 msgstr ""
+"ルーター以外のソースから出る条件付きエッジは `router_field` を宣言し、ルーターがソースの場合は `router_field` が "
+"null であること。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "S9"
-msgstr ""
+msgstr "S9"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`on_error` is not a declared node name."
-msgstr ""
+msgstr "`on_error` が宣言済みのノード名でないこと。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "S10"
-msgstr ""
+msgstr "S10"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "`on_error` is not a conditional-edges mapping target."
-msgstr ""
+msgstr "`on_error` が条件付きエッジのマッピングターゲットでないこと。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "S11"
-msgstr ""
+msgstr "S11"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid ""
 "`router_field: null` ⇒ every success value is a declared `noop` node; "
 "`router_field` set ⇒ success values must not collide with node names."
 msgstr ""
+"`router_field: null` ⇒ すべての成功値が宣言済みの `noop` ノードであること。`router_field` "
+"が設定されている ⇒ 成功値がノード名と衝突しないこと。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "Non-streaming, non-end nodes need an outgoing edge or conditional entry."
-msgstr ""
+msgstr "ストリーミングでも end でもないノードには、出ていくエッジまたは条件付きエントリが必要です。"
 
 #: ../../source/reference/workflow-schema.md:76
 msgid "Declared input type names resolve in the `gap.schema` registry."
-msgstr ""
+msgstr "宣言された入力の型名が `gap.schema` レジストリで解決されること。"
 
 #: ../../source/reference/workflow-schema.md:321
 msgid ""
@@ -852,6 +962,10 @@ msgid ""
 "available tools — typos in connector tool names surface at runtime, not "
 "validation."
 msgstr ""
+"スキーマの **イントロスペクション** "
+"の失敗は、実行を止めるのではなく、警告レベルの問題に格下げされます。特に、検証時点でツールがまだ登録されていない `tool` "
+"ノード（たとえば、コネクターが接続されて初めて登録される `robot.*` "
+"コネクターツール）は、利用可能なツールを列挙した警告になります。つまり、コネクターツール名のタイプミスは検証時ではなく実行時に表面化します。"
 
 #: ../../source/reference/workflow-schema.md:328
 #, python-brace-format
@@ -861,106 +975,112 @@ msgid ""
 "declared `exit_conditions` (from `SKILL.md` frontmatter); the executor "
 "skips this check. See [Generating Graphs](../authoring/generation.md)."
 msgstr ""
+"グラフ生成時には、バリデーターはさらに、各サブグラフの `success_values ∪ {on_error}` を、所有スキルが宣言している "
+"`exit_conditions`（`SKILL.md` "
+"のフロントマターに記述）と照合します。エグゼキューターはこのチェックを行いません。[グラフの生成](../authoring/generation.md)"
+" を参照してください。"
 
 #: ../../source/reference/workflow-schema.md:333
 msgid "Reserved names"
-msgstr ""
+msgstr "予約名"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "Name"
-msgstr ""
+msgstr "名前"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "Where"
-msgstr ""
+msgstr "場所"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "Meaning"
-msgstr ""
+msgstr "意味"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "`START`"
-msgstr ""
+msgstr "`START`"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "edge endpoint"
-msgstr ""
+msgstr "エッジの端点"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid ""
 "Virtual entry: `START → x` edges seed the frontier. Never declared as a "
 "node."
-msgstr ""
+msgstr "仮想的な入口：`START → x` のエッジがフロンティアの初期値になります。ノードとして宣言することはありません。"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "`END`"
-msgstr ""
+msgstr "`END`"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "edge / mapping target"
-msgstr ""
+msgstr "エッジ／マッピングのターゲット"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid ""
 "Virtual exit: an edge `x → END` marks `x` as the scope's terminal node. "
 "Never declared as a node."
-msgstr ""
+msgstr "仮想的な出口：`x → END` のエッジは、`x` をスコープの終端ノードとして示します。ノードとして宣言することはありません。"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "`in`"
-msgstr ""
+msgstr "`in`"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "`$ref` head"
-msgstr ""
+msgstr "`$ref` の先頭要素"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid ""
 "Pseudostate holding bound subgraph inputs (`in.<name>`). A subgraph node "
 "named `in` is rejected at load time."
-msgstr ""
+msgstr "束縛されたサブグラフ入力（`in.<name>`）を保持する疑似状態です。`in` という名前のサブグラフノードは、ロード時に拒否されます。"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "`in.observation_stream`"
-msgstr ""
+msgstr "`in.observation_stream`"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "`$ref` / input name"
-msgstr ""
+msgstr "`$ref` / 入力名"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "The executor-injected observation stream (when the connector polls)."
-msgstr ""
+msgstr "エグゼキューターが注入する観測ストリーム（コネクターがポーリングを行う場合）。"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "`_exit`"
-msgstr ""
+msgstr "`_exit`"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid "output key"
-msgstr ""
+msgstr "出力キー"
 
 #: ../../source/reference/workflow-schema.md:320
 msgid ""
 "Reserved key on a subgraph node's result carrying its exit value; "
 "`router_field: \"exit\"` is an alias for it."
-msgstr ""
+msgstr "サブグラフノードの結果に含まれる予約済みのキーで、出口値を保持します。`router_field: \"exit\"` はこのキーのエイリアスです。"
 
 #: ../../source/reference/workflow-schema.md:343
 msgid "Authoring surfaces"
-msgstr ""
+msgstr "作成手段"
 
 #: ../../source/reference/workflow-schema.md:345
 msgid ""
 "Three equivalent ways to produce a v3 graph — the executor treats them "
 "identically:"
-msgstr ""
+msgstr "v3 グラフを作る方法は 3 つあり、いずれも等価です。エグゼキューターはこれらを区別なく扱います："
 
 #: ../../source/reference/workflow-schema.md:348
 msgid ""
 "**`gap generate`** — the LLM pipeline emits a workflow dir ([Generating "
 "Graphs](../authoring/generation.md))."
 msgstr ""
+"**`gap generate`** — LLM "
+"パイプラインがワークフローディレクトリを出力します（[グラフの生成](../authoring/generation.md)）。"
 
 #: ../../source/reference/workflow-schema.md:350
 msgid ""
@@ -969,8 +1089,12 @@ msgid ""
 "`add_checkpoint`; `save()` runs the same loader + validator ([Builder "
 "API](../authoring/builder.md))."
 msgstr ""
+"**`gap.builder`** — `Workflow` / `Subgraph` に対して `add_node` / `add_edge` "
+"/ `add_conditional_edges` / `add_exit` / `set_outputs` / `add_checkpoint`"
+" を使います。`save()` は同じローダーとバリデーターを実行します（[Builder "
+"API](../authoring/builder.md)）。"
 
 #: ../../source/reference/workflow-schema.md:354
 msgid "**Hand-written JSON** — anything that passes the rules on this page."
-msgstr ""
+msgstr "**手書きの JSON** — このページのルールを満たすものであれば何でも構いません。"
 
