@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install gap (core only) + test runner
-        run: python -m pip install -e . pytest pytest-timeout
+        run: python -m pip install -e ./gap-core -e . pytest pytest-timeout
       - name: Collect check (bare install)
         run: python -m pytest tests -q --collect-only
       - name: Default suite

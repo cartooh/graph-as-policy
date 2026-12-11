@@ -1,3 +1,5 @@
+**English** | [日本語](README.ja.md)
+
 # GaP examples
 
 Examples ordered as a learning path — from the end-to-end quickstart to
