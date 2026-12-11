@@ -140,6 +140,9 @@ _ANNOUNCEMENT_JA = (
     "ベータテストの段階です。ご意見・ご提案は "
     '<a href="mailto:kych@berkeley.edu">kych@berkeley.edu</a> までお寄せください。'
     "2026年8月1日までに更新版を公開する予定です。"
+    "<br>📝 このサイトは、2026年12月11日時点の公式ドキュメント（原文・英語）を有志が日本語に翻訳した"
+    "<strong>非公式の翻訳版</strong>です。内容に相違がある場合は"
+    '<a href="https://graph-robots.github.io/graph-as-policy/docs/index.html">原文</a>が優先されます。'
 )
 
 

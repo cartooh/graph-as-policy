@@ -1,5 +1,7 @@
 [English](README.md) | **日本語**
 
+> 📝 このページは、2026年12月11日時点の [英語版 README](README.md)（[原文](https://github.com/graph-robots/graph-as-policy)）を有志が日本語に翻訳した**非公式の翻訳版**です。内容に相違がある場合は原文が優先されます。
+
 <div align="center">
 
 # Graph-as-Policy
