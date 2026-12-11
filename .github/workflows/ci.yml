@@ -34,8 +34,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      # libero / robosuite are vendored forks (git submodules); without them pip
+      # resolves the unrelated PyPI packages of the same name.
+      - name: Fetch the vendored sim stack
+        run: git submodule update --init --depth 1 third_party/Variational-Automation-Benchmark third_party/robosuite
       - name: Install gap (core only) + test runner
-        run: python -m pip install -e ./gap-core -e . pytest pytest-timeout
+        env:
+          # egl_probe (a robomimic dependency) ships a CMakeLists that CMake 4 rejects.
+          CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+        run: >
+          python -m pip install
+          -e third_party/Variational-Automation-Benchmark
+          -e third_party/robosuite
+          -e ./gap-core -e .
+          pytest pytest-timeout
       - name: Collect check (bare install)
         run: python -m pytest tests -q --collect-only
       - name: Default suite
