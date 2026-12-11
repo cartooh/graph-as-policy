@@ -60,7 +60,7 @@ msgid ""
 "This example moves a real robot arm. Read [Safety](../real-"
 "robots/safety.md) in full before running it. In particular:"
 msgstr ""
-"このサンプルは実機のロボットアームを動かします。実行する前に [安全](../real-robots/safety.md) "
+"このサンプルは実機のロボットアームを動かします。実行する前に [安全性](../real-robots/safety.md) "
 "を最後まで読んでください。特に次の点に注意してください。"
 
 #: ../../source/examples/real-franka-pick-place.md:22
@@ -348,7 +348,7 @@ msgstr "次のステップ"
 msgid ""
 "[Safety](../real-robots/safety.md) — the full pre-session checklist and "
 "what GaP does and does not enforce."
-msgstr "[安全](../real-robots/safety.md) — セッション前の完全なチェックリストと、GaP が強制すること・しないこと。"
+msgstr "[安全性](../real-robots/safety.md) — セッション前の完全なチェックリストと、GaP が強制すること・しないこと。"
 
 #: ../../source/examples/real-franka-pick-place.md:187
 msgid ""

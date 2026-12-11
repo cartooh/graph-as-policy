@@ -341,7 +341,7 @@ msgstr "用語を正確に理解する"
 
 #: ../../source/getting-started/quickstart.md:139
 msgid "[Concepts](concepts.md)"
-msgstr "[コンセプト](concepts.md)"
+msgstr "[コアコンセプト](concepts.md)"
 
 #: ../../source/getting-started/quickstart.md:139
 msgid "Author graphs in Python"
@@ -352,7 +352,7 @@ msgid ""
 "[Build a graph](../examples/build-a-graph.md) · [The builder "
 "API](../authoring/builder.md)"
 msgstr ""
-"[グラフを作る](../examples/build-a-graph.md) · [ビルダー "
+"[グラフを構築する](../examples/build-a-graph.md) · [ビルダー "
 "API](../authoring/builder.md)"
 
 #: ../../source/getting-started/quickstart.md:139
@@ -382,6 +382,6 @@ msgid ""
 "[Safety](../real-robots/safety.md) **first**, then [Franka pick & "
 "place](../examples/real-franka-pick-place.md)"
 msgstr ""
-"**まず** [安全性](../real-robots/safety.md) を読み、次に [Franka "
-"でのピックアンドプレース](../examples/real-franka-pick-place.md) へ"
+"**まず** [安全性](../real-robots/safety.md) を読み、次に [実機 Franka "
+"によるピック＆プレース](../examples/real-franka-pick-place.md) へ"
 

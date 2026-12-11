@@ -22,7 +22,7 @@ msgstr ""
 
 #: ../../source/examples/steered-policy.md:1
 msgid "Steered Policy"
-msgstr "誘導付きポリシー"
+msgstr "ステアリング付きポリシー"
 
 #: ../../source/examples/steered-policy.md:4
 msgid ""

@@ -41,7 +41,7 @@ msgid ""
 "[LIBERO quickstart](libero-quickstart.md): `uv sync --extra quickstart`, "
 "a GPU, and a VLM credential."
 msgstr ""
-"要件 構築と検証はシミュレーターなしで実行できます（`uv sync`、約 1 分）。任意の `--execute` ステップの要件は "
+"要件：構築と検証はシミュレーターなしで実行できます（`uv sync`、約 1 分）。任意の `--execute` ステップの要件は "
 "[LIBERO クイックスタート](libero-quickstart.md) と同じで、`uv sync --extra "
 "quickstart`、GPU、VLM の認証情報が必要です。"
 

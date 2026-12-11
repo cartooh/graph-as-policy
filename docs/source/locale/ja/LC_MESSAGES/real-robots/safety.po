@@ -338,7 +338,7 @@ msgid ""
 "[Real Franka Pick & Place](../examples/real-franka-pick-place.md) — a "
 "full-motion example with its safety notice."
 msgstr ""
-"[Real Franka Pick & Place](../examples/real-franka-pick-place.md) — "
+"[実機 Franka によるピック＆プレース](../examples/real-franka-pick-place.md) — "
 "安全上の注意を含むフルモーションのサンプル。"
 
 #: ../../source/real-robots/safety.md:135

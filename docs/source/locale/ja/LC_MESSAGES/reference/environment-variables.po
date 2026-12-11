@@ -53,7 +53,7 @@ msgid ""
 "Read by the executor and skill-registry resolution "
 "([Execution](../running/execution.md), [Executor "
 "semantics](executor.md))."
-msgstr "エグゼキューターと、スキルレジストリの解決処理が読み取ります（[実行](../running/execution.md)、[エグゼキューターのセマンティクス](executor.md)）。"
+msgstr "エグゼキューターと、スキルレジストリの解決処理が読み取ります（[実行](../running/execution.md)、[エグゼキューターの動作仕様](executor.md)）。"
 
 #: ../../source/reference/environment-variables.md:8
 #: ../../source/reference/environment-variables.md:83
@@ -196,7 +196,7 @@ msgid ""
 msgstr ""
 "`num_workers <= 1` のとき、ワーカープロセスを起動する代わりに、ベンチマークの試行を **インプロセス** "
 "で実行します。デバッグ／テスト専用のフックです。インプロセスのセルは1つの GPU、1つの "
-"GIL、1組のガードカウンターを共有してしまうため、本番では常にプロセスを起動します。[ベンチマークの実行](../benchmarks/benchmarking.md)"
+"GIL、1組のガードカウンターを共有してしまうため、本番では常にプロセスを起動します。[ベンチマーク](../benchmarks/benchmarking.md)"
 " を参照してください。"
 
 #: ../../source/reference/environment-variables.md:31

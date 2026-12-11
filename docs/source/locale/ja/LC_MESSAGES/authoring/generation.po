@@ -67,7 +67,7 @@ msgid ""
 "registry (an open-robot-skills checkout). Generation is pure LLM calls "
 "plus static validation — no simulator is needed."
 msgstr ""
-"要件 LLM の API キー（デフォルトのプロバイダーでは `OPENROUTER_API_KEY`。[LLM プロバイダー](llm-"
+"要件：LLM の API キー（デフォルトのプロバイダーでは `OPENROUTER_API_KEY`。[LLM プロバイダー](llm-"
 "providers.md) を参照してください）と、少なくとも 1 つのスキルレジストリ（open-robot-skills "
 "のチェックアウト）が必要です。生成は LLM 呼び出しと静的検証だけで行われるので、シミュレーターは不要です。"
 

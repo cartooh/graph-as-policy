@@ -377,7 +377,7 @@ msgstr "gap.connector.real"
 
 #: ../../source/reference/api.md:167
 msgid "Requires real hardware — read [Safety](../real-robots/safety.md) first."
-msgstr "実機のハードウェアが必要です — 先に [安全](../real-robots/safety.md) を読んでください。"
+msgstr "実機のハードウェアが必要です — 先に [安全性](../real-robots/safety.md) を読んでください。"
 
 #: ../../source/reference/api.md:169
 msgid ""
@@ -1107,7 +1107,7 @@ msgstr ""
 "このモジュールは "
 "`BenchmarkConfig`、`BenchmarkModeOverride`、`DEFAULT_GATE_THRESHOLD`、`KNOWN_FAMILIES`、`KNOWN_MODES`、`FAMILY_SUITES`、`POSVAR_SUITES`"
 " もエクスポートします — YAML の形式は [ベンチマーク設定](benchmark-config.md) を、作業の流れは "
-"[ベンチマークの実行](../benchmarks/benchmarking.md) を参照してください。"
+"[ベンチマーク](../benchmarks/benchmarking.md) を参照してください。"
 
 #: ../../source/reference/api.md:514
 msgid "Visualization"

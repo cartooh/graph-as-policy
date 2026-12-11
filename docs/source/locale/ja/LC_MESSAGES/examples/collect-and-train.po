@@ -31,7 +31,7 @@ msgid ""
 "uses one). Training itself happens outside GaP with your framework of "
 "choice."
 msgstr ""
-"要件 `MUJOCO_GL=egl` を設定した CUDA GPU、`quickstart` と `policy` の extra、VLM "
+"要件：`MUJOCO_GL=egl` を設定した CUDA GPU、`quickstart` と `policy` の extra、VLM "
 "の認証情報（収集用グラフの認識で使用します）が必要です。学習そのものは、GaP の外部で任意のフレームワークを使って行います。"
 
 #: ../../source/examples/collect-and-train.md:9
@@ -48,7 +48,7 @@ msgstr ""
 "はデータのループを閉じます。検証済みの GaP グラフが **スクリプト化されたエキスパート** "
 "として動作し、その実行がデモンストレーションデータセットになり、外部のレシピがそれを使って VLA ポリシーを学習し、学習済みのポリシーは独自の "
 "**ポリシースキル** ノードとして GaP に戻ってきます（同梱の `pi05-libero` / `molmoact-libero` "
-"スキルと同様です）。そのポリシーは、データを収集したのと同じ認識によって誘導されます（[Steered Policy](steered-"
+"スキルと同様です）。そのポリシーは、データを収集したのと同じ認識によって誘導されます（[ステアリング付きポリシー](steered-"
 "policy.md)）。"
 
 #: ../../source/examples/collect-and-train.md:16
@@ -271,7 +271,7 @@ msgstr "次のステップ"
 msgid ""
 "[Steered Policy](steered-policy.md) — the hybrid graphs that run the "
 "trained policy, and their hand-off tuning."
-msgstr "[Steered Policy](steered-policy.md) — 学習済みポリシーを実行するハイブリッドグラフと、その引き渡しの調整。"
+msgstr "[ステアリング付きポリシー](steered-policy.md) — 学習済みポリシーを実行するハイブリッドグラフと、その引き渡しの調整。"
 
 #: ../../source/examples/collect-and-train.md:138
 msgid ""

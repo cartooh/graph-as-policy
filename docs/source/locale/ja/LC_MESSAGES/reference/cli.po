@@ -1172,7 +1172,7 @@ msgstr ""
 "バリエーション × モード）か、`suites:` を持つ通常のパイプライン設定（スイートモード）のいずれかです。`benchmark "
 "complete: S/N trials (success_rate=..., completion_rate=...)` "
 "という行と、マージされた `summary.tsv` へのパスを表示します。ワークフローについては "
-"[ベンチマークの実行](../benchmarks/benchmarking.md) を、YAML のスキーマについては [ベンチマーク設定"
+"[ベンチマーク](../benchmarks/benchmarking.md) を、YAML のスキーマについては [ベンチマーク設定"
 "](benchmark-config.md) を参照してください。"
 
 #: ../../source/reference/cli.md:521

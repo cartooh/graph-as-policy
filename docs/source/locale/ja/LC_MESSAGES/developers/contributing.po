@@ -298,7 +298,7 @@ msgid ""
 "[Safety](../real-robots/safety.md) first. Safety-relevant bugs get the "
 "`safety` label and priority review."
 msgstr ""
-"**ハードウェアに関わる変更** ：どのロボットで実行したかを明記し、先に[安全](../real-"
+"**ハードウェアに関わる変更** ：どのロボットで実行したかを明記し、先に[安全性](../real-"
 "robots/safety.md)を読んでください。安全に関わるバグには `safety` ラベルが付き、優先的にレビューされます。"
 
 #: ../../source/developers/contributing.md:127

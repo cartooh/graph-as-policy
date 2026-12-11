@@ -303,6 +303,6 @@ msgid ""
 "](../real-robots/safety.md) before any hardware work."
 msgstr ""
 "このスキルは実機ロボット向けのコマンドを厳格にゲートします。エージェントは、あなたの明示的な確認なしに `gap run --real ...` "
-"を実行することはなく、まずシミュレーターで試します。ハードウェアを扱う作業の前に [安全](../real-robots/safety.md) "
+"を実行することはなく、まずシミュレーターで試します。ハードウェアを扱う作業の前に [安全性](../real-robots/safety.md) "
 "を読んでください。"
 

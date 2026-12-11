@@ -444,7 +444,7 @@ msgstr "[15分ツアー](quickstart.md) — LIBERO で実際の実行を試し�
 msgid ""
 "[Concepts](concepts.md) — the vocabulary: workflows, subgraphs, skills, "
 "tools."
-msgstr "[コンセプト](concepts.md) — 用語：ワークフロー、サブグラフ、スキル、ツール。"
+msgstr "[コアコンセプト](concepts.md) — 用語：ワークフロー、サブグラフ、スキル、ツール。"
 
 #: ../../source/getting-started/installation.md:214
 msgid ""

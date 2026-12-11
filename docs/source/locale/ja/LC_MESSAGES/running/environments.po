@@ -287,7 +287,7 @@ msgid ""
 "the harness — see [Benchmarking](../benchmarks/benchmarking.md)."
 msgstr ""
 "`gap run --sim` にはシードのフラグがありません。グラフがシード付きで `sim.reset` "
-"を呼び出さない限り、実行はシードなしになります。ベンチマークの試行には、ハーネスがセルごとにシードを設定します。[ベンチマークの実行](../benchmarks/benchmarking.md)"
+"を呼び出さない限り、実行はシードなしになります。ベンチマークの試行には、ハーネスがセルごとにシードを設定します。[ベンチマーク](../benchmarks/benchmarking.md)"
 " を参照してください。"
 
 #: ../../source/running/environments.md:130
@@ -559,7 +559,7 @@ msgstr "[グラフの実行](execution.md) — `gap run --sim` のフラグ、�
 
 #: ../../source/running/environments.md:225
 msgid "[Benchmarking](../benchmarks/benchmarking.md) — suites × seeds at scale"
-msgstr "[ベンチマークの実行](../benchmarks/benchmarking.md) — スイート × シードの大規模実行"
+msgstr "[ベンチマーク](../benchmarks/benchmarking.md) — スイート × シードの大規模実行"
 
 #: ../../source/running/environments.md:226
 msgid ""

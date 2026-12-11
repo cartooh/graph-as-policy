@@ -605,7 +605,7 @@ msgid ""
 "[Real Franka Pick & Place](../examples/real-franka-pick-place.md) — the "
 "full-motion example on this connector."
 msgstr ""
-"[Real Franka Pick & Place](../examples/real-franka-pick-place.md) — "
+"[実機 Franka によるピック＆プレース](../examples/real-franka-pick-place.md) — "
 "このコネクターを使ったフルモーションのサンプル。"
 
 #: ../../source/real-robots/connectors.md:221

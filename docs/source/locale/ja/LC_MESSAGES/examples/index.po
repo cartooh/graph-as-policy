@@ -269,7 +269,9 @@ msgstr "実機ロボット"
 msgid ""
 "**These move hardware. Read [Safety](../real-robots/safety.md) before "
 "anything else.**"
-msgstr "**ここにあるサンプルはハードウェアを動かします。何よりも先に [安全](../real-robots/safety.md) を読んでください。**"
+msgstr ""
+"**ここにあるサンプルはハードウェアを動かします。何よりも先に [安全性](../real-robots/safety.md) "
+"を読んでください。**"
 
 #: ../../source/examples/index.md
 msgid "[cable_ur](cable-ur.md)"
