@@ -1,3 +1,5 @@
+**English** | [日本語](acceptance.ja.md)
+
 # Agent-skill acceptance prompts
 
 Manual/scripted checks that the `gap` skill makes an agent genuinely

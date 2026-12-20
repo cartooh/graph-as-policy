@@ -1,3 +1,5 @@
+**English** | [日本語](INSTALL.ja.md)
+
 # Install the gap skill for AI agents
 
 The skill ([`skills/gap/SKILL.md`](skills/gap/SKILL.md)) teaches a coding

@@ -1,3 +1,5 @@
+**English** | [日本語](README.ja.md)
+
 # agent/ — coding-agent integration
 
 This directory packages gap for AI coding agents: a Claude Code plugin
